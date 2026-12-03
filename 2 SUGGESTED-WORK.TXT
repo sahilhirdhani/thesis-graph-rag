@@ -1,0 +1,404 @@
+Research roadmap: Incremental, Conflict-Aware Clinical GraphRAG
+Working title: An Incremental and Conflict-Aware GraphRAG Framework for Evolving Clinical Guidelines: Condition-Level Recommendation Reconciliation and Interactive Clarification.
+
+The research should combine two capabilities into one system:
+1. Keep clinical knowledge current: detect what changed between guideline versions and update only affected graph components.
+2. Determine which recommendation applies: compare recommendations across sources, explain differences in their applicability conditions, and ask targeted questions when essential patient information is missing.
+The November 2026 scoping review gives us a strong motivation: many systems mention patient-specific factors, but far fewer explicitly reason over applicability or assess whether a source semantically supports a recommendation. Our system should address that gap—not merely retrieve more medical documents.
+
+The 91.8%, 19.0%, 33.5%, and 5.1% figures below are from the review you supplied; they should be checked against the original paper before appearing in the thesis.
+1. Proposed architecture
+Clinical guideline sources
+
+Different organizations · versions · dates · populations
+
+
+Phase A — Guideline ingestion and semantic extraction
+
+Extract recommendations, conditions, exclusions, evidence strength, provenance and source passages.
+
+
+Phase B — Semantic delta engine
+
+Compare versions; update changed nodes and affected dependencies; preserve history.
+
+
+Phase C — Applicability and conflict engine
+
+Compare recommendation conditions; classify and explain disagreements.
+
+
+
+
+Phase D — Interactive clarification and retrieval
+
+Identify missing differentiating information, ask the most useful question, and retrieve the applicable evidence.
+
+
+Evidence-grounded response
+
+Applicable recommendation · explanation · citations · uncertainty · guideline version
+
+
+The key is that Phase B and Phase C must interact. If a guideline changes, the system must identify which previous conflicts and applicability conclusions may now be invalid. That interaction is a central candidate contribution.
+2. Research phases and roadmap
+I recommend an 8-phase research plan, with the first two phases focused on proving that the problem and dataset are viable before you build the complete architecture.
+
+Estimated duration: 7–9 months, assuming this is a solo M.Tech research project.
+1. Phase 1 — Literature review and research-gap validation
+   Start here
+   Duration: 2–3 weeks
+   
+   Objectives:
+   - Study clinical guideline representation and versioning.
+   - Study GraphRAG and medical RAG.
+   - Study recommendation conflicts and multimorbidity.
+   - Study patient-specific applicability logic and clarification.
+   - Identify what existing systems do not combine.
+   Deliverable: A literature review matrix with columns for paper, architecture, capabilities, limitations, dataset, evaluation and relevance to your proposed work.
+   
+   Important: The recent scoping review should be the foundation of your motivation, not proof that your exact architecture is novel.
+2. Phase 2 — Dataset and benchmark construction
+   Critical phase
+   Duration: 3–5 weeks
+   
+   Build a small, manually verified benchmark before implementing the system.
+   Proposed pilot benchmark
+   30
+   Guideline revision cases
+   
+   Old and new versions, changed recommendations, semantic deltas and affected graph relationships.
+   
+   30
+   Cross-guideline disagreement cases
+   
+   Different recommendations, their conditions, disagreement type and minimum useful clarification question.
+   
+   
+   
+   Each case should contain:
+   - Original source passages and citations.
+   - Guideline organization, version and publication date.
+   - Extracted recommendation and applicability conditions.
+   - Expected graph representation.
+   - Expert-validation status.
+   
+   Deliverable: A benchmark with reference annotations against which all five systems can be evaluated.
+   
+   Do not generate artificial guideline contradictions just to increase the dataset size. Use actual guideline revisions and disagreements wherever possible.
+3. Phase 3 — Clinical knowledge graph design
+   
+   Duration: 2–3 weeks
+   
+   Design the schema before writing the extraction pipeline.
+   
+   Core entities:
+   Entity	Information represented
+   Guideline	Organization, version, date, jurisdiction
+   Recommendation	Action, direction, strength
+   Condition	Eligibility and applicability
+   Patient factor	Age, severity, comorbidity, lab value
+   Evidence	Certainty, study and outcome
+   Source passage	Exact text, page and section
+   
+   Core relationships:
+   - APPLIES_TO
+   - CONDITIONAL_ON
+   - EXCLUDES
+   - SUPPORTED_BY
+   - CONTRADICTS
+   - SUPERSEDES
+   - DIFFERS_DUE_TO
+   - REQUIRES_CLARIFICATION
+   Every recommendation must retain its source and version. A relationship such as DIFFERS_DUE_TO must be supported by identifiable differences in the guideline conditions, not simply asserted by an LLM.
+   
+   Deliverable: Graph schema, ontology, sample populated graph and validation rules.
+4. Phase 4 — Guideline ingestion and semantic delta engine
+   
+   Duration: 4–5 weeks
+   
+   Build the first major technical contribution.
+   
+   Pipeline:
+   1. Ingest guideline documents.
+   2. Extract recommendations and their conditions.
+   3. Normalize recommendations into structured representations.
+   4. Compare old and new guideline versions.
+   5. Classify changes as added, modified, unchanged or deprecated.
+   6. Update only affected graph nodes and dependencies.
+   7. Preserve historical versions.
+   Example:
+   Guideline v1
+   Recommendation A: Treatment X for eligible patients.
+   Guideline v2
+   Recommendation A: Treatment X only for patients meeting a newly specified condition.
+   Semantic delta
+   
+   Modified applicability condition; preserve unchanged recommendation content and update dependent relationships.
+   
+   Compare your approach against:
+   - Full graph rebuild.
+   - Append-only update.
+   - Text-difference-based update.
+   - Your semantic-delta and dependency-aware update.
+   Deliverable: A version-aware graph that can be updated and queried historically.
+5. Phase 5 — Condition-aware conflict engine
+   
+   Duration: 4–5 weeks
+   
+   This is the second major technical contribution.
+   
+   The engine should compare recommendations from different sources and classify the relationship.
+   Conflict category	Meaning
+   Applicability difference	Recommendations apply to different patient groups
+   Evidence difference	Different evidence certainty or recommendation strength
+   Context difference	Different settings, geography or clinical assumptions
+   Temporal difference	One recommendation supersedes an older version
+   True disagreement	Different actions despite comparable conditions
+   
+   Example:
+   - Guideline A recommends treatment X for population P.
+   - Guideline B recommends treatment Y for population Q.
+   - The system identifies the population condition that distinguishes them.
+   It should not label this a direct contradiction if both recommendations are valid for their respective populations.
+   
+   Deliverable: Conflict detection, condition-level explanations and evidence-linked conflict records.
+6. Phase 6 — Interactive clarification engine
+   
+   Duration: 3–4 weeks
+   
+   This is where the system goes beyond merely displaying conflicting recommendations.
+   
+   The process:
+   1. Identify the conditions on which two recommendations differ.
+   2. Determine which relevant patient information is missing.
+   3. Rank missing information by its ability to distinguish the recommendations.
+   4. Ask the smallest useful clarification question.
+   5. Re-evaluate applicability after the response.
+   6. Return the applicable evidence, or explain unresolved disagreement.
+   Example:
+   System identifies two recommendations
+   
+   Illustrative scenario, not a treatment recommendation.
+   - Source A: Recommendation X under condition A.
+   - Source B: Recommendation Y under condition B.
+   
+   System asks
+   
+   "Does the patient meet condition A?"
+   
+   The answer helps distinguish which recommendation's applicability criteria are met.
+   
+   After clarification
+   - If condition A is met: retrieve and explain Source A's recommendation.
+   - If condition B is met: retrieve and explain Source B's recommendation.
+   - If neither or both apply: explain the remaining uncertainty and retain both sources.
+   
+   Your research question here is: Can the system generate the minimum useful question that distinguishes between competing recommendation applicability conditions?
+   
+   Deliverable: A clarification module evaluated for question relevance, minimality and downstream applicability accuracy.
+7. Phase 7 — Complete integration and experimental evaluation
+   
+   Duration: 4–5 weeks
+   
+   Integrate all components and implement the five experimental systems below.
+   
+   Deliverable: A reproducible experimental comparison, ablation study and results.
+8. Phase 8 — Validation, thesis and paper
+   
+   Duration: 3–4 weeks
+   - Obtain clinician or domain-expert review of annotations and outputs.
+   - Perform error analysis and ablation studies.
+   - Document limitations and cases where the system must abstain.
+   - Prepare architecture diagrams, tables, results and reproducibility material.
+   - Write the thesis and convert the strongest results into a paper.
+   Deliverable: Completed thesis and paper submission draft.
+3. The five systems you must compare
+Your proposed B1–B5 comparison is correct. Keep the same underlying guideline corpus, patient cases and language model wherever possible. Otherwise, differences could be caused by the model or dataset rather than the architecture.
+System	Implementation	What it tests
+B1 — Vector RAG	Chunking, embeddings, vector retrieval and LLM	Conventional retrieval baseline
+B2 — GraphRAG	Knowledge graph, graph retrieval and LLM	Benefit of structured relationships
+B3 — Static conflict-aware GraphRAG	GraphRAG plus condition-aware conflict detection and clarification	Benefit of conflict reasoning
+B4 — Incremental guideline-update GraphRAG	GraphRAG plus semantic delta updates and version history	Benefit of incremental maintenance
+B5 — Proposed combined system	Incremental updates + condition-aware conflicts + targeted clarification	Benefit of the complete architecture
+
+Evaluation metrics
+You should evaluate each component independently as well as the complete system.
+Component	Metrics
+Guideline extraction	Precision, recall, F1
+Semantic delta engine	Change detection F1, update precision, update recall
+Incremental maintenance	Update time, token/API cost, unnecessary graph modifications
+Graph consistency	Historical query accuracy, provenance correctness
+Conflict engine	Conflict detection precision, recall, F1
+Condition extraction	Applicability-condition precision, recall, F1
+Conflict explanation	Expert-rated correctness and evidence support
+Clarification engine	Question relevance, minimality, answerability
+Final recommendation	Applicability accuracy, citation correctness, false resolution rate
+
+Three particularly important experiments:
+1. Update experiment: Does B5 update fewer graph components and use fewer resources than a full rebuild without losing correctness?
+2. Conflict experiment: Can B5 distinguish apparent conflicts caused by different conditions from genuine disagreements?
+3. Clarification experiment: Does asking a targeted question improve recommendation applicability compared with simply showing both recommendations?
+Also test what happens when a new guideline version changes a condition involved in an existing conflict. Does the system correctly re-evaluate the affected conflict without rebuilding unrelated parts of the graph?
+Ablation study
+Remove one component at a time from B5:
+- Without semantic delta updates.
+- Without condition-aware conflict reasoning.
+- Without clarification questions.
+- Without dependency-based conflict re-evaluation.
+This establishes whether each proposed component contributes measurable value.
+
+4. Literature references
+I have grouped these by the phase where they are most useful. These are starting references for the research, not a claim that the literature audit is exhaustive.
+A. Most important: research gap and patient-specific applicability
+1. Gancheva (2026) — From Guideline Grounding to Trustworthy Clinical Decision Support: A Systematic Scoping Review of Patient-Specific LLM Systems.
+Read first
+- Journal: Machine Learning and Knowledge Extraction, 2026.
+- DOI: 10.3390/make8110376.
+- Examines 160 publications.
+- Reports 91.8% describing patient-specific applicability factors, but only 19.0% with explicit applicability logic.
+- Semantic source-support assessment appears in just 5.1%.
+Why it matters: This provides the strongest motivation for your patient-to-recommendation applicability layer. 
+MDPI
+
+
+2. Core GRADE 7 (2025) — Principles for Moving from Evidence to Recommendations and Decisions.
+- Journal: BMJ, 2025.
+- DOI: 10.1136/bmj-2024-083867.
+- Explains how evidence certainty, benefits, harms, burdens and patient preferences influence recommendation strength.
+Why it matters: Helps you model why recommendations differ even when they concern the same clinical problem. 
+BMJ
+
+
+3. Evidence to Decision Framework — NHMRC.
+- Guideline development reference.
+- Explains how recommendations depend on the population, intervention, setting and evidence-to-decision judgments.
+Why it matters: Useful for designing the applicability-condition schema. 
+NHMRC
+
+B. Guideline versioning and incremental graph updates
+4. Peleg and Kantor (2003) — Approaches for Guideline Versioning Using GLIF.
+- Venue: AMIA Annual Symposium Proceedings.
+- PubMed reference.
+- Early work on tracking differences between clinical guideline versions.
+Why it matters: Establishes that guideline versioning and change tracking are not new by themselves. 
+PubMed
+
+
+5. Van Assche et al. (2026) — Incremental Knowledge Graph Construction from Heterogeneous Data Sources.
+- Journal: Semantic Web.
+- DOI: 10.1177/22104968251412270.
+- Studies incremental KG construction when underlying data sources change.
+Why it matters: A relevant technical foundation for your semantic-delta engine, historical version handling and avoiding redundant graph regeneration. 
+Sage Journals+1
+
+
+6. Belhajjame and Mejri (2023) — Online Maintenance of Evolving Knowledge Graphs with RDFS-Based Saturation and Why-Provenance Support.
+- Journal: Journal of Web Semantics.
+- DOI: 10.1016/j.websem.2023.100796.
+- Research on incremental graph maintenance and provenance.
+Why it matters: Useful for understanding how graph changes affect inferred relationships and how to preserve explanations of graph facts. 
+ScienceDirect
+
+C. Recommendation conflicts and clinical guideline reasoning
+7. Zamborlini et al. (2016) — Inferring Recommendation Interactions in Clinical Guidelines: Case-studies on Multimorbidity.
+Essential prior work
+- Journal: Semantic Web, 7(4), 421–446.
+- DOI: 10.3233/SW-150212.
+- Introduces TMR4I, a semantic model for detecting recommendation interactions across clinical guidelines.
+- Uses OWL, SWRL and SPARQL.
+- Evaluates multimorbidity cases involving duodenal ulcer, TIA, osteoarthritis, hypertension and diabetes.
+Why it matters: This is direct prior work on guideline recommendation conflicts. Your work must go beyond detecting interactions: explicit comparison of applicability conditions, patient-specific clarification and conflict re-evaluation after guideline updates. 
+Sage Journals+1
+
+
+8. Haas et al. (2026) — From Divergent Guidelines to Delphi-Ready Items: Tutorial for LLM-Assisted Guideline Harmonization Using Penile Cancer.
+- Journal: Journal of Medical Internet Research, 2026.
+- DOI: 10.2196/96886.
+- Extracts recommendations from five guidelines, compares their positions and identifies divergent or ambiguous items, with expert appraisal.
+Why it matters: Very recent and directly relevant to cross-guideline disagreement. You must distinguish your patient-specific applicability reasoning from their guideline harmonization workflow. 
+jmir.org+1
+
+D. Medical GraphRAG and clinical decision support
+9. Wu et al. (2025) — Medical Graph RAG: Evidence-Based Medical LLM via Graph Retrieval-Augmented Generation.
+- Venue: ACL 2025.
+- DOI: 10.18653/v1/2025.acl-long.1381.
+- Introduces MedGraphRAG, Triple Graph Construction and U-Retrieval.
+Why it matters: A useful medical GraphRAG baseline and reference for evidence-grounded retrieval. 
+ACL Anthology
+
+
+10. Sesen et al. (2026) — Development and Evaluation of RAG and GraphRAG for Guideline-Based Clinical Decision Support in Chronic Kidney Disease.
+- Journal: BMJ Digital Health & AI, 2026.
+- DOI: 10.1136/bmjdh-2026-000041.
+- Compares conventional RAG and GraphRAG using 70 synthetic CKD patients and clinician evaluation.
+Why it matters: Very useful when designing B1 and B2. It also shows that GraphRAG does not automatically improve correctness over RAG, so you need to evaluate the value of each additional component. 
+PubMed+1
+
+
+11. Multi-Agent GraphRAG Framework for Pharmacotherapy Safety Verification in Clinical Decision Support Systems (2026).
+- Read the paper.
+- Models indications, contraindications, drug interactions, laboratory thresholds and patient conditions in a pharmacotherapy knowledge graph.
+Why it matters: Relevant to condition extraction, graph validation and safety-directed retrieval. 
+PubMed Central (PMC)
+
+
+12. Zhao et al. (2025) — MedRAG: Enhancing Retrieval-Augmented Generation with Knowledge Graph-Elicited Reasoning for Healthcare Copilot.
+- Read the paper.
+- Uses a diagnostic knowledge graph and follow-up questions for personalized medical decision support.
+Why it matters: Important prior art for your clarification module. Your questions need to be specifically selected to distinguish competing guideline applicability conditions, not merely collect more diagnostic information. 
+arXiv
+
+
+5. What should be your actual research contribution?
+I would formulate three contributions, with the third being the most distinctive.
+Contribution	Research claim
+C1. Semantic incremental maintenance	Selectively update guideline knowledge and affected graph dependencies while preserving historical versions.
+C2. Condition-aware conflict reasoning	Explain disagreements through differences in recommendation applicability conditions.
+C3. Targeted clarification and re-evaluation	Ask questions that distinguish competing applicability conditions and re-evaluate affected conflicts when guideline versions change.
+
+Your strongest contribution is C3 combined with C1.
+
+Neither incremental KG maintenance nor clinical guideline conflict detection is new independently. The research opportunity is to investigate whether combining them with explicit patient-specific applicability reasoning and targeted clarification produces measurable improvements.
+
+I would use this as the central research question:
+Can an incremental, conflict-aware clinical GraphRAG framework maintain evolving guideline knowledge, identify the applicability conditions responsible for inter-guideline disagreements, and generate minimal clarification questions to determine which recommendations apply to a patient?
+
+6. Which medical domain should you choose?
+Don't commit to a disease just because it is familiar. Your dataset must have enough:
+- Multiple guidelines from different organizations.
+- Historical guideline versions.
+- Actual differences in recommendations.
+- Clearly identifiable applicability conditions.
+- Accessible source documents.
+I would initially investigate community-acquired pneumonia (CAP) and chronic kidney disease (CKD). CKD already has recent RAG/GraphRAG research that can help establish baselines; CAP is another candidate for studying guideline evolution and differing treatment conditions.
+
+Choose the domain after checking whether you can construct the 60-case benchmark. 
+PubMed+1
+
+7. What you should do first
+Do not start coding GraphRAG yet.
+
+Your first concrete milestone should be a research-gap and dataset feasibility report containing:
+1. The 12 references above, plus a broader literature search.
+2. A comparison of existing systems against C1, C2 and C3.
+3. Ten real guideline revision examples.
+4. Ten real cross-guideline disagreement examples.
+5. A decision on the clinical domain.
+6. A finalized research question and experimental protocol.
+Then expand the pilot to 30 revision cases and 30 disagreement cases.
+
+One important research safeguard: involve a clinician or qualified domain expert in validating the benchmark. Your system should be an evidence-grounded research prototype, not an autonomous treatment recommender.
+
+My recommendation is to make the condition-aware clarification engine the primary research contribution, and incremental guideline maintenance the architectural contribution that makes the system evolve over time. This gives the thesis a much clearer research identity than simply building another medical GraphRAG system.
+
+WE do this by: 
+Component	Responsibility
+KG	Represent conditions and recommendation relationships
+Clarification engine	Identify decision-relevant missing branches
+Question selector	Prioritize the minimum necessary questions
+LLM	Express selected questions naturally
+Applicability evaluator	Reassess recommendations after answers
+
+My suggestion: Make the KG responsible for deciding what needs clarification, and the LLM responsible for deciding how to ask it.
+
