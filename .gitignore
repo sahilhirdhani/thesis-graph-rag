@@ -2,3 +2,8 @@
 2-SUGGESTED-WORK.TXT
 3-plan.md
 5-methodology-and-specification.md
+
+.venv
+.env
+
+/data

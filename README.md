@@ -84,7 +84,7 @@ Clinical guideline sources
 
 ## Experimental Setup & Baselines
 
-All systems are evaluated on the same guideline corpus, **30-case cross-guideline disagreement benchmark** (starting from a 10-case pilot), and controlled LLM/retrieval settings:
+All systems are evaluated on the **same official clinical guideline corpus** (e.g., KDIGO, NICE, IDSA/ATS — *not* USMLE/MedQA or Wikipedia for core KG rules), a **30-case guideline-derived partial-vignette benchmark** (starting from a 10-case pilot), and controlled LLM/retrieval settings:
 
 | System | Description | Purpose |
 | :--- | :--- | :--- |
@@ -95,7 +95,8 @@ All systems are evaluated on the same guideline corpus, **30-case cross-guidelin
 | **B5** | **Proposed clarification system** | Condition-aware conflict reasoning, targeted clarification, and evidence-grounded re-evaluation |
 
 - **Primary Comparison:** **B2 vs. B3 vs. B5**
-- **Core Metrics:** Extraction P/R/F1, conflict classification P/R/F1, question relevance/minimality/answerability, post-clarification applicability accuracy, citation correctness, false resolution rate, and appropriate abstention rate.
+- **Evaluation Protocol:** Objective metrics (extraction P/R/F1, conflict classification P/R/F1, question minimality, post-clarification applicability accuracy, citation correctness, false resolution rate, appropriate abstention rate) are computed deterministically against text-grounded guideline truth (`data/benchmark_48.json`); free-text quality (explanation faithfulness, question usefulness) is graded across all 48 cases via a **1–5 author rubric** (plus an optional single cheap/free LLM or local Ollama faithfulness check).
+- **Data & Normalization Rule:** Core KG rules come strictly from official guidelines; UMLS or a frozen local Wikipedia snapshot may be used *only* for synonym/term normalization.
 
 ---
 

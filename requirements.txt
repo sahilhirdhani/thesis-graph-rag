@@ -1,0 +1,27 @@
+# KG
+neo4j
+
+# PDF Parsing
+pymupdf
+
+# strict schema
+pydantic
+
+# Embedding & Vector
+chromadb 
+sentence-transformers
+
+# LLM
+openai
+google-genai
+anthropic
+litellm
+
+## App + UI
+fastapi
+uvicorn
+streamlit
+
+scikit-learn
+python-dotenv
+pytest
