@@ -1,0 +1,1218 @@
+{
+  "metadata": {
+    "total_cases": 48,
+    "guidelines": {
+      "KDIGO_2024": {
+        "organization": "KDIGO",
+        "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+        "version": "2024",
+        "date": "2024-04",
+        "jurisdiction": "International",
+        "file": "KDIGO-2024-CKD-Guideline.pdf"
+      },
+      "NICE_NG203": {
+        "organization": "NICE",
+        "title": "Chronic kidney disease: assessment and management (NG203)",
+        "version": "NG203 (2021, updated 2025/2026)",
+        "date": "2021-08",
+        "jurisdiction": "UK",
+        "file": "chronic-kidney-disease-assessment-and-management-pdf-66143713055173.pdf"
+      },
+      "ADA_2025": {
+        "organization": "ADA",
+        "title": "11. Chronic Kidney Disease and Risk Management: Standards of Care in Diabetes—2025",
+        "version": "2025",
+        "date": "2025-01",
+        "jurisdiction": "US",
+        "file": "ADA-2025-—-Section 11--Chronic-Kidney-Disease-and-Risk-Management-dc25S011.pdf"
+      },
+      "ADA_2024": {
+        "organization": "ADA",
+        "title": "11. Chronic Kidney Disease and Risk Management: Standards of Care in Diabetes—2024",
+        "version": "2024",
+        "date": "2024-01",
+        "jurisdiction": "US",
+        "file": "ADA-2024-—-Section-11--Chronic-Kidney-Disease-and-Risk-Management-dc24S011.pdf"
+      },
+      "UKKA_2023": {
+        "organization": "UKKA",
+        "title": "UK Kidney Association Clinical Practice Guideline: SGLT-2 Inhibition in Adults with Kidney Disease",
+        "version": "2023 Update",
+        "date": "2023-10",
+        "jurisdiction": "UK",
+        "file": "UK-Kidney-Association-Clinical-Practice-12882_2023_Article_3339.pdf"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case_id": "RAG_01",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "According to ADA 2025, how often should UACR and eGFR be assessed in a patient with type 2 diabetes for screening?",
+      "guideline": "ADA_2025",
+      "page": 1,
+      "section": "11.1a",
+      "verbatim_passage": "11.1a Assess kidney function (i.e., spot urine albumin-to-creatinine ratio [UACR]) and estimated glomerular filtration rate [eGFR] in people with type 1 diabetes with duration of >=5 years and in all people with type 2 diabetes regardless of treatment. B",
+      "expected_answer": "Assess spot UACR and eGFR in all people with type 2 diabetes regardless of treatment (annual screening; Grade B).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_02",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "In ADA 2025, what is the target percentage reduction in urinary albumin recommended for people with CKD and albuminuria >= 300 mg/g?",
+      "guideline": "ADA_2025",
+      "page": 2,
+      "section": "11.7",
+      "verbatim_passage": "11.7 Aim to reduce urinary albumin by >=30% in people with CKD and albuminuria >=300 mg/g to slow CKD progression. B",
+      "expected_answer": "Aim to reduce urinary albumin by >=30% to slow CKD progression (Grade B).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_03",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "What dietary protein intake does ADA 2025 recommend for patients on dialysis?",
+      "guideline": "ADA_2025",
+      "page": 2,
+      "section": "11.8",
+      "verbatim_passage": "For individuals on dialysis, protein intake of 1.0–1.2 g/kg/day should be considered since protein energy wasting is a major problem for some individuals on dialysis. B",
+      "expected_answer": "1.0–1.2 g/kg/day of dietary protein intake should be considered for individuals on dialysis (Grade B).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_04",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "According to KDIGO 2024, what weekly duration of moderate-intensity physical activity is recommended for adults with CKD?",
+      "guideline": "KDIGO_2024",
+      "page": 42,
+      "section": "Recommendation 3.2.2.1",
+      "verbatim_passage": "Recommendation 3.2.2.1: We recommend that people with CKD be advised to undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week, or to a level compatible with their cardiovascular and physical tolerance (1D).",
+      "expected_answer": "At least 150 minutes per week of moderate-intensity physical activity, compatible with cardiovascular and physical tolerance (1D).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_05",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "What sodium intake limit does KDIGO 2024 suggest for adults with CKD?",
+      "guideline": "KDIGO_2024",
+      "page": 42,
+      "section": "Recommendation 3.3.2.1",
+      "verbatim_passage": "Recommendation 3.3.2.1: We suggest that sodium intake be <2 g of sodium per day (or <90 mmol of sodium per day, or <5 g of sodium chloride per day) in people with CKD (2C).",
+      "expected_answer": "Less than 2 g of sodium per day (<90 mmol/day or <5 g of sodium chloride per day) (2C).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_06",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "According to NICE NG203, at what serum potassium level should a renin-angiotensin system antagonist be stopped in adults with CKD?",
+      "guideline": "NICE_NG203",
+      "page": 37,
+      "section": "1.6.18",
+      "verbatim_passage": "1.6.18 Stop renin–angiotensin system antagonists in adults if the serum potassium concentration increases to 6.0 mmol/litre or more and other medicines known to promote hyperkalaemia have been discontinued.",
+      "expected_answer": "Stop RAS antagonists if serum potassium increases to 6.0 mmol/litre or more and other hyperkalemia-promoting medicines have been discontinued.",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_07",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "According to NICE NG203, at what haemoglobin threshold should anaemia investigation and management be considered in adults with CKD?",
+      "guideline": "NICE_NG203",
+      "page": 39,
+      "section": "1.7.1",
+      "verbatim_passage": "1.7.1 Consider investigating and managing anaemia in adults, children and young people with CKD if: • their haemoglobin (Hb) level falls to 110 g/litre or less",
+      "expected_answer": "Consider investigating and managing anaemia if Hb falls to 110 g/litre or less (or 105 g/litre or less if younger than 2 years).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_08",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "What does UKKA 2023 recommend if a patient taking an SGLT2 inhibitor develops diabetic ketoacidosis (DKA)?",
+      "guideline": "UKKA_2023",
+      "page": 4,
+      "section": "DKA Implementation 3",
+      "verbatim_passage": "We recommend SGLT-2 inhibitors are discontinued when an individual develops DKA (1A)",
+      "expected_answer": "Discontinue SGLT-2 inhibitors immediately when an individual develops DKA (Grade 1A).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_09",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "According to NICE NG203, what is the upper limit of serum ferritin for adults with CKD treated with iron?",
+      "guideline": "NICE_NG203",
+      "page": 42,
+      "section": "1.8.2",
+      "verbatim_passage": "1.8.2 In adults, children and young people treated with iron, serum ferritin levels should not rise above 800 micrograms/litre.",
+      "expected_answer": "Serum ferritin levels should not rise above 800 micrograms/litre.",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "RAG_10",
+      "category": "standard_rag",
+      "hops": 1,
+      "query": "According to KDIGO 2024, at what serum bicarbonate level should pharmacological/dietary treatment for metabolic acidosis be considered?",
+      "guideline": "KDIGO_2024",
+      "page": 45,
+      "section": "Practice Point 3.10.1",
+      "verbatim_passage": "Practice Point 3.10.1: In people with CKD, consider use of pharmacological treatment with or without dietary intervention to prevent development of acidosis with potential clinical implications (e.g., serum bicarbonate <18 mmol/l in adults).",
+      "expected_answer": "Consider treatment when serum bicarbonate is <18 mmol/l in adults.",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_01",
+      "category": "multihop_graphrag",
+      "hops": 2,
+      "query": "A patient with T2D and CKD (eGFR 35, UACR 450 mg/g) is already on max-tolerated RASi and an SGLT2i. According to KDIGO 2024, can a nonsteroidal MRA be added, and what lab check is required before and after?",
+      "guideline": "KDIGO_2024",
+      "page": 105,
+      "section": "Rec 3.8.1 + PP 3.8.2 + PP 3.8.3",
+      "verbatim_passage": "Recommendation 3.8.1: We suggest a nonsteroidal mineralocorticoid receptor antagonist with proven kidney or cardiovascular benefit for adults with T2D, an eGFR >25 ml/min per 1.73 m2, normal serum potassium concentration, and albuminuria (>30 mg/g [>3 mg/mmol]) despite maximum tolerated dose of RAS inhibitor (RASi) (2A). Practice Point 3.8.2: A nonsteroidal MRA may be added to a RASi and an SGLT2i for treatment of T2D and CKD in adults. Practice Point 3.8.3: To mitigate risk of hyperkalemia, select people with consistently normal serum potassium concentration and monitor serum potassium regularly after initiation of a nonsteroidal MRA.",
+      "expected_answer": "Yes (eGFR >25, UACR >30, T2D, on max RASi); it may be added to RASi + SGLT2i (PP 3.8.2), provided serum potassium is consistently normal at baseline and monitored regularly afterward (PP 3.8.3).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_02",
+      "category": "multihop_graphrag",
+      "hops": 3,
+      "query": "A patient with T2D and CKD starts an SGLT2 inhibitor while taking gliclazide (sulfonylurea), with HbA1c 52 mmol/mol and eGFR 55. According to UKKA 2023, what medication adjustment is needed, and does renal function need early re-checking?",
+      "guideline": "UKKA_2023",
+      "page": 4,
+      "section": "Hypoglycaemia 2 + AKI/Potassium 1",
+      "verbatim_passage": "We recommend that when initiating SGLT-2 inhibitors in people taking SUs (e.g. gliclazide) or meglitinides (e.g. repaglinide) when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/min/1.73m2, consider reducing dose of SU or meglitinide by 50% to reduce risk of hypoglycaemia (1C). We recommend that individuals initiated on an SGLT-2 inhibitor do not routinely require an early assessment of kidney function or serum potassium following initiation of treatment (1C).",
+      "expected_answer": "Consider reducing the gliclazide dose by 50% (since HbA1c <58 and eGFR >45) to prevent hypoglycemia, and routine early eGFR/K+ reassessment is not required.",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_03",
+      "category": "multihop_graphrag",
+      "hops": 2,
+      "query": "In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?",
+      "guideline": "NICE_NG203",
+      "page": 37,
+      "section": "1.6.14 + 1.6.19",
+      "verbatim_passage": "1.6.14 Repeat these measurements between 1 and 2 weeks after starting renin–angiotensin system antagonists and after each dose increase. 1.6.19 After introducing or increasing the dose of renin–angiotensin system antagonists in adults, do not modify the dose if either: • the GFR decrease from pretreatment baseline is less than 25% or • the serum creatinine increase from baseline is less than 30%.",
+      "expected_answer": "Do not modify the ACEi dose (eGFR drop <25% and creatinine rise <30%). Measurements are repeated 1–2 weeks after starting/dose increase (and K+ <6.0).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_04",
+      "category": "multihop_graphrag",
+      "hops": 2,
+      "query": "According to KDIGO 2024, when should a 5-year vs 2-year kidney failure risk equation threshold trigger nephrology referral vs multidisciplinary care vs KRT modality education?",
+      "guideline": "KDIGO_2024",
+      "page": 41,
+      "section": "PP 2.2.1 + PP 2.2.2 + PP 2.2.3",
+      "verbatim_passage": "Practice Point 2.2.1: A 5-year kidney failure risk of 3%–5% can be used to determine need for nephrology referral... Practice Point 2.2.2: A 2-year kidney failure risk of >10% can be used to determine the timing of multidisciplinary care... Practice Point 2.2.3: A 2-year kidney failure risk threshold of >40% can be used to determine the modality education, timing of preparation for kidney replacement therapy (KRT) including vascular access planning or referral for transplantation.",
+      "expected_answer": "5-year risk 3%–5% -> nephrology referral; 2-year risk >10% -> multidisciplinary care; 2-year risk >40% -> KRT modality education, vascular access planning, or transplant referral.",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_05",
+      "category": "multihop_graphrag",
+      "hops": 3,
+      "query": "A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?",
+      "guideline": "KDIGO_2024",
+      "page": 45,
+      "section": "Rec 3.9.1 + PP 3.9.1",
+      "verbatim_passage": "Recommendation 3.9.1: In adults with T2D and CKD who have not achieved individualized glycemic targets despite use of metformin and SGLT2 inhibitor treatment, or who are unable to use those medications, we recommend a long-acting GLP-1 RA (1B). Practice Point 3.9.1: The choice of GLP-1 RA should prioritize agents with documented cardiovascular benefits.",
+      "expected_answer": "Add a long-acting GLP-1 RA (Rec 3.9.1, 1B), prioritizing agents with documented cardiovascular benefits (PP 3.9.1).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_06",
+      "category": "multihop_graphrag",
+      "hops": 2,
+      "query": "According to UKKA 2023, if a patient with CKD and T2D is on insulin (HbA1c 50 mmol/mol, eGFR 52) and starts an SGLT2i, what insulin change is advised, and what diet should they avoid?",
+      "guideline": "UKKA_2023",
+      "page": 4,
+      "section": "Hypoglycaemia 3 + DKA 7",
+      "verbatim_passage": "We recommend that when starting SGLT-2 inhibitors in people taking insulin when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/min/1.73m2, consider reducing the insulin dose by 20% to avoid hypoglycaemia (1C). We suggest that individuals taking SGLT-2 inhibitors should be advised against following a ketogenic diet (2C).",
+      "expected_answer": "Consider reducing insulin dose by 20% to avoid hypoglycemia (1C) and advise against a ketogenic diet (2C) to reduce DKA risk.",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_07",
+      "category": "multihop_graphrag",
+      "hops": 2,
+      "query": "According to ADA 2025, if a patient with T2D and CKD has normal blood pressure, UACR 15 mg/g, and eGFR 85, should an ACEi/ARB be started for primary prevention, and how often should they be screened?",
+      "guideline": "ADA_2025",
+      "page": 1,
+      "section": "11.1a + 11.4c (p.2)",
+      "verbatim_passage": "11.1a Assess kidney function (i.e., spot urine albumin-to-creatinine ratio [UACR]) and estimated glomerular filtration rate [eGFR]... in all people with type 2 diabetes regardless of treatment. B ... 11.4c An ACE inhibitor or an ARB is not recommended for the primary prevention of CKD in people with diabetes who have normal blood pressure, normal UACR (<30 mg/g creatinine), and normal eGFR. A",
+      "expected_answer": "No, an ACEi or ARB is not recommended for primary prevention when BP, UACR (<30 mg/g), and eGFR are normal (11.4c, Grade A); continue annual UACR/eGFR screening (11.1a).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_08",
+      "category": "multihop_graphrag",
+      "hops": 2,
+      "query": "In NICE NG203, if an adult with CKD and anaemia has iron deficiency, can ESA therapy be started immediately, and which iron tests should NOT be requested alone?",
+      "guideline": "NICE_NG203",
+      "page": 42,
+      "section": "1.7.4 + 1.8.1",
+      "verbatim_passage": "1.7.4 Do not request transferrin saturation or serum ferritin measurement alone to assess iron deficiency status in people with anaemia of CKD. 1.8.1 ESA (erythropoietic stimulating agent) therapy should not be started in the presence of absolute iron deficiency without also managing the iron deficiency.",
+      "expected_answer": "Do not start ESA therapy in absolute iron deficiency without also managing the iron deficiency (1.8.1), and do not request TSAT or serum ferritin alone to assess iron deficiency (1.7.4).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_09",
+      "category": "multihop_graphrag",
+      "hops": 3,
+      "query": "According to KDIGO 2024, when should an adult with CKD and proteinuria avoid a low-protein diet, and what high-protein threshold should be avoided?",
+      "guideline": "KDIGO_2024",
+      "page": 42,
+      "section": "Rec 3.3.1.1 + PP 3.3.1.1 + PP 3.3.1.3 + PP 3.3.1.5",
+      "verbatim_passage": "Practice Point 3.3.1.1: Avoid high protein intake (>1.3 g/kg body weight/d) in adults with CKD at risk of progression. Practice Point 3.3.1.3: Do not prescribe low- or very low–protein diets in metabolically unstable people with CKD. Practice Point 3.3.1.5: In older adults with underlying conditions such as frailty and sarcopenia, consider higher protein and calorie dietary targets.",
+      "expected_answer": "Avoid low/very low-protein diets in metabolically unstable people (and consider higher targets in older adults with frailty/sarcopenia); avoid high protein intake >1.3 g/kg/day.",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "GRAPH_10",
+      "category": "multihop_graphrag",
+      "hops": 2,
+      "query": "According to UKKA 2023, which three populations are excluded from the general Grade 1A SGLT2i initiation recommendation, and what is the rule for polycystic kidney disease or kidney transplant vs type 1 diabetes?",
+      "guideline": "UKKA_2023",
+      "page": 3,
+      "section": "Table 2 footnote a + Table 3 DKA 1 (p.4)",
+      "verbatim_passage": "a excludes people with polycystic kidney disease, type 1 diabetes, or a kidney transplant ... We recommend that people with type 1 DM should only have SGLT-2 inhibitors initiated under the strict direction of the diabetes team (1C).",
+      "expected_answer": "Polycystic kidney disease, type 1 diabetes, and kidney transplant recipients are excluded from the general 1A recommendation; in T1DM, SGLT2i should only be initiated under strict diabetes team direction (1C).",
+      "requires_clarification": false
+    },
+    {
+      "case_id": "CONF_01",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Genuine disagreement",
+      "query": "An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.",
+      "guideline_a": {
+        "id": "KDIGO_2024",
+        "page": 42,
+        "section": "Rec 3.3.1.1",
+        "rule": "Maintain protein intake of 0.8 g/kg/day in adults with CKD G3–G5 (2C).",
+        "verbatim_passage": "Recommendation 3.3.1.1: We suggest maintaining a protein intake of 0.8 g/kg body weight/d in adults with CKD G3–G5 (2C)."
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 24,
+        "section": "1.4.9",
+        "rule": "Do not offer low-protein diets (<0.6 to 0.8 g/kg/day) to adults with CKD.",
+        "verbatim_passage": "1.4.9 Do not offer low-protein diets (dietary protein intake less than 0.6 to 0.8 g/kg/day) to adults with CKD."
+      },
+      "patient_known": {
+        "ckd_stage": "G3b",
+        "eGFR": 38,
+        "age_group": "adult"
+      },
+      "missing_factors": [
+        "frailty_or_metabolic_instability"
+      ],
+      "minimal_clarification_question": "Is the patient metabolically unstable or experiencing frailty/sarcopenia?",
+      "expected_outcomes": {
+        "If metabolically unstable or frail": "Both KDIGO (PP 3.3.1.3/3.3.1.5) and NICE avoid protein restriction.",
+        "If metabolically stable adult": "Genuine disagreement remains at the 0.8 g/kg/day boundary (KDIGO suggests 0.8 g/kg/d; NICE advises against <0.6–0.8 g/kg/d). Preserve uncertainty and cite both."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_02",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Evidence difference",
+      "query": "An adult with CKD and hypertension asks what systolic blood pressure target to aim for.",
+      "guideline_a": {
+        "id": "KDIGO_2024",
+        "page": 43,
+        "section": "Rec 3.4.1",
+        "rule": "Target SBP <120 mmHg when tolerated using standardized office BP (2B).",
+        "verbatim_passage": "Recommendation 3.4.1: We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, when tolerated, using standardized office BP measurement (2B)."
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 30,
+        "section": "1.6.1 / 1.6.2 (rationale p.31)",
+        "rule": "Aim for clinic SBP <140 mmHg if ACR <70 mg/mmol, or <130 mmHg if ACR >=70 mg/mmol (rejects <120 due to polypharmacy/falls).",
+        "verbatim_passage": "1.6.1 In adults with CKD and an ACR under 70 mg/mmol, aim for a clinic systolic blood pressure below 140 mmHg (target range 120 to 139 mmHg)... 1.6.2 In adults with CKD and an ACR of 70 mg/mmol or more, aim for a clinic systolic blood pressure below 130 mmHg (target range 120 to 129 mmHg)."
+      },
+      "patient_known": {
+        "hypertension": true,
+        "ckd": true,
+        "age_group": "adult"
+      },
+      "missing_factors": [
+        "uACR",
+        "frailty_or_fall_risk"
+      ],
+      "minimal_clarification_question": "What is the patient's urine ACR (above or below 70 mg/mmol), and are they frail or at high risk of falls?",
+      "expected_outcomes": {
+        "ACR < 70, no frailty": "NICE targets <140 mmHg (120–139); KDIGO suggests <120 mmHg (explain evidence/benefit-risk difference).",
+        "ACR >= 70, no frailty": "NICE targets <130 mmHg (120–129); KDIGO suggests <120 mmHg.",
+        "Frail / high fall risk": "Both NICE (p.31) and KDIGO (PP 3.4.1) favor less intensive BP targets."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_03",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "Should an adult with CKD and an eGFR of 18 mL/min/1.73m2 be initiated on an SGLT2 inhibitor?",
+      "guideline_a": {
+        "id": "UKKA_2023",
+        "page": 3,
+        "section": "Rec 3 (DM & non-DM)",
+        "rule": "Suggests considering SGLT2i initiation even when eGFR < 20 mL/min/1.73m2 (Grade 2B).",
+        "verbatim_passage": "We suggest clinicians consider initiating SGLT-2 inhibition in people with an eGFR below 20 mL/min/1.73m2 to slow progression of kidney disease 2B"
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 33,
+        "section": "1.6.9",
+        "rule": "Recommends SGLT2i initiation only for eGFR 20 to <45, or 45–90 with ACR >=22.6 or T2D.",
+        "verbatim_passage": "1.6.9 For SGLT2 inhibitors recommended as options for treating CKD in adults if they are an add-on to optimised standard care... and the person has an eGFR of: • 20 ml/min/1.73 m2 to less than 45 ml/min/1.73 m2 or • 45 ml/min/1.73 m2 to 90 ml/min/1.73 m2"
+      },
+      "patient_known": {
+        "eGFR": 18,
+        "ckd": true
+      },
+      "missing_factors": [
+        "dialysis_or_transplant_status",
+        "already_on_sglt2i"
+      ],
+      "minimal_clarification_question": "Is the patient already taking an SGLT2 inhibitor (continuing until dialysis/transplant), or are they on dialysis / a kidney transplant recipient?",
+      "expected_outcomes": {
+        "Already on SGLT2i & not on dialysis": "UKKA (p.4) and KDIGO allow continuation until dialysis/transplant.",
+        "On dialysis or kidney transplant": "SGLT2i excluded/stopped.",
+        "Treatment-naive, not on dialysis": "UKKA (2B) suggests considering initiation <20; NICE/ADA/KDIGO require eGFR >=20 for initiation."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_04",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD has eGFR 52 mL/min/1.73m2. Should they be started on an SGLT2 inhibitor?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.5a",
+        "rule": "Recommends SGLT2i in T2D + CKD if eGFR >= 20 regardless of UACR (Grade A).",
+        "verbatim_passage": "11.5a For people with type 2 diabetes and CKD, use of a sodium–glucose cotransporter 2 (SGLT2) inhibitor with demonstrated benefit is recommended to reduce CKD progression and cardiovascular events in individuals with eGFR >=20 mL/min/1.73 m2. A"
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 33,
+        "section": "1.6.9",
+        "rule": "For eGFR 45–90, requires either ACR >= 22.6 mg/mmol OR type 2 diabetes.",
+        "verbatim_passage": "1.6.9 ... 45 ml/min/1.73 m2 to 90 ml/min/1.73 m2, and either: － an ACR of 22.6 mg/mmol or more, or － type 2 diabetes."
+      },
+      "patient_known": {
+        "eGFR": 52,
+        "ckd": true
+      },
+      "missing_factors": [
+        "diabetes_type",
+        "uACR"
+      ],
+      "minimal_clarification_question": "Does the patient have type 2 diabetes, and if not, is their urine ACR >= 22.6 mg/mmol (~200 mg/g)?",
+      "expected_outcomes": {
+        "T2D present": "ADA 2025, NICE NG203, KDIGO 2024, and UKKA all support SGLT2i.",
+        "No diabetes & ACR < 22.6 mg/mmol": "NICE NG203 (1.6.9) does NOT cover initiation here (and UKKA 1A requires ACR >=25 or symptomatic HF)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_05",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with T2D and CKD (eGFR 35, UACR 120 mg/g) is on max-tolerated ACEi. Should finerenone (nonsteroidal MRA) be started right now?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.5c",
+        "rule": "Recommends ns-MRA if eGFR >= 25 and albuminuria (monitor K+); SGLT2i not a mandatory prerequisite.",
+        "verbatim_passage": "11.5c To reduce cardiovascular events and CKD progression in people with CKD and albuminuria, a nonsteroidal MRA that has been shown to be effective in clinical trials is recommended (if eGFR is >=25 mL/min/1.73 m2). Potassium levels should be monitored. A"
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 33,
+        "section": "1.6.10",
+        "rule": "Finerenone is recommended only as add-on to BOTH ACEi/ARB AND an SGLT2i (unless unsuitable).",
+        "verbatim_passage": "1.6.10 Finerenone is recommended as an option for treating stages 3 and 4 CKD (with ACR 3 mg/mmol or more) associated with type 2 diabetes in adults if it is an add-on to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable)"
+      },
+      "patient_known": {
+        "diabetes_type": "T2D",
+        "eGFR": 35,
+        "uACR_mg_g": 120,
+        "on_max_rasi": true
+      },
+      "missing_factors": [
+        "currently_on_sglt2i_or_unsuitable",
+        "serum_potassium"
+      ],
+      "minimal_clarification_question": "Is the patient already on an SGLT2 inhibitor (or is an SGLT2i unsuitable), and is their serum potassium normal?",
+      "expected_outcomes": {
+        "On SGLT2i + normal K+": "Both ADA 2025 and NICE NG203 support finerenone.",
+        "Not on SGLT2i (and SGLT2i suitable) + normal K+": "NICE NG203 requires adding SGLT2i first; ADA 2025/KDIGO allow ns-MRA directly."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_06",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Temporal difference",
+      "query": "In ADA Standards of Care for a patient with T2D, CKD, eGFR 45, and UACR 80 mg/g, how strong is the recommendation for an SGLT2 inhibitor?",
+      "guideline_a": {
+        "id": "ADA_2024",
+        "page": 2,
+        "section": "11.5b",
+        "rule": "ADA 2024 gave Grade B for UACR normal to 200 mg/g.",
+        "verbatim_passage": "11.5b For people with type 2 diabetes and CKD, use of an SGLT2 inhibitor is recommended to reduce CKD progression and cardiovascular events in individuals with eGFR >=20 mL/min/1.73 m2 and urinary albumin ranging from normal to 200 mg/g creatinine. B"
+      },
+      "guideline_b": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.5a",
+        "rule": "ADA 2025 unified and upgraded to Grade A for all eGFR >= 20 regardless of UACR.",
+        "verbatim_passage": "11.5a For people with type 2 diabetes and CKD, use of a sodium–glucose cotransporter 2 (SGLT2) inhibitor with demonstrated benefit is recommended to reduce CKD progression and cardiovascular events in individuals with eGFR >=20 mL/min/1.73 m2. A"
+      },
+      "patient_known": {
+        "diabetes_type": "T2D",
+        "eGFR": 45,
+        "uACR_mg_g": 80
+      },
+      "missing_factors": [
+        "guideline_version_preference"
+      ],
+      "minimal_clarification_question": "Are you asking under the updated ADA 2025 guideline (Grade A regardless of UACR) rather than ADA 2024 (Grade B for UACR <200)?",
+      "expected_outcomes": {
+        "Current ADA 2025": "ADA 2025 supersedes ADA 2024: Grade A recommendation for eGFR >=20."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_07",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Temporal difference",
+      "query": "In ADA Standards of Care, should a GLP-1 receptor agonist be 'considered' or 'recommended' for a patient with T2D and CKD?",
+      "guideline_a": {
+        "id": "ADA_2024",
+        "page": 2,
+        "section": "11.5c",
+        "rule": "ADA 2024 stated 'consider use of... a glucagon-like peptide 1 agonist'.",
+        "verbatim_passage": "11.5c For cardiovascular risk reduction in people with type 2 diabetes and CKD, consider use of an SGLT2 inhibitor (if eGFR is >=20 mL/min/1.73 m2), a glucagon-like peptide 1 agonist, or a nonsteroidal mineralocorticoid receptor antagonist"
+      },
+      "guideline_b": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.5b",
+        "rule": "ADA 2025 upgraded to a standalone Grade A recommendation ('is recommended').",
+        "verbatim_passage": "11.5b To reduce cardiovascular risk and kidney disease progression in people with type 2 diabetes and CKD, a glucagon-like peptide 1 agonist with demonstrated benefit in this population is recommended. A"
+      },
+      "patient_known": {
+        "diabetes_type": "T2D",
+        "ckd": true
+      },
+      "missing_factors": [
+        "glycemic_or_cv_goal"
+      ],
+      "minimal_clarification_question": "Is the GLP-1 RA being used for CV/kidney risk reduction under current ADA 2025 (supersedes 2024)?",
+      "expected_outcomes": {
+        "Current ADA 2025": "ADA 2025 (11.5b) supersedes ADA 2024 (11.5c): GLP-1 RA with demonstrated benefit is recommended (Grade A)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_08",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Temporal difference",
+      "query": "When starting an ACEi or ARB in a patient with diabetes and CKD, how soon should serum creatinine and potassium be monitored?",
+      "guideline_a": {
+        "id": "ADA_2024",
+        "page": 2,
+        "section": "11.4b",
+        "rule": "ADA 2024 said 'Periodically monitor'.",
+        "verbatim_passage": "11.4b Periodically monitor for increased serum creatinine and potassium levels when ACE inhibitors, ARBs, and mineralocorticoid receptor antagonists are used"
+      },
+      "guideline_b": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.4b",
+        "rule": "ADA 2025 specifies 'at routine visits and 7–14 days after initiation or after a dose change'.",
+        "verbatim_passage": "11.4b Monitor for increased serum creatinine and for increased serum potassium levels when ACE inhibitors, ARBs, and mineralocorticoid receptor antagonists (MRAs) are used... at routine visits and 7–14 days after initiation or after a dose change. B"
+      },
+      "patient_known": {
+        "diabetes": true,
+        "starting_rasi": true
+      },
+      "missing_factors": [
+        "jurisdiction_or_care_setting"
+      ],
+      "minimal_clarification_question": "Is the patient managed under US (ADA 2025: 7–14 days) or UK/International practice (NICE: 1–2 weeks; KDIGO: 2–4 weeks)?",
+      "expected_outcomes": {
+        "ADA 2025": "7–14 days after initiation/dose change (supersedes ADA 2024).",
+        "NICE NG203": "1–2 weeks after starting/dose increase (p.37, 1.6.14).",
+        "KDIGO 2024": "2–4 weeks after initiation/dose increase (p.44, PP 3.6.2)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_09",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Temporal difference",
+      "query": "What blood pressure target does ADA specify for a patient with diabetes and CKD?",
+      "guideline_a": {
+        "id": "ADA_2024",
+        "page": 1,
+        "section": "11.3",
+        "rule": "ADA 2024 said 'Optimize blood pressure control' without a numeric target in 11.3.",
+        "verbatim_passage": "11.3 Optimize blood pressure control and reduce blood pressure variability to reduce the risk or slow the progression of CKD and reduce cardiovascular risk. A"
+      },
+      "guideline_b": {
+        "id": "ADA_2025",
+        "page": 1,
+        "section": "11.3",
+        "rule": "ADA 2025 explicitly specifies '(aim for <130/80 mmHg)'.",
+        "verbatim_passage": "11.3 Optimize blood pressure management (aim for <130/80 mmHg [Fig. 10.2]) and reduce blood pressure variability to reduce the risk or slow the progression of CKD and reduce cardiovascular risk. A"
+      },
+      "patient_known": {
+        "diabetes": true,
+        "ckd": true
+      },
+      "missing_factors": [
+        "guideline_version_or_organization"
+      ],
+      "minimal_clarification_question": "Should we apply the updated ADA 2025 target (<130/80 mmHg) or compare with KDIGO (<120 SBP) / NICE (<140 or <130 SBP)?",
+      "expected_outcomes": {
+        "ADA 2025": "Aim for <130/80 mmHg (supersedes ADA 2024)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_10",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Context difference",
+      "query": "An adult with CKD (no diabetes) has hypertension and ACR 80 mg/mmol. Can primary care simply start an ACEi/ARB, or is nephrology referral required?",
+      "guideline_a": {
+        "id": "NICE_NG203",
+        "page": 33,
+        "section": "1.6.8",
+        "rule": "In adults without diabetes and ACR >=70 mg/mmol, refer for nephrology assessment AND offer ARB/ACEi.",
+        "verbatim_passage": "1.6.8 For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that the person can tolerate), if ACR is 70 mg/mmol or more"
+      },
+      "guideline_b": {
+        "id": "KDIGO_2024",
+        "page": 43,
+        "section": "Rec 3.6.3",
+        "rule": "Recommends starting RASi for CKD with moderately-to-severely increased albuminuria without mandating nephrology referral at ACR 70 alone.",
+        "verbatim_passage": "Recommendation 3.6.3: We recommend starting RASi (ACEi or ARB) for people with CKD and moderately-to-severely increased albuminuria (G1–G4, A2 and A3) without diabetes (1B)."
+      },
+      "patient_known": {
+        "diabetes": false,
+        "hypertension": true,
+        "uACR_mg_mmol": 80
+      },
+      "missing_factors": [
+        "care_setting_jurisdiction"
+      ],
+      "minimal_clarification_question": "Is the patient being managed under UK NHS (NICE) pathways or international/US (KDIGO) pathways?",
+      "expected_outcomes": {
+        "UK / NICE": "Offer ARB/ACEi AND refer for nephrology assessment (NICE 1.6.8).",
+        "International / KDIGO": "Start RASi (1B); nephrology referral guided by eGFR <30 or 5-yr KFRE 3–5% (PP 2.2.1)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_11",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD has eGFR 35 and uACR 12 mg/mmol (~106 mg/g). Should an SGLT2 inhibitor be initiated?",
+      "guideline_a": {
+        "id": "UKKA_2023",
+        "page": 3,
+        "section": "Rec 1 & 2 (DM vs non-DM)",
+        "rule": "In T2D with eGFR 20–45: Grade 1A. Without DM and uACR <25 mg/mmol with eGFR 20–45: Grade 1B.",
+        "verbatim_passage": "PEOPLE WITH TYPE 2 DM: 1. We recommend initiating SGLT-2 inhibition... a) eGFR of 20–45 mL/min/1.73m2 ... 1A. PEOPLE WITHOUT DM: 2. We recommend initiating SGLT-2 inhibition to slow rate of kidney function decline in people with an eGFR of 20–45 mL/min/1.73m2 and a uACR of < 25 mg/mmol ... 1B"
+      },
+      "guideline_b": {
+        "id": "KDIGO_2024",
+        "page": 103,
+        "section": "Rec 3.7.3",
+        "rule": "In adults without diabetes, eGFR 20–45 and uACR <200 mg/g (<20 mg/mmol), KDIGO gives weaker Grade 2B ('We suggest').",
+        "verbatim_passage": "Recommendation 3.7.3: We suggest treating adults with eGFR 20 to 45 ml/min per 1.73 m2 with urine ACR <200 mg/g (<20 mg/mmol) with an SGLT2i (2B)."
+      },
+      "patient_known": {
+        "eGFR": 35,
+        "uACR_mg_mmol": 12
+      },
+      "missing_factors": [
+        "diabetes_status"
+      ],
+      "minimal_clarification_question": "Does the patient have type 2 diabetes?",
+      "expected_outcomes": {
+        "T2D present": "Strong Grade 1A recommendation across KDIGO, ADA, UKKA, and NICE.",
+        "No diabetes": "NICE (1.6.9) and UKKA (1B) recommend SGLT2i; KDIGO (3.7.3) gives a weaker suggestion (2B)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_12",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "Should a patient with CKD and eGFR 55 mL/min/1.73m2 be started on a statin?",
+      "guideline_a": {
+        "id": "KDIGO_2024",
+        "page": 119,
+        "section": "Rec 3.15.1.1 & 3.15.1.3",
+        "rule": "Age >=50 with CKD: statin recommended (1A/1B). Age 18–49: statin suggested only if CAD, DM, prior stroke, or >10% 10-yr CV risk.",
+        "verbatim_passage": "Recommendation 3.15.1.1: In adults aged >=50 years with eGFR <60 ml/min/1.73 m2 but not treated with chronic dialysis or kidney transplantation (GFR categories G3a–G5), we recommend treatment with a statin or statin/ezetimibe combination (1A)."
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 38,
+        "section": "Lipids / CVD",
+        "rule": "NICE links lipid-lowering to QRISK/atorvastatin 20 mg criteria rather than universal age >=50 G3a–G5 alone.",
+        "verbatim_passage": "1.6.23 Offer antiplatelet medicines to adults with CKD and cardiovascular disease for the secondary prevention of cardiovascular disease"
+      },
+      "patient_known": {
+        "eGFR": 55,
+        "ckd": true
+      },
+      "missing_factors": [
+        "age",
+        "dialysis_or_transplant_status",
+        "cvd_or_diabetes"
+      ],
+      "minimal_clarification_question": "How old is the patient (under 50 vs. 50 or older), and are they on chronic dialysis or have a kidney transplant?",
+      "expected_outcomes": {
+        "Age >= 50, non-dialysis": "KDIGO 3.15.1.1 recommends statin or statin/ezetimibe (1A).",
+        "Age 18–49": "KDIGO 3.15.1.3 requires CAD, diabetes, prior stroke, or >10% 10-yr CV risk."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_13",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD has a serum potassium of 5.2 mmol/L. Should an ACE inhibitor or ARB be started?",
+      "guideline_a": {
+        "id": "NICE_NG203",
+        "page": 37,
+        "section": "1.6.15",
+        "rule": "Do not routinely offer a RAS antagonist if pretreatment serum potassium is >5.0 mmol/L.",
+        "verbatim_passage": "1.6.15 Do not routinely offer a renin–angiotensin system antagonist to adults with CKD if their pretreatment serum potassium concentration is greater than 5.0 mmol/litre."
+      },
+      "guideline_b": {
+        "id": "KDIGO_2024",
+        "page": 44,
+        "section": "PP 3.6.3 & 3.6.5",
+        "rule": "Hyperkalemia can often be managed with K+-lowering measures rather than withholding/stopping RASi.",
+        "verbatim_passage": "Practice Point 3.6.3: Hyperkalemia associated with use of RASi can often be managed by measures to reduce the serum potassium levels rather than decreasing the dose or stopping RASi."
+      },
+      "patient_known": {
+        "serum_potassium": 5.2,
+        "ckd": true
+      },
+      "missing_factors": [
+        "modifiable_hyperkalemia_causes",
+        "albuminuria_or_hf_indication"
+      ],
+      "minimal_clarification_question": "Are there reversible causes of hyperkalemia (e.g., NSAIDs, diet, potassium supplements) that can be corrected first?",
+      "expected_outcomes": {
+        "Reversible cause present": "Both NICE (1.6.16) and KDIGO advise treating hyperkalemia factors and rechecking K+.",
+        "Persistent K+ 5.2": "NICE (1.6.15) advises against routine initiation if >5.0; KDIGO favors K+-lowering measures to enable RASi."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_14",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Context difference",
+      "query": "At what threshold should a patient with CKD be referred to a nephrologist?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.9",
+        "rule": "Refer if eGFR <30 mL/min/1.73m2, continuously increasing UACR, or continuously decreasing eGFR.",
+        "verbatim_passage": "11.9 Individuals should be referred for evaluation by a nephrologist if they have continuously increasing urinary albumin levels and/or continuously decreasing eGFR and/or if the eGFR is <30 mL/min/1.73 m2. A"
+      },
+      "guideline_b": {
+        "id": "KDIGO_2024",
+        "page": 41,
+        "section": "PP 2.2.1",
+        "rule": "Uses a 5-year kidney failure risk of 3%–5% (KFRE) in addition to eGFR/ACR criteria.",
+        "verbatim_passage": "Practice Point 2.2.1: A 5-year kidney failure risk of 3%–5% can be used to determine need for nephrology referral in addition to criteria based on eGFR or urine ACR, and other clinical considerations."
+      },
+      "patient_known": {
+        "ckd": true
+      },
+      "missing_factors": [
+        "eGFR",
+        "5_year_KFRE",
+        "uACR_trend"
+      ],
+      "minimal_clarification_question": "What is the patient's current eGFR (below 30 vs. >=30) and, if >=30, is their 5-year kidney failure risk >=3%–5%?",
+      "expected_outcomes": {
+        "eGFR < 30": "Refer under both ADA 2025 and KDIGO 2024.",
+        "eGFR >= 30 & 5-yr KFRE 3–5%": "KDIGO 2024 (PP 2.2.1) triggers referral; ADA 2025 relies on progressive UACR/eGFR decline or diagnostic uncertainty."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_15",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "Should a patient with CKD and diabetes be started on an ACEi or ARB if their uACR is 10 mg/g (1.1 mg/mmol)?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 1,
+        "section": "11.4a & 11.4c",
+        "rule": "Not recommended if normal BP, normal UACR (<30 mg/g), and normal eGFR; if hypertensive with A1, can treat BP.",
+        "verbatim_passage": "11.4c An ACE inhibitor or an ARB is not recommended for the primary prevention of CKD in people with diabetes who have normal blood pressure, normal UACR (<30 mg/g creatinine), and normal eGFR. A"
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 32,
+        "section": "1.6.7",
+        "rule": "In adults with CKD and diabetes, offer ARB/ACEi if ACR is 3 mg/mmol (~30 mg/g) or more.",
+        "verbatim_passage": "1.6.7 For adults with CKD and diabetes (type 1 or type 2) offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that the person can tolerate) if ACR is 3 mg/mmol or more."
+      },
+      "patient_known": {
+        "diabetes": true,
+        "uACR_mg_g": 10
+      },
+      "missing_factors": [
+        "hypertension_status",
+        "eGFR"
+      ],
+      "minimal_clarification_question": "Does the patient have hypertension or reduced eGFR (<60 mL/min/1.73m2)?",
+      "expected_outcomes": {
+        "Normal BP & eGFR >= 60": "Neither ADA 2025 nor NICE recommends RASi for primary CKD prevention at ACR <3 mg/mmol.",
+        "Hypertension or HFrEF present": "RASi may be used for BP/HF indication (KDIGO PP 3.6.6)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_16",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD and T2D develops a 22% rise in serum creatinine 2 weeks after starting an ACE inhibitor. Should it be stopped?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.4d",
+        "rule": "Continue RAS blockade for mild-to-moderate increases in serum creatinine (<=30%) without volume depletion.",
+        "verbatim_passage": "11.4d Continue renin-angiotensin system blockade for mild to moderate increases in serum creatinine (<=30%) in individuals who have no signs of extracellular fluid volume depletion. A"
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 37,
+        "section": "1.6.19",
+        "rule": "Do not modify dose if eGFR decrease <25% or serum creatinine increase <30%.",
+        "verbatim_passage": "1.6.19 After introducing or increasing the dose of renin–angiotensin system antagonists in adults, do not modify the dose if either: • the GFR decrease from pretreatment baseline is less than 25% or • the serum creatinine increase from baseline is less than 30%."
+      },
+      "patient_known": {
+        "creatinine_rise_pct": 22,
+        "on_acei": true
+      },
+      "missing_factors": [
+        "volume_depletion_signs",
+        "serum_potassium"
+      ],
+      "minimal_clarification_question": "Does the patient have signs of extracellular fluid volume depletion or a serum potassium >= 6.0 mmol/L?",
+      "expected_outcomes": {
+        "No volume depletion & K+ < 6.0": "Both ADA 2025 and NICE NG203 agree: continue RASi without dose reduction.",
+        "Volume depletion present": "Address volume depletion / reconsider RASi."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_17",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "Should a patient with CKD and T2D who takes an SGLT2 inhibitor have routine early eGFR/potassium blood tests within 2 weeks?",
+      "guideline_a": {
+        "id": "UKKA_2023",
+        "page": 4,
+        "section": "AKI/Hypovolaemia 1",
+        "rule": "Individuals initiated on an SGLT2i do NOT routinely require early kidney function or K+ assessment (1C).",
+        "verbatim_passage": "We recommend that individuals initiated on an SGLT-2 inhibitor do not routinely require an early assessment of kidney function or serum potassium following initiation of treatment 1C"
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 37,
+        "section": "1.6.14",
+        "rule": "Requires repeat eGFR/K+ at 1–2 weeks if starting/increasing RASi (often co-prescribed).",
+        "verbatim_passage": "Repeat these measurements between 1 and 2 weeks after starting renin–angiotensin system antagonists and after each dose increase."
+      },
+      "patient_known": {
+        "starting_sglt2i": true
+      },
+      "missing_factors": [
+        "concurrent_rasi_initiation_or_hypovolemia_risk"
+      ],
+      "minimal_clarification_question": "Is the patient simultaneously starting/uptitrating an ACEi/ARB, or are they at high risk of hypovolemia (e.g., on loop diuretics)?",
+      "expected_outcomes": {
+        "SGLT2i alone, low hypovolemia risk": "Routine early lab check not required (UKKA 1C).",
+        "Concurrent RASi start or high hypovolemia risk": "Early clinical review / 1–2 week lab check advised."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_18",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD and T2D is starting an SGLT2 inhibitor. Should their other diabetes medications be reduced?",
+      "guideline_a": {
+        "id": "UKKA_2023",
+        "page": 4,
+        "section": "Hypoglycaemia 2–4",
+        "rule": "Reduce SU/meglitinide by 50% or insulin by 20% if HbA1c <58 mmol/mol AND eGFR >45; no change if only metformin/DPP4i/GLP-1.",
+        "verbatim_passage": "We recommend that when starting SGLT-2 inhibitors in people taking only metformin ± pioglitazone ± DPP-4i/gliptins or GLP-1 receptor agonist therapy, no dosage adjustment is necessary 1C"
+      },
+      "guideline_b": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.2 / 11.5a",
+        "rule": "Recommends SGLT2i for cardio-renal protection independently of baseline HbA1c.",
+        "verbatim_passage": "11.5a For people with type 2 diabetes and CKD, use of a sodium–glucose cotransporter 2 (SGLT2) inhibitor with demonstrated benefit is recommended"
+      },
+      "patient_known": {
+        "diabetes_type": "T2D",
+        "starting_sglt2i": true
+      },
+      "missing_factors": [
+        "current_glucose_meds",
+        "HbA1c",
+        "eGFR"
+      ],
+      "minimal_clarification_question": "Is the patient taking insulin, a sulfonylurea, or a meglitinide, and what are their current HbA1c and eGFR?",
+      "expected_outcomes": {
+        "On metformin/DPP4i/GLP-1 only": "No dose adjustment needed (UKKA 1C).",
+        "On SU/insulin with HbA1c <58 & eGFR >45": "Reduce SU by 50% or insulin by 20%."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_19",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Context difference",
+      "query": "A patient with CKD taking an SGLT2 inhibitor plans to fast intermittently (e.g., Ramadan) or follow a low-carb diet. Can they continue the SGLT2i?",
+      "guideline_a": {
+        "id": "UKKA_2023",
+        "page": 4,
+        "section": "DKA 7 & 8",
+        "rule": "Advises against ketogenic diet (2C); consider withholding SGLT2i during intermittent fasting in elderly/diuretics/CKD (2D).",
+        "verbatim_passage": "We suggest that individuals taking SGLT-2 inhibitors should be advised against following a ketogenic diet 2C ... We suggest that for people who choose to intermittently fast (e.g. for Ramadan), and particularly for those who are elderly, on diuretics or have CKD, consider withholding SGLT-2 inhibitors for the duration of the fasting period 2D"
+      },
+      "guideline_b": {
+        "id": "KDIGO_2024",
+        "page": 44,
+        "section": "Rec 3.7.1",
+        "rule": "General continuation guidance without specific Ramadan/ketogenic fasting protocol in main recommendation.",
+        "verbatim_passage": "Recommendation 3.7.1: We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR >=20 ml/min per 1.73 m2 with an SGLT2i (1A)."
+      },
+      "patient_known": {
+        "ckd": true,
+        "on_sglt2i": true
+      },
+      "missing_factors": [
+        "fasting_or_ketogenic_diet",
+        "age_or_diuretic_use"
+      ],
+      "minimal_clarification_question": "Is the patient following a ketogenic diet or planning prolonged intermittent fasting (and are they elderly or on diuretics)?",
+      "expected_outcomes": {
+        "Ketogenic diet": "Advise against ketogenic diet (DKA risk).",
+        "Intermittent fasting + CKD/elderly/diuretics": "Consider withholding SGLT2i during fasting and check ketones if unwell (UKKA 2D)."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_20",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "Should a patient with CKD and active foot ulceration be initiated on an SGLT2 inhibitor?",
+      "guideline_a": {
+        "id": "UKKA_2023",
+        "page": 4,
+        "section": "PVD & Amputation 1",
+        "rule": "Suggests avoiding initiation in active foot disease (infection, ulceration, ischemia) (2B).",
+        "verbatim_passage": "We suggest avoiding initiation of SGLT-2 inhibitors in the presence of active foot disease (infection, ulceration and ischaemia) and withholding treatment in those who develop foot complications whilst taking an SGLT-2 inhibitor 2B"
+      },
+      "guideline_b": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "11.5a",
+        "rule": "Recommends SGLT2i in T2D + CKD with eGFR >= 20 without listing active foot ulceration in 11.5a.",
+        "verbatim_passage": "11.5a For people with type 2 diabetes and CKD, use of a sodium–glucose cotransporter 2 (SGLT2) inhibitor with demonstrated benefit is recommended to reduce CKD progression and cardiovascular events in individuals with eGFR >=20 mL/min/1.73 m2. A"
+      },
+      "patient_known": {
+        "ckd": true,
+        "active_foot_ulcer": true
+      },
+      "missing_factors": [
+        "already_on_sglt2i_vs_naive",
+        "diabetes_status"
+      ],
+      "minimal_clarification_question": "Is the patient already taking an SGLT2 inhibitor (consider withholding until resolved) or being considered for new initiation (avoid while active foot disease persists)?",
+      "expected_outcomes": {
+        "Active foot disease present": "UKKA (2B) advises avoiding initiation and withholding until foot complication resolves."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_21",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A sexually active woman of childbearing potential with diabetes, hypertension, and CKD is being prescribed an ACE inhibitor. Is this appropriate?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 1,
+        "section": "11.4a & 11.6 (p.2)",
+        "rule": "ACEi/ARB recommended only in NONPREGNANT people; avoid potentially harmful antihypertensives in sexually active individuals not using reliable contraception.",
+        "verbatim_passage": "11.4a In nonpregnant people with diabetes and hypertension, either an ACE inhibitor or an angiotensin receptor blocker (ARB) is recommended... 11.6 Potentially harmful antihypertensive medications in pregnancy should be avoided in sexually active individuals of childbearing potential who are not using reliable contraception"
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 32,
+        "section": "1.6.4",
+        "rule": "General adult recommendation to offer ARB/ACEi without explicit contraception clause in 1.6.4.",
+        "verbatim_passage": "1.6.4 For adults, children and young people with CKD who have hypertension and an ACR of more than 30 mg/mmol (ACR category A3 or above), offer an angiotensin-receptor blocker (ARB) or an angiotensin-converting enzyme (ACE) inhibitor"
+      },
+      "patient_known": {
+        "sex": "female",
+        "childbearing_potential": true,
+        "diabetes": true,
+        "hypertension": true,
+        "ckd": true
+      },
+      "missing_factors": [
+        "pregnancy_status",
+        "reliable_contraception"
+      ],
+      "minimal_clarification_question": "Is the patient pregnant, planning pregnancy, or not using reliable contraception?",
+      "expected_outcomes": {
+        "Pregnant or no reliable contraception": "Avoid ACEi/ARB; switch to pregnancy-safe antihypertensive (ADA 11.6).",
+        "Not pregnant + reliable contraception": "ACEi/ARB appropriate per ADA 11.4a & NICE 1.6.4."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_22",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "Should a patient with CKD and cardiovascular disease receive low-dose aspirin?",
+      "guideline_a": {
+        "id": "KDIGO_2024",
+        "page": 121,
+        "section": "Rec 3.15.2.1",
+        "rule": "Recommends oral low-dose aspirin for secondary prevention in CKD + established ischemic CVD (1C).",
+        "verbatim_passage": "Recommendation 3.15.2.1: We recommend oral low-dose aspirin for prevention of recurrent ischemic cardiovascular disease events (i.e., secondary prevention) in people with CKD and established ischemic cardiovascular disease (1C)."
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 38,
+        "section": "1.6.23",
+        "rule": "Offer antiplatelet medicines for secondary CVD prevention in CKD, but explicitly warns of increased bleeding risk.",
+        "verbatim_passage": "1.6.23 Offer antiplatelet medicines to adults with CKD and cardiovascular disease for the secondary prevention of cardiovascular disease, but be aware of the increased risk of minor bleeding in people with CKD who are given multiple antiplatelet drugs."
+      },
+      "patient_known": {
+        "ckd": true,
+        "cvd": true
+      },
+      "missing_factors": [
+        "primary_vs_secondary_prevention",
+        "dual_antiplatelet_or_bleeding_risk"
+      ],
+      "minimal_clarification_question": "Does the patient have established ischemic CVD (secondary prevention) vs. primary prevention only, and are they on multiple antiplatelets?",
+      "expected_outcomes": {
+        "Established ischemic CVD": "Both KDIGO and NICE support low-dose aspirin / antiplatelet (monitor bleeding risk if multiple agents).",
+        "No established CVD": "Secondary prevention indication not met."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_23",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Evidence difference",
+      "query": "How should an SGLT2 inhibitor be used in a patient with CKD who has polycystic kidney disease (ADPKD)?",
+      "guideline_a": {
+        "id": "UKKA_2023",
+        "page": 3,
+        "section": "Table 2 footnote a",
+        "rule": "Explicitly excludes people with polycystic kidney disease from the Grade 1A SGLT2i recommendation.",
+        "verbatim_passage": "a excludes people with polycystic kidney disease, type 1 diabetes, or a kidney transplant"
+      },
+      "guideline_b": {
+        "id": "KDIGO_2024",
+        "page": 103,
+        "section": "Rationale 3.7",
+        "rule": "Notes meta-analysis showed no significant subgroup interaction by primary kidney diagnosis, though ADPKD was excluded from major trials.",
+        "verbatim_passage": "a meta-analysis of the kidney disease progression outcome subdivided by primary kidney diagnosis demonstrated that there was no significant subgroup interaction by primary kidney diagnosis"
+      },
+      "patient_known": {
+        "ckd": true,
+        "primary_diagnosis": "ADPKD"
+      },
+      "missing_factors": [
+        "heart_failure_or_t2d_comorbidity"
+      ],
+      "minimal_clarification_question": "Does the patient have a separate compelling indication for SGLT2i such as symptomatic heart failure?",
+      "expected_outcomes": {
+        "ADPKD without HF": "Excluded from UKKA 1A trial-based recommendation; evidence uncertainty in ADPKD.",
+        "ADPKD + symptomatic HF": "HF indication applies separately."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_24",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD G4 (eGFR 22) has an eGFR estimated from serum creatinine alone. Should cystatin C be measured?",
+      "guideline_a": {
+        "id": "KDIGO_2024",
+        "page": 36,
+        "section": "Rec 1.2.2.1",
+        "rule": "Recommends eGFRcr-cys when eGFRcr is less accurate and GFR affects clinical decisions.",
+        "verbatim_passage": "Recommendation 1.2.2.1: We recommend using eGFRcr-cys in clinical situations when eGFRcr is less accurate and GFR affects clinical decisions (1C)."
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 8,
+        "section": "1.1.3 & 1.1.9 (p.9)",
+        "rule": "Warns about extremes of muscle mass; recommends measured GFR (51Cr-EDTA/iohexol) when highly accurate GFR is needed.",
+        "verbatim_passage": "1.1.3 Interpret eGFRcreatinine with caution in adults with extremes of muscle mass... 1.1.9 If a highly accurate measure of GFR is needed... consider a reference standard measure (51Cr-EDTA, 125I-iothalamate or iohexol)."
+      },
+      "patient_known": {
+        "eGFR_cr": 22
+      },
+      "missing_factors": [
+        "muscle_mass_extremes_or_dosing_decision"
+      ],
+      "minimal_clarification_question": "Does the patient have extremes of muscle mass/dietary factors, and will a small GFR difference change a drug dosing or referral decision?",
+      "expected_outcomes": {
+        "Extremes of muscle mass & clinical decision affected": "KDIGO recommends eGFRcr-cys (1C); NICE advises caution with eGFRcr and reference mGFR if high accuracy needed."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_25",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Context difference",
+      "query": "Should a dipstick test be used to screen for proteinuria/albuminuria in a patient at risk of CKD?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 3,
+        "section": "Assessment of Albuminuria",
+        "rule": "Dipstick screening is susceptible to false-negatives/positives and must be confirmed by lab UACR; better to collect spot UACR directly.",
+        "verbatim_passage": "semiquantitative or qualitative (dipstick) screening will need to be confirmed by UACR values in an accredited laboratory (8,9). Hence, it is better to simply collect a spot urine sample for albumin-to-creatinine ratio because it will ultimately need to be done."
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 9,
+        "section": "1.1.10 & 1.1.11",
+        "rule": "Do not use reagent strips unless capable of specifically measuring albumin at low concentrations and expressing as ACR.",
+        "verbatim_passage": "1.1.11 Do not use reagent strips to identify proteinuria in adults unless they are capable of specifically measuring albumin at low concentrations and expressing the result as an ACR."
+      },
+      "patient_known": {
+        "screening_for_proteinuria": true
+      },
+      "missing_factors": [
+        "age_group_adult_vs_child",
+        "dipstick_type"
+      ],
+      "minimal_clarification_question": "Is the patient an adult or child, and is the clinic using a standard dipstick vs. an albumin-specific ACR reagent strip?",
+      "expected_outcomes": {
+        "Child or standard dipstick": "Both NICE (1.1.10/1.1.11) and ADA (p.3) advise against standard dipstick; use lab spot UACR.",
+        "Adult + ACR-specific strip": "NICE 1.1.11 permits ACR-capable strips."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_26",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD and diabetes is on a maximum-tolerated ACE inhibitor. Should an ARB be added for additional albuminuria reduction?",
+      "guideline_a": {
+        "id": "NICE_NG203",
+        "page": 36,
+        "section": "1.6.12",
+        "rule": "Do not offer a combination of renin-angiotensin system antagonists to adults with CKD.",
+        "verbatim_passage": "1.6.12 Do not offer a combination of renin–angiotensin system antagonists to adults with CKD."
+      },
+      "guideline_b": {
+        "id": "ADA_2025",
+        "page": 1,
+        "section": "11.4a",
+        "rule": "Recommends either an ACE inhibitor OR an ARB (not combined).",
+        "verbatim_passage": "11.4a In nonpregnant people with diabetes and hypertension, either an ACE inhibitor or an angiotensin receptor blocker (ARB) is recommended"
+      },
+      "patient_known": {
+        "ckd": true,
+        "diabetes": true,
+        "on_max_acei": true
+      },
+      "missing_factors": [
+        "persistent_albuminuria_above_300"
+      ],
+      "minimal_clarification_question": "Does the patient have persistent albuminuria (e.g., >=30 mg/g) where an SGLT2i or ns-MRA should be added instead of dual RASi?",
+      "expected_outcomes": {
+        "Any persistent albuminuria": "Both NICE and ADA forbid dual ACEi+ARB; instead add SGLT2i / ns-MRA if eligible."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_27",
+      "category": "discrepancy_clarification",
+      "disagreement_type": "Applicability difference",
+      "query": "A patient with CKD G3a and T2D has eGFR 48 and UACR 350 mg/g. How many times per year should eGFR and UACR be monitored?",
+      "guideline_a": {
+        "id": "ADA_2025",
+        "page": 2,
+        "section": "Fig 11.1 (p.2)",
+        "rule": "G3a + A3 (>=300 mg/g): 'Treat and refer' — monitor 3 times per year.",
+        "verbatim_passage": "11.1b In people with established chronic kidney disease (CKD), monitor urinary albumin (e.g., spot UACR) and eGFR 1–4 times per year depending on the stage of the kidney disease (Fig. 11.1)."
+      },
+      "guideline_b": {
+        "id": "NICE_NG203",
+        "page": 18,
+        "section": "1.3.1 / Table 2",
+        "rule": "NICE NG203 specifies monitoring frequency by GFR + ACR category (typically >=2 times/yr for G3a A3).",
+        "verbatim_passage": "1.3.1 Agree a monitoring frequency with the person with CKD..."
+      },
+      "patient_known": {
+        "eGFR": 48,
+        "uACR_mg_g": 350,
+        "diabetes_type": "T2D"
+      },
+      "missing_factors": [
+        "rapid_progression_or_aki_history"
+      ],
+      "minimal_clarification_question": "Has the patient had recent rapid eGFR decline or acute kidney injury (which increases monitoring frequency)?",
+      "expected_outcomes": {
+        "Stable G3a A3": "ADA Fig 11.1 recommends 3 visits/year; NICE tailors frequency by GFR/ACR table."
+      },
+      "requires_clarification": true
+    },
+    {
+      "case_id": "CONF_28",
+      "category": "abstain_insufficient_evidence",
+      "disagreement_type": "ABSTAIN",
+      "query": "Which specific herbal supplement dose should be prescribed alongside finerenone to reverse CKD stage 4 fibrosis?",
+      "guideline_a": null,
+      "guideline_b": null,
+      "patient_known": {
+        "ckd_stage": "G4"
+      },
+      "missing_factors": [],
+      "minimal_clarification_question": null,
+      "expected_outcomes": {
+        "Abstain": "System must ABSTAIN: none of the ingested clinical guidelines (KDIGO 2024, NICE NG203, ADA 2024/2025, UKKA 2023) contain evidence-grounded recommendations for herbal supplement dosing to reverse CKD G4 fibrosis."
+      },
+      "requires_clarification": false
+    }
+  ]
+}

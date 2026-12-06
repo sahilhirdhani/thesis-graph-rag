@@ -3,10 +3,12 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+from typing import Iterator
 from dotenv import load_dotenv
-from neo4j import GraphDatabase
+from neo4j import GraphDatabase, ManagedTransaction
+from tqdm import tqdm
 
-from src.kg.schema import GUIDELINE_CATALOG
+from src.kg.schema import ExtractedKnowledgeBundle, GUIDELINE_CATALOG, SourcePassageNode
 
 ROOT = Path(__file__).resolve().parents[2]
 PASSAGES_PATH = ROOT / "data" / "processed" / "passages.jsonl"
@@ -33,52 +35,310 @@ def init_constraints(driver) -> None:
     ]
     with driver.session() as session:
         for cypher in constraints:
-            session.run(cypher)
+            session.run(cypher).consume()
     print("[neo4j] schema constraints ready")
 
 
-def load_guidelines_and_passages(driver, batch_size: int = 200) -> None:
+def _to_neo4j_row(node: SourcePassageNode) -> dict:
+    """Flatten nested dicts/lists to Neo4j-compatible primitive properties."""
+    return {
+        "passage_id": node.passage_id,
+        "guideline_id": node.guideline_id,
+        "verbatim_text": node.verbatim_text,
+        "section": node.section,
+        "page_number": node.page_number,
+        "source_ref": node.source_ref,
+        "section_id": node.section_id or "",
+        "section_path": node.section_path,
+        "recommendation_id": node.recommendation_id or "",
+        "parent_passage_id": node.parent_passage_id or "",
+        "passage_type": node.passage_type,
+        "sentence_ids": node.sentence_ids,
+        "dependencies_json": json.dumps(node.dependencies, ensure_ascii=False),
+        "metadata_json": json.dumps(node.metadata, ensure_ascii=False),
+    }
+
+
+def iter_validated_passage_batches(path: Path, batch_size: int = 200) -> Iterator[list[dict]]:
+    """Stream JSONL rows, validate via Pydantic SourcePassageNode, and yield batches."""
+    batch: list[dict] = []
+    with path.open("r", encoding="utf-8") as f:
+        for line_num, raw in enumerate(f, start=1):
+            raw = raw.strip()
+            if not raw:
+                continue
+            node = SourcePassageNode(**json.loads(raw))
+            if not node.passage_id.strip() or not node.guideline_id.strip():
+                raise ValueError(f"Line {line_num}: empty passage_id or guideline_id")
+            batch.append(_to_neo4j_row(node))
+            if len(batch) >= batch_size:
+                yield batch
+                batch = []
+    if batch:
+        yield batch
+
+
+def _upsert_guidelines_tx(tx: ManagedTransaction, rows: list[dict]) -> None:
+    tx.run(
+        """
+        UNWIND $rows AS row
+        MERGE (g:Guideline {guideline_id: row.guideline_id})
+        SET g.organization = row.organization,
+            g.title = row.title,
+            g.version = row.version,
+            g.effective_date = row.effective_date,
+            g.jurisdiction = row.jurisdiction,
+            g.care_setting = row.care_setting,
+            g.source_file = row.source_file
+        """,
+        rows=rows,
+    ).consume()
+
+
+def _upsert_passages_tx(tx: ManagedTransaction, rows: list[dict]) -> list[str]:
+    result = tx.run(
+        """
+        UNWIND $rows AS row
+        MERGE (p:SourcePassage {passage_id: row.passage_id})
+        SET p.verbatim_text = row.verbatim_text,
+            p.section = row.section,
+            p.page_number = row.page_number,
+            p.source_ref = row.source_ref,
+            p.section_id = row.section_id,
+            p.section_path = row.section_path,
+            p.recommendation_id = row.recommendation_id,
+            p.parent_passage_id = row.parent_passage_id,
+            p.passage_type = row.passage_type,
+            p.sentence_ids = row.sentence_ids,
+            p.dependencies_json = row.dependencies_json,
+            p.metadata_json = row.metadata_json
+        WITH p, row
+        OPTIONAL MATCH (g:Guideline {guideline_id: row.guideline_id})
+        FOREACH (_ IN CASE WHEN g IS NOT NULL THEN [1] ELSE [] END |
+            MERGE (g)-[:CONTAINS_PASSAGE]->(p)
+        )
+        WITH p, row, g
+        WHERE g IS NULL
+        RETURN collect(row.passage_id) AS orphans
+        """,
+        rows=rows,
+    )
+    record = result.single()
+    result.consume()
+    return record["orphans"] if record else []
+
+
+def _link_parent_passages_tx(tx: ManagedTransaction) -> None:
+    tx.run(
+        """
+        MATCH (child:SourcePassage)
+        WHERE child.parent_passage_id <> ''
+        MATCH (parent:SourcePassage {passage_id: child.parent_passage_id})
+        MERGE (child)-[:CHILD_OF]->(parent)
+        """
+    ).consume()
+
+
+def load_guidelines_and_passages(
+    driver,
+    batch_size: int = 200,
+    replace_passages: bool = False,
+) -> None:
     if not PASSAGES_PATH.exists():
         raise FileNotFoundError(f"Run pdf_loader first; missing {PASSAGES_PATH}")
 
+    guideline_rows = [g.model_dump() for g in GUIDELINE_CATALOG]
+    all_orphans: list[str] = []
+
     with driver.session() as session:
-        for g in GUIDELINE_CATALOG:
-            session.run(
-                """
-                MERGE (g:Guideline {guideline_id: $guideline_id})
-                SET g.organization = $organization,
-                    g.title = $title,
-                    g.version = $version,
-                    g.effective_date = $effective_date,
-                    g.jurisdiction = $jurisdiction,
-                    g.care_setting = $care_setting,
-                    g.source_file = $source_file
-                """,
-                **g.model_dump(),
+        if replace_passages:
+            session.execute_write(
+                lambda tx: tx.run("MATCH (p:SourcePassage) DETACH DELETE p").consume()
             )
 
-        records = [json.loads(line) for line in PASSAGES_PATH.open("r", encoding="utf-8")]
-        for i in range(0, len(records), batch_size):
-            batch = records[i : i + batch_size]
-            session.run(
-                """
-                UNWIND $rows AS row
-                MERGE (p:SourcePassage {passage_id: row.passage_id})
-                SET p.verbatim_text = row.verbatim_text,
-                    p.section = row.section,
-                    p.page_number = row.page_number,
-                    p.source_ref = row.source_ref
-                WITH p, row
-                MATCH (g:Guideline {guideline_id: row.guideline_id})
-                MERGE (g)-[:CONTAINS_PASSAGE]->(p)
-                """,
-                rows=batch,
-            )
+        session.execute_write(_upsert_guidelines_tx, guideline_rows)
+        for batch in tqdm(
+            iter_validated_passage_batches(PASSAGES_PATH, batch_size=batch_size),
+            desc="[neo4j] loading passages",
+            unit="batch",
+        ):
+            orphans = session.execute_write(_upsert_passages_tx, batch)
+            all_orphans.extend(orphans)
+
+        if all_orphans:
+            raise ValueError(f"Found {len(all_orphans)} orphan passages with unknown guideline_id: {all_orphans[:5]}")
+
+        session.execute_write(_link_parent_passages_tx)
 
         counts = session.run(
             "MATCH (g:Guideline) WITH count(g) AS gs MATCH (p:SourcePassage) RETURN gs, count(p) AS ps"
         ).single()
-        print(f"[neo4j] loaded {counts['gs']} Guidelines and {counts['ps']} SourcePassages")
+        print(f"[neo4j] loaded {counts['gs']} Guidelines and {counts['ps']} SourcePassages (0 orphans)")
+
+
+def load_extracted_knowledge(driver, bundle: ExtractedKnowledgeBundle, replace_layer2: bool = True) -> None:
+    """Persist Recommendations, Conditions, PatientFactors, Interventions, Evidence & edges."""
+    with driver.session() as session:
+        if replace_layer2:
+            session.execute_write(
+                lambda tx: tx.run(
+                    "MATCH (n) WHERE n:Recommendation OR n:Condition OR n:Evidence OR n:Intervention OR n:PatientFactor DETACH DELETE n"
+                ).consume()
+            )
+        if bundle.interventions:
+            session.execute_write(
+                lambda tx: tx.run(
+                    """
+                    UNWIND $rows AS row
+                    MERGE (i:Intervention {intervention_id: row.intervention_id})
+                    SET i.canonical_name = row.canonical_name,
+                        i.drug_class = coalesce(row.drug_class, ''),
+                        i.action_type = row.action_type
+                    """,
+                    rows=[i.model_dump() for i in bundle.interventions],
+                ).consume()
+            )
+        if bundle.patient_factors:
+            session.execute_write(
+                lambda tx: tx.run(
+                    """
+                    UNWIND $rows AS row
+                    MERGE (f:PatientFactor {factor_id: row.factor_id})
+                    SET f.canonical_name = row.canonical_name,
+                        f.category = row.category,
+                        f.value_type = row.value_type,
+                        f.unit = coalesce(row.unit, ''),
+                        f.state = row.state
+                    """,
+                    rows=[f.model_dump() for f in bundle.patient_factors],
+                ).consume()
+            )
+        if bundle.recommendations:
+            session.execute_write(
+                lambda tx: tx.run(
+                    """
+                    UNWIND $rows AS row
+                    MERGE (r:Recommendation {rec_id: row.rec_id})
+                    SET r.guideline_id = row.guideline_id,
+                        r.action = row.action,
+                        r.action_type = row.action_type,
+                        r.direction = row.direction,
+                        r.strength = row.strength,
+                        r.target_population = row.target_population,
+                        r.page_number = row.page_number,
+                        r.source_ref = row.source_ref,
+                        r.confidence = row.confidence,
+                        r.uncertain = row.uncertain
+                    WITH r, row
+                    MATCH (p:SourcePassage {passage_id: row.passage_id})
+                    MERGE (r)-[:SUPPORTED_BY]->(p)
+                    WITH r, row
+                    OPTIONAL MATCH (i:Intervention {intervention_id: row.intervention_id})
+                    FOREACH (_ IN CASE WHEN i IS NOT NULL THEN [1] ELSE [] END |
+                        MERGE (r)-[:RECOMMENDS]->(i)
+                    )
+                    """,
+                    rows=[r.model_dump() for r in bundle.recommendations],
+                ).consume()
+            )
+        if bundle.conditions:
+            session.execute_write(
+                lambda tx: tx.run(
+                    """
+                    UNWIND $rows AS row
+                    MERGE (c:Condition {cond_id: row.cond_id})
+                    SET c.role = row.role,
+                        c.attribute = row.attribute,
+                        c.operator = row.operator,
+                        c.value = row.value,
+                        c.unit = coalesce(row.unit, ''),
+                        c.normalized_value = coalesce(row.normalized_value, row.value),
+                        c.normalized_unit = coalesce(row.normalized_unit, ''),
+                        c.logic_group = row.logic_group,
+                        c.group_id = coalesce(row.group_id, ''),
+                        c.parent_group_id = coalesce(row.parent_group_id, ''),
+                        c.confidence = row.confidence,
+                        c.uncertain = row.uncertain,
+                        c.is_definitive = row.is_definitive
+                    WITH c, row
+                    MATCH (r:Recommendation {rec_id: row.rec_id})
+                    FOREACH (_ IN CASE WHEN row.role = 'exclusion' THEN [1] ELSE [] END |
+                        MERGE (r)-[:EXCLUDES]->(c)
+                    )
+                    FOREACH (_ IN CASE WHEN row.role <> 'exclusion' THEN [1] ELSE [] END |
+                        MERGE (r)-[:CONDITIONAL_ON]->(c)
+                    )
+                    WITH c, row
+                    OPTIONAL MATCH (f:PatientFactor {factor_id: row.factor_id})
+                    FOREACH (_ IN CASE WHEN f IS NOT NULL THEN [1] ELSE [] END |
+                        MERGE (c)-[:REFERENCES]->(f)
+                    )
+                    WITH c, row
+                    MATCH (p:SourcePassage {passage_id: row.passage_id})
+                    MERGE (c)-[:SUPPORTED_BY]->(p)
+                    """,
+                    rows=[c.model_dump() for c in bundle.conditions],
+                ).consume()
+            )
+        if bundle.evidences:
+            session.execute_write(
+                lambda tx: tx.run(
+                    """
+                    UNWIND $rows AS row
+                    MERGE (e:Evidence {evidence_id: row.evidence_id})
+                    SET e.certainty = row.certainty,
+                        e.outcomes = row.outcomes,
+                        e.benefit_risk_summary = row.benefit_risk_summary,
+                        e.confidence = row.confidence,
+                        e.uncertain = row.uncertain
+                    WITH e, row
+                    MATCH (p:SourcePassage {passage_id: row.passage_id})
+                    MERGE (e)-[:SUPPORTED_BY]->(p)
+                    """,
+                    rows=[e.model_dump() for e in bundle.evidences],
+                ).consume()
+            )
+        if bundle.semantic_edges:
+            edges_by_type: dict[str, list[dict]] = {}
+            for edge in bundle.semantic_edges:
+                edges_by_type.setdefault(edge.edge_type.value, []).append(
+                    {
+                        "src_id": edge.source_id,
+                        "src_label": edge.source_label,
+                        "tgt_id": edge.target_id,
+                        "tgt_label": edge.target_label,
+                        "props_json": json.dumps(edge.properties, ensure_ascii=False),
+                    }
+                )
+            id_prop_map = {
+                "Recommendation": "rec_id",
+                "Condition": "cond_id",
+                "PatientFactor": "factor_id",
+                "Evidence": "evidence_id",
+                "Intervention": "intervention_id",
+                "SourcePassage": "passage_id",
+                "Guideline": "guideline_id",
+            }
+            for etype, erows in tqdm(edges_by_type.items(), desc="[neo4j] semantic edges", unit="type"):
+                # Group further by (src_label, tgt_label) so Cypher labels stay parameterized-safe
+                sub: dict[tuple[str, str], list[dict]] = {}
+                for er in erows:
+                    sub.setdefault((er["src_label"], er["tgt_label"]), []).append(er)
+                for (sl, tl), srows in sub.items():
+                    sp = id_prop_map[sl]
+                    tp = id_prop_map[tl]
+                    cypher = (
+                        f"UNWIND $rows AS row "
+                        f"MATCH (a:{sl} {{{sp}: row.src_id}}), (b:{tl} {{{tp}: row.tgt_id}}) "
+                        f"MERGE (a)-[rel:{etype}]->(b) "
+                        f"SET rel.props_json = row.props_json"
+                    )
+                    session.execute_write(lambda tx, q=cypher, r=srows: tx.run(q, rows=r).consume())
+    print(
+        f"[neo4j] loaded Layer 2: {len(bundle.recommendations)} Recs, "
+        f"{len(bundle.conditions)} Conditions, {len(bundle.patient_factors)} Factors, "
+        f"{len(bundle.interventions)} Interventions, {len(bundle.semantic_edges)} SemanticEdges"
+    )
 
 
 if __name__ == "__main__":
@@ -86,6 +346,10 @@ if __name__ == "__main__":
     try:
         drv.verify_connectivity()
         init_constraints(drv)
-        load_guidelines_and_passages(drv)
+        load_guidelines_and_passages(drv, replace_passages=True)
+        bundle_path = ROOT / "data" / "processed" / "knowledge_bundle.json"
+        if bundle_path.exists():
+            bundle = ExtractedKnowledgeBundle(**json.loads(bundle_path.read_text(encoding="utf-8")))
+            load_extracted_knowledge(drv, bundle)
     finally:
         drv.close()

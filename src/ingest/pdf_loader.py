@@ -1,96 +1,86 @@
 from __future__ import annotations
 
-import json
-import re
 from pathlib import Path
-import pymupdf
+from typing import Callable, Optional
 
-from src.kg.schema import GUIDELINE_CATALOG, SourcePassageNode
+from src.ingest.recommendation_chunker import (
+    detect_recommendation_boundaries,
+    generate_recommendation_passages,
+    map_context_dependencies,
+)
+from src.ingest.section_hierarchy import assign_section_hierarchy
+from src.ingest.sentence_classifier import classify_blocks_to_sentences
+from src.ingest.structure_extractor import extract_document_blocks
+from src.kg.schema import (
+    ClassifiedSentence,
+    DocumentBlock,
+    GUIDELINE_CATALOG,
+    SentenceDependency,
+    SentenceType,
+    SourcePassageNode,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 GUIDELINES_DIR = ROOT / "data" / "guidelines"
-OUT_PATH = ROOT / "data" / "processed" / "passages.jsonl"
-
-SECTION_RE = re.compile(
-    r"^(Recommendation\s+\d+(?:\.\d+)*|Practice Point\s+\d+(?:\.\d+)*|11\.\d+[a-z]?|1\.\d+\.\d+)\b",
-    re.MULTILINE,
-)
-
-
-def clean_text(text: str) -> str:
-    text = text.replace("\u00ad", "")  # soft hyphen
-    text = re.sub(r"-\s*\n\s*", "", text)
-    text = re.sub(r"\s+", " ", text).strip()
-    return text
+PROCESSED_DIR = ROOT / "data" / "processed"
+OUT_PATH = PROCESSED_DIR / "passages.jsonl"
+BLOCKS_PATH = PROCESSED_DIR / "blocks.jsonl"
+SENTENCES_PATH = PROCESSED_DIR / "sentences.jsonl"
+DEPS_PATH = PROCESSED_DIR / "dependencies.jsonl"
 
 
-def detect_section(raw_text: str, current_section: str) -> str:
-    matches = SECTION_RE.findall(raw_text)
-    return matches[-1] if matches else current_section
+def _write_jsonl(path: Path, items: list) -> None:
+    with path.open("w", encoding="utf-8") as f:
+        for item in items:
+            f.write(item.model_dump_json() + "\n")
 
 
-def chunk_page_text(text: str, chunk_size: int = 1200, overlap: int = 200) -> list[str]:
-    if len(text) <= chunk_size:
-        return [text] if text else []
-    chunks: list[str] = []
-    start = 0
-    while start < len(text):
-        end = min(len(text), start + chunk_size)
-        if end < len(text):
-            split_at = text.rfind(". ", start + chunk_size // 2, end)
-            if split_at != -1:
-                end = split_at + 1
-        chunk = text[start:end].strip()
-        if chunk:
-            chunks.append(chunk)
-        if end >= len(text):
-            break
-        start = max(end - overlap, start + 1)
-    return chunks
+def parse_all_guidelines(
+    max_tokens: int = 450,
+    use_llm: bool = False,
+    llm_classifier: Optional[Callable[[str], tuple[SentenceType, float]]] = None,
+    extract_tables: bool = True,
+) -> list[SourcePassageNode]:
+    """Run Stages A-G across GUIDELINE_CATALOG and write passages + intermediate artifacts."""
+    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
 
-
-def parse_all_guidelines() -> list[SourcePassageNode]:
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    passages: list[SourcePassageNode] = []
+    all_blocks: list[DocumentBlock] = []
+    all_sentences: list[ClassifiedSentence] = []
+    all_deps: list[SentenceDependency] = []
+    all_passages: list[SourcePassageNode] = []
 
     for g in GUIDELINE_CATALOG:
         pdf_path = GUIDELINES_DIR / g.source_file
         if not pdf_path.exists():
             raise FileNotFoundError(f"Missing guideline PDF: {pdf_path}")
 
-        doc = pymupdf.open(pdf_path)
-        current_section = "FrontMatter"
-        g_count = 0
+        blocks = extract_document_blocks(pdf_path, g.guideline_id, extract_tables=extract_tables)
+        blocks = assign_section_hierarchy(blocks)
+        sentences = classify_blocks_to_sentences(blocks, use_llm=use_llm, llm_classifier=llm_classifier)
+        groups = detect_recommendation_boundaries(sentences)
+        deps = map_context_dependencies(groups)
+        passages = generate_recommendation_passages(sentences, deps, max_tokens=max_tokens)
 
-        for page_idx, page in enumerate(doc, start=1):
-            raw = page.get_text("text")
-            if not raw or not raw.strip():
-                continue
-            current_section = detect_section(raw, current_section)
-            cleaned = clean_text(raw)
-            for chunk_idx, chunk in enumerate(chunk_page_text(cleaned), start=1):
-                if len(chunk) < 40:
-                    continue
-                passage_id = f"{g.guideline_id}_p{page_idx}_c{chunk_idx}"
-                node = SourcePassageNode(
-                    passage_id=passage_id,
-                    guideline_id=g.guideline_id,
-                    verbatim_text=chunk,
-                    section=current_section,
-                    page_number=page_idx,
-                    source_ref=f"{g.organization} {g.version}, p.{page_idx} ({current_section})",
-                )
-                passages.append(node)
-                g_count += 1
+        all_blocks.extend(blocks)
+        all_sentences.extend(sentences)
+        all_deps.extend(deps)
+        all_passages.extend(passages)
 
-        print(f"[parsed] {g.guideline_id}: {len(doc)} pages -> {g_count} passages")
+        print(
+            f"[parsed] {g.guideline_id}: {len(blocks)} blocks -> "
+            f"{len(sentences)} sentences -> {len(passages)} passages"
+        )
 
-    with OUT_PATH.open("w", encoding="utf-8") as f:
-        for p in passages:
-            f.write(p.model_dump_json() + "\n")
+    _write_jsonl(BLOCKS_PATH, all_blocks)
+    _write_jsonl(SENTENCES_PATH, all_sentences)
+    _write_jsonl(DEPS_PATH, all_deps)
+    _write_jsonl(OUT_PATH, all_passages)
 
-    print(f"[saved] {len(passages)} total passages -> {OUT_PATH}")
-    return passages
+    print(
+        f"[saved] {len(all_passages)} passages -> {OUT_PATH} "
+        f"(+ blocks/sentences/dependencies artifacts)"
+    )
+    return all_passages
 
 
 if __name__ == "__main__":

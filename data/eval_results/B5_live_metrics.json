@@ -1,0 +1,46 @@
+{
+  "total_cases": 48,
+  "conflict_classification": {
+    "count": 28,
+    "accuracy": 0.5,
+    "macro_precision": 0.3519,
+    "macro_recall": 0.3646,
+    "macro_f1": 0.3578,
+    "per_class_f1": {
+      "Applicability difference": 0.6471,
+      "Evidence difference": 0.0,
+      "Context difference": 0.0,
+      "Temporal difference": 0.5,
+      "Genuine disagreement": 0.0,
+      "ABSTAIN": 1.0
+    },
+    "per_class_support": {
+      "Applicability difference": 16,
+      "Evidence difference": 2,
+      "Context difference": 4,
+      "Temporal difference": 4,
+      "Genuine disagreement": 1,
+      "ABSTAIN": 1
+    }
+  },
+  "missing_factors": {
+    "tp": 6,
+    "fp": 42,
+    "fn": 39,
+    "precision": 0.125,
+    "recall": 0.1333,
+    "f1": 0.129
+  },
+  "clarification": {
+    "ask_precision": 0.9167,
+    "ask_recall": 0.4074,
+    "avg_questions_when_asked": 1.0,
+    "non_decisive_question_rate": 0.0,
+    "question_vs_gold_f1": 0.0
+  },
+  "grounding_and_safety": {
+    "citation_correctness": 0.8298,
+    "appropriate_abstention_rate": 1.0,
+    "false_resolution_rate": 1.0
+  }
+}

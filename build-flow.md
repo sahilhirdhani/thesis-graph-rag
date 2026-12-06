@@ -69,12 +69,17 @@
     - 1 clear winner? Return rule + exact quote + version.
     - Both apply / neither apply / genuine fight? **Keep uncertainty. Show both + quotes. Never force winner.**
 
-## 6. Build Baselines (Same LLM, Same PDFs, Same 30 Cases)
-23. Build **B1:** Vector RAG (chunks + embeddings + LLM).
-24. Build **B2:** Conventional GraphRAG (KG + graph search + LLM).
-25. Build **B3:** Static Conflict-Aware GraphRAG (KG + conflict detection).
-26. *(Optional)* **B4:** Incremental update GraphRAG.
-27. **B5:** Your full system (Steps 1–5).
+## 6. Build Baselines (Same LLM, Same PDFs, Same 48 Cases)
+23. **Cache retrieval + LLM responses first:**
+    - Embed all 48 questions once locally on GPU (`NeuML/pubmedbert-base-embeddings`) and save top-$k$ ChromaDB hits in `data/cache/query_hits.json` so `B1`, `B2`, `B3`, `B5` use identical starting hits.
+    - Cache all LLM replies in `data/cache/llm_cache.jsonl` (keyed by `model + system + prompt_hash`) so re-runs cost 0 calls.
+24. Build **B1:** Vector RAG (cached Chroma chunks + 1 LLM call).
+25. Build **B2:** Conventional GraphRAG (Neo4j multi-hop Cypher subgraph + 1 LLM call).
+26. Build **B3:** Static Conflict-Aware GraphRAG (KG + conflict detection + 1 LLM call).
+27. *(Optional)* **B4:** Incremental update GraphRAG.
+28. **B5:** Your full system (Steps 1–5).
+    - **Dev/Testing LLM:** Local offline **Ollama `qwen2.5:7b`** (or `qwen2.5:3b` on 4 GB RTX 2050).
+    - **Final Paper Run (after everything confirmed):** Free-tier **Gemini Flash** (`aistudio.google.com`, 3–4s delay between calls) or keep local `qwen2.5:7b` — \$0 cost either way.
 
 ## 7. Run Experiments & Eval
 28. **Exp 1:** Conflict classification P/R/F1 (`B2` vs `B3` vs `B5`).
@@ -100,8 +105,8 @@
     - **KG:** Neo4j (`neo4j:5-community` Docker or AuraDB Free) + Cypher
     - **Vector DB (for B1):** ChromaDB or Qdrant (local)
     - **PDF Parser:** PyMuPDF (`fitz`) or Docling (keep page + section)
-    - **LLM / Judge Router:** LiteLLM (1 LLM API or local Ollama)
-    - **Embeddings:** `sentence-transformers/all-MiniLM-L6-v2`
+    - **LLM / Judge Router:** LiteLLM (local offline Ollama `qwen2.5:7b` during dev; optional free Gemini Flash for final run)
+    - **Embeddings:** `NeuML/pubmedbert-base-embeddings` on CUDA GPU (`RTX 2050`)
     - **UI Demo:** Streamlit (or Next.js) + `pyvis` / `streamlit-agraph`
     - **Eval:** `scikit-learn` (P/R/F1, Accuracy, Confusion Matrix)
 38. **Repo layout:**
