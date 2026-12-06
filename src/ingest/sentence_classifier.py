@@ -138,7 +138,7 @@ def classify_sentence_deterministic(text: str) -> tuple[SentenceType, float, boo
 
 def classify_blocks_to_sentences(
     blocks: list[DocumentBlock],
-    use_llm: bool = False,
+    use_llm: bool = True,
     llm_classifier: Optional[Callable[[str], tuple[SentenceType, float]]] = None,
 ) -> list[ClassifiedSentence]:
     """Stage C: Segment DocumentBlocks into ClassifiedSentence objects."""

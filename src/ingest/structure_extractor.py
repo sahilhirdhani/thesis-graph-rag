@@ -40,6 +40,14 @@ KNOWN_HEADINGS = {
     "recommendations for implementation",
     "diabetic ketoacidosis",
     "hypoglycaemia",
+    "assessment of albuminuria and estimated glomerular filtration rate",
+    "diagnosis of diabetic kidney disease",
+    "staging of chronic kidney disease",
+    "surveillance",
+    "interventions",
+    "glycemic management",
+    "cardiovascular disease and blood pressure",
+    "referral to a nephrologist",
 }
 
 
@@ -73,6 +81,7 @@ def _score_heading_signals(
     font_size: float,
     is_bold: bool,
     body_median_size: float,
+    in_callout: bool = False,
 ) -> tuple[bool, float, bool]:
     """Multi-signal heading detector: font size, weight, numbering, known titles, length."""
     stripped = text.strip()
@@ -94,7 +103,11 @@ def _score_heading_signals(
     if stripped.lower().rstrip(":") in KNOWN_HEADINGS:
         score += 0.45
     if stripped.isupper() and 2 <= len(tokens) <= 10 and any(len(t) >= 4 for t in tokens):
-        score += 0.45
+        if not in_callout and (body_median_size <= 0 or font_size > body_median_size + 0.5):
+            if body_median_size > 0 and font_size >= body_median_size + 1.5:
+                score += 0.45
+            else:
+                score += 0.25
 
     # Penalize full prose sentences ending with a period unless numbered heading
     if stripped.endswith(".") and not HEADING_NUMBER_RE.match(stripped) and len(tokens) > 10:

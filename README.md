@@ -95,7 +95,7 @@ All systems are evaluated on the **same official clinical guideline corpus** (e.
 | **B5** | **Proposed clarification system** | Condition-aware conflict reasoning, targeted clarification, and evidence-grounded re-evaluation |
 
 - **Primary Comparison:** **B2 vs. B3 vs. B5**
-- **Evaluation Protocol:** Objective metrics (extraction P/R/F1, conflict classification P/R/F1, question minimality, post-clarification applicability accuracy, citation correctness, false resolution rate, appropriate abstention rate) are computed deterministically against text-grounded guideline truth (`data/benchmark_48.json`); free-text quality (explanation faithfulness, question usefulness) is graded across all 48 cases via a **1–5 author rubric** (plus an optional single cheap/free LLM or local Ollama faithfulness check).
+- **Evaluation Protocol:** Conflict, factor-selection, citation, clarification, and abstention metrics are evaluated against benchmark annotations after prediction. KG-derived post-clarification statuses are predictions, not ground truth; the current benchmark has free-text expected outcomes rather than independently reviewed recommendation-status labels, so outcome accuracy is not reported. The rubric exports gold outcome text beside KG predictions for review; free-text quality may also be graded via a **1–5 author rubric**.
 - **Data & Normalization Rule:** Core KG rules come strictly from official guidelines; UMLS or a frozen local Wikipedia snapshot may be used *only* for synonym/term normalization.
 
 ---

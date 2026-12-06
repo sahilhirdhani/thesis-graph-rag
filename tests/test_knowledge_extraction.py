@@ -1,8 +1,8 @@
 from __future__ import annotations
 
+from src.ingest.extract_and_load import extract_and_build_layer2
 from src.ingest.knowledge_extractor import (
     extract_conditions_from_text,
-    extract_knowledge_bundle,
     extract_recommendation_from_passage,
     validate_dependencies,
     validate_provenance,
@@ -120,7 +120,7 @@ def test_provenance_validation_rejects_ungrounded_condition():
     ok, valid_conds, rejected = validate_provenance(rec, [bad_cond], p)
     assert ok is True
     assert len(valid_conds) == 0
-    assert len(rejected) == 1 and rejected[0]["reason"] == "value_not_in_source_text"
+    assert len(rejected) == 1 and rejected[0]["reason"] == "numeric_value_not_found_in_source"
 
 
 def test_logical_condition_grouping_preserves_and_or_not():
@@ -148,7 +148,7 @@ def test_uncertainty_handling_flags_incomplete_conditional_extraction():
     )
     p.recommendation_id = None
     p.metadata = {"has_uncertainty": True}
-    bundle = extract_knowledge_bundle([p], [], [])
+    bundle = extract_and_build_layer2([p], [], [], use_llm=False)
     assert len(bundle.recommendations) == 1
     assert bundle.recommendations[0].uncertain is True
     assert bundle.recommendations[0].confidence < 0.72

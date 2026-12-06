@@ -1,14 +1,14 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 from pathlib import Path
-from typing import Any, Optional
+from typing import Literal, Optional
 
-from dotenv import load_dotenv
+from pydantic import BaseModel, Field
 from tqdm import tqdm
 
+from src.engine.llm_router import cached_structured_llm_call, detect_llm_model
 from src.ingest.knowledge_extractor import (
     FACTOR_CATALOG,
     extract_conditions_from_text,
@@ -19,16 +19,18 @@ from src.ingest.knowledge_extractor import (
 from src.kg.neo4j_client import get_driver, init_constraints, load_extracted_knowledge, load_guidelines_and_passages
 from src.kg.schema import (
     ClassifiedSentence,
+    ConditionGroup,
     ConditionNode,
     EdgeType,
-    EvidenceNode,
     ExtractedKnowledgeBundle,
     GraphEdge,
     InterventionNode,
+    NodeLabel,
     PatientFactorCategory,
     PatientFactorNode,
     RecommendationNode,
     SentenceDependency,
+    SentenceType,
     SourcePassageNode,
 )
 
@@ -39,12 +41,11 @@ SENTENCES_PATH = PROCESSED_DIR / "sentences.jsonl"
 DEPS_PATH = PROCESSED_DIR / "dependencies.jsonl"
 BUNDLE_PATH = PROCESSED_DIR / "knowledge_bundle.json"
 
-load_dotenv(ROOT / ".env")
-
 ACTIONABLE_REGEX = re.compile(
     r"\b(we recommend|we suggest|is recommended|are recommended|do not offer|"
-    r"offer an?|consider\s+(?:initiating|investigating|using|offering|reducing|referring|discussing|a\s+reference)|"
-    r"should be referred|discontinue|stop\s+renin|interpret\s+eGFR\w*\s+with\s+caution)\b",
+    r"offer an?|consider\s+(?:initiating|investigating|using|offering|reducing|referring|discussing|a\s+reference|withholding)|"
+    r"should be referred|should be advised|discontinue|stop\s+renin|interpret\s+eGFR\w*\s+with\s+caution|"
+    r"can be used to determine need for nephrology)\b",
     re.IGNORECASE,
 )
 
@@ -107,6 +108,13 @@ INTERVENTION_TAXONOMY: list[InterventionNode] = [
     InterventionNode(intervention_id="INT_ARB", canonical_name="ARB", drug_class="RASi", parent_intervention_id="INT_RASI", action_type="drug"),
     InterventionNode(intervention_id="INT_GLP1", canonical_name="GLP-1 receptor agonist", drug_class="GLP-1 RA", action_type="drug"),
     InterventionNode(intervention_id="INT_STATIN", canonical_name="Statin", drug_class="Statin", action_type="drug"),
+    InterventionNode(intervention_id="INT_ANTIPLATELET", canonical_name="Low-dose aspirin / antiplatelet", drug_class="Antiplatelet", action_type="drug"),
+    InterventionNode(intervention_id="INT_REFERRAL", canonical_name="Nephrology referral", action_type="referral"),
+    InterventionNode(intervention_id="INT_BP_TARGET", canonical_name="Blood pressure management", action_type="monitoring"),
+    InterventionNode(intervention_id="INT_PROTEIN", canonical_name="Dietary protein target", action_type="lifestyle"),
+    InterventionNode(intervention_id="INT_PROTEINURIA_TEST", canonical_name="Albuminuria / dipstick testing", action_type="diagnostic"),
+    InterventionNode(intervention_id="INT_GFR_ASSESSMENT", canonical_name="GFR estimation / cystatin C", action_type="diagnostic"),
+    InterventionNode(intervention_id="INT_MONITOR_FREQ", canonical_name="CKD monitoring frequency", action_type="monitoring"),
     InterventionNode(intervention_id="INT_SU", canonical_name="Sulfonylurea", drug_class="Sulfonylurea", action_type="drug"),
     InterventionNode(intervention_id="INT_INSULIN", canonical_name="Insulin", drug_class="Insulin", action_type="drug"),
 ]
@@ -121,33 +129,45 @@ SPECIFIC_DRUG_PATTERNS: list[tuple[re.Pattern[str], str]] = [
 ]
 
 
-def _detect_llm_model() -> Optional[str]:
-    explicit = os.getenv("LLM_MODEL", "").strip()
-    if explicit and explicit != "...":
-        return explicit
-    for env_key, model_name in [
-        ("GEMINI_API_KEY", "gemini/gemini-2.0-flash"),
-        ("OPENAI_API_KEY", "gpt-4o-mini"),
-        ("ANTHROPIC_API_KEY", "claude-3-5-haiku-latest"),
-    ]:
-        val = os.getenv(env_key, "").strip()
-        if val and not val.startswith("your_") and val != "...":
-            return model_name
-    return None
+class ExtractedConditionItem(BaseModel):
+    role: Literal["inclusion", "exclusion", "context"]
+    attribute: str
+    operator: Literal["==", "!=", ">", ">=", "<", "<=", "in", "between"]
+    value: str
+    unit: Optional[str] = None
+    logic_group: Literal["AND", "OR", "NOT"] = "AND"
+
+
+class ExtractedPassagePayload(BaseModel):
+    action: str
+    direction: Literal["recommend", "against", "conditional"]
+    target_population: str
+    conditions: list[ExtractedConditionItem] = Field(default_factory=list)
 
 
 def filter_actionable_passages(passages: list[SourcePassageNode]) -> list[SourcePassageNode]:
-    """Filter ~1,137 passages down to actionable Recommendation / Exception / Monitoring chunks."""
+    """Filter passages down to actionable chunks, expanding mega-parents (>4000 chars) into their children."""
+    mega_parents = {
+        p.passage_id
+        for p in passages
+        if p.parent_passage_id is None and len(p.verbatim_text) > 4000
+    }
+    has_children = {p.parent_passage_id for p in passages if p.parent_passage_id in mega_parents}
+
     selected: list[SourcePassageNode] = []
     for p in passages:
         if p.parent_passage_id is not None:
+            if p.parent_passage_id not in has_children:
+                continue
+        elif p.passage_id in has_children:
             continue
+
         if p.passage_type in ("RECOMMENDATION", "EXCEPTION", "MONITORING"):
             selected.append(p)
         elif p.passage_type in ("GENERAL", "SUPPORTING_CONTEXT"):
-            if ACTIONABLE_REGEX.search(p.verbatim_text):
-                selected.append(p)
-            elif NUMBERED_RULE_REGEX.match(p.verbatim_text.strip()) and len(p.verbatim_text.split()) >= 8:
+            if (
+                NUMBERED_RULE_REGEX.match(p.verbatim_text.strip()) and len(p.verbatim_text.split()) >= 8
+            ) or ACTIONABLE_REGEX.search(p.verbatim_text[:300]):
                 selected.append(p)
     return selected
 
@@ -188,34 +208,6 @@ def normalize_condition(cond: ConditionNode) -> ConditionNode:
             "normalized_unit": norm_unit,
         }
     )
-
-
-def _llm_extract_passage(passage: SourcePassageNode, model_name: str) -> Optional[dict[str, Any]]:
-    """Use 1 LLM via litellm to extract structured recommendation & conditions in JSON."""
-    try:
-        import litellm
-    except ImportError:
-        return None
-
-    prompt = (
-        "Extract clinical guideline structure ONLY from the text below. Do NOT invent thresholds.\n"
-        "Return JSON with keys: recommendation ({action, action_type, direction, strength, target_population}), "
-        "conditions (list of {role, attribute, operator, value, unit, logic_group}), "
-        "evidence ({certainty, outcomes, benefit_risk_summary}).\n\n"
-        f"Source ({passage.source_ref}):\n{passage.verbatim_text}"
-    )
-    try:
-        resp = litellm.completion(
-            model=model_name,
-            messages=[{"role": "user", "content": prompt}],
-            response_format={"type": "json_object"},
-            temperature=0.0,
-            max_tokens=700,
-        )
-        content = resp.choices[0].message.content
-        return json.loads(content) if content else None
-    except Exception:
-        return None
 
 
 def _build_semantic_edges(bundle: ExtractedKnowledgeBundle) -> list[GraphEdge]:
@@ -346,24 +338,26 @@ def _build_semantic_edges(bundle: ExtractedKnowledgeBundle) -> list[GraphEdge]:
 
                 eva = ev_by_passage.get(ra.passage_id)
                 evb = ev_by_passage.get(rb.passage_id)
-                direction_conflict = ra.direction != rb.direction
-                # Require either opposing directions or differing threshold/eligibility conditions
-                factors_a = {c.factor_id for c in ca if c.factor_id}
-                factors_b = {c.factor_id for c in cb if c.factor_id}
-                shared_factor_diff = bool((factors_a & factors_b) and diff_sigs)
-                unique_gating_cond = bool(diff_sigs) and (len(ca) > 0 and len(cb) > 0)
-                evidence_conflict = bool(eva and evb and eva.certainty != evb.certainty and "Ungraded" not in (eva.certainty, evb.certainty))
+                direction_conflict = ra.direction != rb.direction and ("against" in (ra.direction, rb.direction))
+                shared_factors = {c.factor_id for c in ca if c.factor_id} & {c.factor_id for c in cb if c.factor_id}
+                shared_sig_a = {s for s in sig_a if s[0] in shared_factors}
+                shared_sig_b = {s for s in sig_b if s[0] in shared_factors}
+                shared_factor_diff = bool(shared_factors and (shared_sig_a != shared_sig_b))
+                evidence_conflict = bool(
+                    (eva and evb and eva.certainty != evb.certainty and "Ungraded" not in (eva.certainty, evb.certainty))
+                    or ra.strength_level != rb.strength_level
+                )
 
-                if not (direction_conflict or shared_factor_diff or unique_gating_cond):
+                if not (direction_conflict or shared_factor_diff or evidence_conflict):
                     continue
 
                 seen_pairs.add(pair)
                 edges.append(
                     GraphEdge(
                         edge_type=EdgeType.CONTRADICTS,
-                        source_label="Recommendation",
+                        source_label=NodeLabel.RECOMMENDATION,
                         source_id=ra.rec_id,
-                        target_label="Recommendation",
+                        target_label=NodeLabel.RECOMMENDATION,
                         target_id=rb.rec_id,
                         properties={
                             "intervention_class": cls_id,
@@ -432,15 +426,115 @@ def _build_semantic_edges(bundle: ExtractedKnowledgeBundle) -> list[GraphEdge]:
     return edges
 
 
+_EXTRACTION_SENTENCE_TYPES: set[SentenceType] = {
+    SentenceType.RECOMMENDATION,
+    SentenceType.CONDITION,
+    SentenceType.POPULATION,
+    SentenceType.EXCEPTION,
+    SentenceType.CONTRAINDICATION,
+    SentenceType.MONITORING,
+}
+
+
+def _condense_passage_for_extraction(
+    passage: SourcePassageNode,
+    sentences_by_id: dict[str, ClassifiedSentence],
+    max_chars: int = 900,
+) -> str:
+    """Keep rule, condition, population, and contraindication sentences while dropping rationale noise."""
+    selected: list[str] = []
+    total_len = 0
+    for sid in passage.sentence_ids:
+        sent = sentences_by_id.get(sid)
+        if sent is None or sent.sentence_type not in _EXTRACTION_SENTENCE_TYPES:
+            continue
+        piece = sent.text.strip()
+        if not piece:
+            continue
+        if selected and total_len + len(piece) + 1 > max_chars:
+            break
+        selected.append(piece)
+        total_len += len(piece) + 1
+    if selected:
+        return " ".join(selected)[:max_chars]
+    return passage.verbatim_text[:max_chars]
+
+
+def _build_llm_conditions(
+    payload: ExtractedPassagePayload,
+    rec_id: str,
+    passage: SourcePassageNode,
+) -> tuple[list[ConditionNode], list[ConditionGroup]]:
+    """Convert structured LLM payload items into ConditionNode and ConditionGroup objects."""
+    root_gid = f"{passage.passage_id}_grp_root"
+    groups_map: dict[str, ConditionGroup] = {
+        root_gid: ConditionGroup(group_id=root_gid, logic_op="AND", description="Root eligibility group")
+    }
+    conds: list[ConditionNode] = []
+    for idx, item in enumerate(payload.conditions, start=1):
+        gid = root_gid
+        parent_gid: Optional[str] = None
+        if item.logic_group in ("OR", "NOT"):
+            gid = f"{passage.passage_id}_grp_{item.logic_group.lower()}"
+            parent_gid = root_gid
+            if gid not in groups_map:
+                groups_map[gid] = ConditionGroup(
+                    group_id=gid,
+                    logic_op=item.logic_group,
+                    parent_group_id=root_gid,
+                    description=f"{item.logic_group} branch",
+                )
+        conds.append(
+            ConditionNode(
+                cond_id=f"{passage.passage_id}_llm_cond_{idx}",
+                rec_id=rec_id,
+                role=item.role,
+                attribute=item.attribute,
+                operator=item.operator,
+                value=item.value,
+                unit=item.unit,
+                logic_group=item.logic_group,
+                group_id=gid,
+                parent_group_id=parent_gid,
+                passage_id=passage.passage_id,
+                sentence_ids=passage.sentence_ids,
+                page_number=passage.page_number,
+                source_ref=passage.source_ref,
+                confidence=0.85,
+            )
+        )
+    return conds, list(groups_map.values())
+
+
+def _normalize_and_validate_conditions(
+    conds: list[ConditionNode],
+    rec: RecommendationNode,
+    passage: SourcePassageNode,
+    factors_map: dict[str, PatientFactorNode],
+) -> tuple[bool, list[ConditionNode], list[dict]]:
+    """Normalize condition attributes/units, register factors, and run provenance validation."""
+    norm_conds = [normalize_condition(c) for c in conds]
+    for nc in norm_conds:
+        if nc.factor_id and nc.factor_id not in factors_map:
+            factors_map[nc.factor_id] = PatientFactorNode(
+                factor_id=nc.factor_id,
+                canonical_name=nc.attribute,
+                category=PatientFactorCategory.LAB,
+                value_type="categorical",
+                unit=nc.normalized_unit,
+            )
+    return validate_provenance(rec, norm_conds, passage)
+
+
 def extract_and_build_layer2(
     passages: list[SourcePassageNode],
     sentences: list[ClassifiedSentence],
     dependencies: list[SentenceDependency],
     use_llm: bool = True,
 ) -> ExtractedKnowledgeBundle:
-    """Filter actionable passages, extract via 1 LLM + deterministic fallback, normalize, and wire KG edges."""
+    """Filter actionable passages, extract via structured LLM + deterministic fallback, normalize, and wire KG edges."""
     actionable = filter_actionable_passages(passages)
-    llm_model = _detect_llm_model() if use_llm else None
+    llm_model = detect_llm_model() if use_llm else None
     print(f"[extract_and_load] actionable passages: {len(actionable)}/{len(passages)} | llm={llm_model or 'deterministic-only'}")
 
     sentences_by_id = {s.sentence_id: s for s in sentences}
@@ -466,70 +560,85 @@ def extract_and_build_layer2(
     llm_hits = 0
 
     pbar = tqdm(actionable, desc="[extract_and_load] passages", unit="passage")
+    int_parent_lookup = {i.intervention_id: (i.parent_intervention_id or i.intervention_id) for i in INTERVENTION_TAXONOMY}
     for p in pbar:
-        rec, matched_int, ev = extract_recommendation_from_passage(p)
+        rec, matched_int, ev = extract_recommendation_from_passage(p, allow_actionable=True)
         if rec is None:
             continue
 
-        # Check for specific drug mention (e.g. dapagliflozin -> IS_CLASS_OF -> INT_SGLT2I)
+        # Scope condition & specific drug extraction to leading rule slice when passage is very long rationale/table text
+        extract_text = p.verbatim_text[:1400] if len(p.verbatim_text) > 2200 else p.verbatim_text
+
+        # Check for specific drug mention (only when compatible with primary matched class)
         for pat, spec_id in SPECIFIC_DRUG_PATTERNS:
-            if pat.search(p.verbatim_text):
-                rec.intervention_id = spec_id
+            if pat.search(extract_text):
+                spec_parent = int_parent_lookup.get(spec_id, spec_id)
+                if rec.intervention_id is None or rec.intervention_id == spec_parent:
+                    rec.intervention_id = spec_id
                 break
 
-        conds, groups, _ = extract_conditions_from_text(
-            text=p.verbatim_text,
-            rec_id=rec.rec_id,
-            passage_id=p.passage_id,
-            sentence_ids=p.sentence_ids,
-            page_number=p.page_number,
-            source_ref=p.source_ref,
+        condensed_text = _condense_passage_for_extraction(p, sentences_by_id, max_chars=900)
+        payload: Optional[ExtractedPassagePayload] = None
+        if llm_model:
+            prompt = (
+                "Return valid JSON matching the schema. Extract ONLY explicit eligibility thresholds, "
+                "contraindications, and patient factors directly stated as conditions for the recommendation "
+                "in the text below. For numeric thresholds put ONLY the number or range in `value` "
+                "(e.g. '20' or '30-60', never prose); for boolean conditions use 'true' or 'false'. "
+                "Do NOT extract background rationale mentions or invent numbers.\n\n"
+                f"Source ({p.source_ref}):\n{condensed_text}"
+            )
+            payload = cached_structured_llm_call(
+                prompt,
+                response_model=ExtractedPassagePayload,
+                system_tag="layer2_extract",
+                model=llm_model,
+                max_tokens=450,
+            )
+
+        if payload is not None:
+            llm_hits += 1
+            pbar.set_postfix(llm_hits=llm_hits)
+            if matched_int is None and payload.action.strip():
+                rec.action = payload.action.strip()[:120]
+            rec.direction = payload.direction
+            if payload.target_population.strip():
+                rec.target_population = payload.target_population.strip()[:120]
+            conds, groups = _build_llm_conditions(payload, rec.rec_id, p)
+        else:
+            conds, groups, _ = extract_conditions_from_text(
+                text=extract_text,
+                rec_id=rec.rec_id,
+                passage_id=p.passage_id,
+                sentence_ids=p.sentence_ids,
+                page_number=p.page_number,
+                source_ref=p.source_ref,
+            )
+
+        rec_ok, valid_conds, prov_rejects = _normalize_and_validate_conditions(
+            conds, rec, p, factors_map
         )
-
-        # Optional 1-LLM enrichment for ambiguous/conditionless actionable passages
-        if llm_model and (not conds or rec.uncertain):
-            llm_out = _llm_extract_passage(p, llm_model)
-            if llm_out:
-                llm_hits += 1
-                pbar.set_postfix(llm_hits=llm_hits)
-                for idx, lc in enumerate(llm_out.get("conditions", []), start=len(conds) + 1):
-                    try:
-                        conds.append(
-                            ConditionNode(
-                                cond_id=f"{p.passage_id}_llm_cond_{idx}",
-                                rec_id=rec.rec_id,
-                                role=lc.get("role", "inclusion"),
-                                attribute=str(lc["attribute"]),
-                                operator=lc.get("operator", "=="),
-                                value=str(lc["value"]),
-                                unit=lc.get("unit"),
-                                logic_group=lc.get("logic_group", "AND"),
-                                passage_id=p.passage_id,
-                                sentence_ids=p.sentence_ids,
-                                page_number=p.page_number,
-                                source_ref=p.source_ref,
-                                confidence=0.80,
-                            )
-                        )
-                    except Exception:
-                        pass
-
-        # Normalize all conditions + factors + units
-        norm_conds = [normalize_condition(c) for c in conds]
-        for nc in norm_conds:
-            if nc.factor_id and nc.factor_id not in factors_map:
-                factors_map[nc.factor_id] = PatientFactorNode(
-                    factor_id=nc.factor_id,
-                    canonical_name=nc.attribute,
-                    category=PatientFactorCategory.LAB,
-                    value_type="categorical",
-                    unit=nc.normalized_unit,
-                )
-
-        rec_ok, valid_conds, prov_rejects = validate_provenance(rec, norm_conds, p)
         bundle.rejected_items.extend(prov_rejects)
         if not rec_ok:
             continue
+
+        # Preserve deterministic precision if all structured LLM conditions failed provenance
+        if payload is not None and payload.conditions and not valid_conds:
+            det_conds, det_groups, _ = extract_conditions_from_text(
+                text=extract_text,
+                rec_id=rec.rec_id,
+                passage_id=p.passage_id,
+                sentence_ids=p.sentence_ids,
+                page_number=p.page_number,
+                source_ref=p.source_ref,
+            )
+            det_ok, det_valid, det_rejects = _normalize_and_validate_conditions(
+                det_conds, rec, p, factors_map
+            )
+            bundle.rejected_items.extend(det_rejects)
+            if det_ok and det_valid:
+                valid_conds = det_valid
+                groups = det_groups
 
         if rec.rec_id in seen_rec_ids:
             rec.rec_id = f"{rec.rec_id}_{p.passage_id}"

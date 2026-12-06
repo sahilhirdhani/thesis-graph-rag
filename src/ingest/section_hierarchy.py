@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from src.ingest.structure_extractor import KNOWN_HEADINGS
 from src.kg.schema import DocumentBlock
 
 NESTED_NUM_RE = re.compile(r"^(?:Chapter|Section)?\s*(\d+(?:\.\d+)*[a-z]?)\b", re.IGNORECASE)
@@ -21,10 +22,10 @@ def infer_heading_level(block: DocumentBlock) -> tuple[int, bool]:
     if re.match(r"^(Recommendation|Practice Point)\s+\d+", text, re.IGNORECASE):
         return 3, False
 
-    if block.font_size >= 13.5:
+    if block.font_size >= 14.0:
         return 1, block.heading_uncertain
-    if block.is_bold:
-        return 2, True
+    if text.lower().rstrip(":") in KNOWN_HEADINGS:
+        return 2, False
     return 2, True
 
 

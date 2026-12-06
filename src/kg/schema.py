@@ -21,6 +21,17 @@ class PatientStateValue(str, Enum):
     CONFLICTING = "conflicting"
 
 
+class NodeLabel(str, Enum):
+    GUIDELINE = "Guideline"
+    SOURCE_PASSAGE = "SourcePassage"
+    RECOMMENDATION = "Recommendation"
+    CONDITION = "Condition"
+    CONDITION_GROUP = "ConditionGroup"
+    PATIENT_FACTOR = "PatientFactor"
+    EVIDENCE = "Evidence"
+    INTERVENTION = "Intervention"
+
+
 class EdgeType(str, Enum):
     APPLIES_TO = "APPLIES_TO"
     CONDITIONAL_ON = "CONDITIONAL_ON"
@@ -94,7 +105,7 @@ class DocumentBlock(BaseModel):
     is_bold: bool = False
     bbox: list[float] = Field(default_factory=list)
     heading_level: Optional[int] = None
-    heading_confidence: float = 1.0
+    heading_confidence: float = Field(default=1.0, ge=0.0, le=1.0)
     heading_uncertain: bool = False
     section_id: Optional[str] = None
     section_path: list[str] = Field(default_factory=list)
@@ -110,7 +121,7 @@ class ClassifiedSentence(BaseModel):
     section_path: list[str] = Field(default_factory=list)
     page_number: int
     recommendation_id: Optional[str] = None
-    confidence: float = 0.9
+    confidence: float = Field(default=0.9, ge=0.0, le=1.0)
     uncertain: bool = False
     block_type: Literal["heading", "paragraph", "table"] = "paragraph"
 
@@ -126,26 +137,30 @@ class SentenceDependency(BaseModel):
         "RATIONALE_FOR",
         "CONTEXT_FOR",
     ]
-    confidence: float = 0.85
+    confidence: float = Field(default=0.85, ge=0.0, le=1.0)
     uncertain: bool = False
     evidence: str = ""
 
 
-class RecommendationNode(BaseModel):
+class ProvenanceMixin(BaseModel):
+    passage_id: str
+    sentence_ids: list[str] = Field(default_factory=list)
+    page_number: int = 0
+    source_ref: str = ""
+    confidence: float = Field(default=0.9, ge=0.0, le=1.0)
+    uncertain: bool = False
+
+
+class RecommendationNode(ProvenanceMixin):
     rec_id: str
     guideline_id: str
     action: str
     action_type: Literal["drug", "procedure", "diagnostic", "monitoring", "referral", "lifestyle"]
     direction: Literal["recommend", "against", "conditional"]
     strength: str
+    strength_level: Literal["strong", "conditional", "practice_point", "unknown"] = "unknown"
     target_population: str
-    passage_id: str
-    sentence_ids: list[str] = Field(default_factory=list)
-    page_number: int = 0
-    source_ref: str = ""
     intervention_id: Optional[str] = None
-    confidence: float = 0.9
-    uncertain: bool = False
 
 
 class ConditionGroup(BaseModel):
@@ -155,7 +170,7 @@ class ConditionGroup(BaseModel):
     description: str = ""
 
 
-class ConditionNode(BaseModel):
+class ConditionNode(ProvenanceMixin):
     cond_id: str
     rec_id: str = ""
     role: Literal["inclusion", "exclusion", "context"]
@@ -169,12 +184,6 @@ class ConditionNode(BaseModel):
     group_id: Optional[str] = None
     parent_group_id: Optional[str] = None
     factor_id: Optional[str] = None
-    passage_id: str
-    sentence_ids: list[str] = Field(default_factory=list)
-    page_number: int = 0
-    source_ref: str = ""
-    confidence: float = 0.9
-    uncertain: bool = False
     is_definitive: bool = True
 
 
@@ -185,20 +194,13 @@ class PatientFactorNode(BaseModel):
     value_type: Literal["boolean", "numeric", "categorical"]
     unit: Optional[str] = None
     umls_cui: Optional[str] = None
-    state: PatientStateValue = PatientStateValue.UNKNOWN
 
 
-class EvidenceNode(BaseModel):
+class EvidenceNode(ProvenanceMixin):
     evidence_id: str
     certainty: Literal["High", "Moderate", "Low", "Very Low", "Ungraded"]
     outcomes: str = ""
     benefit_risk_summary: str = ""
-    passage_id: str
-    sentence_ids: list[str] = Field(default_factory=list)
-    page_number: int = 0
-    source_ref: str = ""
-    confidence: float = 0.85
-    uncertain: bool = False
 
 
 class InterventionNode(BaseModel):
@@ -212,9 +214,9 @@ class InterventionNode(BaseModel):
 
 class GraphEdge(BaseModel):
     edge_type: EdgeType
-    source_label: str
+    source_label: NodeLabel
     source_id: str
-    target_label: str
+    target_label: NodeLabel
     target_id: str
     properties: dict[str, Any] = Field(default_factory=dict)
 

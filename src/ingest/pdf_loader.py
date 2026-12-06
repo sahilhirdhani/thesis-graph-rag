@@ -37,7 +37,7 @@ def _write_jsonl(path: Path, items: list) -> None:
 
 def parse_all_guidelines(
     max_tokens: int = 450,
-    use_llm: bool = False,
+    use_llm: bool = True,
     llm_classifier: Optional[Callable[[str], tuple[SentenceType, float]]] = None,
     extract_tables: bool = True,
 ) -> list[SourcePassageNode]:

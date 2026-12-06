@@ -29,6 +29,7 @@ def init_constraints(driver) -> None:
         "CREATE CONSTRAINT passage_id IF NOT EXISTS FOR (p:SourcePassage) REQUIRE p.passage_id IS UNIQUE",
         "CREATE CONSTRAINT rec_id IF NOT EXISTS FOR (r:Recommendation) REQUIRE r.rec_id IS UNIQUE",
         "CREATE CONSTRAINT cond_id IF NOT EXISTS FOR (c:Condition) REQUIRE c.cond_id IS UNIQUE",
+        "CREATE CONSTRAINT cond_group_id IF NOT EXISTS FOR (cg:ConditionGroup) REQUIRE cg.group_id IS UNIQUE",
         "CREATE CONSTRAINT factor_id IF NOT EXISTS FOR (f:PatientFactor) REQUIRE f.factor_id IS UNIQUE",
         "CREATE CONSTRAINT evidence_id IF NOT EXISTS FOR (e:Evidence) REQUIRE e.evidence_id IS UNIQUE",
         "CREATE CONSTRAINT intervention_id IF NOT EXISTS FOR (i:Intervention) REQUIRE i.intervention_id IS UNIQUE",
@@ -173,146 +174,200 @@ def load_guidelines_and_passages(
         counts = session.run(
             "MATCH (g:Guideline) WITH count(g) AS gs MATCH (p:SourcePassage) RETURN gs, count(p) AS ps"
         ).single()
-        print(f"[neo4j] loaded {counts['gs']} Guidelines and {counts['ps']} SourcePassages (0 orphans)")
+        if counts:
+            print(f"[neo4j] loaded {counts['gs']} Guidelines and {counts['ps']} SourcePassages (0 orphans)")
+
+
+def _chunked(rows: list[dict], size: int = 500) -> Iterator[list[dict]]:
+    for i in range(0, len(rows), size):
+        yield rows[i : i + size]
 
 
 def load_extracted_knowledge(driver, bundle: ExtractedKnowledgeBundle, replace_layer2: bool = True) -> None:
-    """Persist Recommendations, Conditions, PatientFactors, Interventions, Evidence & edges."""
+    """Persist Recommendations, Conditions, ConditionGroups, PatientFactors, Interventions, Evidence & edges."""
     with driver.session() as session:
         if replace_layer2:
             session.execute_write(
                 lambda tx: tx.run(
-                    "MATCH (n) WHERE n:Recommendation OR n:Condition OR n:Evidence OR n:Intervention OR n:PatientFactor DETACH DELETE n"
+                    "MATCH (n) WHERE n:Recommendation OR n:Condition OR n:ConditionGroup "
+                    "OR n:Evidence OR n:Intervention OR n:PatientFactor DETACH DELETE n"
                 ).consume()
             )
         if bundle.interventions:
-            session.execute_write(
-                lambda tx: tx.run(
-                    """
-                    UNWIND $rows AS row
-                    MERGE (i:Intervention {intervention_id: row.intervention_id})
-                    SET i.canonical_name = row.canonical_name,
-                        i.drug_class = coalesce(row.drug_class, ''),
-                        i.action_type = row.action_type
-                    """,
-                    rows=[i.model_dump() for i in bundle.interventions],
-                ).consume()
-            )
+            i_rows = [i.model_dump() for i in bundle.interventions]
+            for batch in _chunked(i_rows, 500):
+                session.execute_write(
+                    lambda tx, rows=batch: tx.run(
+                        """
+                        UNWIND $rows AS row
+                        MERGE (i:Intervention {intervention_id: row.intervention_id})
+                        SET i.canonical_name = row.canonical_name,
+                            i.drug_class = coalesce(row.drug_class, ''),
+                            i.action_type = row.action_type
+                        """,
+                        rows=rows,
+                    ).consume()
+                )
         if bundle.patient_factors:
-            session.execute_write(
-                lambda tx: tx.run(
-                    """
-                    UNWIND $rows AS row
-                    MERGE (f:PatientFactor {factor_id: row.factor_id})
-                    SET f.canonical_name = row.canonical_name,
-                        f.category = row.category,
-                        f.value_type = row.value_type,
-                        f.unit = coalesce(row.unit, ''),
-                        f.state = row.state
-                    """,
-                    rows=[f.model_dump() for f in bundle.patient_factors],
-                ).consume()
-            )
+            f_rows = [f.model_dump() for f in bundle.patient_factors]
+            for batch in _chunked(f_rows, 500):
+                session.execute_write(
+                    lambda tx, rows=batch: tx.run(
+                        """
+                        UNWIND $rows AS row
+                        MERGE (f:PatientFactor {factor_id: row.factor_id})
+                        SET f.canonical_name = row.canonical_name,
+                            f.category = row.category,
+                            f.value_type = row.value_type,
+                            f.unit = coalesce(row.unit, '')
+                        """,
+                        rows=rows,
+                    ).consume()
+                )
+        if bundle.condition_groups:
+            cg_rows = [cg.model_dump() for cg in bundle.condition_groups]
+            for batch in _chunked(cg_rows, 500):
+                session.execute_write(
+                    lambda tx, rows=batch: tx.run(
+                        """
+                        UNWIND $rows AS row
+                        MERGE (cg:ConditionGroup {group_id: row.group_id})
+                        SET cg.logic_op = row.logic_op,
+                            cg.parent_group_id = coalesce(row.parent_group_id, ''),
+                            cg.description = row.description
+                        """,
+                        rows=rows,
+                    ).consume()
+                )
         if bundle.recommendations:
-            session.execute_write(
-                lambda tx: tx.run(
-                    """
-                    UNWIND $rows AS row
-                    MERGE (r:Recommendation {rec_id: row.rec_id})
-                    SET r.guideline_id = row.guideline_id,
-                        r.action = row.action,
-                        r.action_type = row.action_type,
-                        r.direction = row.direction,
-                        r.strength = row.strength,
-                        r.target_population = row.target_population,
-                        r.page_number = row.page_number,
-                        r.source_ref = row.source_ref,
-                        r.confidence = row.confidence,
-                        r.uncertain = row.uncertain
-                    WITH r, row
-                    MATCH (p:SourcePassage {passage_id: row.passage_id})
-                    MERGE (r)-[:SUPPORTED_BY]->(p)
-                    WITH r, row
-                    OPTIONAL MATCH (i:Intervention {intervention_id: row.intervention_id})
-                    FOREACH (_ IN CASE WHEN i IS NOT NULL THEN [1] ELSE [] END |
-                        MERGE (r)-[:RECOMMENDS]->(i)
-                    )
-                    """,
-                    rows=[r.model_dump() for r in bundle.recommendations],
-                ).consume()
-            )
+            r_rows = [r.model_dump() for r in bundle.recommendations]
+            for batch in _chunked(r_rows, 500):
+                session.execute_write(
+                    lambda tx, rows=batch: tx.run(
+                        """
+                        UNWIND $rows AS row
+                        MERGE (r:Recommendation {rec_id: row.rec_id})
+                        SET r.guideline_id = row.guideline_id,
+                            r.action = row.action,
+                            r.action_type = row.action_type,
+                            r.direction = row.direction,
+                            r.strength = row.strength,
+                            r.strength_level = row.strength_level,
+                            r.target_population = row.target_population,
+                            r.page_number = row.page_number,
+                            r.source_ref = row.source_ref,
+                            r.sentence_ids = row.sentence_ids,
+                            r.confidence = row.confidence,
+                            r.uncertain = row.uncertain
+                        WITH r, row
+                        OPTIONAL MATCH (p:SourcePassage {passage_id: row.passage_id})
+                        FOREACH (_ IN CASE WHEN p IS NOT NULL THEN [1] ELSE [] END |
+                            MERGE (r)-[:SUPPORTED_BY]->(p)
+                        )
+                        WITH r, row
+                        OPTIONAL MATCH (i:Intervention {intervention_id: row.intervention_id})
+                        FOREACH (_ IN CASE WHEN i IS NOT NULL THEN [1] ELSE [] END |
+                            MERGE (r)-[:RECOMMENDS]->(i)
+                        )
+                        """,
+                        rows=rows,
+                    ).consume()
+                )
         if bundle.conditions:
-            session.execute_write(
-                lambda tx: tx.run(
-                    """
-                    UNWIND $rows AS row
-                    MERGE (c:Condition {cond_id: row.cond_id})
-                    SET c.role = row.role,
-                        c.attribute = row.attribute,
-                        c.operator = row.operator,
-                        c.value = row.value,
-                        c.unit = coalesce(row.unit, ''),
-                        c.normalized_value = coalesce(row.normalized_value, row.value),
-                        c.normalized_unit = coalesce(row.normalized_unit, ''),
-                        c.logic_group = row.logic_group,
-                        c.group_id = coalesce(row.group_id, ''),
-                        c.parent_group_id = coalesce(row.parent_group_id, ''),
-                        c.confidence = row.confidence,
-                        c.uncertain = row.uncertain,
-                        c.is_definitive = row.is_definitive
-                    WITH c, row
-                    MATCH (r:Recommendation {rec_id: row.rec_id})
-                    FOREACH (_ IN CASE WHEN row.role = 'exclusion' THEN [1] ELSE [] END |
-                        MERGE (r)-[:EXCLUDES]->(c)
-                    )
-                    FOREACH (_ IN CASE WHEN row.role <> 'exclusion' THEN [1] ELSE [] END |
-                        MERGE (r)-[:CONDITIONAL_ON]->(c)
-                    )
-                    WITH c, row
-                    OPTIONAL MATCH (f:PatientFactor {factor_id: row.factor_id})
-                    FOREACH (_ IN CASE WHEN f IS NOT NULL THEN [1] ELSE [] END |
-                        MERGE (c)-[:REFERENCES]->(f)
-                    )
-                    WITH c, row
-                    MATCH (p:SourcePassage {passage_id: row.passage_id})
-                    MERGE (c)-[:SUPPORTED_BY]->(p)
-                    """,
-                    rows=[c.model_dump() for c in bundle.conditions],
-                ).consume()
-            )
+            c_rows = [c.model_dump() for c in bundle.conditions]
+            for batch in _chunked(c_rows, 500):
+                session.execute_write(
+                    lambda tx, rows=batch: tx.run(
+                        """
+                        UNWIND $rows AS row
+                        MERGE (c:Condition {cond_id: row.cond_id})
+                        SET c.role = row.role,
+                            c.attribute = row.attribute,
+                            c.operator = row.operator,
+                            c.value = row.value,
+                            c.unit = coalesce(row.unit, ''),
+                            c.normalized_value = coalesce(row.normalized_value, row.value),
+                            c.normalized_unit = coalesce(row.normalized_unit, ''),
+                            c.logic_group = row.logic_group,
+                            c.group_id = coalesce(row.group_id, ''),
+                            c.parent_group_id = coalesce(row.parent_group_id, ''),
+                            c.page_number = row.page_number,
+                            c.source_ref = row.source_ref,
+                            c.passage_id = row.passage_id,
+                            c.factor_id = coalesce(row.factor_id, ''),
+                            c.confidence = row.confidence,
+                            c.uncertain = row.uncertain,
+                            c.is_definitive = row.is_definitive
+                        WITH c, row
+                        OPTIONAL MATCH (r:Recommendation {rec_id: row.rec_id})
+                        FOREACH (_ IN CASE WHEN r IS NOT NULL AND row.role = 'exclusion' THEN [1] ELSE [] END |
+                            MERGE (r)-[:EXCLUDES]->(c)
+                        )
+                        FOREACH (_ IN CASE WHEN r IS NOT NULL AND row.role <> 'exclusion' THEN [1] ELSE [] END |
+                            MERGE (r)-[:CONDITIONAL_ON]->(c)
+                        )
+                        WITH c, row
+                        OPTIONAL MATCH (f:PatientFactor {factor_id: row.factor_id})
+                        FOREACH (_ IN CASE WHEN f IS NOT NULL THEN [1] ELSE [] END |
+                            MERGE (c)-[:REFERENCES]->(f)
+                        )
+                        WITH c, row
+                        OPTIONAL MATCH (cg:ConditionGroup {group_id: row.group_id})
+                        FOREACH (_ IN CASE WHEN cg IS NOT NULL AND coalesce(row.group_id, '') <> '' THEN [1] ELSE [] END |
+                            MERGE (c)-[:IN_GROUP]->(cg)
+                        )
+                        WITH c, row
+                        OPTIONAL MATCH (p:SourcePassage {passage_id: row.passage_id})
+                        FOREACH (_ IN CASE WHEN p IS NOT NULL THEN [1] ELSE [] END |
+                            MERGE (c)-[:SUPPORTED_BY]->(p)
+                        )
+                        """,
+                        rows=rows,
+                    ).consume()
+                )
         if bundle.evidences:
-            session.execute_write(
-                lambda tx: tx.run(
-                    """
-                    UNWIND $rows AS row
-                    MERGE (e:Evidence {evidence_id: row.evidence_id})
-                    SET e.certainty = row.certainty,
-                        e.outcomes = row.outcomes,
-                        e.benefit_risk_summary = row.benefit_risk_summary,
-                        e.confidence = row.confidence,
-                        e.uncertain = row.uncertain
-                    WITH e, row
-                    MATCH (p:SourcePassage {passage_id: row.passage_id})
-                    MERGE (e)-[:SUPPORTED_BY]->(p)
-                    """,
-                    rows=[e.model_dump() for e in bundle.evidences],
-                ).consume()
-            )
+            e_rows = [e.model_dump() for e in bundle.evidences]
+            for batch in _chunked(e_rows, 500):
+                session.execute_write(
+                    lambda tx, rows=batch: tx.run(
+                        """
+                        UNWIND $rows AS row
+                        MERGE (e:Evidence {evidence_id: row.evidence_id})
+                        SET e.certainty = row.certainty,
+                            e.outcomes = row.outcomes,
+                            e.benefit_risk_summary = row.benefit_risk_summary,
+                            e.confidence = row.confidence,
+                            e.uncertain = row.uncertain
+                        WITH e, row
+                        OPTIONAL MATCH (p:SourcePassage {passage_id: row.passage_id})
+                        FOREACH (_ IN CASE WHEN p IS NOT NULL THEN [1] ELSE [] END |
+                            MERGE (e)-[:SUPPORTED_BY]->(p)
+                        )
+                        WITH e, row
+                        OPTIONAL MATCH (r:Recommendation)-[:SUPPORTED_BY]->(rp:SourcePassage {passage_id: row.passage_id})
+                        FOREACH (_ IN CASE WHEN r IS NOT NULL THEN [1] ELSE [] END |
+                            MERGE (r)-[:SUPPORTED_BY]->(e)
+                        )
+                        """,
+                        rows=rows,
+                    ).consume()
+                )
         if bundle.semantic_edges:
             edges_by_type: dict[str, list[dict]] = {}
             for edge in bundle.semantic_edges:
                 edges_by_type.setdefault(edge.edge_type.value, []).append(
                     {
                         "src_id": edge.source_id,
-                        "src_label": edge.source_label,
+                        "src_label": edge.source_label.value if hasattr(edge.source_label, "value") else str(edge.source_label),
                         "tgt_id": edge.target_id,
-                        "tgt_label": edge.target_label,
+                        "tgt_label": edge.target_label.value if hasattr(edge.target_label, "value") else str(edge.target_label),
                         "props_json": json.dumps(edge.properties, ensure_ascii=False),
                     }
                 )
             id_prop_map = {
                 "Recommendation": "rec_id",
                 "Condition": "cond_id",
+                "ConditionGroup": "group_id",
                 "PatientFactor": "factor_id",
                 "Evidence": "evidence_id",
                 "Intervention": "intervention_id",
@@ -320,7 +375,6 @@ def load_extracted_knowledge(driver, bundle: ExtractedKnowledgeBundle, replace_l
                 "Guideline": "guideline_id",
             }
             for etype, erows in tqdm(edges_by_type.items(), desc="[neo4j] semantic edges", unit="type"):
-                # Group further by (src_label, tgt_label) so Cypher labels stay parameterized-safe
                 sub: dict[tuple[str, str], list[dict]] = {}
                 for er in erows:
                     sub.setdefault((er["src_label"], er["tgt_label"]), []).append(er)
@@ -333,7 +387,8 @@ def load_extracted_knowledge(driver, bundle: ExtractedKnowledgeBundle, replace_l
                         f"MERGE (a)-[rel:{etype}]->(b) "
                         f"SET rel.props_json = row.props_json"
                     )
-                    session.execute_write(lambda tx, q=cypher, r=srows: tx.run(q, rows=r).consume())
+                    for batch in _chunked(srows, 500):
+                        session.execute_write(lambda tx, q=cypher, r=batch: tx.run(q, rows=r).consume())
     print(
         f"[neo4j] loaded Layer 2: {len(bundle.recommendations)} Recs, "
         f"{len(bundle.conditions)} Conditions, {len(bundle.patient_factors)} Factors, "

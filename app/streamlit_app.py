@@ -10,7 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from src.engine.clarifier import re_evaluate_after_answer, run_b5_live
+from src.engine.clarifier import (
+    ClarificationSessionState,
+    continue_after_clarification,
+    run_b5_live,
+)
 from src.engine.conflict import PatientProfile
 
 EVAL_DIR = ROOT / "data" / "eval_results"
@@ -23,12 +27,12 @@ tab_chat, tab_eval = st.tabs(["Interactive Clarification (B5)", "Saved B5 Evalua
 
 with tab_chat:
     with st.sidebar:
-        st.header("Partial Patient Profile")
+        st.header("Optional Patient Profile")
         egfr_val = st.text_input("eGFR (mL/min/1.73m²)", placeholder="Leave blank if unknown")
         uacr_val = st.text_input("uACR (mg/mmol)", placeholder="Leave blank if unknown")
         diabetes_val = st.selectbox("Diabetes Type", ["Unknown", "T2D", "T1D", "none"])
         k_val = st.text_input("Serum Potassium (mmol/L)", placeholder="Leave blank if unknown")
-        use_llm = st.checkbox("Use LLM to phrase clarification question", value=False)
+        use_llm = st.checkbox("Use LLM for clarification and grounded synthesis", value=True)
 
     query = st.text_area(
         "Clinical Guideline Query",
@@ -56,39 +60,47 @@ with tab_chat:
         else:
             unknown.add("serum_potassium")
 
-        profile = PatientProfile(known=known, unknown=unknown)
+        profile = PatientProfile(known=known, unknown=unknown) if known else None
         with st.spinner("Searching PubMedBERT ChromaDB + Neo4j Knowledge Graph..."):
-            result = run_b5_live(query, profile, use_llm=use_llm)
+            result = run_b5_live(query, profile=profile, use_llm=use_llm)
         st.session_state["b5_result"] = result
-        st.session_state["b5_profile"] = profile
+        st.session_state["b5_clarify_out"] = None
 
     if "b5_result" in st.session_state:
         res = st.session_state["b5_result"]
         st.subheader("1. Conflict & Grounding Analysis")
-        col1, col2, col3 = st.columns(3)
-        col1.metric("Disagreement Type", res.get("disagreement_type") or "Direct / Non-Conflict")
+        col1, col2, col3, col4 = st.columns(4)
+        col1.metric("Disagreement Type", res.get("disagreement_type") or "Single / Direct")
         col2.metric("Best Vector Similarity", f"{res.get('best_similarity', 0.0):.3f}")
-        col3.metric("Abstained", "Yes" if res.get("abstained") else "No")
+        col3.metric("Probe Sensitivity", f"{res.get('decision_sensitivity_score', 0.0):.3f}")
+        col4.metric("Abstained", "Yes" if res.get("abstained") else "No")
         st.info(res["answer"])
 
-        if res.get("clarification_question"):
-            st.subheader("2. Minimal Clarification Question (KG Selected -> LLM Phrased)")
-            st.warning(f"**Target Factor (`f*`):** `{res.get('selected_factor')}`  \n**Question:** {res['clarification_question']}")
+        sess_dict = (st.session_state.get("b5_clarify_out") or {}).get("session_state") or res.get("session_state")
+        active_q = (st.session_state.get("b5_clarify_out") or {}).get("follow_up_question") or res.get("clarification_question")
+
+        if active_q and sess_dict:
+            st.subheader("2. Minimal Clarification Question (KG Info-Gain Selected -> LLM Phrased)")
+            st.warning(
+                f"**Target Factor (`f*`):** `{sess_dict.get('current_factor')}`  \n"
+                f"**Question:** {active_q}"
+            )
 
             ans = st.text_input("Enter Answer for Missing Factor", key="clarify_ans_input")
-            if st.button("Re-Evaluate Applicability"):
-                re_out = re_evaluate_after_answer(
-                    res["competing_recs"],
-                    st.session_state["b5_profile"],
-                    res["selected_factor"],
-                    ans,
-                    conflict_type=res.get("disagreement_type") or "Applicability difference",
-                )
-                st.subheader("3. Post-Clarification Re-Evaluation")
-                if re_out["uncertainty_preserved"]:
-                    st.warning(re_out["summary"])
-                else:
-                    st.success(re_out["summary"])
+            if st.button("Submit Answer & Re-Evaluate"):
+                sess = ClarificationSessionState(**sess_dict)
+                c_out = continue_after_clarification(sess, ans, use_llm=use_llm)
+                st.session_state["b5_clarify_out"] = c_out
+
+        if st.session_state.get("b5_clarify_out"):
+            c_out = st.session_state["b5_clarify_out"]
+            st.subheader("3. Post-Clarification Re-Evaluation")
+            if c_out.get("validation_error"):
+                st.error(c_out["validation_error"])
+            if c_out["uncertainty_preserved"]:
+                st.warning(c_out["summary"])
+            else:
+                st.success(c_out["summary"])
 
         if res.get("citations"):
             st.subheader("Source Provenance Citations")
@@ -100,7 +112,7 @@ with tab_eval:
     st.subheader("Saved B5 Evaluation Metrics")
     metrics_files = sorted(EVAL_DIR.glob("B5*_metrics.json")) if EVAL_DIR.exists() else []
     if not metrics_files:
-        st.info("No B5 evaluation metrics saved yet. Run `python -m src.eval.runner` or B5 evaluation.")
+        st.info("No B5 evaluation metrics saved yet.")
     else:
         chosen = st.selectbox("Select Evaluation Run", [f.name for f in metrics_files])
         data = json.loads((EVAL_DIR / chosen).read_text(encoding="utf-8"))

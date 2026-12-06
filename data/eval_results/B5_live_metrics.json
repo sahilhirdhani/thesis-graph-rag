@@ -1,17 +1,36 @@
 {
   "total_cases": 48,
+  "pipeline_diagnostics": {
+    "instrumented_cases": 48,
+    "route_counts": {
+      "conflict_pair": 27,
+      "direct_answer": 15,
+      "retrieval_abstain": 1,
+      "single_recommendation": 5
+    },
+    "retrieval_abstain_reasons": {
+      "topic_not_grounded_in_hits": 1
+    },
+    "conflict_selection_reasons": {
+      "applicability_determinate_or_no_decisive_factor": 2,
+      "conflict_pair_selected": 27,
+      "missing_factor_requires_clarification": 3,
+      "single_guideline_query_uses_applicability_route": 15
+    },
+    "classification_abstain_reasons": {}
+  },
   "conflict_classification": {
     "count": 28,
-    "accuracy": 0.5,
-    "macro_precision": 0.3519,
-    "macro_recall": 0.3646,
-    "macro_f1": 0.3578,
+    "accuracy": 0.7143,
+    "macro_precision": 0.8476,
+    "macro_recall": 0.75,
+    "macro_f1": 0.7769,
     "per_class_f1": {
-      "Applicability difference": 0.6471,
-      "Evidence difference": 0.0,
-      "Context difference": 0.0,
-      "Temporal difference": 0.5,
-      "Genuine disagreement": 0.0,
+      "Applicability difference": 0.7742,
+      "Evidence difference": 0.6667,
+      "Context difference": 0.3636,
+      "Temporal difference": 0.8571,
+      "Genuine disagreement": 1.0,
       "ABSTAIN": 1.0
     },
     "per_class_support": {
@@ -25,22 +44,39 @@
   },
   "missing_factors": {
     "tp": 6,
-    "fp": 42,
+    "fp": 31,
     "fn": 39,
-    "precision": 0.125,
+    "precision": 0.1622,
     "recall": 0.1333,
-    "f1": 0.129
+    "f1": 0.1463
   },
   "clarification": {
-    "ask_precision": 0.9167,
-    "ask_recall": 0.4074,
+    "ask_precision": 0.7273,
+    "ask_recall": 0.2963,
     "avg_questions_when_asked": 1.0,
-    "non_decisive_question_rate": 0.0,
-    "question_vs_gold_f1": 0.0
+    "question_lexical_overlap_f1": 0.0818,
+    "selected_factor_gold_match_rate": 0.125,
+    "kg_outcome_evaluation": {
+      "status": "not_scored",
+      "clarification_cases_with_text_gold": 27,
+      "clarification_cases_with_independently_reviewed_structured_gold": 0,
+      "independently_reviewed_structured_gold_coverage": 0.0,
+      "reason": "No outcome-accuracy scorer is implemented. KG-derived statuses are predictions, not gold; coverage is not accuracy, and any structured gold must be independently reviewed."
+    }
+  },
+  "kg_diagnostics": {
+    "question_factor_alignment_rate": 0.6364,
+    "outcome_prediction_coverage": 1.0,
+    "average_outcome_scenarios": 2.3636
   },
   "grounding_and_safety": {
-    "citation_correctness": 0.8298,
+    "citation_cases": 47,
+    "citation_correctness": 0.8511,
+    "abstention_cases": 1,
+    "appropriate_abstentions": 1,
     "appropriate_abstention_rate": 1.0,
-    "false_resolution_rate": 1.0
+    "genuine_disagreement_cases": 1,
+    "false_resolutions": 0,
+    "false_resolution_rate": 0.0
   }
 }

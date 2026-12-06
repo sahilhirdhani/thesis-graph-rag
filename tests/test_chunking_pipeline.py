@@ -193,3 +193,28 @@ def test_hyphenation_and_pdf_artifact_cleaning():
     raw = "glomeru-\nlar ﬁltration\u00ad rate and hyperkalae-\nmia"
     cleaned = clean_pdf_text(raw)
     assert cleaned == "glomerular filtration rate and hyperkalaemia"
+
+
+def test_heading_scoring_and_hierarchy_levels_step4():
+    from src.ingest.section_hierarchy import infer_heading_level
+    from src.ingest.structure_extractor import KNOWN_HEADINGS, _score_heading_signals
+
+    assert "diagnosis of diabetic kidney disease" in KNOWN_HEADINGS
+    assert "surveillance" in KNOWN_HEADINGS
+
+    # All-caps callout/body text must not hijack hierarchy as a heading
+    is_h_body, _, _ = _score_heading_signals("ACUTE DECOMPENSATED HEART FAILURE", 10.0, True, 10.0)
+    assert is_h_body is False
+    is_h_callout, score_callout, _ = _score_heading_signals(
+        "ACUTE DECOMPENSATED HEART FAILURE", 12.0, False, 10.0, in_callout=True
+    )
+    assert is_h_callout is False and score_callout < 0.50
+
+    # All-caps mid-size (+0.5 < diff < +1.5) gets +0.25 instead of +0.45
+    _, score_mid, _ = _score_heading_signals("SPECIAL CONSIDERATIONS HERE", 11.0, False, 10.0)
+    assert score_mid == 0.25
+
+    # Level 1 requires Chapter N, top-level N, or font_size >= 14.0
+    assert infer_heading_level(_make_block("h1", 1, 1, "heading", "Surveillance", font_size=13.5)) == (2, False)
+    assert infer_heading_level(_make_block("h2", 1, 2, "heading", "11. Chronic Kidney Disease", font_size=12.0)) == (1, False)
+    assert infer_heading_level(_make_block("h3", 1, 3, "heading", "Major Section", font_size=14.0)) == (1, False)

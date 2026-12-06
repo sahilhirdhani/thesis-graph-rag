@@ -84,19 +84,25 @@
 ## 7. Run Experiments & Eval
 28. **Exp 1:** Conflict classification P/R/F1 (`B2` vs `B3` vs `B5`).
 29. **Exp 2:** Question quality & minimality (turns asked, % useless questions).
-30. **Exp 3:** Post-clarification applicability accuracy (before vs after answer).
+30. **Exp 3:** Post-clarification KG outcome generation and independent gold review.
+   - For B5, the evaluation runner calls the system with the query string only and attaches the case ID after prediction. Keep `missing_factors`, `minimal_clarification_question`, and `expected_outcomes` out of the system input.
+   - Select the clarification factor from retrieved KG conditions and derive predicted answer/outcome pairs by re-evaluating those conditions. The KG outcomes are predictions, never evaluation truth.
+   - Only inclusion/exclusion conditions determine eligibility; `context` conditions may explain differences but do not by themselves make a recommendation inapplicable.
+   - Compare factor selection with the reference factor annotations after prediction. Treat question token overlap as a lexical diagnostic, not semantic or clinical correctness.
+   - Export benchmark `expected_outcomes` beside KG predictions for independent review. Do not report outcome accuracy until outcomes have machine-comparable, independently reviewed recommendation-status annotations and a matching evaluator.
+   - Each structured outcome branch must provide `answers`, recommendation-ID-to-status mappings (`APPLICABLE`, `NOT_APPLICABLE`, or `INDETERMINATE`), source references, and `independently_reviewed: true`; no such branches are currently annotated.
 31. **Ablations on B5** (remove 1 at a time, measure drop):
     - `- normalization`
     - `- condition comparison`
     - `- missing-fact ranking`
     - `- clarification question`
     - `- post-answer re-evaluation`
-32. **Deterministic code metrics:** Extraction P/R/F1, Conflict P/R/F1, Missing-fact P/R, Minimality, Applicability accuracy, Citation correctness, False resolution rate, Abstention rate.
+32. **Deterministic code metrics:** Extraction P/R/F1, conflict classification, gold factor match, citation correctness, false resolution rate, and abstention rate. Report question overlap, factor alignment, information gain, and KG-simulated resolution as diagnostics only. Do not call KG outcome coverage accuracy without structured independent gold and a matching scorer.
 33. **Free-text quality (no live doctor):** Grade explanation faithfulness + question usefulness yourself on all 48 cases with a **1–5 rubric** (+ optional 1 cheap/free LLM or local Ollama faithfulness check).
 
 ## 8. Write Thesis & Paper
 34. Do error analysis (bad conflict labels, bad questions, abstentions).
-35. State limitations honestly (no live clinician; text-grounded truth + 1–5 author rubric).
+35. State limitations honestly (no independent clinician/source validation; text annotations and a 1–5 author rubric are not clinical truth).
 36. Write paper sections 1–8. Pack code + 48-case benchmark.
 
 ## 9. Tech Stack & Ship Plan

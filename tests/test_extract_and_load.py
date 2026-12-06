@@ -1,11 +1,21 @@
 from __future__ import annotations
 
+from src.ingest import extract_and_load as extract_mod
 from src.ingest.extract_and_load import (
+    ExtractedConditionItem,
+    ExtractedPassagePayload,
+    _condense_passage_for_extraction,
     extract_and_build_layer2,
     filter_actionable_passages,
     normalize_condition,
 )
-from src.kg.schema import ConditionNode, EdgeType, SourcePassageNode
+from src.kg.schema import (
+    ClassifiedSentence,
+    ConditionNode,
+    EdgeType,
+    SentenceType,
+    SourcePassageNode,
+)
 
 
 def test_filter_actionable_excludes_children_and_background():
@@ -103,3 +113,121 @@ def test_cross_guideline_edges_supersedes_contradicts_differs_clarify():
     assert EdgeType.REQUIRES_CLARIFICATION in etypes
     assert EdgeType.IS_CLASS_OF in etypes
     assert EdgeType.APPLIES_TO in etypes
+
+
+def test_condense_passage_strips_rationale_and_falls_back():
+    p = SourcePassageNode(
+        passage_id="p_cond",
+        guideline_id="KDIGO_2024",
+        verbatim_text="Recommend SGLT2i. Start if eGFR >=20. Long trial rationale history.",
+        section="3.7.1",
+        page_number=42,
+        source_ref="KDIGO 2024, p.42",
+        sentence_ids=["s1", "s2", "s3"],
+        passage_type="RECOMMENDATION",
+    )
+    sents = {
+        "s1": ClassifiedSentence(
+            sentence_id="s1",
+            text="Recommend SGLT2i.",
+            sentence_type=SentenceType.RECOMMENDATION,
+            guideline_id="KDIGO_2024",
+            page_number=42,
+        ),
+        "s2": ClassifiedSentence(
+            sentence_id="s2",
+            text="Long trial rationale history.",
+            sentence_type=SentenceType.RATIONALE,
+            guideline_id="KDIGO_2024",
+            page_number=42,
+        ),
+        "s3": ClassifiedSentence(
+            sentence_id="s3",
+            text="Start if eGFR >=20.",
+            sentence_type=SentenceType.CONDITION,
+            guideline_id="KDIGO_2024",
+            page_number=42,
+        ),
+    }
+    condensed = _condense_passage_for_extraction(p, sents)
+    assert "Recommend SGLT2i." in condensed
+    assert "Start if eGFR >=20." in condensed
+    assert "Long trial rationale history." not in condensed
+
+    p_no_sents = SourcePassageNode(
+        passage_id="p_empty",
+        guideline_id="KDIGO_2024",
+        verbatim_text="Fallback raw passage text.",
+        section="3.7.2",
+        page_number=43,
+        source_ref="KDIGO 2024, p.43",
+        passage_type="RECOMMENDATION",
+    )
+    assert _condense_passage_for_extraction(p_no_sents, {}) == "Fallback raw passage text."
+
+
+def test_extract_and_build_layer2_condensed_prompt_and_deterministic_fallback(monkeypatch):
+    seen_prompts: list[str] = []
+
+    def fake_structured_llm(prompt: str, response_model, system_tag: str = "", model=None, max_tokens: int = 450, **kwargs):
+        seen_prompts.append(prompt)
+        return ExtractedPassagePayload(
+            action="Initiate SGLT2 inhibitor",
+            direction="recommend",
+            target_population="adults with CKD",
+            conditions=[
+                ExtractedConditionItem(
+                    role="inclusion",
+                    attribute="eGFR",
+                    operator=">=",
+                    value="ungrounded prose threshold",
+                    unit="mL/min/1.73m2",
+                    logic_group="AND",
+                )
+            ],
+        )
+
+    monkeypatch.setattr(extract_mod, "detect_llm_model", lambda: "ollama_chat/qwen2.5:7b")
+    monkeypatch.setattr(extract_mod, "cached_structured_llm_call", fake_structured_llm)
+
+    p = SourcePassageNode(
+        passage_id="p_llm_1",
+        guideline_id="KDIGO_2024",
+        verbatim_text="We recommend initiating an SGLT2i in adults with CKD if eGFR >=20 mL/min/1.73m2. Historical meta-analysis discussion only.",
+        section="3.7.1",
+        page_number=42,
+        source_ref="KDIGO 2024, p.42",
+        recommendation_id="3.7.1",
+        sentence_ids=["sl1", "sl2", "sl3"],
+        passage_type="RECOMMENDATION",
+    )
+    sentences = [
+        ClassifiedSentence(
+            sentence_id="sl1",
+            text="We recommend initiating an SGLT2i in adults with CKD",
+            sentence_type=SentenceType.RECOMMENDATION,
+            guideline_id="KDIGO_2024",
+            page_number=42,
+        ),
+        ClassifiedSentence(
+            sentence_id="sl2",
+            text="if eGFR >=20 mL/min/1.73m2.",
+            sentence_type=SentenceType.CONDITION,
+            guideline_id="KDIGO_2024",
+            page_number=42,
+        ),
+        ClassifiedSentence(
+            sentence_id="sl3",
+            text="Historical meta-analysis discussion only.",
+            sentence_type=SentenceType.RATIONALE,
+            guideline_id="KDIGO_2024",
+            page_number=42,
+        ),
+    ]
+
+    bundle = extract_and_build_layer2([p], sentences, [], use_llm=True)
+    assert len(seen_prompts) == 1
+    assert "if eGFR >=20" in seen_prompts[0]
+    assert "Historical meta-analysis discussion only." not in seen_prompts[0]
+    # All LLM conditions failed provenance -> deterministic fallback recovered grounded eGFR >= 20
+    assert any(c.factor_id == "FACTOR_egfr" and c.value == "20" for c in bundle.conditions)
