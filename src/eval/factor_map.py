@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "kg"))
-from variables import VARIABLES, derive, normalize  # noqa: E402
+from variables import VARIABLES, derive, normalize  # type:ignore
 
 BENCHMARK = ROOT / "data" / "benchmark_48.json"
 

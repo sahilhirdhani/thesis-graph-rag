@@ -32,10 +32,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src" / "engine"), str(ROOT / "src" / "kg")]
-import evaluator as E  # noqa: E402
-import planner as P  # noqa: E402
-from graph import _canonical, _constraint, _intersect  # noqa: E402
-from variables import VARIABLES  # noqa: E402
+import evaluator as E  # type:ignore
+import planner as P  # type:ignore
+from graph import _canonical, _constraint, _intersect  # type:ignore
+from variables import VARIABLES  # type:ignore
 
 INF = math.inf
 PREFERRED = {"diabetes_type": ["T2", "T1", "none"], "sex": ["female", "male"]}

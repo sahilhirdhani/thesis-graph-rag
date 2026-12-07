@@ -26,8 +26,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "kg"))
-import graph as kg  # noqa: E402
-from variables import VARIABLES, derive  # noqa: E402
+import graph as kg  # type:ignore
+from variables import VARIABLES, derive  # type:ignore
 
 SOURCE_LABEL = {"kdigo_2024": "KDIGO 2024", "ada_2024": "ADA 2024", "ada_2025": "ADA 2025",
                 "nice_ng203": "NICE NG203", "ukka_2023": "UKKA 2023"}

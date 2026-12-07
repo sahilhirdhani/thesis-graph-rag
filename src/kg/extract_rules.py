@@ -44,7 +44,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from variables import VARIABLES, normalize  # noqa: E402
+from variables import VARIABLES, normalize  # type:ignore
 
 REC_FILE = ROOT / "data" / "processed" / "recommendations.jsonl"
 GOLD_FILE = ROOT / "data" / "gold" / "rules_gold.json"

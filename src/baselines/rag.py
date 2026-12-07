@@ -15,7 +15,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingest"))
-from llm import LLMError, Ollama  # noqa: E402
+from llm import LLMError, Ollama  # type:ignore
 
 K = 6
 LABEL = {"kdigo_2024": "KDIGO 2024", "ada_2024": "ADA 2024", "ada_2025": "ADA 2025",
@@ -54,7 +54,7 @@ def answer(llm, retriever, query: str, k: int = K) -> dict:
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
-    from build_index import Retriever
+    from build_index import Retriever # type:ignore
     ap = argparse.ArgumentParser()
     ap.add_argument("--query", required=True)
     ap.add_argument("--model")

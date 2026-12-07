@@ -58,8 +58,8 @@ import networkx as nx
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract_rules import TARGETS  # noqa: E402
-from variables import G_BANDS, VARIABLES  # noqa: E402
+from extract_rules import TARGETS  # type:ignore
+from variables import G_BANDS, VARIABLES  # type:ignore
 
 PROC = ROOT / "data" / "processed"
 KG_FILE = PROC / "kg.json"

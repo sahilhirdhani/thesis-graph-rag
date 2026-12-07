@@ -23,10 +23,10 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kg"))
-import evaluator as E  # noqa: E402
-from extract_rules import TARGETS  # noqa: E402
-from llm import LLMError  # noqa: E402
-from variables import VARIABLES, normalize  # noqa: E402
+import evaluator as E  # type:ignore
+from extract_rules import TARGETS  # type:ignore
+from llm import LLMError  # type:ignore
+from variables import VARIABLES, normalize  # type:ignore
 
 ASKABLE_TARGETS = [t for t in TARGETS if t != "other"]
 

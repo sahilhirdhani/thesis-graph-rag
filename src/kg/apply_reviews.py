@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from extract_rules import validate  # noqa: E402
+from extract_rules import validate  # type:ignore
 
 PROC = ROOT / "data" / "processed"
 GOLD = ROOT / "data" / "gold"

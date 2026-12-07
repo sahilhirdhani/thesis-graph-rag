@@ -20,9 +20,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "engine"))
 sys.path.insert(0, str(ROOT / "src" / "eval"))
-import evaluator as E  # noqa: E402
-import planner as P  # noqa: E402
-from factor_map import gold_facts, score_factors  # noqa: E402
+import evaluator as E  # type:ignore
+import planner as P  # type:ignore
+from factor_map import gold_facts, score_factors  # type:ignore
 
 # Interventions each case is about (oracle). In the system these come from the query.
 ORACLE_TARGETS = {

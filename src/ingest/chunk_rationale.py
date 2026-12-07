@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import ingest as ing  # noqa: E402  (shared PDF helpers and patterns)
+import ingest as ing  # type:ignore  (shared PDF helpers and patterns)
 
 REC_FILE = ing.ROOT / "data" / "processed" / "recommendations.jsonl"
 OUT = ing.ROOT / "data" / "processed" / "rationale_chunks.jsonl"

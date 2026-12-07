@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "engine"))
-from llm import LLMError, Ollama  # noqa: E402
+from llm import LLMError, Ollama  # type:ignore
 
 SYSTEM = """You are a clinical assistant answering questions about chronic kidney disease (CKD) using these guidelines:
 KDIGO 2024, NICE NG203, ADA Standards of Care 2024 and 2025 (Section 11), and the UK Kidney Association 2023 SGLT2

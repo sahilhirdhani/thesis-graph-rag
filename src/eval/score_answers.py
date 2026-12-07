@@ -44,8 +44,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src" / d) for d in ("eval", "engine", "ingest", "kg")]
-from factor_map import score_factors  # noqa: E402
-from run_benchmark import CASE_FILES, SYSTEMS  # noqa: E402
+from factor_map import score_factors  # type:ignore
+from run_benchmark import CASE_FILES, SYSTEMS  # type:ignore
 
 NAMES = {"KDIGO_2024": ["KDIGO"], "NICE_NG203": ["NICE"], "ADA_2025": ["ADA"], "ADA_2024": ["ADA"],
          "UKKA_2023": ["UKKA", "UK Kidney"]}

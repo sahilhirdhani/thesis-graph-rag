@@ -45,7 +45,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import extract_rules as X  # noqa: E402
+import extract_rules as X  # type:ignore
 
 EXT = ROOT / "data" / "external"
 REVIEWED = ROOT / "data" / "gold" / "rules_reviewed.json"

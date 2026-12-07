@@ -40,10 +40,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingest"))
-import answer as A  # noqa: E402
-import evaluator as E  # noqa: E402
-import planner as P  # noqa: E402
-from llm import Ollama  # noqa: E402
+import answer as A  # type:ignore
+import evaluator as E  # type:ignore
+import planner as P  # type:ignore
+from llm import Ollama  # type:ignore
 
 MAX_TURNS = 3          # clarifying questions per session
 K_SEEDS = 10           # retrieved items used as entry points into the graph
