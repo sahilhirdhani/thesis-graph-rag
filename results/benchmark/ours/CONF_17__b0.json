@@ -1,0 +1,302 @@
+{
+ "case_id": "CONF_17",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD and T2D who takes an SGLT2 inhibitor have routine early eGFR/potassium blood tests within 2 weeks?",
+ "branch": "SGLT2i alone, low hypovolemia risk",
+ "branch_source": "case",
+ "simulated_reply": "The patient is on an SGLT2 inhibitor and has a low risk of hypovolemia.",
+ "answer": "The patient should not have routine early eGFR and potassium blood tests within 2 weeks of starting an SGLT2 inhibitor, as this is not recommended [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2]. However, if the eGFR has dropped by more than 20% from baseline, further monitoring and evaluation are warranted [KDIGO 2024 PP2.1.3]. If the eGFR drop is less than 20%, monitoring should follow the general guidelines for CKD progression, such as obtaining a minimum of 3 GFR estimations over a period of not less than 90 days [NICE NG203 1.3.4].",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.1.21 ([2021]), p.13",
+  "NICE NG203 1.3.6 ([2008, amended 2014]), p.21",
+  "NICE NG203 1.3.4 ([2008, amended 2014]), p.21",
+  "KDIGO 2024 PP1.1.1.2, p.34",
+  "KDIGO 2024 PP1.1.3.1, p.34",
+  "KDIGO 2024 PP1.2.2.1, p.36",
+  "NICE NG203 1.1.3 ([2008]), p.8",
+  "KDIGO 2024 PP4.2.2, p.49",
+  "KDIGO 2024 R1.2.4.1 (1D), p.39",
+  "NICE NG203 1.3.2 ([2021]), p.18",
+  "KDIGO 2024 R1.4.1 (2C), p.40",
+  "KDIGO 2024 PP1.1.1.1, p.34",
+  "KDIGO 2024 PP2.1.3, p.40",
+  "NICE NG203 1.1.23 ([2021]), p.14",
+  "NICE NG203 1.1.22 ([2021]), p.14",
+  "KDIGO 2024 PP1.2.4.3, p.39",
+  "UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2, p.4",
+  "ADA 2025 11.5a, p.2"
+ ],
+ "trace": "• monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) — NICE NG203 1.3.6 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) — KDIGO 2024 PP1.1.1.2, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) — KDIGO 2024 PP1.1.3.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) — KDIGO 2024 PP1.2.2.1, p.36\n    because (applies to everyone)\n• test with: creatinine-based eGFR (offer testing for CKD) — NICE NG203 1.1.21 ([2021]), p.13\n    because age_group = adult ✓ AND has_diabetes = True ✓\n• test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) — KDIGO 2024 PP4.2.2, p.49\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) — KDIGO 2024 R1.2.4.1 (1D), p.39\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) — NICE NG203 1.3.2 ([2021]), p.18\n    because (applies to everyone)\n• test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) — KDIGO 2024 R1.4.1 (2C), p.40\n    because (applies to everyone)\n• test with: creatinine-based eGFR (assessment of GFR) — KDIGO 2024 PP1.1.1.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR) — NICE NG203 1.1.3 ([2008]), p.8\n    only if muscle_mass_extreme = True (not known yet)\n• test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) — KDIGO 2024 PP2.1.3, p.40\n    only if egfr_drop_pct > 20.0 % (not known yet)\n• test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip) — NICE NG203 1.1.15 ([2021]), p.11\n    only if unexplained proteinuria is an incidental finding on a reagent strip (not checkable from the facts)\n• avoid / do not use: creatinine-based eGFR (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD) — NICE NG203 1.1.24 ([2021]), p.14\n    only if the only reason for testing is age, gender, ethnicity or obesity alone (not checkable from the facts)\n• monitor: creatinine-based eGFR (monitor eGFR when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist)) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    only if new finding of reduced GFR (not checkable from the facts)\n• test with: creatinine-based eGFR (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria) — NICE NG203 1.1.21 ([2021]), p.13\n    only if multisystem diseases with potential kidney involvement or incidental proteinuria (not checkable from the facts)\n• Does NOT apply: test with: creatinine-based eGFR (consider testing for CKD) — NICE NG203 1.1.23 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: test with: creatinine-based eGFR (validated equations developed or validated in comparable populations) — KDIGO 2024 PP1.2.4.3, p.39\n    because it needs age_group = child, patient has age not stated\n• Caveat: avoid / do not use: checking potassium and creatinine (no routine early kidney function or potassium check after starting an SGLT2i) if starting_sglt2i = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.1 (1C), p.4\n• Not known, so each possibility is shown:\n    if egfr_drop_pct < 20 %: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]; monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]; monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]; test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]; test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]; test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]; test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]; test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]; test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]; test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]\n    if egfr_drop_pct 20–25 % or egfr_drop_pct 25–30 % or egfr_drop_pct ≥ 30 %: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]; monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]; monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]; test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]; test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]; test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) [KDIGO 2024 PP2.1.3]; test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]; test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]; test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]; test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]; test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]",
+ "turns": [
+  {
+   "question": "By how much has eGFR fallen from baseline (%)?",
+   "asked_vars": [
+    "egfr_drop_pct"
+   ],
+   "reply": "The patient is on an SGLT2 inhibitor and has a low risk of hypovolemia."
+  }
+ ],
+ "facts": {
+  "primary_kidney_disease": "other",
+  "diabetes_type": "T2",
+  "on_sglt2i": true,
+  "age_group": "adult",
+  "eGFR": {
+   "op": "lt",
+   "value": 60.0
+  },
+  "hypovolemia_risk": false
+ },
+ "branches_shown": [
+  {
+   "labels": [
+    "egfr_drop_pct < 20 %"
+   ],
+   "applies": [
+    "monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]",
+    "monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]",
+    "monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]",
+    "test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]",
+    "test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]",
+    "test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]",
+    "test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]",
+    "test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]",
+    "test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]",
+    "test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]",
+    "test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]",
+    "test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]",
+    "test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]",
+    "test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]",
+    "test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]",
+    "test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]"
+   ]
+  },
+  {
+   "labels": [
+    "egfr_drop_pct 20–25 %",
+    "egfr_drop_pct 25–30 %",
+    "egfr_drop_pct ≥ 30 %"
+   ],
+   "applies": [
+    "monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]",
+    "monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]",
+    "monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]",
+    "test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]",
+    "test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]",
+    "test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]",
+    "test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]",
+    "test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]",
+    "test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]",
+    "test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) [KDIGO 2024 PP2.1.3]",
+    "test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]",
+    "test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]",
+    "test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]",
+    "test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]",
+    "test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]",
+    "test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]",
+    "test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]"
+   ]
+  }
+ ],
+ "log": [
+  {
+   "event": "query",
+   "text": "Should a patient with CKD and T2D who takes an SGLT2 inhibitor have routine early eGFR/potassium blood tests within 2 weeks?",
+   "facts": {
+    "primary_kidney_disease": "other",
+    "diabetes_type": "T2",
+    "on_sglt2i": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "problems": [
+    "dropped has_diabetes=True (derived from diabetes_type)"
+   ],
+   "seconds": 22.6
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2",
+    "ada_2025:11.5a",
+    "ukka_2023:use.people_with_type_2_dm.1",
+    "ukka_2023:use.people_with_type_2_dm.3",
+    "ada_2025:11.5b",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.1",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.3",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.4",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.5",
+    "kdigo_2024:PP2.1.4",
+    "kdigo_2024:R3.7.3"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 61,
+   "plan": "ask",
+   "ask": [
+    "egfr_drop_pct"
+   ],
+   "reasons": [
+    "starting_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "urinary_outflow_obstruction: not asked — no value of it changes which guidelines recommend what",
+    "gout: not asked — no value of it changes which guidelines recommend what",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "heart_failure: not asked — no value of it changes which guidelines recommend what",
+    "on_diuretic: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_ns_mra: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "uACR: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "on_nsaid: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "muscle_mass_extreme: not asked — no value of it changes which guidelines recommend what",
+    "on_lithium_or_cni: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "aki_history: not asked — no value of it changes which guidelines recommend what",
+    "family_history_kidney_disease: not asked — no value of it changes which guidelines recommend what",
+    "creatinine_rise_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "ischemic_cvd: not asked — no value of it changes which guidelines recommend what",
+    "egfr_drop_pct: ASK — changes which guidelines recommend what"
+   ],
+   "question": "By how much has eGFR fallen from baseline (%)?",
+   "seconds": 4.1
+  },
+  {
+   "event": "reply",
+   "text": "The patient is on an SGLT2 inhibitor and has a low risk of hypovolemia.",
+   "facts": {},
+   "dialogue_facts_added": {
+    "age_group": "adult",
+    "eGFR": {
+     "op": "lt",
+     "value": 60.0
+    },
+    "hypovolemia_risk": false
+   },
+   "unknown": [
+    "egfr_drop_pct"
+   ],
+   "problems": [
+    "could not convert string to float: 'unknown'",
+    "dropped has_diabetes=True (derived from diabetes_type)"
+   ],
+   "seconds": 36.7
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "ukka_2023:use.people_with_type_2_dm.1",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.1",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.3",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.4",
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.5",
+    "kdigo_2024:PP2.1.4",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "ukka_2023:use.people_with_type_2_dm.3"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 61,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "starting_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "urinary_outflow_obstruction: not asked — no value of it changes which guidelines recommend what",
+    "gout: not asked — no value of it changes which guidelines recommend what",
+    "egfr_drop_pct: already asked, user could not say -> left unknown",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "heart_failure: not asked — no value of it changes which guidelines recommend what",
+    "on_diuretic: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_ns_mra: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "uACR: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "on_nsaid: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "muscle_mass_extreme: not asked — no value of it changes which guidelines recommend what",
+    "on_lithium_or_cni: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "aki_history: not asked — no value of it changes which guidelines recommend what",
+    "family_history_kidney_disease: not asked — no value of it changes which guidelines recommend what",
+    "creatinine_rise_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "ischemic_cvd: not asked — no value of it changes which guidelines recommend what"
+   ],
+   "answer": "The patient should not have routine early eGFR and potassium blood tests within 2 weeks of starting an SGLT2 inhibitor, as this is not recommended [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2]. However, if the eGFR has dropped by more than 20% from baseline, further monitoring and evaluation are warranted [KDIGO 2024 PP2.1.3]. If the eGFR drop is less than 20%, monitoring should follow the general guidelines for CKD progression, such as obtaining a minimum of 3 GFR estimations over a period of not less than 90 days [NICE NG203 1.3.4].",
+   "insufficient_evidence": false,
+   "unknown": [
+    "egfr_drop_pct"
+   ],
+   "trace": "• monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) — NICE NG203 1.3.6 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) — KDIGO 2024 PP1.1.1.2, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) — KDIGO 2024 PP1.1.3.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) — KDIGO 2024 PP1.2.2.1, p.36\n    because (applies to everyone)\n• test with: creatinine-based eGFR (offer testing for CKD) — NICE NG203 1.1.21 ([2021]), p.13\n    because age_group = adult ✓ AND has_diabetes = True ✓\n• test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) — KDIGO 2024 PP4.2.2, p.49\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) — KDIGO 2024 R1.2.4.1 (1D), p.39\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) — NICE NG203 1.3.2 ([2021]), p.18\n    because (applies to everyone)\n• test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) — KDIGO 2024 R1.4.1 (2C), p.40\n    because (applies to everyone)\n• test with: creatinine-based eGFR (assessment of GFR) — KDIGO 2024 PP1.1.1.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR) — NICE NG203 1.1.3 ([2008]), p.8\n    only if muscle_mass_extreme = True (not known yet)\n• test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) — KDIGO 2024 PP2.1.3, p.40\n    only if egfr_drop_pct > 20.0 % (not known yet)\n• test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip) — NICE NG203 1.1.15 ([2021]), p.11\n    only if unexplained proteinuria is an incidental finding on a reagent strip (not checkable from the facts)\n• avoid / do not use: creatinine-based eGFR (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD) — NICE NG203 1.1.24 ([2021]), p.14\n    only if the only reason for testing is age, gender, ethnicity or obesity alone (not checkable from the facts)\n• monitor: creatinine-based eGFR (monitor eGFR when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist)) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    only if new finding of reduced GFR (not checkable from the facts)\n• test with: creatinine-based eGFR (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria) — NICE NG203 1.1.21 ([2021]), p.13\n    only if multisystem diseases with potential kidney involvement or incidental proteinuria (not checkable from the facts)\n• Does NOT apply: test with: creatinine-based eGFR (consider testing for CKD) — NICE NG203 1.1.23 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: test with: creatinine-based eGFR (validated equations developed or validated in comparable populations) — KDIGO 2024 PP1.2.4.3, p.39\n    because it needs age_group = child, patient has age not stated\n• Caveat: avoid / do not use: checking potassium and creatinine (no routine early kidney function or potassium check after starting an SGLT2i) if starting_sglt2i = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.1 (1C), p.4\n• Not known, so each possibility is shown:\n    if egfr_drop_pct < 20 %: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]; monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]; monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]; test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]; test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]; test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]; test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]; test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]; test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]; test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]\n    if egfr_drop_pct 20–25 % or egfr_drop_pct 25–30 % or egfr_drop_pct ≥ 30 %: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]; monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]; monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]; test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]; test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]; test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) [KDIGO 2024 PP2.1.3]; test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]; test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]; test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]; test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]; test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]",
+   "sources": [
+    "NICE NG203 1.1.21 ([2021]), p.13",
+    "NICE NG203 1.3.6 ([2008, amended 2014]), p.21",
+    "NICE NG203 1.3.4 ([2008, amended 2014]), p.21",
+    "KDIGO 2024 PP1.1.1.2, p.34",
+    "KDIGO 2024 PP1.1.3.1, p.34",
+    "KDIGO 2024 PP1.2.2.1, p.36",
+    "NICE NG203 1.1.3 ([2008]), p.8",
+    "KDIGO 2024 PP4.2.2, p.49",
+    "KDIGO 2024 R1.2.4.1 (1D), p.39",
+    "NICE NG203 1.3.2 ([2021]), p.18",
+    "KDIGO 2024 R1.4.1 (2C), p.40",
+    "KDIGO 2024 PP1.1.1.1, p.34",
+    "KDIGO 2024 PP2.1.3, p.40",
+    "NICE NG203 1.1.23 ([2021]), p.14",
+    "NICE NG203 1.1.22 ([2021]), p.14",
+    "KDIGO 2024 PP1.2.4.3, p.39",
+    "UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2, p.4",
+    "ADA 2025 11.5a, p.2"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.3.6] grade [2008, amended 2014], p.21: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed)\n  met: applies to everyone with CKD\n  text: When assessing CKD progression, extrapolate the current rate of decline of GFR and take this into account when planning intervention strategies, particularly if it suggests that the person might need renal replacement therapy in their lifetime.\n[NICE NG203 1.3.4] grade [2008, amended 2014], p.21: monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression)\n  met: applies to everyone with CKD\n  text: Take the following steps to identify the rate of progression of CKD: • Obtain a minimum of 3 GFR estimations over a period of not less than 90 days. • In adults with a new finding of reduced GFR, repeat the GFR within 2 weeks to exclude causes of acute deterioration of GFR. For example, acute kidney injury or starting renin–angiotensin system antagonist therapy.\n[KDIGO 2024 PP1.1.1.2] grade n/a, p.34: test with: creatinine-based eGFR (repeat following incidental detection of low eGFR)\n  met: applies to everyone with CKD\n  text: Following incidental detection of elevated urinary albumin-to-creatinine ratio (ACR), hematuria, or low estimated GFR (eGFR), repeat tests to confirm presence of CKD.\n[KDIGO 2024 PP1.1.3.1] grade n/a, p.34: test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months)\n  met: applies to everyone with CKD\n  text: Proof of chronicity (duration of a minimum of 3 months) can be established by: (i) review of past measurements/estimations of GFR; (ii) review of past measurements of albuminuria or proteinuria and urine microscopic examinations; (iii) imaging findings such as reduced kidney size and reduction in cortical thickness; (iv) kidney pathological findings such as fibrosis and atrophy; (v) medical history, especially conditions known to cause or contribute to CKD; (vi) repeat measurements within and be\n[KDIGO 2024 PP1.2.2.1] grade n/a, p.36: test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr))\n  met: applies to everyone with CKD\n  text: Use serum creatinine (SCr) and an estimating equation for initial assessment of GFR (Figure 11). Initial test – eGFRcr*\n[NICE NG203 1.1.21] grade [2021], p.13: test with: creatinine-based eGFR (offer testing for CKD)\n  met: age_group = adult ✓; has_diabetes = True ✓\n  text: Offer testing for CKD using eGFRcreatinine and ACR to adults with any of the following risk factors: • diabetes • hypertension • previous episode of acute kidney injury • cardiovascular disease (ischaemic heart disease, chronic heart failure, peripheral vascular disease or cerebral vascular disease) • structural renal tract disease, recurrent renal calculi or prostatic hypertrophy • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • gout • family \n[KDIGO 2024 PP4.2.2] grade n/a, p.49: test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings)\n  met: applies to everyone with CKD\n  text: For most people and clinical settings, validated eGFR equations using SCr are appropriate for drug dosing.\n[KDIGO 2024 R1.2.4.1] grade 1D, p.39: test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone)\n  met: applies to everyone with CKD\n  text: We recommend using a validated GFR estimating equation to derive GFR from serum filtration markers (eGFR) rather than relying on the serum filtration markers alone (1D).\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.1.3] grade [2008], p.8: test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR)\n  met: age_group = adult ✓\n  text: Interpret eGFRcreatinine with caution in adults with extremes of muscle mass, for example, in bodybuilders, people who have had an amputation or people with muscle wasting disorders. (Reduced muscle mass will lead to overestimation and increased muscle mass to underestimation of the GFR.)\n  applies only if: muscle_mass_extreme = True (not known for this patient)\n[KDIGO 2024 PP2.1.3] grade n/a, p.40: test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation)\n  met: applies to everyone with CKD\n  text: For people with CKD, a change in eGFR of >20% on a subsequent test exceeds the expected variability and warrants evaluation.\n  applies only if: egfr_drop_pct > 20.0 % (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.1.23] p.14: test with: creatinine-based eGFR (consider testing for CKD)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Consider testing for CKD using eGFRcreatinine and ACR in children and young people with any of the following risk factors: • low birth weight (2,500 g or lower) • diabetes • hypertension • cardiac disease • structural renal tract disease or recurrent renal calculi • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • family history of end-stage renal\n[NICE NG203 1.1.22] p.14: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney))\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Offer testing for CKD using eGFRcreatinine and ACR to children and young people with any of the following risk factors: • previous episode of acute kidney injury • solitary functioning kidney.\n[KDIGO 2024 PP1.2.4.3] p.39: test with: creatinine-based eGFR (validated equations developed or validated in comparable populations)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Estimate GFR in children using validated equations that have been developed or validated in comparable populations.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.1.15] grade [2021], p.11: test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip)\n  met: applies to everyone with CKD\n  text: If unexplained proteinuria is an incidental finding on a reagent strip, offer testing for CKD using eGFRcreatinine and ACR.\n  only if: unexplained proteinuria is an incidental finding on a reagent strip\n[NICE NG203 1.1.24] grade [2021], p.14: avoid / do not use: creatinine-based eGFR (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD)\n  met: applies to everyone with CKD\n  text: Do not use any of the following as risk factors indicating testing for CKD in adults, children and young people: • age • gender • ethnicity • obesity in the absence of metabolic syndrome, diabetes or hypertension.\n  only if: the only reason for testing is age, gender, ethnicity or obesity alone\n[KDIGO 2024 PP4.1.2] grade n/a, p.49: monitor: creatinine-based eGFR (monitor eGFR when indicated in outpatient and hospital settings)\n  met: applies to everyone with CKD\n  text: Monitor eGFR, electrolytes, and therapeutic medication levels, when indicated, in people with CKD receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity, both in outpatient practice and in hospital settings.\n  only if: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity\n[NICE NG203 1.3.4] grade [2008, amended 2014], p.21: test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist))\n  met: age_group = adult ✓\n  text: Take the following steps to identify the rate of progression of CKD: • Obtain a minimum of 3 GFR estimations over a period of not less than 90 days. • In adults with a new finding of reduced GFR, repeat the GFR within 2 weeks to exclude causes of acute deterioration of GFR. For example, acute kidney injury or starting renin–angiotensin system antagonist therapy.\n  only if: new finding of reduced GFR\n[NICE NG203 1.1.21] grade [2021], p.13: test with: creatinine-based eGFR (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria)\n  met: age_group = adult ✓\n  text: Offer testing for CKD using eGFRcreatinine and ACR to adults with any of the following risk factors: • diabetes • hypertension • previous episode of acute kidney injury • cardiovascular disease (ischaemic heart disease, chronic heart failure, peripheral vascular disease or cerebral vascular disease) • structural renal tract disease, recurrent renal calculi or prostatic hypertrophy • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • gout • family \n  only if: multisystem diseases with potential kidney involvement or incidental proteinuria\n\nCAVEATS: avoid / do not use: checking potassium and creatinine (no routine early kidney function or potassium check after starting an SGLT2i) if starting_sglt2i = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.1 (1C), p.4\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.54] Primary care physicians or other medical specialists who care for people with risk factors for CKD, such as endocrinology, cardiology, or rheumatology, are ideal settings for an intervention that targets people with undetected CKD. Implementing an early detection intervention would be facilitated by integrated healthcare systems and the use of electronic health records. These structures would facilitate the linkage between risk stratification and treatment to have the desired effect of slowing the progression of CKD. The highest priority conditions for CKD detection are hypertension, diabetes, and CVD, including heart failure. For diabetes, the ADA and KDIGO recommend annual screening of peo\n[KDIGO 2024 rationale, p.71] In the KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease,1 a cutoff of 60 ml/min per 1.73 m² was chosen to define “low” GFR for children. In this update, we advise increasing the cutoff to 90 ml/min per 1.73 m² for children and adolescents. In children and adolescents, a reduced GFR is likely to deteriorate further and, therefore, warrants closer monitoring and early intervention. Children with lower-than-normal GFR often experience deterioration in GFR during periods of rapid growth in adolescence.224 Those with subnormal GFR during adolescence are more likely to eventually experience clinically important low GFR later in life. Even mild decr\n[KDIGO 2024 rationale, p.60] The kidney has many functions, including excretory, endocrine, and metabolic functions. GFR is one component of excretory function but is widely accepted as the best overall index of kidney function because it is generally reduced after widespread structural damage and most other kidney functions decline in parallel with GFR in CKD. In this section, we describe the overall approach for the evaluation of GFR. As in the previous KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease,1 the first method to evaluate GFR should be eGFRcr. If necessary for greater accuracy, the approach then recommends subsequent supportive tests from either the more accurate \n[KDIGO 2024 rationale, p.81] Within-subject variation in measured and eGFR is well described (Figure 12). Thus, the ability to distinguish between biological and analytical versus pathological variation in the mGFR and eGFR is important for healthcare providers and people with CKD. Studies show that intraindividual biological variation in eGFR is similar across eGFR equations: CKD-EPI-creatinine (5.3% [4.5%–6.4%]), CKDEPI-cystatin C (5.3% [4.5%–6.5%]), and CKD-EPIcreatinine-cystatin C (5.0% [4.3%–6.2%]). The reference change value (RCV) is defined as the threshold of change that differs from the individual’s prior value with 95% CI; in a cohort of people with CKD, eGFRcr and eGFRcys had RCVs ranging from 14%–20% in the \n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2, p.4] We suggest that if an individual has a kidney function assessment within the first few weeks post initiation of an SGLT-2 inhibitor, a decline in eGFR needs to be interpreted with caution and in the context of an expected drug effect to avoid unwarranted discontinuation of treatment\n[ADA 2025 11.5a, p.2] For people with type 2 diabetes and CKD, use of a sodium–glucose cotransporter 2 (SGLT2) inhibitor with demonstrated benefit is recommended to reduce CKD progression and cardiovascular events in individuals with eGFR ≥20 mL/min/1.73 m².\nOUTCOME FOR EACH POSSIBLE ANSWER (the clinician could not say):\n- If egfr_drop_pct < 20 %: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]; monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]; monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]; test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]; test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]; test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]; test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]; test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]; test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]; test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]\n- If egfr_drop_pct 20–25 % or egfr_drop_pct 25–30 % or egfr_drop_pct ≥ 30 %: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) [NICE NG203 1.3.6]; monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) [NICE NG203 1.3.4]; monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) [NICE NG203 1.3.2]; test with: a urine ACR test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: a urine ACR test (offer testing for CKD) [NICE NG203 1.1.21]; test with: a urine ACR test (point-of-care testing (POCT) for urine albumin where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: a urine ACR test (repeat following incidental detection of elevated urinary ACR) [KDIGO 2024 PP1.1.1.2]; test with: a urine ACR test (urine albumin measurement) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (assessment of GFR) [KDIGO 2024 PP1.1.1.1]; test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) [KDIGO 2024 PP2.1.3]; test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) [KDIGO 2024 PP1.1.3.1]; test with: creatinine-based eGFR (offer testing for CKD) [NICE NG203 1.1.21]; test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) [KDIGO 2024 R1.4.1]; test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) [KDIGO 2024 PP1.1.1.2]; test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) [KDIGO 2024 PP1.2.2.1]; test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) [KDIGO 2024 R1.2.4.1]; test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) [KDIGO 2024 PP4.2.2]",
+   "seconds": 36.4
+  }
+ ],
+ "seconds": 104.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer accurately states that routine early eGFR and potassium blood tests within 2 weeks are not recommended under UKKA 2023.",
+   "item": "J027"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point that routine early lab checks are not required and is vague about the specific risk of hypovolemia."
+ }
+}

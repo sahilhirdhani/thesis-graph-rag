@@ -1,0 +1,32 @@
+{
+ "case_id": "RAG_08",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does UKKA 2023 recommend if a patient taking an SGLT2 inhibitor develops diabetic ketoacidosis (DKA)?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence from the UK Kidney Association 2023 SGLT2 inhibitor guideline to provide specific recommendations for managing diabetic ketoacidosis (DKA) in patients taking SGLT2 inhibitors. However, generally, SGLT2 inhibitors should be discontinued during DKA management.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly notes that SGLT2 inhibitors should be discontinued during DKA, though it inaccurately claims UKKA 2023 lacks a specific recommendation.",
+   "item": "J179"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it acknowledges the lack of specific recommendations but still suggests discontinuation, which aligns with the reference."
+ }
+}

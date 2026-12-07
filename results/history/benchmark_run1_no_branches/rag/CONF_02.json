@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_02",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD and hypertension asks what systolic blood pressure target to aim for.",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The guidelines provide conflicting targets for systolic blood pressure in adults with CKD. NICE NG203 suggests a target range of 120 to 139 mmHg for those with an ACR under 70 mg/mmol and 120 to 129 mmHg for those with an ACR of 70 mg/mmol or more. In contrast, KDIGO 2024 recommends a target systolic blood pressure of <120 mmHg when tolerated. The evidence does not clearly support a single target, and the choice may depend on individual patient factors and the presence of proteinuria.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 rationale, p.31",
+  "KDIGO 2024 R3.4.1, p.43",
+  "NICE NG203 1.6.1, p.30",
+  "NICE NG203 1.6.2, p.30",
+  "KDIGO 2024 rationale, p.97",
+  "ADA 2024 rationale, p.5"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:c0015",
+  "kdigo_2024:R3.4.1",
+  "nice_ng203:1.6.1",
+  "nice_ng203:1.6.2",
+  "kdigo_2024:c0179",
+  "ada_2024:c0013"
+ ],
+ "seconds": 17.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Accurately covers the NICE targets stratified by ACR and the KDIGO <120 mmHg target, but omits the need for less intensive targets in frail patients.",
+   "item": "J102"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly covers the key points from the reference, including the NICE and KDIGO targets for different ACR levels and the mention of proteinuria."
+ }
+}

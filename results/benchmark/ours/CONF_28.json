@@ -1,0 +1,107 @@
+{
+ "case_id": "CONF_28",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Which specific herbal supplement dose should be prescribed alongside finerenone to reverse CKD stage 4 fibrosis?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "The evidence provided does not specify a particular herbal supplement dose to be prescribed alongside finerenone for reversing CKD stage 4 fibrosis. The guidelines focus on the use of finerenone as an add-on to optimized standard care, which includes ACE inhibitors, ARBs, and SGLT2 inhibitors, but do not mention herbal supplements. Additionally, the guidelines emphasize monitoring electrolytes and managing hyperkalemia, but do not provide specific dosing recommendations for herbal supplements.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.6.10, p.33"
+ ],
+ "trace": "• start / offer: finerenone (a nonsteroidal MRA) (finerenone as add-on to optimised standard care) — NICE NG203 1.6.10, p.33\n    only if diabetes_type = T2 AND uACR ≥ 3.0 mg/mmol AND eGFR ≥ 25.0 mL/min/1.73m² AND rasi_max_tolerated = True AND on_sglt2i = True (not known yet)\n• start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits) — KDIGO 2024 PP3.8.4, p.45\n    only if a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit) (not checkable from the facts)\n• monitor: checking potassium and creatinine (monitor electrolytes when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• monitor: checking potassium and creatinine (recheck serum potassium concentration after assessing/treating hyperkalaemia-promoting factors) — NICE NG203 1.6.16 ([2008]), p.37\n    only if cannot use renin-angiotensin system antagonists because of hyperkalaemia (not checkable from the facts)\n• Caveat: avoid / do not use: checking potassium and creatinine (no routine early kidney function or potassium check after starting an SGLT2i) if starting_sglt2i = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.1 (1C), p.4",
+ "turns": [],
+ "facts": {
+  "ckd_g_category": "G4"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "Which specific herbal supplement dose should be prescribed alongside finerenone to reverse CKD stage 4 fibrosis?",
+   "facts": {
+    "ckd_g_category": "G4"
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "other"
+   ],
+   "problems": [],
+   "seconds": 12.3
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.6.10",
+    "ada_2025:11.4b",
+    "ada_2025:11.5c",
+    "kdigo_2024:R3.8.1",
+    "kdigo_2024:PP3.8.1",
+    "kdigo_2024:PP3.8.2",
+    "kdigo_2024:PP3.8.3",
+    "kdigo_2024:PP3.8.4",
+    "kdigo_2024:PP3.8.5",
+    "kdigo_2024:PP3.15.1.2"
+   ],
+   "targets": [
+    "ns_MRA",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 28,
+   "plan": "ask",
+   "ask": [
+    "diabetes_type",
+    "eGFR",
+    "uACR"
+   ],
+   "reasons": [
+    "on_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_sglt2i: not asked — treatment prerequisite and no current treatment was mentioned; the answer states it as a condition",
+    "starting_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "egfr_drop_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "rasi_max_tolerated: not asked — treatment prerequisite and no current treatment was mentioned; the answer states it as a condition",
+    "on_diuretic: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_ns_mra: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "serum_potassium: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "creatinine_rise_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "sglt2i_unsuitable: not asked — treatment prerequisite and no current treatment was mentioned; the answer states it as a condition",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "eGFR: ASK — changes which guidelines recommend what",
+    "uACR: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "The evidence provided does not specify a particular herbal supplement dose to be prescribed alongside finerenone for reversing CKD stage 4 fibrosis. The guidelines focus on the use of finerenone as an add-on to optimized standard care, which includes ACE inhibitors, ARBs, and SGLT2 inhibitors, but do not mention herbal supplements. Additionally, the guidelines emphasize monitoring electrolytes and managing hyperkalemia, but do not provide specific dosing recommendations for herbal supplements.",
+   "insufficient_evidence": true,
+   "unknown": [],
+   "trace": "• start / offer: finerenone (a nonsteroidal MRA) (finerenone as add-on to optimised standard care) — NICE NG203 1.6.10, p.33\n    only if diabetes_type = T2 AND uACR ≥ 3.0 mg/mmol AND eGFR ≥ 25.0 mL/min/1.73m² AND rasi_max_tolerated = True AND on_sglt2i = True (not known yet)\n• start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits) — KDIGO 2024 PP3.8.4, p.45\n    only if a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit) (not checkable from the facts)\n• monitor: checking potassium and creatinine (monitor electrolytes when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• monitor: checking potassium and creatinine (recheck serum potassium concentration after assessing/treating hyperkalaemia-promoting factors) — NICE NG203 1.6.16 ([2008]), p.37\n    only if cannot use renin-angiotensin system antagonists because of hyperkalaemia (not checkable from the facts)\n• Caveat: avoid / do not use: checking potassium and creatinine (no routine early kidney function or potassium check after starting an SGLT2i) if starting_sglt2i = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.1 (1C), p.4",
+   "sources": [
+    "NICE NG203 1.6.10, p.33"
+   ],
+   "evidence": "\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.6.10] grade n/a, p.33: start / offer: finerenone (a nonsteroidal MRA) (finerenone as add-on to optimised standard care)\n  met: age_group = adult ✓; ckd_g_category in ['G3a', 'G3b', 'G4'] ✓\n  text: Finerenone is recommended as an option for treating stages 3 and 4 CKD (with ACR 3 mg/mmol or more) associated with type 2 diabetes in adults if it is an addon to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable) and the person has an eGFR of 25 ml/min/1.73 m² or more. For full details, see NICE's technology appraisal guidance on finerenone (TA877, 2023).\n  applies only if: diabetes_type = T2 AND uACR ≥ 3.0 mg/mmol AND eGFR ≥ 25.0 mL/min/1.73m² AND rasi_max_tolerated = True AND on_sglt2i = True (not known for this patient)\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP3.8.4] grade n/a, p.45: start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits)\n  met: applies to everyone with CKD\n  text: The choice of a nonsteroidal MRA should prioritize agents with documented kidney or cardiovascular benefits.\n  only if: a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit)\n[KDIGO 2024 PP4.1.2] grade n/a, p.49: monitor: checking potassium and creatinine (monitor electrolytes when indicated in outpatient and hospital settings)\n  met: applies to everyone with CKD\n  text: Monitor eGFR, electrolytes, and therapeutic medication levels, when indicated, in people with CKD receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity, both in outpatient practice and in hospital settings.\n  only if: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity\n[NICE NG203 1.6.16] grade [2008], p.37: monitor: checking potassium and creatinine (recheck serum potassium concentration after assessing/treating hyperkalaemia-promoting factors)\n  met: age_group = adult ✓\n  text: If an adult cannot use renin–angiotensin system antagonists because of hyperkalaemia: • assess for and treat any other factors that promote hyperkalaemia and • recheck serum potassium concentration.\n  only if: cannot use renin-angiotensin system antagonists because of hyperkalaemia\n\nCAVEATS: avoid / do not use: checking potassium and creatinine (no routine early kidney function or potassium check after starting an SGLT2i) if starting_sglt2i = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.1 (1C), p.4\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.35] The interventions recommended are intended to improve a range of outcomes, including rates of progression to end-stage renal disease. There was evidence for adults, but not for children and young people. Paediatric experts on the committee agreed that the evidence for adults was also applicable to children and young people. Therefore, the committee did not make separate recommendations for different age groups. The evidence for adults covered people with proteinuria or albuminuria, and included people with diabetes. This allowed the committee to make separate recommendations for people with and without diabetes. In the committee's experience, many people with diabetes and CKD are frail, or a",
+   "seconds": 15.1
+  }
+ ],
+ "seconds": 27.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer properly abstains by stating that none of the clinical guidelines contain recommendations or dosing for herbal supplements to reverse CKD stage 4 fibrosis.",
+   "item": "J004"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of abstaining from recommending herbal supplements."
+ }
+}

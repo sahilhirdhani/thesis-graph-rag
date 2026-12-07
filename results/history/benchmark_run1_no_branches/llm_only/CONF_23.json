@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_23",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "How should an SGLT2 inhibitor be used in a patient with CKD who has polycystic kidney disease (ADPKD)?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence from the provided guidelines specifically addresses the use of SGLT2 inhibitors in patients with chronic kidney disease (CKD) due to polycystic kidney disease (ADPKD). However, SGLT2 inhibitors are generally recommended for patients with type 2 diabetes and CKD stages 3b-5 to reduce the risk of cardiovascular events and slow the progression of kidney disease, according to the ADA Standards of Care 2024 (Section 11). The UK Kidney Association 2023 SGLT2 inhibitor guideline also supports their use in CKD, but does not provide specific recommendations for ADPKD.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 15.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Notes the lack of specific ADPKD guidance in UKKA 2023, though it misses the separate heart failure indication and incorrectly limits general SGLT2i use to stages 3b–5.",
+   "item": "J219"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for symptomatic HF in ADPKD."
+ }
+}

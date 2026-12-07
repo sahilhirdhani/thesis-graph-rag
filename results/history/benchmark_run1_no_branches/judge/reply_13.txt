@@ -1,0 +1,17 @@
+[
+  {"id": "J181", "score": 1, "reason": "Correctly notes that ADA 2025 and KDIGO allow starting finerenone with eGFR >25, albuminuria, and K+ 3.8 mmol/L, but fails to mention that SGLT2i status determines whether NICE NG203 requires adding an SGLT2 inhibitor first."},
+  {"id": "J182", "score": 0, "reason": "Incorrectly states an ADA blood pressure target of <140/90 mmHg instead of <130/80 mmHg."},
+  {"id": "J183", "score": 1, "reason": "Correctly identifies that routine early testing is not required without concurrent RASi initiation, but misses the hypovolemia risk condition that triggers an early clinical review or 1–2 week lab check."},
+  {"id": "J184", "score": 1, "reason": "Correctly states not to change the ACE inhibitor dose when potassium is below the threshold and to recheck labs, but omits the volume depletion condition and cites a <5 mmol/L threshold rather than <6.0 mmol/L."},
+  {"id": "J185", "score": 2, "reason": "Accurately advises continuing the ACE inhibitor without dose modification because the eGFR drop is under 25% and repeating labs in 1 to 2 weeks."},
+  {"id": "J186", "score": 0, "reason": "Incorrectly claims the guidelines do not specify whether ESA therapy can be started immediately in iron deficiency or which iron tests should not be requested alone."},
+  {"id": "J187", "score": 0, "reason": "States an incorrect haemoglobin threshold of 115 g/m³ instead of 110 g/litre or less."},
+  {"id": "J188", "score": 2, "reason": "Correctly advises both starting an ACE inhibitor or ARB and referring to nephrology given the patient's ACR of 80 mg/mmol and eGFR of 12 mL/min/1.73m²."},
+  {"id": "J189", "score": 1, "reason": "Correctly concludes that SGLT2 inhibitor initiation does not apply because the patient has a functioning kidney transplant, though it includes slightly contradictory framing around UKKA <20 criteria."},
+  {"id": "J190", "score": 1, "reason": "Notes that KDIGO recommends eGFRcr-cys in cases of extreme muscle mass variability, but omits NICE's guidance on caution with eGFRcr and considering mGFR when high accuracy is required."},
+  {"id": "J191", "score": 0, "reason": "Incorrectly claims KDIGO 2024 lacks specific statin recommendations based on eGFR and age, missing the clear recommendation for adults aged >=50 with non-dialysis CKD."},
+  {"id": "J192", "score": 1, "reason": "Correctly advises against starting an ACE inhibitor or ARB for primary prevention, but incorrectly claims annual screening recommendations do not apply to this patient."},
+  {"id": "J193", "score": 0, "reason": "Falsely states that KDIGO 2024 does not specify exact 5-year and 2-year kidney failure risk equation thresholds for referral, multidisciplinary care, and KRT education."},
+  {"id": "J194", "score": 1, "reason": "Correctly recommends adding a long-acting GLP-1 receptor agonist and prioritizing cardiovascular benefits, though it redundantly suggests starting an SGLT2 inhibitor the patient is already taking."},
+  {"id": "J195", "score": 0, "reason": "Incorrectly recommends considering SGLT2 inhibitor initiation for a patient who is on dialysis, contradicting the guideline exclusion."}
+]

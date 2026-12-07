@@ -1,0 +1,259 @@
+{
+ "case_id": "CONF_08",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "When starting an ACEi or ARB in a patient with diabetes and CKD, how soon should serum creatinine and potassium be monitored?",
+ "branch": "ADA 2025",
+ "branch_source": "case",
+ "simulated_reply": "For this patient: ADA 2025.",
+ "answer": "Insufficient evidence to determine the specific timing of serum creatinine and potassium monitoring in this patient, as the eGFR and urine albumin-to-creatinine ratio (ACR) are not provided. However, according to the ADA 2025 guidelines, if the eGFR is ≥25 mL/min/1.73 m² and the patient is not taking a nonsteroidal MRA, monitoring of potassium levels is recommended. For all other cases, monitoring should be done at routine visits and 7–14 days after initiation or after a dose change.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2025 11.5c (A), p.2",
+  "ADA 2025 11.5c, p.2",
+  "ADA 2025 11.4b, p.2"
+ ],
+ "trace": "• Does NOT apply: monitor: checking potassium and creatinine (monitor potassium) — ADA 2025 11.5c (A), p.2\n    because it needs on_ns_mra = True, patient has on_ns_mra = no",
+ "turns": [
+  {
+   "question": "By how much has eGFR fallen from baseline (%)? What is the patient's urine albumin-to-creatinine ratio (ACR) in mg/mmol?",
+   "asked_vars": [
+    "egfr_drop_pct",
+    "uACR"
+   ],
+   "reply": "For this patient: ADA 2025."
+  },
+  {
+   "question": "What is the patient's current eGFR (in mL/min/1.73m²) and is the patient taking finerenone (a nonsteroidal MRA)?",
+   "asked_vars": [
+    "eGFR",
+    "on_ns_mra"
+   ],
+   "reply": "As I said: For this patient: ADA 2025. Nothing else is known."
+  }
+ ],
+ "facts": {
+  "ckd_g_category": "G3a",
+  "guideline": "ADA_2025",
+  "eGFR": {
+   "op": "lt",
+   "value": 60.0
+  },
+  "on_rasi": false,
+  "starting_rasi": true,
+  "egfr_drop_pct": 0.0,
+  "uACR": 30.0,
+  "diabetes_type": "T2",
+  "on_ns_mra": false
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "When starting an ACEi or ARB in a patient with diabetes and CKD, how soon should serum creatinine and potassium be monitored?",
+   "facts": {
+    "has_diabetes": true,
+    "ckd_g_category": "G3a"
+   },
+   "question_type": "case",
+   "interventions": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "problems": [],
+   "seconds": 15.9
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.4b",
+    "ada_2025:11.4d",
+    "ada_2025:11.1b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "kdigo_2024:PP3.6.4",
+    "ada_2025:11.4c",
+    "kdigo_2024:PP4.1.2",
+    "kdigo_2024:PP3.6.2",
+    "nice_ng203:1.6.14",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.6"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 61,
+   "plan": "ask",
+   "ask": [
+    "egfr_drop_pct",
+    "uACR"
+   ],
+   "reasons": [
+    "starting_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "urinary_outflow_obstruction: not asked — no value of it changes which guidelines recommend what",
+    "gout: not asked — no value of it changes which guidelines recommend what",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "heart_failure: not asked — no value of it changes which guidelines recommend what",
+    "on_diuretic: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_ns_mra: not asked — treatment prerequisite and no current treatment was mentioned; the answer states it as a condition",
+    "on_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "on_nsaid: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "muscle_mass_extreme: not asked — no value of it changes which guidelines recommend what",
+    "on_lithium_or_cni: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "aki_history: not asked — no value of it changes which guidelines recommend what",
+    "family_history_kidney_disease: not asked — no value of it changes which guidelines recommend what",
+    "creatinine_rise_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "ischemic_cvd: not asked — no value of it changes which guidelines recommend what",
+    "egfr_drop_pct: ASK — changes which guidelines recommend what",
+    "uACR: ASK — changes which guidelines recommend what"
+   ],
+   "question": "By how much has eGFR fallen from baseline (%)? What is the patient's urine albumin-to-creatinine ratio (ACR) in mg/mmol?",
+   "seconds": 5.8
+  },
+  {
+   "event": "reply",
+   "text": "For this patient: ADA 2025.",
+   "facts": {},
+   "dialogue_facts_added": {
+    "guideline": "ADA_2025",
+    "eGFR": {
+     "op": "lt",
+     "value": 60.0
+    },
+    "on_rasi": false,
+    "starting_rasi": true,
+    "egfr_drop_pct": 0.0,
+    "uACR": 30.0
+   },
+   "unknown": [
+    "egfr_drop_pct",
+    "uACR"
+   ],
+   "problems": [
+    "could not convert string to float: 'unknown'",
+    "could not convert string to float: 'unknown'"
+   ],
+   "seconds": 40.8
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025"
+   ],
+   "seeds": [
+    "ada_2025:11.1b",
+    "ada_2025:11.4b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "ada_2025:11.4c",
+    "ada_2025:11.4d",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.6",
+    "ada_2025:11.1a",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 61,
+   "plan": "ask",
+   "ask": [
+    "eGFR",
+    "on_ns_mra"
+   ],
+   "reasons": [
+    "on_diuretic: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: ASK — changes which guidelines recommend what",
+    "on_ns_mra: ASK — changes which guidelines recommend what"
+   ],
+   "question": "What is the patient's current eGFR (in mL/min/1.73m²) and is the patient taking finerenone (a nonsteroidal MRA)?",
+   "seconds": 5.9
+  },
+  {
+   "event": "reply",
+   "text": "As I said: For this patient: ADA 2025. Nothing else is known.",
+   "facts": {
+    "on_ns_mra": false
+   },
+   "dialogue_facts_added": {
+    "diabetes_type": "T2"
+   },
+   "unknown": [
+    "eGFR"
+   ],
+   "problems": [
+    "could not convert string to float: 'unknown'"
+   ],
+   "seconds": 27.7
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025"
+   ],
+   "seeds": [
+    "ada_2025:11.1b",
+    "ada_2025:11.4b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "ada_2025:11.1a",
+    "ada_2025:11.4c",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4d",
+    "ada_2025:11.6"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 61,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "on_diuretic: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "Insufficient evidence to determine the specific timing of serum creatinine and potassium monitoring in this patient, as the eGFR and urine albumin-to-creatinine ratio (ACR) are not provided. However, according to the ADA 2025 guidelines, if the eGFR is ≥25 mL/min/1.73 m² and the patient is not taking a nonsteroidal MRA, monitoring of potassium levels is recommended. For all other cases, monitoring should be done at routine visits and 7–14 days after initiation or after a dose change.",
+   "insufficient_evidence": true,
+   "unknown": [],
+   "trace": "• Does NOT apply: monitor: checking potassium and creatinine (monitor potassium) — ADA 2025 11.5c (A), p.2\n    because it needs on_ns_mra = True, patient has on_ns_mra = no",
+   "sources": [
+    "ADA 2025 11.5c (A), p.2",
+    "ADA 2025 11.5c, p.2",
+    "ADA 2025 11.4b, p.2"
+   ],
+   "evidence": "\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[ADA 2025 11.5c] p.2: monitor: checking potassium and creatinine (monitor potassium)\n  does not apply because: requires on_ns_mra = True, but the patient has on_ns_mra = no\n  text: To reduce cardiovascular events and CKD progression in people with CKD and albuminuria, a nonsteroidal MRA that has been shown to be effective in clinical trials is recommended (if eGFR is ≥25 mL/min/1.73 m²). Potassium levels should be monitored.\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[ADA 2025 11.5c, p.2] To reduce cardiovascular events and CKD progression in people with CKD and albuminuria, a nonsteroidal MRA that has been shown to be effective in clinical trials is recommended (if eGFR is ≥25 mL/min/1.73 m²). Potassium levels should be monitored.\n[ADA 2025 11.4b, p.2] Monitor for increased serum creatinine and for increased serum potassium levels when ACE inhibitors, ARBs, and mineralocorticoid receptor antagonists (MRAs) are used, or for hypokalemia when diuretics are used at routine visits and 7–14 days after initiation or after a dose change.",
+   "seconds": 16.0
+  }
+ ],
+ "seconds": 118.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Mentions the 7–14 day monitoring window under ADA 2025, though it unnecessarily hedges at the start about needing eGFR/ACR.",
+   "item": "J034"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific timing of 7–14 days after initiation/dose change as per the reference."
+ }
+}

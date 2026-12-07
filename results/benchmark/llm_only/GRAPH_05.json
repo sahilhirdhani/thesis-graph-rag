@@ -1,0 +1,32 @@
+{
+ "case_id": "GRAPH_05",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024, if a patient with T2D and CKD has an eGFR of 40 and is on metformin and SGLT2i with an HbA1c above the individualized target, the next step could be to consider adding a DPP-4 inhibitor or GLP-1 receptor agonist. The choice should be guided by the patient's cardiovascular risk profile and other comorbidities, as these drugs have different cardiovascular and renal benefits. However, KDIGO does not provide a specific recommendation for this exact scenario.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 13.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states KDIGO does not provide a specific recommendation for this scenario and equates DPP-4 inhibitors with GLP-1 RAs rather than recommending a long-acting GLP-1 RA with documented cardiovascular benefits.",
+   "item": "J197"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation to add a long-acting GLP-1 RA and prioritizes agents with cardiovascular benefits."
+ }
+}

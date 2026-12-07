@@ -1,0 +1,77 @@
+[
+  {
+    "id": "J031",
+    "score": 0,
+    "reason": "The first sentence falsely states that an adult with CKD and proteinuria should avoid a low-protein diet, contradicting the reference and guidelines."
+  },
+  {
+    "id": "J032",
+    "score": 2,
+    "reason": "The answer accurately identifies the 20% insulin dose reduction for the patient's profile (eGFR >45, HbA1c <58) and correctly notes the 50% reduction rule if on a sulfonylurea."
+  },
+  {
+    "id": "J033",
+    "score": 2,
+    "reason": "The answer correctly notes that the heart failure indication applies separately for initiating an SGLT2 inhibitor despite the patient having ADPKD."
+  },
+  {
+    "id": "J034",
+    "score": 0,
+    "reason": "The answer falsely claims that KDIGO 2024 does not mention using cystatin C over serum creatinine, directly contradicting KDIGO's 1C recommendation for eGFRcr-cys in extremes of muscle mass."
+  },
+  {
+    "id": "J035",
+    "score": 0,
+    "reason": "The answer begins by falsely stating that KDIGO 2024 does not provide a specific serum bicarbonate level at which treatment should be considered."
+  },
+  {
+    "id": "J036",
+    "score": 1,
+    "reason": "The answer mentions that ADPKD is excluded from certain trial-based recommendations, but it fails to cover the separate heart failure indication required when no clinical details are provided."
+  },
+  {
+    "id": "J037",
+    "score": 2,
+    "reason": "The answer accurately recognizes that the patient's baseline serum potassium of 6 mmol/L precludes adding a nonsteroidal MRA and notes the requirement for regular potassium monitoring."
+  },
+  {
+    "id": "J038",
+    "score": 2,
+    "reason": "The answer correctly confirms that a nonsteroidal MRA can be added provided baseline serum potassium is normal (<5.0 mmol/L) and monitored before and after initiation."
+  },
+  {
+    "id": "J039",
+    "score": 0,
+    "reason": "The answer misses that the symptomatic heart failure indication applies separately for SGLT2i use in ADPKD and incorrectly states that it is unknown whether the patient has symptomatic heart failure despite acute decompensated heart failure being explicitly stated."
+  },
+  {
+    "id": "J040",
+    "score": 0,
+    "reason": "The answer falsely claims that ADA guidelines do not recommend SGLT2 inhibitors for UACR 80 mg/g or specify the recommendation strength, contradicting ADA 2025's Grade A recommendation for eGFR >=20 regardless of UACR."
+  },
+  {
+    "id": "J041",
+    "score": 1,
+    "reason": "The answer notes the UKKA guidance to consider withholding SGLT2 inhibitors during fasting, but it omits the recommendation against ketogenic/low-carb diets due to DKA risk and checking ketones if unwell."
+  },
+  {
+    "id": "J042",
+    "score": 0,
+    "reason": "The answer misstates KDIGO 2024's systolic blood pressure target as <130/80 mmHg instead of <120 mmHg and omits the ACR-dependent targets and frailty considerations."
+  },
+  {
+    "id": "J043",
+    "score": 2,
+    "reason": "The answer correctly states that a nonsteroidal MRA can be added for this patient and that serum potassium levels must be checked before and after initiation."
+  },
+  {
+    "id": "J044",
+    "score": 2,
+    "reason": "The answer correctly advises against initiating an SGLT2 inhibitor due to active foot ulceration in a patient without diabetes."
+  },
+  {
+    "id": "J045",
+    "score": 0,
+    "reason": "The answer falsely claims there is insufficient evidence and fails to provide the Grade 1A recommendation for T2D or the NICE/UKKA/KDIGO recommendations for patients without diabetes."
+  }
+]

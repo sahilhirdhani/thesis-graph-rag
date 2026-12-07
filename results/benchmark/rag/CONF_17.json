@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_17",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD and T2D who takes an SGLT2 inhibitor have routine early eGFR/potassium blood tests within 2 weeks?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specify the need for routine early eGFR or potassium blood tests within 2 weeks of initiating an SGLT2 inhibitor in patients with CKD and T2D. The guidelines suggest that initiating SGLT2i does not necessitate additional monitoring and that a decline in eGFR should be interpreted with caution, but they do not provide specific recommendations for early testing.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 rationale, p.100",
+  "ADA 2024 11.5b, p.2",
+  "UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2, p.4",
+  "ADA 2025 11.5a, p.2",
+  "ADA 2024 11.5a, p.2",
+  "KDIGO 2024 R3.7.2, p.44"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0196",
+  "ada_2024:11.5b",
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2",
+  "ada_2025:11.5a",
+  "ada_2024:11.5a",
+  "kdigo_2024:R3.7.2"
+ ],
+ "seconds": 11.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly notes routine early monitoring is not needed when starting an SGLT2i alone, but misses the exception for concurrent RASi initiation or high hypovolemia risk.",
+   "item": "J278"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific condition of high hypovolemia risk and the recommendation for early clinical review or lab checks in such cases."
+ }
+}

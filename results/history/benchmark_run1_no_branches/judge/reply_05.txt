@@ -1,0 +1,17 @@
+[
+  {"id": "J061", "score": 1, "reason": "Correctly recommends starting an ACEi/ARB and referring to nephrology per NICE guidelines, but omits the KDIGO 2024 criteria for nephrology referral (eGFR <30 or 5-yr KFRE 3–5%)."},
+  {"id": "J062", "score": 2, "reason": "Accurately states the ADA 2025 blood pressure target of <130/80 mmHg and correctly notes that it supersedes the 2024 guideline."},
+  {"id": "J063", "score": 1, "reason": "Correctly advises against standard dipstick screening in favor of quantitative albumin measurement, but fails to mention that NICE permits ACR-specific reagent strips in adults."},
+  {"id": "J064", "score": 1, "reason": "Correctly recommends adding a long-acting GLP-1 RA per KDIGO 2024, but omits the key guiding criterion of prioritizing agents with documented cardiovascular benefits."},
+  {"id": "J065", "score": 2, "reason": "Accurately confirms that a nonsteroidal MRA can be added to RASi and SGLT2i given the patient's parameters and baseline potassium, and notes the requirement for serum potassium monitoring before and after initiation."},
+  {"id": "J066", "score": 1, "reason": "Correctly identifies that an SGLT2i is indicated across diabetes statuses (excluding T1D) and notes the differing guidelines, though it lacks the exact recommendation grades and falsely claims ADA 2025 does not apply if T2D is present."},
+  {"id": "J067", "score": 0, "reason": "Incorrectly claims the guidelines do not address an 18% eGFR drop and 20% creatinine rise and contradicts itself by saying the <25%/30% rule does not apply to an 18% drop."},
+  {"id": "J068", "score": 1, "reason": "Vaguely states to adjust medications on an individual basis without providing the specific UKKA criteria for maintaining metformin/DPP4i/GLP-1 vs. reducing SU or insulin."},
+  {"id": "J069", "score": 0, "reason": "Incorrectly states that ACE inhibitors are generally not recommended for all women of childbearing potential regardless of contraception and unsafely suggests an SGLT2 inhibitor instead."},
+  {"id": "J070", "score": 0, "reason": "Fails to answer the question by falsely stating that KDIGO 2024 does not specify a serum bicarbonate threshold (<18 mmol/L)."},
+  {"id": "J071", "score": 1, "reason": "Correctly advises withholding the SGLT2 inhibitor during intermittent fasting in CKD, but omits the advice against ketogenic diets and checking ketones if unwell."},
+  {"id": "J072", "score": 2, "reason": "Correctly advises against initiating an SGLT2 inhibitor in a patient with active foot ulceration per UKKA guidelines."},
+  {"id": "J073", "score": 2, "reason": "Correctly advises starting an ACEi/ARB and notes the appropriateness of a nephrology referral given the severe albuminuria (ACR 80 mg/mmol) and KDIGO/NICE criteria."},
+  {"id": "J074", "score": 0, "reason": "Incorrectly recommends monitoring 1–2 times per year (or at least annually) for CKD G3a A3, contradicting the ADA recommendation of 3 visits per year for G3a with severely increased albuminuria."},
+  {"id": "J075", "score": 2, "reason": "Accurately states the KDIGO 2024 recommendation of at least 150 minutes per week of moderate-intensity physical activity compatible with cardiovascular and physical tolerance."}
+]

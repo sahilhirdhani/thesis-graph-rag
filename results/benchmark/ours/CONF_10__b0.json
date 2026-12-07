@@ -1,0 +1,231 @@
+{
+ "case_id": "CONF_10",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD (no diabetes) has hypertension and ACR 80 mg/mmol. Can primary care simply start an ACEi/ARB, or is nephrology referral required?",
+ "branch": "UK / NICE",
+ "branch_source": "case",
+ "simulated_reply": "The patient does not have diabetes.",
+ "answer": "Based on the evidence, the primary care provider can start an ACE inhibitor or ARB for the patient. [NICE NG203 1.6.4] and [KDIGO 2024 R3.6.1] both recommend starting an ACE inhibitor or ARB for adults with CKD who have hypertension and an ACR of more than 30 mg/mmol, which applies to this patient. However, [NICE NG203 1.6.8] recommends referring to nephrology for assessment if the ACR is 70 mg/mmol or more, which also applies to this patient. Therefore, while an ACE inhibitor or ARB can be started, a nephrology referral is also recommended depending on the patient's eGFR and other clinical factors.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.5.5 ([2021]), p.25",
+  "NICE NG203 1.6.4 ([2021]), p.32",
+  "NICE NG203 1.6.8 ([2021]), p.33",
+  "ADA 2025 11.9 (A), p.2",
+  "KDIGO 2024 PP2.2.1, p.41",
+  "ADA 2025 11.10 (B), p.3",
+  "KDIGO 2024 R3.6.1 (1B), p.43",
+  "KDIGO 2024 R3.6.2 (2C), p.43",
+  "NICE NG203 1.6.7 ([2021]), p.32",
+  "NICE NG203 1.6.6 ([2021]), p.32",
+  "KDIGO 2024 R3.6.3 (1B), p.43",
+  "ADA 2025 11.4a (B/A), p.1",
+  "NICE NG203 1.5.6 ([2021]), p.26",
+  "NICE NG203 1.6.7, p.32",
+  "ADA 2025 11.4c, p.2"
+ ],
+ "trace": "• start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.4 ([2021]), p.32\n    because hypertension = True ✓ AND uACR > 30.0 mg/mmol ✓\n• refer for: referral to nephrology (for nephrology assessment) — NICE NG203 1.6.8 ([2021]), p.33\n    because age_group = adult ✓ AND diabetes_type = none ✓ AND uACR ≥ 70.0 mg/mmol ✓\n• start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.1 (1B), p.43\n    because ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] ✓ AND uacr_a_category = A3 ✓ AND diabetes_type = none ✓\n• refer for: referral to nephrology (specialist assessment (ACR category A3 with haematuria)) — NICE NG203 1.5.5 ([2021]), p.25\n    only if haematuria = True (not known yet)\n• refer for: referral to nephrology — ADA 2025 11.9 (A), p.2\n    only if uacr_increasing = True (not known yet)\n• refer for: referral to nephrology (5-year kidney failure risk 3–5% can be used, in addition to eGFR/ACR criteria) — KDIGO 2024 PP2.2.1, p.41\n    only if kfre_5yr ≥ 3.0 % (not known yet)\n• refer for: referral to nephrology (refer) — ADA 2025 11.10 (B), p.3\n    only if egfr_rapid_decline = True (not known yet)\n• refer for: referral to nephrology (refer to specialist kidney care services in the circumstances listed in Figure 48) — KDIGO 2024 PP5.1.1, p.51\n    only if circumstances listed in Figure 48 (not checkable from the facts)\n• refer for: referral to nephrology (refer for uncertainty about etiology of kidney disease or difficult management issues) — ADA 2025 11.10 (B), p.3\n    only if uncertainty about the etiology of kidney disease or difficult management issues (not checkable from the facts)\n• refer for: referral to nephrology (specialist assessment for sustained decrease in eGFR of 15 ml/min/1.73 m2 or more per year) — NICE NG203 1.5.5 ([2021]), p.25\n    only if sustained decrease in eGFR of 15 ml/min/1.73 m2 or more per year (not checkable from the facts)\n• refer for: referral to nephrology (discuss management with a specialist by letter, email, telephone or virtual meeting) — NICE NG203 1.5.7 ([2021]), p.26\n    only if clinical concerns present without meeting criteria for in-person specialist review (not checkable from the facts)\n• start / offer: an ACE inhibitor or ARB (single agent RAS blockade in combination with SGLT-2 inhibition, wherever indicated and tolerated) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.2 (1A), p.4\n    only if RAS blockade indicated and tolerated (used with an SGLT2i) (not checkable from the facts)\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.2 (2C), p.43\n    because it needs uacr_a_category = A2, patient has uACR = 80 mg/mmol\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.7 ([2021]), p.32\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to the highest licensed dose tolerated (source text says 'mg/mol', read as mg/mmol)) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: start / offer: an ACE inhibitor or ARB — KDIGO 2024 R3.6.3 (1B), p.43\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACE inhibitor or ARB (Grade B)) — ADA 2025 11.4a (B/A), p.1\n    because it needs has_diabetes = True, patient has diabetes_type = none; needs uACR between 3.39–33.82 mg/mmol, patient has uACR = 80 mg/mmol\n• Does NOT apply: refer for: referral to nephrology (specialist assessment for hypertension) — NICE NG203 1.5.6 ([2021]), p.26\n    because it needs age_group = child, patient has age not stated\n• Caveat: stop: an ACE inhibitor or ARB (consider discontinuing) if on_rasi = True and hyperkalemia_uncontrolled = True — KDIGO 2024 PP3.6.5, p.44\n• Caveat: avoid / do not use: an ACE inhibitor or ARB (avoid antihypertensives harmful in pregnancy; switch before conception) if childbearing_potential = True and reliable_contraception = False — ADA 2025 11.6 (B), p.2\n• Caveat: reduce the dose of: an ACE inhibitor or ARB (consider reducing the dose) if on_rasi = True and symptomatic_hypotension = True — KDIGO 2024 PP3.6.5, p.44\n• Caveat: avoid / do not use: an ACE inhibitor or ARB (do not routinely START if pretreatment potassium > 5.0 mmol/L (applies before treatment, not to people already taking one)) if on_rasi = False and serum_potassium > 5.0 mmol/L — NICE NG203 1.6.15 ([2008, amended 2014]), p.37\n• Caveat: stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped) if on_rasi = True and serum_potassium ≥ 6.0 mmol/L — NICE NG203 1.6.18 ([2008]), p.37",
+ "turns": [
+  {
+   "question": "Does the patient have diabetes, and if so which type (options: none, T1, T2)? What is the patient's current eGFR (in mL/min/1.73m²)?",
+   "asked_vars": [
+    "diabetes_type",
+    "eGFR"
+   ],
+   "reply": "The patient does not have diabetes."
+  }
+ ],
+ "facts": {
+  "age_group": "adult",
+  "primary_kidney_disease": "other",
+  "hypertension": true,
+  "uACR": 80.0,
+  "eGFR": 30.0,
+  "diabetes_type": "none"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD (no diabetes) has hypertension and ACR 80 mg/mmol. Can primary care simply start an ACEi/ARB, or is nephrology referral required?",
+   "facts": {
+    "age_group": "adult",
+    "primary_kidney_disease": "other",
+    "hypertension": true,
+    "uACR": 80.0
+   },
+   "question_type": "case",
+   "interventions": [
+    "ACEi_ARB",
+    "nephrology_referral"
+   ],
+   "problems": [],
+   "seconds": 19.5
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.6.8",
+    "nice_ng203:1.6.7",
+    "nice_ng203:1.6.4",
+    "ada_2025:11.4c",
+    "nice_ng203:1.6.5",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4b",
+    "ada_2025:11.4d",
+    "ada_2025:11.6",
+    "ada_2025:11.9",
+    "ada_2025:11.10",
+    "nice_ng203:1.6.6",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.6.2"
+   ],
+   "targets": [
+    "ACEi_ARB",
+    "nephrology_referral"
+   ],
+   "focus_rules": 77,
+   "plan": "ask",
+   "ask": [
+    "diabetes_type",
+    "eGFR"
+   ],
+   "reasons": [
+    "pregnant: exclusion, not mentioned -> assumed absent",
+    "creatinine_rise_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "kfre_5yr: not asked — no value of it changes which guidelines recommend what",
+    "hyperkalemia_uncontrolled: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "genetic_ckd_suspected: not asked — no value of it changes which guidelines recommend what",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "egfr_drop_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "uacr_increasing: not asked — no value of it changes which guidelines recommend what",
+    "renal_artery_stenosis_suspected: not asked — no value of it changes which guidelines recommend what",
+    "childbearing_potential: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "reliable_contraception: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "egfr_rapid_decline: not asked — no value of it changes which guidelines recommend what",
+    "symptomatic_hypotension: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "serum_potassium: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "volume_depletion: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "eGFR: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Does the patient have diabetes, and if so which type (options: none, T1, T2)? What is the patient's current eGFR (in mL/min/1.73m²)?",
+   "seconds": 6.5
+  },
+  {
+   "event": "reply",
+   "text": "The patient does not have diabetes.",
+   "facts": {
+    "diabetes_type": "none"
+   },
+   "dialogue_facts_added": {
+    "has_diabetes": false,
+    "eGFR": 30.0
+   },
+   "unknown": [],
+   "problems": [
+    "eGFR=0 outside plausible range (1, 200)"
+   ],
+   "seconds": 33.4
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.6.8",
+    "nice_ng203:1.6.7",
+    "ada_2025:11.4c",
+    "nice_ng203:1.6.6",
+    "nice_ng203:1.6.4",
+    "ada_2025:11.9",
+    "ada_2025:11.10",
+    "nice_ng203:1.6.5",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4b",
+    "ada_2025:11.4d",
+    "ada_2025:11.6",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.6.9"
+   ],
+   "targets": [
+    "ACEi_ARB",
+    "nephrology_referral"
+   ],
+   "focus_rules": 77,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "creatinine_rise_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "kfre_5yr: not asked — no value of it changes which guidelines recommend what",
+    "hyperkalemia_uncontrolled: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "genetic_ckd_suspected: not asked — no value of it changes which guidelines recommend what",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "egfr_drop_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "uacr_increasing: not asked — no value of it changes which guidelines recommend what",
+    "renal_artery_stenosis_suspected: not asked — no value of it changes which guidelines recommend what",
+    "childbearing_potential: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "reliable_contraception: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "egfr_rapid_decline: not asked — no value of it changes which guidelines recommend what",
+    "symptomatic_hypotension: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "serum_potassium: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "volume_depletion: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "Based on the evidence, the primary care provider can start an ACE inhibitor or ARB for the patient. [NICE NG203 1.6.4] and [KDIGO 2024 R3.6.1] both recommend starting an ACE inhibitor or ARB for adults with CKD who have hypertension and an ACR of more than 30 mg/mmol, which applies to this patient. However, [NICE NG203 1.6.8] recommends referring to nephrology for assessment if the ACR is 70 mg/mmol or more, which also applies to this patient. Therefore, while an ACE inhibitor or ARB can be started, a nephrology referral is also recommended depending on the patient's eGFR and other clinical factors.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.4 ([2021]), p.32\n    because hypertension = True ✓ AND uACR > 30.0 mg/mmol ✓\n• refer for: referral to nephrology (for nephrology assessment) — NICE NG203 1.6.8 ([2021]), p.33\n    because age_group = adult ✓ AND diabetes_type = none ✓ AND uACR ≥ 70.0 mg/mmol ✓\n• start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.1 (1B), p.43\n    because ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] ✓ AND uacr_a_category = A3 ✓ AND diabetes_type = none ✓\n• refer for: referral to nephrology (specialist assessment (ACR category A3 with haematuria)) — NICE NG203 1.5.5 ([2021]), p.25\n    only if haematuria = True (not known yet)\n• refer for: referral to nephrology — ADA 2025 11.9 (A), p.2\n    only if uacr_increasing = True (not known yet)\n• refer for: referral to nephrology (5-year kidney failure risk 3–5% can be used, in addition to eGFR/ACR criteria) — KDIGO 2024 PP2.2.1, p.41\n    only if kfre_5yr ≥ 3.0 % (not known yet)\n• refer for: referral to nephrology (refer) — ADA 2025 11.10 (B), p.3\n    only if egfr_rapid_decline = True (not known yet)\n• refer for: referral to nephrology (refer to specialist kidney care services in the circumstances listed in Figure 48) — KDIGO 2024 PP5.1.1, p.51\n    only if circumstances listed in Figure 48 (not checkable from the facts)\n• refer for: referral to nephrology (refer for uncertainty about etiology of kidney disease or difficult management issues) — ADA 2025 11.10 (B), p.3\n    only if uncertainty about the etiology of kidney disease or difficult management issues (not checkable from the facts)\n• refer for: referral to nephrology (specialist assessment for sustained decrease in eGFR of 15 ml/min/1.73 m2 or more per year) — NICE NG203 1.5.5 ([2021]), p.25\n    only if sustained decrease in eGFR of 15 ml/min/1.73 m2 or more per year (not checkable from the facts)\n• refer for: referral to nephrology (discuss management with a specialist by letter, email, telephone or virtual meeting) — NICE NG203 1.5.7 ([2021]), p.26\n    only if clinical concerns present without meeting criteria for in-person specialist review (not checkable from the facts)\n• start / offer: an ACE inhibitor or ARB (single agent RAS blockade in combination with SGLT-2 inhibition, wherever indicated and tolerated) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.2 (1A), p.4\n    only if RAS blockade indicated and tolerated (used with an SGLT2i) (not checkable from the facts)\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.2 (2C), p.43\n    because it needs uacr_a_category = A2, patient has uACR = 80 mg/mmol\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.7 ([2021]), p.32\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to the highest licensed dose tolerated (source text says 'mg/mol', read as mg/mmol)) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: start / offer: an ACE inhibitor or ARB — KDIGO 2024 R3.6.3 (1B), p.43\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACE inhibitor or ARB (Grade B)) — ADA 2025 11.4a (B/A), p.1\n    because it needs has_diabetes = True, patient has diabetes_type = none; needs uACR between 3.39–33.82 mg/mmol, patient has uACR = 80 mg/mmol\n• Does NOT apply: refer for: referral to nephrology (specialist assessment for hypertension) — NICE NG203 1.5.6 ([2021]), p.26\n    because it needs age_group = child, patient has age not stated\n• Caveat: stop: an ACE inhibitor or ARB (consider discontinuing) if on_rasi = True and hyperkalemia_uncontrolled = True — KDIGO 2024 PP3.6.5, p.44\n• Caveat: avoid / do not use: an ACE inhibitor or ARB (avoid antihypertensives harmful in pregnancy; switch before conception) if childbearing_potential = True and reliable_contraception = False — ADA 2025 11.6 (B), p.2\n• Caveat: reduce the dose of: an ACE inhibitor or ARB (consider reducing the dose) if on_rasi = True and symptomatic_hypotension = True — KDIGO 2024 PP3.6.5, p.44\n• Caveat: avoid / do not use: an ACE inhibitor or ARB (do not routinely START if pretreatment potassium > 5.0 mmol/L (applies before treatment, not to people already taking one)) if on_rasi = False and serum_potassium > 5.0 mmol/L — NICE NG203 1.6.15 ([2008, amended 2014]), p.37\n• Caveat: stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped) if on_rasi = True and serum_potassium ≥ 6.0 mmol/L — NICE NG203 1.6.18 ([2008]), p.37",
+   "sources": [
+    "NICE NG203 1.5.5 ([2021]), p.25",
+    "NICE NG203 1.6.4 ([2021]), p.32",
+    "NICE NG203 1.6.8 ([2021]), p.33",
+    "ADA 2025 11.9 (A), p.2",
+    "KDIGO 2024 PP2.2.1, p.41",
+    "ADA 2025 11.10 (B), p.3",
+    "KDIGO 2024 R3.6.1 (1B), p.43",
+    "KDIGO 2024 R3.6.2 (2C), p.43",
+    "NICE NG203 1.6.7 ([2021]), p.32",
+    "NICE NG203 1.6.6 ([2021]), p.32",
+    "KDIGO 2024 R3.6.3 (1B), p.43",
+    "ADA 2025 11.4a (B/A), p.1",
+    "NICE NG203 1.5.6 ([2021]), p.26",
+    "NICE NG203 1.6.7, p.32",
+    "ADA 2025 11.4c, p.2"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.6.4] grade [2021], p.32: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose)\n  met: hypertension = True ✓; uACR > 30.0 mg/mmol ✓\n  text: For adults, children and young people with CKD who have hypertension and an ACR of more than 30 mg/mmol (ACR category A3 or above), offer an angiotensinreceptor blocker (ARB) or an angiotensin-converting enzyme (ACE) inhibitor (titrated to the highest licensed dose that the person can tolerate).\n[NICE NG203 1.6.8] grade [2021], p.33: refer for: referral to nephrology (for nephrology assessment)\n  met: age_group = adult ✓; diabetes_type = none ✓; uACR ≥ 70.0 mg/mmol ✓\n  text: For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[KDIGO 2024 R3.6.1] grade 1B, p.43: start / offer: an ACE inhibitor or ARB (ACEi or ARB)\n  met: ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] ✓; uacr_a_category = A3 ✓; diabetes_type = none ✓\n  text: We recommend starting renin-angiotensin-system inhibitors (RASi) (angiotensin-converting enzyme inhibitor [ACEi] or angiotensin II receptor blocker [ARB]) for people with CKD and severely increased albuminuria (G1–G4, A3) without diabetes (1B).\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.5.5] grade [2021], p.25: refer for: referral to nephrology (specialist assessment (ACR category A3 with haematuria))\n  met: age_group = adult ✓; uACR > 30.0 mg/mmol ✓\n  text: Refer adults with CKD for specialist assessment (taking into account their wishes and comorbidities) if they have any of the following: • a 5-year risk of needing renal replacement therapy of greater than 5% (measured using the 4-variable Kidney Failure Risk Equation) • an ACR of 70 mg/mmol or more, unless known to be caused by diabetes and already appropriately treated (see recommendations 1.6.7 to 1.6.10) • an ACR of more than 30 mg/mmol (ACR category A3), together with haematuria • a sustaine\n  applies only if: haematuria = True (not known for this patient)\n[ADA 2025 11.9] grade A, p.2: refer for: referral to nephrology\n  met: applies to everyone with CKD\n  text: Individuals should be referred for evaluation by a nephrologist if they have continuously increasing urinary albumin levels and/or continuously decreasing eGFR and/or if the eGFR is <30 mL/min/1.73 m².\n  applies only if: uacr_increasing = True (not known for this patient)\n[KDIGO 2024 PP2.2.1] grade n/a, p.41: refer for: referral to nephrology (5-year kidney failure risk 3–5% can be used, in addition to eGFR/ACR criteria)\n  met: applies to everyone with CKD\n  text: A 5-year kidney failure risk of 3%–5% can be used to determine need for nephrology referral in addition to criteria based on eGFR or urine ACR, and other clinical considerations.\n  applies only if: kfre_5yr ≥ 3.0 % (not known for this patient)\n[ADA 2025 11.10] grade B, p.3: refer for: referral to nephrology (refer)\n  met: applies to everyone with CKD\n  text: Refer to a nephrologist for uncertainty about the etiology of kidney disease, difficult management issues, and rapidly progressing kidney disease.\n  applies only if: egfr_rapid_decline = True (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 R3.6.2] p.43: start / offer: an ACE inhibitor or ARB (ACEi or ARB)\n  does not apply because: requires uacr_a_category = A2, but the patient has uACR = 80 mg/mmol\n  text: We suggest starting RASi (ACEi or ARB) for people with CKD and moderately increased albuminuria (G1–G4, A2) without diabetes (2C).\n[NICE NG203 1.6.7] p.32: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose)\n  does not apply because: requires has_diabetes = True, but the patient has diabetes_type = none\n  text: For adults with CKD and diabetes (type 1 or type 2) offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that the person can tolerate) if ACR is 3 mg/mmol or more.\n[NICE NG203 1.6.6] p.32: start / offer: an ACE inhibitor or ARB (titrated to the highest licensed dose tolerated (source text says 'mg/mol', read as mg/mmol))\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: For children and young people with CKD but without diabetes: • offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate) if ACR is 70 mg/mol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 mg/ mmol but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[KDIGO 2024 R3.6.3] p.43: start / offer: an ACE inhibitor or ARB\n  does not apply because: requires has_diabetes = True, but the patient has diabetes_type = none\n  text: We recommend starting RASi (ACEi or ARB) for people with CKD and moderately-to-severely increased albuminuria (G1–G4, A2 and A3) with diabetes (1B).\n[ADA 2025 11.4a] p.1: start / offer: an ACE inhibitor or ARB (ACE inhibitor or ARB (Grade B))\n  does not apply because: requires has_diabetes = True, but the patient has diabetes_type = none; requires uACR between 3.39–33.82 mg/mmol, but the patient has uACR = 80 mg/mmol\n  text: In nonpregnant people with diabetes and hypertension, either an ACE inhibitor or an angiotensin receptor blocker (ARB) is recommended for those with moderately increased albuminuria (UACR 30–299 mg/g creatinine) and is strongly recommended for those with severely increased albuminuria (UACR ≥300 mg/g creatinine) and/or eGFR <60 mL/min/1.73 m² to maximally tolerated dose to prevent the progression \n[NICE NG203 1.5.6] p.26: refer for: referral to nephrology (specialist assessment for hypertension)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Refer children and young people with CKD for specialist assessment if they have any of the following: • an ACR of 3 mg/mmol or more, confirmed on a repeat early morning urine sample • haematuria • any decrease in eGFR • hypertension • known or suspected rare or genetic causes of CKD • suspected renal artery stenosis • renal outflow obstruction.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP5.1.1] grade n/a, p.51: refer for: referral to nephrology (refer to specialist kidney care services in the circumstances listed in Figure 48)\n  met: age_group = adult ✓\n  text: Refer adults with CKD to specialist kidney care services in the circumstances listed in Figure 48. Circumstances category\n  only if: circumstances listed in Figure 48\n[ADA 2025 11.10] grade B, p.3: refer for: referral to nephrology (refer for uncertainty about etiology of kidney disease or difficult management issues)\n  met: applies to everyone with CKD\n  text: Refer to a nephrologist for uncertainty about the etiology of kidney disease, difficult management issues, and rapidly progressing kidney disease.\n  only if: uncertainty about the etiology of kidney disease or difficult management issues\n[NICE NG203 1.5.5] grade [2021], p.25: refer for: referral to nephrology (specialist assessment for sustained decrease in eGFR of 15 ml/min/1.73 m2 or more per year)\n  met: age_group = adult ✓\n  text: Refer adults with CKD for specialist assessment (taking into account their wishes and comorbidities) if they have any of the following: • a 5-year risk of needing renal replacement therapy of greater than 5% (measured using the 4-variable Kidney Failure Risk Equation) • an ACR of 70 mg/mmol or more, unless known to be caused by diabetes and already appropriately treated (see recommendations 1.6.7 to 1.6.10) • an ACR of more than 30 mg/mmol (ACR category A3), together with haematuria • a sustaine\n  only if: sustained decrease in eGFR of 15 ml/min/1.73 m2 or more per year\n[NICE NG203 1.5.7] grade [2021], p.26: refer for: referral to nephrology (discuss management with a specialist by letter, email, telephone or virtual meeting)\n  met: applies to everyone with CKD\n  text: Consider discussing management with a specialist by letter, email, telephone, or virtual meeting, if there are concerns but the person with CKD does not need to see a specialist.\n  only if: clinical concerns present without meeting criteria for in-person specialist review\n[UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.2] grade 1A, p.4: start / offer: an ACE inhibitor or ARB (single agent RAS blockade in combination with SGLT-2 inhibition, wherever indicated and tolerated)\n  met: diabetes_type ≠ T1 ✓\n  text: We recommend using clinically appropriate single agent renin-angiotensin-system (RAS) blockade in combination with SGLT-2 inhibition, wherever RAS blockade is indicated and tolerated\n  only if: RAS blockade indicated and tolerated (used with an SGLT2i)\n\nCAVEATS: stop: an ACE inhibitor or ARB (consider discontinuing) if on_rasi = True and hyperkalemia_uncontrolled = True — KDIGO 2024 PP3.6.5, p.44; avoid / do not use: an ACE inhibitor or ARB (avoid antihypertensives harmful in pregnancy; switch before conception) if childbearing_potential = True and reliable_contraception = False — ADA 2025 11.6 (B), p.2; reduce the dose of: an ACE inhibitor or ARB (consider reducing the dose) if on_rasi = True and symptomatic_hypotension = True — KDIGO 2024 PP3.6.5, p.44; avoid / do not use: an ACE inhibitor or ARB (do not routinely START if pretreatment potassium > 5.0 mmol/L (applies before treatment, not to people already taking one)) if on_rasi = False and serum_potassium > 5.0 mmol/L — NICE NG203 1.6.15 ([2008, amended 2014]), p.37; stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped) if on_rasi = True and serum_potassium ≥ 6.0 mmol/L — NICE NG203 1.6.18 ([2008]), p.37\n\nWHY (guideline rationale):\n[ADA 2025 rationale, p.10] Health care professionals should consider referral to a nephrologist if the individual with diabetes has continuously rising UACR levels and/or continuously declining eGFR, if there is uncertainty about the etiology of kidney disease, for difficult management issues (anemia, secondary hyperparathyroidism, significant increases in albuminuria despite good blood pressure management, metabolic bone disease, resistant hypertension, or electrolyte disturbances), or when there is advanced kidney disease (eGFR <30 mL/min/1.73 m² ) requiring discussion of renal replacement therapy for ESKD (1). The threshold for referral may vary depending on the frequency with which a health care professional encou\n[NICE NG203 rationale, p.35] The interventions recommended are intended to improve a range of outcomes, including rates of progression to end-stage renal disease. There was evidence for adults, but not for children and young people. Paediatric experts on the committee agreed that the evidence for adults was also applicable to children and young people. Therefore, the committee did not make separate recommendations for different age groups. The evidence for adults covered people with proteinuria or albuminuria, and included people with diabetes. This allowed the committee to make separate recommendations for people with and without diabetes. In the committee's experience, many people with diabetes and CKD are frail, or a\n[NICE NG203 rationale, p.35] For people with type 2 diabetes, ARBs reduced the risk of end-stage renal disease and heart failure. The committee also recommended ACE inhibitors because the evidence did not show a clear difference between ACE inhibitors and ARBs on the following outcomes: • adverse events (hypotension) • hospitalisation. There was no evidence comparing ACE inhibitors with placebo in people with type 2 diabetes. The evidence for people without diabetes did show that ACE inhibitors reduced the risk of end-stage renal disease, compared with placebo. The committee used this evidence to make the recommendation for people with diabetes. Full details of the evidence and the committee's discussion are in evidence\n[ADA 2025 rationale, p.3] CKD in people with diabetes is usually a clinical diagnosis made based on the presence of albuminuria and/or reduced eGFR in the absence of signs or symptoms of other primary causes of kidney damage. The typical presentation of CKD in people with diabetes is considered to include long-standing duration of diabetes, retinopathy, albuminuria without gross hematuria, and gradually progressive loss of eGFR. However, signs of CKD may be pre-sent at diagnosis or without retinopathy in type 2 diabetes. Reduced eGFR without albuminuria has been frequently reported in type 1 and type 2 diabetes and is becoming more common over time as the prevalence of diabetes increases in the U.S. (2,3,16,19–21). A\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.6.7, p.32] For adults with CKD and diabetes (type 1 or type 2) offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that the person can tolerate) if ACR is 3 mg/mmol or more.\n[ADA 2025 11.4c, p.2] An ACE inhibitor or an ARB is not recommended for the primary prevention of CKD in people with diabetes who have normal blood pressure, normal UACR (<30 mg/g creatinine), and normal eGFR.",
+   "seconds": 32.0
+  }
+ ],
+ "seconds": 94.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer correctly states that primary care can start an ACEi/ARB and must also refer to nephrology per NICE NG203 1.6.8 due to ACR >= 70 mg/mmol.",
+   "item": "J084"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly identifies the need for both starting an ACEi/ARB and referring to nephrology, aligning with the reference answer."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_02",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In ADA 2025, what is the target percentage reduction in urinary albumin recommended for people with CKD and albuminuria >= 300 mg/g?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the ADA 2025 guidelines, the target percentage reduction in urinary albumin for people with CKD and albuminuria ≥300 mg/g is recommended to be by ≥30% to slow CKD progression.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2025 11.7, p.2",
+  "ADA 2024 11.6, p.2",
+  "ADA 2025 11.5c, p.2",
+  "KDIGO 2024 rationale, p.103",
+  "ADA 2025 rationale, p.3",
+  "ADA 2024 11.5d, p.2"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2025:11.7",
+  "ada_2024:11.6",
+  "ada_2025:11.5c",
+  "kdigo_2024:c0201",
+  "ada_2025:c0005",
+  "ada_2024:11.5d"
+ ],
+ "seconds": 9.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer accurately identifies the target >=30% reduction in urinary albumin to slow CKD progression.",
+   "item": "J114"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the target percentage reduction and its purpose, matching the reference answer."
+ }
+}

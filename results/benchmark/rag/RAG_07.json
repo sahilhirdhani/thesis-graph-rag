@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_07",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to NICE NG203, at what haemoglobin threshold should anaemia investigation and management be considered in adults with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, anaemia investigation and management should be considered in adults with CKD if their haemoglobin level falls to 110 g/litre or less, or if they develop symptoms attributable to anaemia. The guideline does not provide a specific haemoglobin threshold for anaemia investigation and management in adults with CKD, but it does recommend considering investigation and management at this haemoglobin level.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.7.1, p.39",
+  "NICE NG203 1.7.5, p.42",
+  "NICE NG203 1.9.3, p.45",
+  "NICE NG203 rationale, p.40",
+  "NICE NG203 rationale, p.40",
+  "NICE NG203 1.8.9, p.43"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.7.1",
+  "nice_ng203:1.7.5",
+  "nice_ng203:1.9.3",
+  "nice_ng203:c0021",
+  "nice_ng203:c0020",
+  "nice_ng203:1.8.9"
+ ],
+ "seconds": 12.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer correctly states the NICE NG203 threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD, despite a slightly contradictory second sentence.",
+   "item": "J128"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific threshold of 110 g/litre or 105 g/litre for younger adults, and is vague about the role of symptoms."
+ }
+}

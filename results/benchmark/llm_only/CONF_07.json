@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_07",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In ADA Standards of Care, should a GLP-1 receptor agonist be 'considered' or 'recommended' for a patient with T2D and CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence is available from the ADA Standards of Care 2024 and 2025 to definitively state whether a GLP-1 receptor agonist should be 'considered' or 'recommended' for a patient with T2D and CKD. The guidelines do not provide specific recommendations on the use of GLP-1 receptor agonists in this context.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 10.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer incorrectly claims insufficient evidence and fails to state that ADA 2025 recommends a GLP-1 RA.",
+   "item": "J256"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of the ADA 2025 recommendation but does not contradict it."
+ }
+}

@@ -1,0 +1,17 @@
+[
+{"id": "J151", "score": 0, "reason": "Incorrectly states that SGLT2 inhibitors should not be initiated because KDIGO and NICE do not apply to patients without type 2 diabetes, contradicting the guidelines."},
+{"id": "J152", "score": 2, "reason": "Correctly advises not modifying the ACEi dose since the eGFR drop is under 25% and recommends repeating labs in 1 to 2 weeks."},
+{"id": "J153", "score": 2, "reason": "Accurately states that primary care can initiate an ACEi/ARB while addressing nephrology referral guidance under NICE and KDIGO."},
+{"id": "J154", "score": 2, "reason": "Correctly advises discontinuing the ACE inhibitor due to pregnancy and switching to a pregnancy-safe antihypertensive."},
+{"id": "J155", "score": 2, "reason": "Correctly identifies the NICE NG203 clinic systolic blood pressure target of below 130 mmHg (120–129 mmHg) for a non-frail adult with ACR >= 70 mg/mmol."},
+{"id": "J156", "score": 1, "reason": "Mentions withholding SGLT2 inhibitors in active foot disease under UKKA, but incorrectly states initiation depends on eGFR/uACR rather than advising against initiation until the foot complication resolves."},
+{"id": "J157", "score": 1, "reason": "Covers UKKA considering initiation at eGFR <20 and KDIGO continuing if already initiated, though it omits the dialysis/transplant exclusion and is slightly contradictory at the end."},
+{"id": "J158", "score": 2, "reason": "Correctly recommends starting an ACE inhibitor or ARB and referring to nephrology given the high ACR and eGFR below 30 mL/min/1.73m²."},
+{"id": "J159", "score": 0, "reason": "Fails to answer the question about adding a long-acting GLP-1 RA with cardiovascular benefit, instead recommending an ACEi/ARB and an SGLT2i (which the patient is already taking)."},
+{"id": "J160", "score": 2, "reason": "Accurately states the 800 micrograms/litre upper limit of serum ferritin under NICE NG203."},
+{"id": "J161", "score": 1, "reason": "Mentions the need to check serum potassium and differences between ADA and KDIGO, but misses the key point regarding SGLT2i status (NICE requiring SGLT2i first) and inaccurately claims ADA allows finerenone at K+ >= 5.0 mmol/L."},
+{"id": "J162", "score": 2, "reason": "Correctly concludes that no dose reduction is needed since the patient is not taking insulin or a sulfonylurea/meglitinide."},
+{"id": "J163", "score": 0, "reason": "Fails to explicitly state that dual ACEi and ARB therapy is contraindicated/forbidden for albuminuria reduction, instead claiming the recommendation does not apply due to absence of diabetes."},
+{"id": "J164", "score": 2, "reason": "Accurately states the KDIGO 2024 suggested limit of less than 2 g of sodium per day (<5 g sodium chloride per day)."},
+{"id": "J165", "score": 1, "reason": "Correctly states the KDIGO recommendation of 0.8 g/kg/day for a metabolically stable adult, but omits the NICE guideline perspective and makes an inaccurate statement about avoiding >1.3 g/kg/day."}
+]

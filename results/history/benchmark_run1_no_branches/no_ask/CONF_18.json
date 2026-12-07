@@ -1,0 +1,122 @@
+{
+ "case_id": "CONF_18",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and T2D is starting an SGLT2 inhibitor. Should their other diabetes medications be reduced?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "If the patient is not on insulin, sulfonylureas, or meglitinides: No changes to other diabetes medications are recommended. [UKKA 2023 implementation.hypoglycaemia.4] If the patient is on insulin with an HbA1c < 58 mmol/mol and eGFR > 45 mL/min/1.73 m²: Consider reducing the insulin dose by 20%. [UKKA 2023 implementation.hypoglycaemia.3] If the patient is on a meglitinide with an HbA1c < 58 mmol/mol and eGFR > 45 mL/min/1.73 m²: Consider reducing the meglitinide dose by 50%. [UKKA 2023 implementation.hypoglycaemia.2] If the patient is on a sulfonylurea: Consider reducing the sulfonylurea dose to reduce the risk of hypoglycaemia. [UKKA 2023 implementation.hypoglycaemia.1]",
+ "insufficient_evidence": false,
+ "sources": [
+  "UKKA 2023 implementation.hypoglycaemia.4 (1C), p.4",
+  "UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4",
+  "UKKA 2023 implementation.hypoglycaemia.2 (1C), p.4",
+  "UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4",
+  "ADA 2025 11.5a, p.2",
+  "NICE NG203 1.6.9, p.33"
+ ],
+ "trace": "• do not change: metformin (no dose adjustment of metformin, pioglitazone, DPP-4i or GLP-1 RA) — UKKA 2023 implementation.hypoglycaemia.4 (1C), p.4\n    only if on_insulin = False AND on_sulfonylurea = False AND on_meglitinide = False (not known yet)\n• reduce the dose of: insulin (consider reducing insulin dose by 20%) — UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4\n    only if on_insulin = True AND hba1c < 58.0 mmol/mol AND eGFR > 45.0 mL/min/1.73m² (not known yet)\n• reduce the dose of: a meglitinide (reduce by 50%) — UKKA 2023 implementation.hypoglycaemia.2 (1C), p.4\n    only if on_meglitinide = True AND hba1c < 58.0 mmol/mol AND eGFR > 45.0 mL/min/1.73m² (not known yet)\n• reduce the dose of: a sulfonylurea (consider reducing sulphonylurea dose to reduce risk of hypoglycaemia) — UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4\n    only if on_sulfonylurea = True (not known yet)",
+ "turns": [],
+ "facts": {
+  "primary_kidney_disease": "diabetic",
+  "has_diabetes": true,
+  "starting_sglt2i": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with CKD and T2D is starting an SGLT2 inhibitor. Should their other diabetes medications be reduced?",
+   "facts": {
+    "primary_kidney_disease": "diabetic",
+    "has_diabetes": true,
+    "starting_sglt2i": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "insulin",
+    "meglitinide",
+    "metformin",
+    "sulfonylurea"
+   ],
+   "problems": [],
+   "seconds": 18.6
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3",
+    "ukka_2023:implementation.hypoglycaemia.1",
+    "ukka_2023:implementation.hypoglycaemia.2",
+    "ukka_2023:implementation.hypoglycaemia.3",
+    "ukka_2023:implementation.hypoglycaemia.4",
+    "ukka_2023:implementation.people_with_type_1_dm.1",
+    "ukka_2023:implementation.people_with_type_1_dm.2",
+    "ukka_2023:implementation.people_with_type_1_dm.3",
+    "nice_ng203:1.6.9",
+    "ukka_2023:use.people_with_type_2_dm.1"
+   ],
+   "targets": [
+    "insulin",
+    "meglitinide",
+    "metformin",
+    "sulfonylurea"
+   ],
+   "focus_rules": 7,
+   "plan": "ask",
+   "ask": [
+    "eGFR",
+    "hba1c",
+    "on_insulin"
+   ],
+   "reasons": [
+    "eGFR: ASK — changes which guidelines recommend what",
+    "hba1c: ASK — changes which guidelines recommend what",
+    "on_insulin: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "If the patient is not on insulin, sulfonylureas, or meglitinides: No changes to other diabetes medications are recommended. [UKKA 2023 implementation.hypoglycaemia.4] If the patient is on insulin with an HbA1c < 58 mmol/mol and eGFR > 45 mL/min/1.73 m²: Consider reducing the insulin dose by 20%. [UKKA 2023 implementation.hypoglycaemia.3] If the patient is on a meglitinide with an HbA1c < 58 mmol/mol and eGFR > 45 mL/min/1.73 m²: Consider reducing the meglitinide dose by 50%. [UKKA 2023 implementation.hypoglycaemia.2] If the patient is on a sulfonylurea: Consider reducing the sulfonylurea dose to reduce the risk of hypoglycaemia. [UKKA 2023 implementation.hypoglycaemia.1]",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• do not change: metformin (no dose adjustment of metformin, pioglitazone, DPP-4i or GLP-1 RA) — UKKA 2023 implementation.hypoglycaemia.4 (1C), p.4\n    only if on_insulin = False AND on_sulfonylurea = False AND on_meglitinide = False (not known yet)\n• reduce the dose of: insulin (consider reducing insulin dose by 20%) — UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4\n    only if on_insulin = True AND hba1c < 58.0 mmol/mol AND eGFR > 45.0 mL/min/1.73m² (not known yet)\n• reduce the dose of: a meglitinide (reduce by 50%) — UKKA 2023 implementation.hypoglycaemia.2 (1C), p.4\n    only if on_meglitinide = True AND hba1c < 58.0 mmol/mol AND eGFR > 45.0 mL/min/1.73m² (not known yet)\n• reduce the dose of: a sulfonylurea (consider reducing sulphonylurea dose to reduce risk of hypoglycaemia) — UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4\n    only if on_sulfonylurea = True (not known yet)",
+   "sources": [
+    "UKKA 2023 implementation.hypoglycaemia.4 (1C), p.4",
+    "UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4",
+    "UKKA 2023 implementation.hypoglycaemia.2 (1C), p.4",
+    "UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4",
+    "ADA 2025 11.5a, p.2",
+    "NICE NG203 1.6.9, p.33"
+   ],
+   "evidence": "\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[UKKA 2023 implementation.hypoglycaemia.4] grade 1C, p.4: do not change: metformin (no dose adjustment of metformin, pioglitazone, DPP-4i or GLP-1 RA)\n  met: starting_sglt2i = True ✓\n  text: We recommend that when starting SGLT-2 inhibitors in people taking only metformin ± pioglitazone ± DPP-4i/gliptins or GLP-1 receptor agonist therapy, no dosage adjustment is necessary\n  applies only if: on_insulin = False AND on_sulfonylurea = False AND on_meglitinide = False (not known for this patient)\n[UKKA 2023 implementation.hypoglycaemia.3] grade 1C, p.4: reduce the dose of: insulin (consider reducing insulin dose by 20%)\n  met: starting_sglt2i = True ✓\n  text: We recommend that when starting SGLT-2 inhibitors in people taking insulin when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/ min/1.73 m², consider reducing the insulin dose by 20% to avoid hypoglycaemia\n  applies only if: on_insulin = True AND hba1c < 58.0 mmol/mol AND eGFR > 45.0 mL/min/1.73m² (not known for this patient)\n[UKKA 2023 implementation.hypoglycaemia.2] grade 1C, p.4: reduce the dose of: a meglitinide (reduce by 50%)\n  met: starting_sglt2i = True ✓\n  text: We recommend that when initiating SGLT-2 inhibitors in people taking SUs (e.g. gliclazide) or meglitinides (e.g. repaglinide) when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/min/1.73 m², consider reducing dose of SU or meglitinide by 50% to reduce risk of hypoglycaemia\n  applies only if: on_meglitinide = True AND hba1c < 58.0 mmol/mol AND eGFR > 45.0 mL/min/1.73m² (not known for this patient)\n[UKKA 2023 implementation.hypoglycaemia.1] grade 1C, p.4: reduce the dose of: a sulfonylurea (consider reducing sulphonylurea dose to reduce risk of hypoglycaemia)\n  met: starting_sglt2i = True ✓\n  text: We recommend considering reducing the dose of insulin/sulphonylureas/meglitinides when initiating SGLT-2 inhibitors to reduce the risk of hypoglycaemia\n  applies only if: on_sulfonylurea = True (not known for this patient)\n\nWHY (guideline rationale):\n[UKKA 2023 rationale, p.13] SGLT-2 inhibitors are effective drugs at reducing hyperglycaemia when they are used in people with preserved kidney function (e.g. eGFR >60 mL/min/1.73 m² ), however, their glycaemic effectiveness reduces as the eGFR declines [42, 43]. Where a treatment for DM carries a risk of hypoglycaemia (such as SUs and insulin use), the addition of an SGLT-2 inhibitor may potentiate that risk, particularly if baseline glycaemic control is reasonable at the time of initiation of treatment. There is no evidence that SGLT-2 inhibitors cause significant hypoglycaemia on their own or in addition with DM medicines that are not associated with hypoglycaemia [4, 44, 45].\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[ADA 2025 11.5a, p.2] For people with type 2 diabetes and CKD, use of a sodium–glucose cotransporter 2 (SGLT2) inhibitor with demonstrated benefit is recommended to reduce CKD progression and cardiovascular events in individuals with eGFR ≥20 mL/min/1.73 m².\n[NICE NG203 1.6.9, p.33] For SGLT2 inhibitors recommended as options for treating CKD in adults if they are an add-on to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB, unless they are contraindicated), and the person has an eGFR of: • 20 ml/min/1.73 m² to less than 45 ml/min/1.73 m² or • 45 ml/min/1.73 m² to 90 ml/min/1.73 m², and either: － an ACR of 22.6 mg/mmol or more,",
+   "seconds": 31.2
+  }
+ ],
+ "seconds": 49.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer accurately covers both no dose changes for non-hypoglycemic agents and reducing insulin/sulfonylurea doses to prevent hypoglycemia.",
+   "item": "J118"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer covers the key points from the reference, including conditions and dose adjustments for different medications."
+ }
+}

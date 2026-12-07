@@ -1,0 +1,120 @@
+{
+ "case_id": "CONF_02",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD and hypertension asks what systolic blood pressure target to aim for.",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "The recommended systolic blood pressure target for this adult with CKD and hypertension is <120 mmHg when tolerated, as per the KDIGO 2024 guidelines [KDIGO 2024 R3.4.1]. This recommendation is based on the rationale that aiming for an SBP <120 mm Hg can achieve an SBP <130 mm Hg, which is associated with reduced cardiovascular risk. However, the ADA 2025 guidelines [ADA 2025 11.3] suggest a target of <130/80 mmHg, which may be more appropriate if the patient does not tolerate the lower target. The choice between these targets depends on whether the patient can tolerate the lower target without adverse effects. If the patient's urine albumin-to-creatinine ratio (uACR) is known, the NICE NG203 guidelines [NICE NG203 1.6.1 and 1.6.2] provide different targets based on the uACR value, but since this is not known, both targets are relevant depending on the uACR. If the patient has symptoms of hypotension or is frail, less intensive BP-lowering therapy may be considered [KDIGO 2024 PP3.4.1].",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.6.2 ([2021]), p.30",
+  "KDIGO 2024 PP3.4.1, p.43",
+  "NICE NG203 1.6.1 ([2021]), p.30",
+  "KDIGO 2024 R3.4.1 (2B), p.43",
+  "ADA 2025 11.3 (A), p.1",
+  "KDIGO 2024 PP3.4.3, p.43",
+  "KDIGO 2024 PP3.4.2, p.43",
+  "KDIGO 2024 R3.4.2 (2C), p.43",
+  "NICE NG203 1.6.3 ([2021]), p.30",
+  "NICE NG203 1.6.4, p.32",
+  "NICE NG203 1.6.3, p.30"
+ ],
+ "trace": "• aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) — KDIGO 2024 R3.4.1 (2B), p.43\n    because age_group = adult ✓ AND hypertension = True ✓\n• aim for: the blood pressure target (<130/80 mmHg; reduce BP variability) — ADA 2025 11.3 (A), p.1\n    because (applies to everyone)\n• aim for: the blood pressure target (clinic SBP < 130 (120-129), DBP < 80 mmHg) — NICE NG203 1.6.2 ([2021]), p.30\n    only if uACR ≥ 70.0 mg/mmol (not known yet)\n• aim for: the blood pressure target (consider less intensive BP-lowering therapy) — KDIGO 2024 PP3.4.1, p.43\n    only if symptomatic_hypotension = True (not known yet)\n• aim for: the blood pressure target (clinic SBP < 140 (120-139), DBP < 90 mmHg) — NICE NG203 1.6.1 ([2021]), p.30\n    only if uACR < 70.0 mg/mmol (not known yet)\n• Does NOT apply: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available) — KDIGO 2024 PP3.4.3, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP) — KDIGO 2024 PP3.4.2, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height) — KDIGO 2024 R3.4.2 (2C), p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (clinic systolic BP below the 50th percentile for height (source text says 'mg/mol', read as mg/mmol)) — NICE NG203 1.6.3 ([2021]), p.30\n    because it needs age_group = child, patient has age not stated",
+ "turns": [],
+ "facts": {
+  "age_group": "adult",
+  "hypertension": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD and hypertension asks what systolic blood pressure target to aim for.",
+   "facts": {
+    "age_group": "adult",
+    "hypertension": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "BP_target"
+   ],
+   "problems": [],
+   "seconds": 12.0
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.6.1",
+    "nice_ng203:1.6.2",
+    "nice_ng203:1.6.3",
+    "kdigo_2024:R3.4.1",
+    "kdigo_2024:PP3.4.1",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4b",
+    "ada_2025:11.4c",
+    "ada_2025:11.4d",
+    "ada_2025:11.6",
+    "nice_ng203:1.6.4",
+    "nice_ng203:1.6.13"
+   ],
+   "targets": [
+    "BP_target"
+   ],
+   "focus_rules": 14,
+   "plan": "ask",
+   "ask": [
+    "jurisdiction",
+    "uACR",
+    "frailty"
+   ],
+   "reasons": [
+    "jurisdiction: ASK — guidelines from ['US', 'international'] disagree and no patient fact resolves it",
+    "uACR: ASK — changes which guidelines recommend what",
+    "frailty: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "The recommended systolic blood pressure target for this adult with CKD and hypertension is <120 mmHg when tolerated, as per the KDIGO 2024 guidelines [KDIGO 2024 R3.4.1]. This recommendation is based on the rationale that aiming for an SBP <120 mm Hg can achieve an SBP <130 mm Hg, which is associated with reduced cardiovascular risk. However, the ADA 2025 guidelines [ADA 2025 11.3] suggest a target of <130/80 mmHg, which may be more appropriate if the patient does not tolerate the lower target. The choice between these targets depends on whether the patient can tolerate the lower target without adverse effects. If the patient's urine albumin-to-creatinine ratio (uACR) is known, the NICE NG203 guidelines [NICE NG203 1.6.1 and 1.6.2] provide different targets based on the uACR value, but since this is not known, both targets are relevant depending on the uACR. If the patient has symptoms of hypotension or is frail, less intensive BP-lowering therapy may be considered [KDIGO 2024 PP3.4.1].",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) — KDIGO 2024 R3.4.1 (2B), p.43\n    because age_group = adult ✓ AND hypertension = True ✓\n• aim for: the blood pressure target (<130/80 mmHg; reduce BP variability) — ADA 2025 11.3 (A), p.1\n    because (applies to everyone)\n• aim for: the blood pressure target (clinic SBP < 130 (120-129), DBP < 80 mmHg) — NICE NG203 1.6.2 ([2021]), p.30\n    only if uACR ≥ 70.0 mg/mmol (not known yet)\n• aim for: the blood pressure target (consider less intensive BP-lowering therapy) — KDIGO 2024 PP3.4.1, p.43\n    only if symptomatic_hypotension = True (not known yet)\n• aim for: the blood pressure target (clinic SBP < 140 (120-139), DBP < 90 mmHg) — NICE NG203 1.6.1 ([2021]), p.30\n    only if uACR < 70.0 mg/mmol (not known yet)\n• Does NOT apply: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available) — KDIGO 2024 PP3.4.3, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP) — KDIGO 2024 PP3.4.2, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height) — KDIGO 2024 R3.4.2 (2C), p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (clinic systolic BP below the 50th percentile for height (source text says 'mg/mol', read as mg/mmol)) — NICE NG203 1.6.3 ([2021]), p.30\n    because it needs age_group = child, patient has age not stated",
+   "sources": [
+    "NICE NG203 1.6.2 ([2021]), p.30",
+    "KDIGO 2024 PP3.4.1, p.43",
+    "NICE NG203 1.6.1 ([2021]), p.30",
+    "KDIGO 2024 R3.4.1 (2B), p.43",
+    "ADA 2025 11.3 (A), p.1",
+    "KDIGO 2024 PP3.4.3, p.43",
+    "KDIGO 2024 PP3.4.2, p.43",
+    "KDIGO 2024 R3.4.2 (2C), p.43",
+    "NICE NG203 1.6.3 ([2021]), p.30",
+    "NICE NG203 1.6.4, p.32",
+    "NICE NG203 1.6.3, p.30"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 R3.4.1] grade 2B, p.43: aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement)\n  met: age_group = adult ✓; hypertension = True ✓\n  text: We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, when tolerated, using standardized office BP measurement (2B).\n[ADA 2025 11.3] grade A, p.1: aim for: the blood pressure target (<130/80 mmHg; reduce BP variability)\n  met: applies to everyone with CKD\n  text: Optimize blood pressure management (aim for <130/80 mmHg [Fig. 10.2]) and reduce blood pressure variability to reduce the risk or slow the progression of CKD and reduce cardiovascular risk.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.6.2] grade [2021], p.30: aim for: the blood pressure target (clinic SBP < 130 (120-129), DBP < 80 mmHg)\n  met: age_group = adult ✓\n  text: In adults with CKD and an ACR of 70 mg/mmol or more, aim for a clinic systolic blood pressure below 130 mmHg (target range 120 to 129 mmHg) and a clinic diastolic blood pressure below 80 mmHg.\n  applies only if: uACR ≥ 70.0 mg/mmol (not known for this patient)\n[KDIGO 2024 PP3.4.1] grade n/a, p.43: aim for: the blood pressure target (consider less intensive BP-lowering therapy)\n  met: applies to everyone with CKD\n  text: Consider less intensive BP-lowering therapy in people with frailty, high risk of falls and fractures, very limited life expectancy, or symptomatic postural hypotension.\n  applies only if: symptomatic_hypotension = True (not known for this patient)\n[NICE NG203 1.6.1] grade [2021], p.30: aim for: the blood pressure target (clinic SBP < 140 (120-139), DBP < 90 mmHg)\n  met: age_group = adult ✓\n  text: In adults with CKD and an ACR under 70 mg/mmol, aim for a clinic systolic blood pressure below 140 mmHg (target range 120 to 139 mmHg) and a clinic diastolic blood pressure below 90 mmHg.\n  applies only if: uACR < 70.0 mg/mmol (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.4.3] p.43: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: In children with CKD, when ABPM is not available, it is reasonable to target manual auscultatory office SBP, obtained in a protocol-driven standardized setting, of 50th–75th percentile for age, sex, and height unless achieving this target is limited by signs or symptoms of hypotension.\n[KDIGO 2024 PP3.4.2] p.43: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Monitor BP once a year with ABPM and every 3–6 months with standardized auscultatory office BP in children with CKD.\n[KDIGO 2024 R3.4.2] p.43: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: We suggest that in children with CKD, 24-hour mean arterial pressure (MAP) by ambulatory blood pressure monitoring (ABPM) should be lowered to £50th percentile for age, sex, and height (2C).\n[NICE NG203 1.6.3] p.30: aim for: the blood pressure target (clinic systolic BP below the 50th percentile for height (source text says 'mg/mol', read as mg/mmol))\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: In children and young people with CKD and an ACR of 70 mg/mol or more, aim for a clinic systolic blood pressure below the 50th percentile for height.\n\nDISAGREEMENT between guidelines (threshold, depends on frailty): aim for: the blood pressure target (consider less intensive BP-lowering therapy) [KDIGO 2024 PP3.4.1] vs aim for: the blood pressure target (<130/80 mmHg; reduce BP variability) [ADA 2025 11.3]\n\nDISAGREEMENT between guidelines (threshold, depends on frailty, uACR): aim for: the blood pressure target (consider less intensive BP-lowering therapy) [KDIGO 2024 PP3.4.1] vs aim for: the blood pressure target (clinic SBP < 140 (120-139), DBP < 90 mmHg) [NICE NG203 1.6.1]\n\nDISAGREEMENT between guidelines (threshold, depends on frailty, uACR): aim for: the blood pressure target (consider less intensive BP-lowering therapy) [KDIGO 2024 PP3.4.1] vs aim for: the blood pressure target (clinic SBP < 130 (120-129), DBP < 80 mmHg) [NICE NG203 1.6.2]\n\nDISAGREEMENT between guidelines (threshold, depends on uACR): aim for: the blood pressure target (<130/80 mmHg; reduce BP variability) [ADA 2025 11.3] vs aim for: the blood pressure target (clinic SBP < 140 (120-139), DBP < 90 mmHg) [NICE NG203 1.6.1]\n\nDISAGREEMENT between guidelines (threshold, depends on uACR): aim for: the blood pressure target (<130/80 mmHg; reduce BP variability) [ADA 2025 11.3] vs aim for: the blood pressure target (clinic SBP < 130 (120-129), DBP < 80 mmHg) [NICE NG203 1.6.2]\n\nDISAGREEMENT between guidelines (threshold, applies now): aim for: the blood pressure target (<130/80 mmHg; reduce BP variability) [ADA 2025 11.3] vs aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) [KDIGO 2024 R3.4.1]\n\nDISAGREEMENT between guidelines (threshold, depends on uACR): aim for: the blood pressure target (clinic SBP < 140 (120-139), DBP < 90 mmHg) [NICE NG203 1.6.1] vs aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) [KDIGO 2024 R3.4.1]\n\nDISAGREEMENT between guidelines (threshold, depends on uACR): aim for: the blood pressure target (clinic SBP < 130 (120-129), DBP < 80 mmHg) [NICE NG203 1.6.2] vs aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) [KDIGO 2024 R3.4.1]\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.31] Results from a meta-analysis (including the SPRINT trial) showed no meaningful difference between standard and more intensive blood pressure targets for adults with CKD. The 2014 guideline recommended maintaining systolic blood pressure below 140 mmHg and diastolic blood pressure below 90 mmHg. This is consistent with clinical practice and with the NICE guideline on managing hypertension for people aged under 80. The committee noted that although there is limited evidence on blood pressure targets in people with CKD and proteinuria, it is important to maintain a systolic blood pressure below 130 mmHg and a diastolic pressure below 80 mmHg. The committee agreed that none of the evidence they \n[KDIGO 2024 rationale, p.97] RCTs have not demonstrated that intensive BP-lowering results in meaningful reductions in the risk of kidney failure, but the RCT evidence supporting important cardiovascular benefits should encourage such a strategy. By aiming for an SBP <120 mm Hg, more adults with CKD will achieve an SBP <130 mm Hg, even if they do not meet the <120 mm Hg target. Observationally, on average, each 20 mm Hg higher than usual SBP and 10 mm Hg higher diastolic BP is associated with an approximate doubling of cardiovascular risk, with no lower limit down to at least 115/75 mm Hg.497 Data from the Systolic Blood Pressure Intervention Trial (SPRINT) support the SBP target of <120 mm Hg (when measured using a sta\n[NICE NG203 rationale, p.31] The recommendations for adults are consistent with current practice and should not have an impact on resources. The recommendation for blood pressure targets in children and young people may have some cost implications, although the committee did not think they would be significant. For guidance on treating hypertension in adults with CKD and an ACR of 30 mg/mmol or less (ACR categories A1 and A2), see the sections on starting antihypertensive drug treatment and choosing antihypertensive drug treatment in NICE's guideline on hypertension.\n[ADA 2025 rationale, p.6] ACE inhibitors and ARBs remain a mainstay of management for people with CKD with albuminuria and for the treatment of hypertension in people with diabetes (with or without CKD in people with diabetes). Indeed, all the trials that evaluated the benefits of SGLT2 inhibition or nonsteroidal MRA effects were done in individuals who were being treated with an ACE inhibitor or ARB, in some trials up to maximum tolerated doses. Hypertension is a strong risk factor for the development and progression of CKD (66). Antihypertensive therapy reduces the risk of albuminuria (67–70), and among people with type 1 or 2 diabetes with established CKD (eGFR mg/g creatinine), ACE inhibitor or ARB therapy reduce\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.6.4, p.32] For adults, children and young people with CKD who have hypertension and an ACR of more than 30 mg/mmol (ACR category A3 or above), offer an angiotensinreceptor blocker (ARB) or an angiotensin-converting enzyme (ACE) inhibitor (titrated to the highest licensed dose that the person can tolerate).\n[NICE NG203 1.6.3, p.30] In children and young people with CKD and an ACR of 70 mg/mol or more, aim for a clinic systolic blood pressure below the 50th percentile for height.",
+   "seconds": 44.4
+  }
+ ],
+ "seconds": 56.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Covers the KDIGO <120 mmHg target and frailty consideration, but fails to specify the actual NICE uACR-dependent systolic targets (<140 vs <130 mmHg).",
+   "item": "J224"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer covers the key points from the reference, including the different targets based on uACR, and mentions the need for less intensive therapy in frail patients."
+ }
+}

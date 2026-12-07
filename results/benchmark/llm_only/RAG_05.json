@@ -1,0 +1,32 @@
+{
+ "case_id": "RAG_05",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What sodium intake limit does KDIGO 2024 suggest for adults with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "KDIGO 2024 does not provide a specific sodium intake limit for adults with CKD in its guidelines.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 6.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer falsely states that KDIGO 2024 does not provide a specific sodium intake limit, contradicting the guideline's recommendation of less than 2 g of sodium per day.",
+   "item": "J290"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by stating that KDIGO 2024 does not provide a specific sodium intake limit, when in fact it does."
+ }
+}

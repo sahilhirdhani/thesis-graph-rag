@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_08",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "When starting an ACEi or ARB in a patient with diabetes and CKD, how soon should serum creatinine and potassium be monitored?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guideline (2.2.2), it is recommended to monitor serum creatinine and potassium levels within 2-4 weeks after starting an ACEi or ARB in patients with diabetes and CKD to detect any potential acute kidney injury or electrolyte imbalances.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer provides the KDIGO 2024 monitoring timeframe of 2-4 weeks, which is accurate, but omits the ADA 2025 (7-14 days) and NICE NG203 (1-2 weeks) recommendations.",
+   "item": "J130"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies the KDIGO 2024 guideline and the recommended monitoring timeframe of 2-4 weeks, which aligns with the reference answer."
+ }
+}

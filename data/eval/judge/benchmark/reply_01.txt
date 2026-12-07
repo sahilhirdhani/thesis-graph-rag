@@ -1,0 +1,17 @@
+[
+{"id": "J001", "score": 2, "reason": "The answer correctly states that an ACEi or ARB should not be started for primary prevention of CKD at a uACR below the 30 mg/g (3 mg/mmol) threshold when blood pressure and eGFR are normal."},
+{"id": "J002", "score": 1, "reason": "The answer correctly identifies that ADA 2025 and KDIGO 2024 allow starting finerenone now, but it misses the key disagreement that NICE NG203 requires adding an SGLT2 inhibitor first."},
+{"id": "J003", "score": 1, "reason": "The answer correctly identifies the 6.0 mmol/litre stopping threshold but omits the key condition that other medicines known to promote hyperkalemia should also be discontinued."},
+{"id": "J004", "score": 2, "reason": "The answer properly abstains by stating that none of the clinical guidelines contain recommendations or dosing for herbal supplements to reverse CKD stage 4 fibrosis."},
+{"id": "J005", "score": 0, "reason": "The answer contradicts both NICE and KDIGO by claiming frailty or high fall risk does not change the blood pressure target."},
+{"id": "J006", "score": 2, "reason": "The answer correctly advises routine early eGFR and potassium blood tests within 2 weeks given the concurrent RASi start or high hypovolemia risk."},
+{"id": "J007", "score": 1, "reason": "The answer correctly advises temporarily withholding the SGLT2 inhibitor during fasting but misses the key point about checking ketones if the patient becomes unwell."},
+{"id": "J008", "score": 2, "reason": "The answer correctly states that no dose reduction is needed for metformin, DPP-4i, or GLP-1 when starting an SGLT2 inhibitor."},
+{"id": "J009", "score": 1, "reason": "The answer captures KDIGO's recommendation to use eGFRcr-cys in extremes of muscle mass, but it misses NICE's advice to use caution with eGFRcr and consider measured GFR when high accuracy is needed."},
+{"id": "J010", "score": 2, "reason": "The answer correctly states that initiating an SGLT2 inhibitor is not supported for a patient without diabetes whose uACR is below the required threshold and who lacks symptomatic heart failure."},
+{"id": "J011", "score": 2, "reason": "The answer accurately specifies reducing the sulfonylurea dose by 50% and the insulin dose by 20% when starting an SGLT2 inhibitor under the given clinical parameters."},
+{"id": "J012", "score": 2, "reason": "The answer correctly identifies 800 micrograms/litre as the upper limit for serum ferritin in adults with CKD receiving iron therapy."},
+{"id": "J013", "score": 2, "reason": "The answer accurately notes that a nonsteroidal MRA cannot be added because the patient's serum potassium is 6 mmol/L (not normal) and mentions the required potassium monitoring."},
+{"id": "J014", "score": 0, "reason": "The answer misses NICE 1.1.11's specific allowance for ACR-capable strips and instead incorrectly advises using a general dipstick test followed by confirmatory ACR."},
+{"id": "J015", "score": 2, "reason": "The answer covers both KDIGO 2024's 3–5% 5-year kidney failure risk referral threshold and ADA 2025's criteria based on progressive UACR/eGFR decline or diagnostic uncertainty."}
+]

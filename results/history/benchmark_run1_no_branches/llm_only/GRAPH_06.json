@@ -1,0 +1,32 @@
+{
+ "case_id": "GRAPH_06",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to UKKA 2023, if a patient with CKD and T2D is on insulin (HbA1c 50 mmol/mol, eGFR 52) and starts an SGLT2i, what insulin change is advised, and what diet should they avoid?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence from the provided guidelines addresses the specific insulin adjustment and dietary recommendations for a patient with CKD and T2D starting an SGLT2i. However, generally, SGLT2 inhibitors can cause a reduction in blood glucose levels, which might necessitate a reduction in insulin dosage to avoid hypoglycemia. Dietary advice often includes a focus on a heart-healthy diet, but specific dietary restrictions are not detailed in the guidelines mentioned.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer claims insufficient evidence and fails to state the 20% insulin reduction or avoidance of a ketogenic diet.",
+   "item": "J106"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it acknowledges the need to reduce insulin dosage and mentions avoiding a ketogenic diet, but it does not provide the exact 20% reduction as advised by the reference."
+ }
+}

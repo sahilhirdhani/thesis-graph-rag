@@ -1,0 +1,32 @@
+{
+ "case_id": "GRAPH_02",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD starts an SGLT2 inhibitor while taking gliclazide (sulfonylurea), with HbA1c 52 mmol/mol and eGFR 55. According to UKKA 2023, what medication adjustment is needed, and does renal function need early re-checking?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UK Kidney Association 2023 SGLT2 inhibitor guideline, no specific medication adjustment is required for gliclazide when starting an SGLT2 inhibitor in this scenario. However, renal function should be rechecked within 3-6 months to monitor for any changes, as recommended by the UKKA 2023.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "It wrongly states no gliclazide adjustment is needed instead of recommending a 50% dose reduction for hypoglycemia prevention, and gives an incorrect renal recheck timeframe.",
+   "item": "J054"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of reducing gliclazide dose by 50% to prevent hypoglycemia."
+ }
+}

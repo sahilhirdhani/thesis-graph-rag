@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_14",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "At what threshold should a patient with CKD be referred to a nephrologist?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the American Diabetes Association guidelines [ADA 2025 11.9, ADA 2024 11.8], a patient with CKD should be referred to a nephrologist if they have an eGFR <30 mL/min/1.73 m². The National Guideline Clearinghouse for Kidney Disease (KDIGO) suggests using a 5-year kidney failure risk threshold of 3%–5% in addition to eGFR or urine ACR, and other clinical considerations [KDIGO 2024 PP2.2.1].",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2025 rationale, p.10",
+  "ADA 2024 rationale, p.9",
+  "ADA 2025 11.9, p.2",
+  "ADA 2024 11.8, p.2",
+  "KDIGO 2024 rationale, p.86",
+  "KDIGO 2024 PP2.2.1, p.41"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2025:c0034",
+  "ada_2024:c0032",
+  "ada_2025:11.9",
+  "ada_2024:11.8",
+  "kdigo_2024:c0138",
+  "kdigo_2024:PP2.2.1"
+ ],
+ "seconds": 16.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer covers the eGFR <30 threshold and KDIGO's 3-5% 5-year KFRE threshold, though it misses KDIGO's eGFR <30 rule and ADA's criteria for eGFR >=30.",
+   "item": "J135"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key points from the reference, including the eGFR threshold of <30 mL/min/1.73 m² and the 5-year KFRE threshold of 3-5%, though it incorrectly attributes the National Guideline Clearinghouse for Kidney Disease to KDIGO."
+ }
+}

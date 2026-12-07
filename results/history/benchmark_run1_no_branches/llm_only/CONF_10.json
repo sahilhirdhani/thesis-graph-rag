@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_10",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD (no diabetes) has hypertension and ACR 80 mg/mmol. Can primary care simply start an ACEi/ARB, or is nephrology referral required?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "For an adult with CKD, no diabetes, who has hypertension and an ACR of 80 mg/mmol, primary care can start an ACE inhibitor (ACEi) or angiotensin receptor blocker (ARB). However, KDIGO 2024 and NICE NG203 guidelines recommend considering nephrology referral for patients with an ACR above 30 mg/g, which this patient meets. Therefore, while primary care can initiate treatment, a nephrology referral might be advisable for closer monitoring and management.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 13.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately states that primary care can initiate an ACEi/ARB while addressing nephrology referral guidance under NICE and KDIGO.",
+   "item": "J153"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies the need for both starting an ACEi/ARB and considering a nephrology referral, aligning with the reference's key points."
+ }
+}

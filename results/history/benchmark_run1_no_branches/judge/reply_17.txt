@@ -1,0 +1,77 @@
+[
+  {
+    "id": "J241",
+    "score": 0,
+    "reason": "The answer fails to state that dual ACEi and ARB therapy is strictly forbidden and erroneously suggests that adding an ARB could be considered if serum creatinine rises by 30% or more."
+  },
+  {
+    "id": "J242",
+    "score": 1,
+    "reason": "The answer correctly notes that NICE supports low-dose aspirin for secondary prevention in CKD with established cardiovascular disease, but omits KDIGO, bleeding risk monitoring, and the distinction for patients without established CVD."
+  },
+  {
+    "id": "J243",
+    "score": 1,
+    "reason": "The answer correctly notes that insulin reduction should be considered and notes the eGFR threshold for the standard 20% reduction rule, though it is somewhat vague on the exact UKKA criteria requiring eGFR > 45 and HbA1c < 58 mmol/mol for the 20% dose reduction."
+  },
+  {
+    "id": "J244",
+    "score": 1,
+    "reason": "The answer correctly identifies assessing spot UACR and eGFR in all patients with type 2 diabetes regardless of treatment, but misses the Grade B annual screening frequency for those without established CKD."
+  },
+  {
+    "id": "J245",
+    "score": 0,
+    "reason": "The answer falsely claims that UKKA 2023 does not specify timing within 2 weeks, missing both the recommendation against routine early checks in low-risk monotherapy and the 1–2 week check advised for high hypovolemia risk or concurrent RASi initiation."
+  },
+  {
+    "id": "J246",
+    "score": 2,
+    "reason": "The answer accurately states the NICE NG203 threshold of 6.0 mmol/litre or more after discontinuing other hyperkalaemia-promoting medicines for stopping RAS antagonists."
+  },
+  {
+    "id": "J247",
+    "score": 2,
+    "reason": "The answer accurately distinguishes between NICE NG203's requirement for prior SGLT2 inhibitor therapy and ADA/KDIGO's support for starting finerenone directly alongside normal potassium monitoring."
+  },
+  {
+    "id": "J248",
+    "score": 0,
+    "reason": "The answer correctly identifies the three excluded populations but contradicts UKKA 2023 by stating SGLT2i should not be initiated in type 1 diabetes rather than noting it can be initiated under strict diabetes team direction."
+  },
+  {
+    "id": "J249",
+    "score": 1,
+    "reason": "The answer accurately cites both KDIGO and NICE supporting low-dose aspirin/antiplatelet therapy for secondary prevention and mentions bleeding risk, but omits the explicit distinction for patients without established CVD."
+  },
+  {
+    "id": "J250",
+    "score": 0,
+    "reason": "The answer erroneously dismisses the guideline recommendation due to the ACR of 0 mg/mmol and cites an incorrect potassium threshold (<5 mmol/L instead of <6.0 mmol/L) for continuing RASi therapy after a <30% creatinine rise."
+  },
+  {
+    "id": "J251",
+    "score": 1,
+    "reason": "The answer notes that routine early checks are not generally required without specific indications, but fails to directly address the UKKA 1C rule regarding low vs. high hypovolemia risk and concurrent RASi initiation."
+  },
+  {
+    "id": "J252",
+    "score": 0,
+    "reason": "The answer fails to provide the specific monitoring timeframes after initiating or increasing an ACEi/ARB (7–14 days for ADA, 1–2 weeks for NICE, and 2–4 weeks for KDIGO)."
+  },
+  {
+    "id": "J253",
+    "score": 1,
+    "reason": "The answer correctly cites KDIGO's 0.8 g/kg/day protein target for stable adults, but omits NICE's guidance against restricting below 0.6–0.8 g/kg/day, the metabolic instability/frailty exception, and the guideline disagreement."
+  },
+  {
+    "id": "J254",
+    "score": 2,
+    "reason": "The answer accurately explains that KDIGO statin recommendations apply to adults aged 50 and older or aged 18–49 with specific risk factors, and therefore do not apply to a 14.4-year-old without diabetes."
+  },
+  {
+    "id": "J255",
+    "score": 2,
+    "reason": "The answer accurately states that no dose reduction is required for non-hypoglycemic agents under UKKA 2023 and correctly outlines the HbA1c <58 mmol/mol and eGFR >45 criteria for sulfonylurea or insulin reduction."
+  }
+]

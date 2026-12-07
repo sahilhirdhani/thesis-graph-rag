@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_01",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence from the provided guidelines directly addresses the specific daily protein intake recommendation for an adult with CKD G3b (eGFR 38). However, general recommendations suggest that protein intake should be adjusted based on the degree of kidney function, with a focus on high-quality proteins. The KDIGO 2024 guideline (1.2.2) recommends a protein intake of 0.6-0.8 g/kg/day for patients with moderate CKD, but precise values for CKD G3b are not specified.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 14.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer cites a 0.6-0.8 g/kg/day protein target without addressing metabolic stability or the specific guideline disagreement between KDIGO and NICE at 0.8 g/kg/day.",
+   "item": "J228"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key points of metabolically stable vs. unstable conditions and the genuine disagreement mentioned in the reference."
+ }
+}

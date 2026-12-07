@@ -1,0 +1,32 @@
+{
+ "case_id": "RAG_03",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What dietary protein intake does ADA 2025 recommend for patients on dialysis?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The ADA 2025 guidelines do not specifically provide a recommendation for dietary protein intake for patients on dialysis. However, the KDIGO 2024 guidelines (KDIGO 2024-1.2) suggest a protein intake of 1.0-1.2 grams per kilogram of body weight per day for dialysis patients, which is also reflected in the NICE NG203 guidelines (NICE NG203-1.2.11).",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 14.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Falsely claims that ADA 2025 does not provide a dietary protein recommendation for dialysis patients, contradicting the reference.",
+   "item": "J139"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it mentions the recommended protein intake but incorrectly attributes it to ADA 2025 when the reference answer correctly states it is from KDIGO 2024."
+ }
+}

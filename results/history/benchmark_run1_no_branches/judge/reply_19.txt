@@ -1,0 +1,17 @@
+[
+  {"id": "J271", "score": 2, "reason": "Correctly identifies the >=30% reduction target in urinary albumin to slow CKD progression per ADA 2025 11.7."},
+  {"id": "J272", "score": 2, "reason": "Covers the KDIGO recommendation to use eGFRcr-cys when muscle mass variability affects clinical decisions and notes creatinine-based eGFR may suffice otherwise."},
+  {"id": "J273", "score": 1, "reason": "Correctly notes that SGLT2 inhibitors are not recommended for type 1 diabetes and that heart failure guidelines do not apply here, though it misses the specific ADPKD evidence uncertainty."},
+  {"id": "J274", "score": 2, "reason": "Correctly notes that KDIGO statin recommendations apply to adults aged 18 and older and therefore are not indicated for this 14.4-year-old patient."},
+  {"id": "J275", "score": 1, "reason": "Gives a general 1–4 times per year range from ADA 11.1b rather than specifying the 3 visits/year recommendation for stable G3a A3."},
+  {"id": "J276", "score": 2, "reason": "Correctly identifies the <130/80 mmHg target in ADA 2025 and notes that it updates the ADA 2024 guidance."},
+  {"id": "J277", "score": 2, "reason": "Accurately covers both age >= 50 and age 18–49 conditional KDIGO criteria for starting a statin."},
+  {"id": "J278", "score": 1, "reason": "Correctly notes routine early monitoring is not needed when starting an SGLT2i alone, but misses the exception for concurrent RASi initiation or high hypovolemia risk."},
+  {"id": "J279", "score": 1, "reason": "Correctly identifies that the formal insulin dose reduction rule does not apply at HbA1c 69.6 and eGFR 36, though it adds a somewhat contradictory statement suggesting insulin reduction should still be considered."},
+  {"id": "J280", "score": 1, "reason": "Correctly identifies that RASi is not recommended for primary prevention at low uACR without hypertension, though it inaccurately states that RASi is not recommended if hypertension and eGFR >=60 are present."},
+  {"id": "J281", "score": 2, "reason": "Correctly states that ADA 2025 recommends (rather than just considers, as in ADA 2024) a GLP-1 receptor agonist with demonstrated benefit."},
+  {"id": "J282", "score": 1, "reason": "Correctly identifies the recommendation as strong, but cites ADA 2024 instead of the superseding ADA 2025 Grade A recommendation."},
+  {"id": "J283", "score": 1, "reason": "Correctly states that ACE inhibitors should be avoided without reliable contraception due to pregnancy risk, but fails to clearly state that it is appropriate if reliable contraception is used."},
+  {"id": "J284", "score": 2, "reason": "Correctly states that ESA therapy should not be started before managing iron deficiency and that neither TSAT nor serum ferritin should be requested alone."},
+  {"id": "J285", "score": 0, "reason": "Incorrectly states that a 5-year risk of 3%–5% triggers multidisciplinary care instead of nephrology referral."}
+]

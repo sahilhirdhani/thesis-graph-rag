@@ -1,0 +1,214 @@
+{
+ "case_id": "CONF_08",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "When starting an ACEi or ARB in a patient with diabetes and CKD, how soon should serum creatinine and potassium be monitored?",
+ "branch": "KDIGO 2024",
+ "branch_source": "case",
+ "simulated_reply": "For this patient: KDIGO 2024.",
+ "answer": "[KDIGO 2024 PP3.6.2] recommends monitoring blood pressure, serum creatinine, and serum potassium within 2-4 weeks of initiating or increasing the dose of an ACE inhibitor or ARB. Since the patient has diabetes and CKD, this guideline applies. If the patient's eGFR has fallen by 25% from baseline, this is within the expected variability, so no further action is required according to [KDIGO 2024 PP2.1.4]. The patient is not taking finerenone, so [KDIGO 2024 PP3.8.3] does not apply. If the patient is receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity, [KDIGO 2024 PP4.1.2] suggests monitoring eGFR, electrolytes, and therapeutic medication levels, but this is not specified for the patient.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP1.1.1.2, p.34",
+  "KDIGO 2024 PP1.1.3.1, p.34",
+  "KDIGO 2024 PP1.2.2.1, p.36",
+  "KDIGO 2024 PP3.6.2, p.44",
+  "KDIGO 2024 PP4.2.2, p.49",
+  "KDIGO 2024 R1.2.4.1 (1D), p.39",
+  "KDIGO 2024 R1.4.1 (2C), p.40",
+  "KDIGO 2024 PP1.1.1.1, p.34",
+  "KDIGO 2024 PP2.1.3, p.40",
+  "KDIGO 2024 PP3.8.3, p.45",
+  "KDIGO 2024 PP2.1.4, p.40",
+  "KDIGO 2024 PP1.2.4.3, p.39",
+  "KDIGO 2024 PP3.6.4, p.44",
+  "KDIGO 2024 PP3.6.7, p.44"
+ ],
+ "trace": "• test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) — KDIGO 2024 PP1.1.1.2, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) — KDIGO 2024 PP1.1.3.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) — KDIGO 2024 PP1.2.2.1, p.36\n    because (applies to everyone)\n• monitor: checking potassium and creatinine (check BP, serum creatinine, and serum potassium within 2-4 weeks of initiation or dose increase) — KDIGO 2024 PP3.6.2, p.44\n    because starting_rasi = True ✓\n• test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) — KDIGO 2024 PP4.2.2, p.49\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) — KDIGO 2024 R1.2.4.1 (1D), p.39\n    because (applies to everyone)\n• test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) — KDIGO 2024 R1.4.1 (2C), p.40\n    because (applies to everyone)\n• test with: creatinine-based eGFR (assessment of GFR) — KDIGO 2024 PP1.1.1.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) — KDIGO 2024 PP2.1.3, p.40\n    because egfr_drop_pct > 20.0 % ✓\n• monitor: creatinine-based eGFR (monitor eGFR when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• test with: creatinine-based eGFR (use eGFRcr for staging; if cystatin C is available, estimate GFR category from eGFRcr-cys) — KDIGO 2024 R1.1.2.1 (1B), p.34\n    only if at risk for CKD (not checkable from the facts)\n• Does NOT apply: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) — KDIGO 2024 PP3.8.3, p.45\n    because it needs on_ns_mra = True, patient has on_ns_mra = no\n• Does NOT apply: monitor: creatinine-based eGFR (GFR reductions >30% on subsequent testing after initiating hemodynamically active therapies exceed expected variability and warrant evaluation) — KDIGO 2024 PP2.1.4, p.40\n    because it needs egfr_drop_pct > 30.0 %, patient has egfr_drop_pct = 25 %\n• Does NOT apply: test with: creatinine-based eGFR (validated equations developed or validated in comparable populations) — KDIGO 2024 PP1.2.4.3, p.39\n    because it needs age_group = child, patient has age not stated\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)",
+ "turns": [
+  {
+   "question": "By how much has eGFR fallen from baseline (%)? By how much has serum creatinine risen from baseline (%)? Is the patient taking finerenone (a nonsteroidal MRA)?",
+   "asked_vars": [
+    "egfr_drop_pct",
+    "creatinine_rise_pct",
+    "on_ns_mra"
+   ],
+   "reply": "For this patient: KDIGO 2024."
+  }
+ ],
+ "facts": {
+  "has_diabetes": true,
+  "ckd_g_category": "G3a",
+  "on_rasi": false,
+  "starting_rasi": true,
+  "egfr_drop_pct": 25.0,
+  "creatinine_rise_pct": 30.0,
+  "on_ns_mra": false,
+  "guideline": "KDIGO_2024"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "When starting an ACEi or ARB in a patient with diabetes and CKD, how soon should serum creatinine and potassium be monitored?",
+   "facts": {
+    "has_diabetes": true,
+    "ckd_g_category": "G3a",
+    "on_rasi": false,
+    "starting_rasi": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "problems": [],
+   "seconds": 23.8
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.4b",
+    "ada_2025:11.4d",
+    "ada_2025:11.1b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "kdigo_2024:PP3.6.4",
+    "ada_2025:11.4c",
+    "kdigo_2024:PP4.1.2",
+    "kdigo_2024:PP3.6.2",
+    "nice_ng203:1.6.14",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.6"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 61,
+   "plan": "ask",
+   "ask": [
+    "egfr_drop_pct",
+    "creatinine_rise_pct",
+    "on_ns_mra"
+   ],
+   "reasons": [
+    "starting_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "urinary_outflow_obstruction: not asked — no value of it changes which guidelines recommend what",
+    "gout: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — no value of it changes which guidelines recommend what",
+    "on_diuretic: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "on_nsaid: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "muscle_mass_extreme: not asked — no value of it changes which guidelines recommend what",
+    "on_lithium_or_cni: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "aki_history: not asked — no value of it changes which guidelines recommend what",
+    "family_history_kidney_disease: not asked — no value of it changes which guidelines recommend what",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "ischemic_cvd: not asked — no value of it changes which guidelines recommend what",
+    "egfr_drop_pct: ASK — changes which guidelines recommend what",
+    "creatinine_rise_pct: ASK — changes which guidelines recommend what",
+    "on_ns_mra: ASK — changes which guidelines recommend what"
+   ],
+   "question": "By how much has eGFR fallen from baseline (%)? By how much has serum creatinine risen from baseline (%)? Is the patient taking finerenone (a nonsteroidal MRA)?",
+   "seconds": 6.8
+  },
+  {
+   "event": "reply",
+   "text": "For this patient: KDIGO 2024.",
+   "facts": {
+    "on_ns_mra": false,
+    "guideline": "KDIGO_2024"
+   },
+   "dialogue_facts_added": {
+    "egfr_drop_pct": 25.0,
+    "creatinine_rise_pct": 30.0
+   },
+   "unknown": [
+    "creatinine_rise_pct",
+    "egfr_drop_pct",
+    "on_ns_mra"
+   ],
+   "problems": [
+    "could not convert string to float: 'unknown'",
+    "could not convert string to float: 'unknown'"
+   ],
+   "seconds": 52.3
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.8.1",
+    "kdigo_2024:PP3.8.1",
+    "kdigo_2024:PP3.8.2",
+    "kdigo_2024:PP3.8.3",
+    "kdigo_2024:PP3.8.4",
+    "kdigo_2024:PP3.8.5",
+    "kdigo_2024:PP3.6.7",
+    "kdigo_2024:PP3.6.4",
+    "kdigo_2024:PP2.1.4",
+    "kdigo_2024:PP3.6.2",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 61,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[KDIGO 2024 PP3.6.2] recommends monitoring blood pressure, serum creatinine, and serum potassium within 2-4 weeks of initiating or increasing the dose of an ACE inhibitor or ARB. Since the patient has diabetes and CKD, this guideline applies. If the patient's eGFR has fallen by 25% from baseline, this is within the expected variability, so no further action is required according to [KDIGO 2024 PP2.1.4]. The patient is not taking finerenone, so [KDIGO 2024 PP3.8.3] does not apply. If the patient is receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity, [KDIGO 2024 PP4.1.2] suggests monitoring eGFR, electrolytes, and therapeutic medication levels, but this is not specified for the patient.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• test with: creatinine-based eGFR (repeat following incidental detection of low eGFR) — KDIGO 2024 PP1.1.1.2, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months) — KDIGO 2024 PP1.1.3.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr)) — KDIGO 2024 PP1.2.2.1, p.36\n    because (applies to everyone)\n• monitor: checking potassium and creatinine (check BP, serum creatinine, and serum potassium within 2-4 weeks of initiation or dose increase) — KDIGO 2024 PP3.6.2, p.44\n    because starting_rasi = True ✓\n• test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings) — KDIGO 2024 PP4.2.2, p.49\n    because (applies to everyone)\n• test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone) — KDIGO 2024 R1.2.4.1 (1D), p.39\n    because (applies to everyone)\n• test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway) — KDIGO 2024 R1.4.1 (2C), p.40\n    because (applies to everyone)\n• test with: creatinine-based eGFR (assessment of GFR) — KDIGO 2024 PP1.1.1.1, p.34\n    because (applies to everyone)\n• test with: creatinine-based eGFR (change in eGFR >20% on subsequent test warrants evaluation) — KDIGO 2024 PP2.1.3, p.40\n    because egfr_drop_pct > 20.0 % ✓\n• monitor: creatinine-based eGFR (monitor eGFR when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• test with: creatinine-based eGFR (use eGFRcr for staging; if cystatin C is available, estimate GFR category from eGFRcr-cys) — KDIGO 2024 R1.1.2.1 (1B), p.34\n    only if at risk for CKD (not checkable from the facts)\n• Does NOT apply: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) — KDIGO 2024 PP3.8.3, p.45\n    because it needs on_ns_mra = True, patient has on_ns_mra = no\n• Does NOT apply: monitor: creatinine-based eGFR (GFR reductions >30% on subsequent testing after initiating hemodynamically active therapies exceed expected variability and warrant evaluation) — KDIGO 2024 PP2.1.4, p.40\n    because it needs egfr_drop_pct > 30.0 %, patient has egfr_drop_pct = 25 %\n• Does NOT apply: test with: creatinine-based eGFR (validated equations developed or validated in comparable populations) — KDIGO 2024 PP1.2.4.3, p.39\n    because it needs age_group = child, patient has age not stated\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)",
+   "sources": [
+    "KDIGO 2024 PP1.1.1.2, p.34",
+    "KDIGO 2024 PP1.1.3.1, p.34",
+    "KDIGO 2024 PP1.2.2.1, p.36",
+    "KDIGO 2024 PP3.6.2, p.44",
+    "KDIGO 2024 PP4.2.2, p.49",
+    "KDIGO 2024 R1.2.4.1 (1D), p.39",
+    "KDIGO 2024 R1.4.1 (2C), p.40",
+    "KDIGO 2024 PP1.1.1.1, p.34",
+    "KDIGO 2024 PP2.1.3, p.40",
+    "KDIGO 2024 PP3.8.3, p.45",
+    "KDIGO 2024 PP2.1.4, p.40",
+    "KDIGO 2024 PP1.2.4.3, p.39",
+    "KDIGO 2024 PP3.6.4, p.44",
+    "KDIGO 2024 PP3.6.7, p.44"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 PP1.1.1.2] grade n/a, p.34: test with: creatinine-based eGFR (repeat following incidental detection of low eGFR)\n  met: applies to everyone with CKD\n  text: Following incidental detection of elevated urinary albumin-to-creatinine ratio (ACR), hematuria, or low estimated GFR (eGFR), repeat tests to confirm presence of CKD.\n[KDIGO 2024 PP1.1.3.1] grade n/a, p.34: test with: creatinine-based eGFR (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months)\n  met: applies to everyone with CKD\n  text: Proof of chronicity (duration of a minimum of 3 months) can be established by: (i) review of past measurements/estimations of GFR; (ii) review of past measurements of albuminuria or proteinuria and urine microscopic examinations; (iii) imaging findings such as reduced kidney size and reduction in cortical thickness; (iv) kidney pathological findings such as fibrosis and atrophy; (v) medical history, especially conditions known to cause or contribute to CKD; (vi) repeat measurements within and be\n[KDIGO 2024 PP1.2.2.1] grade n/a, p.36: test with: creatinine-based eGFR (use SCr and an estimating equation for initial assessment of GFR (eGFRcr))\n  met: applies to everyone with CKD\n  text: Use serum creatinine (SCr) and an estimating equation for initial assessment of GFR (Figure 11). Initial test – eGFRcr*\n[KDIGO 2024 PP3.6.2] grade n/a, p.44: monitor: checking potassium and creatinine (check BP, serum creatinine, and serum potassium within 2-4 weeks of initiation or dose increase)\n  met: starting_rasi = True ✓\n  text: Changes in BP, serum creatinine, and serum potassium should be checked within 2–4 weeks of initiation or increase in the dose of a RASi, depending on the current GFR and serum potassium.\n[KDIGO 2024 PP4.2.2] grade n/a, p.49: test with: creatinine-based eGFR (validated eGFR equations using SCr are appropriate for drug dosing in most people and clinical settings)\n  met: applies to everyone with CKD\n  text: For most people and clinical settings, validated eGFR equations using SCr are appropriate for drug dosing.\n[KDIGO 2024 R1.2.4.1] grade 1D, p.39: test with: creatinine-based eGFR (use validated GFR estimating equation rather than serum filtration markers alone)\n  met: applies to everyone with CKD\n  text: We recommend using a validated GFR estimating equation to derive GFR from serum filtration markers (eGFR) rather than relying on the serum filtration markers alone (1D).\n[KDIGO 2024 R1.4.1] grade 2C, p.40: test with: creatinine-based eGFR (point-of-care testing (POCT) for creatinine where access to laboratory is limited or POCT facilitates clinical pathway)\n  met: applies to everyone with CKD\n  text: We suggest that point-of-care testing (POCT) may be used for creatinine and urine albumin measurement where access to a laboratory is limited or providing a test at the point-of-care facilitates the clinical pathway (2C).\n[KDIGO 2024 PP1.1.1.1] grade n/a, p.34: test with: creatinine-based eGFR (assessment of GFR)\n  met: applies to everyone with CKD\n  text: Test people at risk for and with chronic kidney disease (CKD) using both urine albumin measurement and assessment of glomerular filtration rate (GFR).\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.8.3] p.45: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA)\n  does not apply because: requires on_ns_mra = True, but the patient has on_ns_mra = no\n  text: To mitigate risk of hyperkalemia, select people with consistently normal serum potassium concentration and monitor serum potassium regularly after initiation of a nonsteroidal MRA (Figure 26). K+ ≤4.8 mmol/l\n[KDIGO 2024 PP2.1.4] p.40: monitor: creatinine-based eGFR (GFR reductions >30% on subsequent testing after initiating hemodynamically active therapies exceed expected variability and warrant evaluation)\n  does not apply because: requires egfr_drop_pct > 30.0 %, but the patient has egfr_drop_pct = 25 %\n  text: Among people with CKD who initiate hemodynamically active therapies, GFR reductions of >30% on subsequent testing exceed the expected variability and warrant evaluation.\n[KDIGO 2024 PP1.2.4.3] p.39: test with: creatinine-based eGFR (validated equations developed or validated in comparable populations)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Estimate GFR in children using validated equations that have been developed or validated in comparable populations.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP4.1.2] grade n/a, p.49: monitor: creatinine-based eGFR (monitor eGFR when indicated in outpatient and hospital settings)\n  met: applies to everyone with CKD\n  text: Monitor eGFR, electrolytes, and therapeutic medication levels, when indicated, in people with CKD receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity, both in outpatient practice and in hospital settings.\n  only if: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity\n[KDIGO 2024 R1.1.2.1] grade 1B, p.34: test with: creatinine-based eGFR (use eGFRcr for staging; if cystatin C is available, estimate GFR category from eGFRcr-cys)\n  met: age_group = adult ✓\n  text: In adults at risk for CKD, we recommend using creatinine-based estimated glomerular filtration rate (eGFRcr). If cystatin C is available, the GFR category should be estimated from the combination of creatinine and cystatin C (creatinine and cystatin C–based estimated glomerular filtration rate [eGFRcr-cys]) (1B).\n  only if: at risk for CKD\n\nASSUMPTIONS: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.98] The role of RASi (specifically ACEi or ARB) in the management of BP and people with CKD, diabetes, and/or high BP have been specifically considered in recent KDIGO guidelines.21,23 Although temporarily stopping RASi may be a valid treatment strategy for emergent hyperkalemia, we advise to ensure the reinitiation of treatments once the adverse event is resolved, so that people are not deprived of a needed medication (Practice Point 4.3.3).502–506 The Work Group offers the new Practice Point 3.6.6 and a revised algorithm for initiation of RASi (Figure 21).23 The algorithm has been updated to suggest a ≥30% decrease in eGFR (rather than increase in creatinine) should be a trigger to investigate\n[KDIGO 2024 rationale, p.54] Primary care physicians or other medical specialists who care for people with risk factors for CKD, such as endocrinology, cardiology, or rheumatology, are ideal settings for an intervention that targets people with undetected CKD. Implementing an early detection intervention would be facilitated by integrated healthcare systems and the use of electronic health records. These structures would facilitate the linkage between risk stratification and treatment to have the desired effect of slowing the progression of CKD. The highest priority conditions for CKD detection are hypertension, diabetes, and CVD, including heart failure. For diabetes, the ADA and KDIGO recommend annual screening of peo\n[KDIGO 2024 rationale, p.81] Within-subject variation in measured and eGFR is well described (Figure 12). Thus, the ability to distinguish between biological and analytical versus pathological variation in the mGFR and eGFR is important for healthcare providers and people with CKD. Studies show that intraindividual biological variation in eGFR is similar across eGFR equations: CKD-EPI-creatinine (5.3% [4.5%–6.4%]), CKDEPI-cystatin C (5.3% [4.5%–6.5%]), and CKD-EPIcreatinine-cystatin C (5.0% [4.3%–6.2%]). The reference change value (RCV) is defined as the threshold of change that differs from the individual’s prior value with 95% CI; in a cohort of people with CKD, eGFRcr and eGFRcys had RCVs ranging from 14%–20% in the \n[KDIGO 2024 rationale, p.73] The KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease recommended “to report eGFRcr in adults using the 2009 CKD-EPI creatinine equation. An alternative creatinine-based GFR estimating equation is acceptable if it has been shown to improve accuracy of GFR estimates compared to the 2009 CKD-EPI creatinine equation.” We are updating this recommendation to accommodate the availability of alternative equations that also have high levels of accuracy. Since the publication of the KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease1 for GFR estimation in adults, there have been 3 main sources of validate\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP3.6.4, p.44] Continue ACEi or ARB therapy unless serum creatinine rises by more than 30% within 4 weeks following initiation of treatment or an increase in dose.\n[KDIGO 2024 PP3.6.7, p.44] Continue ACEi or ARB in people with CKD even when the eGFR falls below 30 ml/min per 1.73 m².",
+   "seconds": 33.2
+  }
+ ],
+ "seconds": 123.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Correctly states that serum creatinine and potassium should be monitored within 2–4 weeks of initiating or increasing the dose of an ACEi or ARB per KDIGO 2024.",
+   "item": "J066"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly identifies the monitoring interval but includes additional, unrelated information."
+ }
+}

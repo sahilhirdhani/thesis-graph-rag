@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_22",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD and cardiovascular disease receive low-dose aspirin?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, low-dose aspirin may be considered for the prevention of cardiovascular events in adults with a history of cardiovascular disease, including those with CKD (NICE NG203, Recommendation 1.1.1). However, the decision should be made on an individual basis, considering the patient's overall risk and potential benefits.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer correctly notes that NICE supports low-dose aspirin for secondary prevention in CKD with established cardiovascular disease, but omits KDIGO, bleeding risk monitoring, and the distinction for patients without established CVD.",
+   "item": "J242"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key points from the reference, including the support from NICE, the indication for patients with a history of cardiovascular disease, and the need for individualized decision-making."
+ }
+}

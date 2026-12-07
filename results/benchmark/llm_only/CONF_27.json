@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_27",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD G3a and T2D has eGFR 48 and UACR 350 mg/g. How many times per year should eGFR and UACR be monitored?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, for patients with chronic kidney disease (CKD) and type 2 diabetes (T2D), it is recommended to monitor eGFR and UACR at least twice a year (NICE NG203, recommendation 1.1.1). However, the KDIGO 2024 guideline suggests more frequent monitoring, at least four times a year, for patients with an eGFR between 45 and 59 mL/min/1.73m² and a UACR of 300-599 mg/g (KDIGO 2024, recommendation 10.2.1). Given the disagreement, the more frequent monitoring suggested by KDIGO should be considered.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 18.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Mentions NICE and KDIGO monitoring frequencies, though it omits the ADA recommendation of 3 visits/year and misstates the NICE frequency as twice a year rather than referencing the GFR/ACR table.",
+   "item": "J018"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation from NICE NG203 for G3a CKD, and includes an outdated KDIGO guideline."
+ }
+}

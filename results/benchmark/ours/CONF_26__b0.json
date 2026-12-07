@@ -1,0 +1,443 @@
+{
+ "case_id": "CONF_26",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and diabetes is on a maximum-tolerated ACE inhibitor. Should an ARB be added for additional albuminuria reduction?",
+ "branch": "Any persistent albuminuria",
+ "branch_source": "case",
+ "simulated_reply": "There is any persistent albuminuria.",
+ "answer": "Insufficient evidence to determine whether an ARB should be added for additional albuminuria reduction, as the patient's eGFR and creatinine rise percentage are unknown. If the eGFR is less than 15 mL/min/1.73m² and the creatinine rise percentage is less than 30%, the guidelines suggest aiming for an ACE inhibitor or ARB at the highest tolerated dose [KDIGO 2024 PP3.6.1], continuing the current therapy unless the creatinine rises more than 30% within 4 weeks [KDIGO 2024 PP3.6.4], and continuing therapy even when eGFR falls below 30 mL/min/1.73m² [KDIGO 2024 PP3.6.7]. If the eGFR is 15-30 mL/min/1.73m² or greater than 30 mL/min/1.73m², the guidelines recommend aiming for an ACE inhibitor or ARB at the highest tolerated dose [KDIGO 2024 PP3.6.1], continuing the current therapy unless the creatinine rises more than 30% within 4 weeks [KDIGO 2024 PP3.6.4], and starting or offering an ACE inhibitor or ARB [KDIGO 2024 R3.6.1, NICE NG203 1.6.4]. If the creatinine rise percentage is 30% or more, the guidelines suggest investigating other causes of kidney function deterioration [NICE NG203 1.6.21].",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 PP3.6.4, p.44",
+  "NICE NG203 1.6.8 ([2021]), p.33",
+  "NICE NG203 1.6.4 ([2021]), p.32",
+  "NICE NG203 1.6.18 ([2008]), p.37",
+  "ADA 2025 11.4d (A), p.2",
+  "KDIGO 2024 PP3.6.7, p.44",
+  "NICE NG203 1.6.20 ([2008]), p.37",
+  "NICE NG203 1.6.19 ([2008]), p.37",
+  "KDIGO 2024 PP3.6.3, p.44",
+  "KDIGO 2024 R3.6.1 (1B), p.43",
+  "KDIGO 2024 PP3.6.1, p.44",
+  "NICE NG203 1.6.7 ([2021]), p.32",
+  "NICE NG203 1.6.15 ([2008, amended 2014]), p.37",
+  "ADA 2025 11.4a (B/A), p.1",
+  "KDIGO 2024 PP3.6.6, p.44",
+  "NICE NG203 1.6.5 ([2021]), p.32",
+  "KDIGO 2024 R3.6.2 (2C), p.43",
+  "ADA 2025 11.4a, p.1",
+  "ADA 2025 11.4c, p.2"
+ ],
+ "trace": "• start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.4 ([2021]), p.32\n    because hypertension = True ✓ AND uACR > 30.0 mg/mmol ✓\n• aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) — KDIGO 2024 PP3.6.1, p.44\n    because on_rasi = True ✓\n• start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.1 (1B), p.43\n    only if ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known yet)\n• continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) — KDIGO 2024 PP3.6.4, p.44\n    only if creatinine_rise_pct ≤ 30.0 % (not known yet)\n• start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.8 ([2021]), p.33\n    only if uACR ≥ 70.0 mg/mmol (not known yet)\n• stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped) — NICE NG203 1.6.18 ([2008]), p.37\n    only if serum_potassium ≥ 6.0 mmol/L (not known yet)\n• continue: an ACE inhibitor or ARB (continue RAS blockade for creatinine rise up to 30%) — ADA 2025 11.4d (A), p.2\n    only if creatinine_rise_pct ≤ 30.0 % (not known yet)\n• continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) — KDIGO 2024 PP3.6.7, p.44\n    only if eGFR < 30.0 mL/min/1.73m² (not known yet)\n• do not change: an ACE inhibitor or ARB (do not modify RAS antagonist dose) — NICE NG203 1.6.20 ([2008]), p.37\n    only if starting_rasi = True (not known yet)\n• do not change: an ACE inhibitor or ARB — NICE NG203 1.6.19 ([2008]), p.37\n    only if starting_rasi = True (not known yet)\n• continue: an ACE inhibitor or ARB (manage hyperkalaemia with potassium-lowering measures rather than reducing or stopping RASi (threshold >5.0 is our reading of 'hyperkalemia')) — KDIGO 2024 PP3.6.3, p.44\n    only if serum_potassium > 5.0 mmol/L (not known yet)\n• start / offer: an ACE inhibitor or ARB (single agent RAS blockade in combination with SGLT-2 inhibition, wherever indicated and tolerated) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.2 (1A), p.4\n    only if RAS blockade indicated and tolerated (used with an SGLT2i) (not checkable from the facts)\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.7 ([2021]), p.32\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: avoid / do not use: an ACE inhibitor or ARB (do not routinely START if pretreatment potassium > 5.0 mmol/L (applies before treatment, not to people already taking one)) — NICE NG203 1.6.15 ([2008, amended 2014]), p.37\n    because it needs on_rasi = False, patient has on_rasi = yes\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACE inhibitor or ARB (Grade B)) — ADA 2025 11.4a (B/A), p.1\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (consider starting RASi (ACEi or ARB) for specific indications such as hypertension) — KDIGO 2024 PP3.6.6, p.44\n    because it needs uacr_a_category = A1, patient has uACR > 30 mg/mmol\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to highest licensed dose tolerated) — NICE NG203 1.6.5 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated; needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.2 (2C), p.43\n    because it needs uacr_a_category = A2, patient has uACR > 30 mg/mmol\n• Assumed: volume_depletion = False (assumed: exclusion in ADA 2025 11.4d (A), p.2 not mentioned)\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n• Caveat: avoid / do not use: an ACE inhibitor or ARB (avoid antihypertensives harmful in pregnancy; switch before conception) if childbearing_potential = True and reliable_contraception = False — ADA 2025 11.6 (B), p.2\n• Not known, so each possibility is shown:\n    if creatinine_rise_pct < 30 % and eGFR < 15 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n    if creatinine_rise_pct < 30 % and eGFR 15–30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n    if creatinine_rise_pct < 30 % and eGFR ≥ 30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n    if creatinine_rise_pct ≥ 30 % and eGFR < 15 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]\n    if creatinine_rise_pct ≥ 30 % and eGFR 15–30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]\n    if creatinine_rise_pct ≥ 30 % and eGFR ≥ 30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]",
+ "turns": [
+  {
+   "question": "Does the patient have diabetes, and if so which type (options: none, T1, T2)? What is the patient's serum potassium level (in mmol/L)? Does the patient have symptomatic (e.g. postural) hypotension?",
+   "asked_vars": [
+    "diabetes_type",
+    "serum_potassium",
+    "symptomatic_hypotension"
+   ],
+   "reply": "There is any persistent albuminuria."
+  },
+  {
+   "question": "Is hyperkalaemia uncontrolled despite medical treatment?",
+   "asked_vars": [
+    "hyperkalemia_uncontrolled"
+   ],
+   "reply": "As I said: There is any persistent albuminuria. Nothing else is known."
+  },
+  {
+   "question": "By how much has serum creatinine risen from baseline (%)?",
+   "asked_vars": [
+    "creatinine_rise_pct"
+   ],
+   "reply": "As I said: There is any persistent albuminuria. Nothing else is known."
+  }
+ ],
+ "facts": {
+  "primary_kidney_disease": "hypertensive",
+  "on_rasi": true,
+  "rasi_max_tolerated": true,
+  "uACR": {
+   "op": "gt",
+   "value": 30.0
+  },
+  "hypertension": true,
+  "diabetes_type": "none",
+  "symptomatic_hypotension": false,
+  "hyperkalemia_uncontrolled": false,
+  "egfr_drop_pct": 20.0
+ },
+ "branches_shown": [
+  {
+   "labels": [
+    "creatinine_rise_pct < 30 % and eGFR < 15 mL/min/1.73m²"
+   ],
+   "applies": [
+    "aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]",
+    "continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]",
+    "continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]",
+    "start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]"
+   ]
+  },
+  {
+   "labels": [
+    "creatinine_rise_pct < 30 % and eGFR 15–30 mL/min/1.73m²"
+   ],
+   "applies": [
+    "aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]",
+    "continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]",
+    "continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]",
+    "start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]",
+    "start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]"
+   ]
+  },
+  {
+   "labels": [
+    "creatinine_rise_pct < 30 % and eGFR ≥ 30 mL/min/1.73m²"
+   ],
+   "applies": [
+    "aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]",
+    "continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]",
+    "start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]",
+    "start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]"
+   ]
+  },
+  {
+   "labels": [
+    "creatinine_rise_pct ≥ 30 % and eGFR < 15 mL/min/1.73m²"
+   ],
+   "applies": [
+    "aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]",
+    "continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]",
+    "start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]",
+    "test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]"
+   ]
+  },
+  {
+   "labels": [
+    "creatinine_rise_pct ≥ 30 % and eGFR 15–30 mL/min/1.73m²"
+   ],
+   "applies": [
+    "aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]",
+    "continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]",
+    "start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]",
+    "start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]",
+    "test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]"
+   ]
+  },
+  {
+   "labels": [
+    "creatinine_rise_pct ≥ 30 % and eGFR ≥ 30 mL/min/1.73m²"
+   ],
+   "applies": [
+    "aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]",
+    "start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]",
+    "start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]",
+    "test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]"
+   ]
+  }
+ ],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with CKD and diabetes is on a maximum-tolerated ACE inhibitor. Should an ARB be added for additional albuminuria reduction?",
+   "facts": {
+    "primary_kidney_disease": "hypertensive",
+    "on_rasi": true,
+    "rasi_max_tolerated": true,
+    "uACR": 35.07
+   },
+   "question_type": "case",
+   "interventions": [
+    "ACEi_ARB"
+   ],
+   "problems": [],
+   "seconds": 18.8
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4b",
+    "ada_2025:11.4c",
+    "ada_2025:11.4d",
+    "ada_2025:11.6",
+    "nice_ng203:1.6.7",
+    "nice_ng203:1.6.4",
+    "nice_ng203:1.6.5",
+    "nice_ng203:1.6.6",
+    "nice_ng203:1.6.8",
+    "nice_ng203:1.6.9",
+    "nice_ng203:1.6.10",
+    "nice_ng203:1.6.11",
+    "kdigo_2024:R3.6.3"
+   ],
+   "targets": [
+    "ACEi_ARB"
+   ],
+   "focus_rules": 42,
+   "plan": "ask",
+   "ask": [
+    "diabetes_type",
+    "serum_potassium",
+    "symptomatic_hypotension"
+   ],
+   "reasons": [
+    "pregnant: exclusion, not mentioned -> assumed absent",
+    "volume_depletion: exclusion, not mentioned -> assumed absent",
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "egfr_drop_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "childbearing_potential: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "reliable_contraception: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "diabetes_type: ASK — safety fact that decides an engaged conflict",
+    "serum_potassium: ASK — safety fact that decides an engaged conflict",
+    "symptomatic_hypotension: ASK — safety fact that decides an engaged conflict"
+   ],
+   "question": "Does the patient have diabetes, and if so which type (options: none, T1, T2)? What is the patient's serum potassium level (in mmol/L)? Does the patient have symptomatic (e.g. postural) hypotension?",
+   "seconds": 7.3
+  },
+  {
+   "event": "reply",
+   "text": "There is any persistent albuminuria.",
+   "facts": {
+    "diabetes_type": "none",
+    "symptomatic_hypotension": false
+   },
+   "dialogue_facts_added": {
+    "hypertension": true
+   },
+   "unknown": [
+    "eGFR",
+    "serum_potassium"
+   ],
+   "problems": [],
+   "seconds": 39.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4b",
+    "ada_2025:11.4c",
+    "ada_2025:11.4d",
+    "ada_2025:11.6",
+    "nice_ng203:1.6.7",
+    "nice_ng203:1.6.5",
+    "ada_2025:11.1b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "nice_ng203:1.6.4",
+    "nice_ng203:1.6.6",
+    "nice_ng203:1.6.8",
+    "nice_ng203:1.6.9",
+    "nice_ng203:1.6.10",
+    "nice_ng203:1.6.11"
+   ],
+   "targets": [
+    "ACEi_ARB"
+   ],
+   "focus_rules": 42,
+   "plan": "ask",
+   "ask": [
+    "hyperkalemia_uncontrolled"
+   ],
+   "reasons": [
+    "volume_depletion: exclusion, not mentioned -> assumed absent",
+    "serum_potassium: already asked, user could not say -> left unknown",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "egfr_drop_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "childbearing_potential: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "reliable_contraception: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "hyperkalemia_uncontrolled: ASK — safety fact that decides an engaged conflict"
+   ],
+   "question": "Is hyperkalaemia uncontrolled despite medical treatment?",
+   "seconds": 4.3
+  },
+  {
+   "event": "reply",
+   "text": "As I said: There is any persistent albuminuria. Nothing else is known.",
+   "facts": {
+    "hyperkalemia_uncontrolled": false,
+    "uACR": 1.0
+   },
+   "dialogue_facts_added": {
+    "has_diabetes": true
+   },
+   "unknown": [
+    "hyperkalemia_reversible_cause"
+   ],
+   "problems": [],
+   "seconds": 35.7
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4b",
+    "ada_2025:11.4c",
+    "ada_2025:11.4d",
+    "ada_2025:11.6",
+    "nice_ng203:1.6.7",
+    "ada_2025:11.1b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "kdigo_2024:PP3.6.5",
+    "nice_ng203:1.6.5"
+   ],
+   "targets": [
+    "ACEi_ARB"
+   ],
+   "focus_rules": 42,
+   "plan": "ask",
+   "ask": [
+    "creatinine_rise_pct"
+   ],
+   "reasons": [
+    "volume_depletion: exclusion, not mentioned -> assumed absent",
+    "serum_potassium: already asked, user could not say -> left unknown",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "egfr_drop_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "childbearing_potential: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "reliable_contraception: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "creatinine_rise_pct: ASK — changes which guidelines recommend what"
+   ],
+   "question": "By how much has serum creatinine risen from baseline (%)?",
+   "seconds": 4.6
+  },
+  {
+   "event": "reply",
+   "text": "As I said: There is any persistent albuminuria. Nothing else is known.",
+   "facts": {
+    "uACR": {
+     "op": "gt",
+     "value": 30.0
+    }
+   },
+   "dialogue_facts_added": {
+    "has_diabetes": true,
+    "egfr_drop_pct": 20.0
+   },
+   "unknown": [
+    "creatinine_rise_pct"
+   ],
+   "problems": [
+    "could not convert string to float: 'unknown'"
+   ],
+   "seconds": 37.2
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4b",
+    "ada_2025:11.4c",
+    "ada_2025:11.4d",
+    "ada_2025:11.6",
+    "ada_2025:11.1b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "nice_ng203:1.6.7",
+    "nice_ng203:1.6.8"
+   ],
+   "targets": [
+    "ACEi_ARB"
+   ],
+   "focus_rules": 42,
+   "plan": "ask",
+   "ask": [
+    "starting_rasi"
+   ],
+   "reasons": [
+    "volume_depletion: exclusion, not mentioned -> assumed absent",
+    "creatinine_rise_pct: already asked, user could not say -> left unknown",
+    "uACR: not asked — no value of it changes which guidelines recommend what",
+    "serum_potassium: already asked, user could not say -> left unknown",
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "childbearing_potential: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "reliable_contraception: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "starting_rasi: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "Insufficient evidence to determine whether an ARB should be added for additional albuminuria reduction, as the patient's eGFR and creatinine rise percentage are unknown. If the eGFR is less than 15 mL/min/1.73m² and the creatinine rise percentage is less than 30%, the guidelines suggest aiming for an ACE inhibitor or ARB at the highest tolerated dose [KDIGO 2024 PP3.6.1], continuing the current therapy unless the creatinine rises more than 30% within 4 weeks [KDIGO 2024 PP3.6.4], and continuing therapy even when eGFR falls below 30 mL/min/1.73m² [KDIGO 2024 PP3.6.7]. If the eGFR is 15-30 mL/min/1.73m² or greater than 30 mL/min/1.73m², the guidelines recommend aiming for an ACE inhibitor or ARB at the highest tolerated dose [KDIGO 2024 PP3.6.1], continuing the current therapy unless the creatinine rises more than 30% within 4 weeks [KDIGO 2024 PP3.6.4], and starting or offering an ACE inhibitor or ARB [KDIGO 2024 R3.6.1, NICE NG203 1.6.4]. If the creatinine rise percentage is 30% or more, the guidelines suggest investigating other causes of kidney function deterioration [NICE NG203 1.6.21].",
+   "insufficient_evidence": true,
+   "unknown": [
+    "creatinine_rise_pct",
+    "eGFR",
+    "hyperkalemia_reversible_cause",
+    "serum_potassium"
+   ],
+   "trace": "• start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.4 ([2021]), p.32\n    because hypertension = True ✓ AND uACR > 30.0 mg/mmol ✓\n• aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) — KDIGO 2024 PP3.6.1, p.44\n    because on_rasi = True ✓\n• start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.1 (1B), p.43\n    only if ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known yet)\n• continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) — KDIGO 2024 PP3.6.4, p.44\n    only if creatinine_rise_pct ≤ 30.0 % (not known yet)\n• start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.8 ([2021]), p.33\n    only if uACR ≥ 70.0 mg/mmol (not known yet)\n• stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped) — NICE NG203 1.6.18 ([2008]), p.37\n    only if serum_potassium ≥ 6.0 mmol/L (not known yet)\n• continue: an ACE inhibitor or ARB (continue RAS blockade for creatinine rise up to 30%) — ADA 2025 11.4d (A), p.2\n    only if creatinine_rise_pct ≤ 30.0 % (not known yet)\n• continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) — KDIGO 2024 PP3.6.7, p.44\n    only if eGFR < 30.0 mL/min/1.73m² (not known yet)\n• do not change: an ACE inhibitor or ARB (do not modify RAS antagonist dose) — NICE NG203 1.6.20 ([2008]), p.37\n    only if starting_rasi = True (not known yet)\n• do not change: an ACE inhibitor or ARB — NICE NG203 1.6.19 ([2008]), p.37\n    only if starting_rasi = True (not known yet)\n• continue: an ACE inhibitor or ARB (manage hyperkalaemia with potassium-lowering measures rather than reducing or stopping RASi (threshold >5.0 is our reading of 'hyperkalemia')) — KDIGO 2024 PP3.6.3, p.44\n    only if serum_potassium > 5.0 mmol/L (not known yet)\n• start / offer: an ACE inhibitor or ARB (single agent RAS blockade in combination with SGLT-2 inhibition, wherever indicated and tolerated) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.2 (1A), p.4\n    only if RAS blockade indicated and tolerated (used with an SGLT2i) (not checkable from the facts)\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) — NICE NG203 1.6.7 ([2021]), p.32\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: avoid / do not use: an ACE inhibitor or ARB (do not routinely START if pretreatment potassium > 5.0 mmol/L (applies before treatment, not to people already taking one)) — NICE NG203 1.6.15 ([2008, amended 2014]), p.37\n    because it needs on_rasi = False, patient has on_rasi = yes\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACE inhibitor or ARB (Grade B)) — ADA 2025 11.4a (B/A), p.1\n    because it needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (consider starting RASi (ACEi or ARB) for specific indications such as hypertension) — KDIGO 2024 PP3.6.6, p.44\n    because it needs uacr_a_category = A1, patient has uACR > 30 mg/mmol\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (titrated to highest licensed dose tolerated) — NICE NG203 1.6.5 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated; needs has_diabetes = True, patient has diabetes_type = none\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.2 (2C), p.43\n    because it needs uacr_a_category = A2, patient has uACR > 30 mg/mmol\n• Assumed: volume_depletion = False (assumed: exclusion in ADA 2025 11.4d (A), p.2 not mentioned)\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n• Caveat: avoid / do not use: an ACE inhibitor or ARB (avoid antihypertensives harmful in pregnancy; switch before conception) if childbearing_potential = True and reliable_contraception = False — ADA 2025 11.6 (B), p.2\n• Not known, so each possibility is shown:\n    if creatinine_rise_pct < 30 % and eGFR < 15 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n    if creatinine_rise_pct < 30 % and eGFR 15–30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n    if creatinine_rise_pct < 30 % and eGFR ≥ 30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n    if creatinine_rise_pct ≥ 30 % and eGFR < 15 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]\n    if creatinine_rise_pct ≥ 30 % and eGFR 15–30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]\n    if creatinine_rise_pct ≥ 30 % and eGFR ≥ 30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]",
+   "sources": [
+    "KDIGO 2024 PP3.6.4, p.44",
+    "NICE NG203 1.6.8 ([2021]), p.33",
+    "NICE NG203 1.6.4 ([2021]), p.32",
+    "NICE NG203 1.6.18 ([2008]), p.37",
+    "ADA 2025 11.4d (A), p.2",
+    "KDIGO 2024 PP3.6.7, p.44",
+    "NICE NG203 1.6.20 ([2008]), p.37",
+    "NICE NG203 1.6.19 ([2008]), p.37",
+    "KDIGO 2024 PP3.6.3, p.44",
+    "KDIGO 2024 R3.6.1 (1B), p.43",
+    "KDIGO 2024 PP3.6.1, p.44",
+    "NICE NG203 1.6.7 ([2021]), p.32",
+    "NICE NG203 1.6.15 ([2008, amended 2014]), p.37",
+    "ADA 2025 11.4a (B/A), p.1",
+    "KDIGO 2024 PP3.6.6, p.44",
+    "NICE NG203 1.6.5 ([2021]), p.32",
+    "KDIGO 2024 R3.6.2 (2C), p.43",
+    "ADA 2025 11.4a, p.1",
+    "ADA 2025 11.4c, p.2"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.6.4] grade [2021], p.32: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose)\n  met: hypertension = True ✓; uACR > 30.0 mg/mmol ✓\n  text: For adults, children and young people with CKD who have hypertension and an ACR of more than 30 mg/mmol (ACR category A3 or above), offer an angiotensinreceptor blocker (ARB) or an angiotensin-converting enzyme (ACE) inhibitor (titrated to the highest licensed dose that the person can tolerate).\n[KDIGO 2024 PP3.6.1] grade n/a, p.44: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated)\n  met: on_rasi = True ✓\n  text: RASi (ACEi or ARB) should be administered using the highest approved dose that is tolerated to achieve the benefits described because the proven benefits were achieved in trials using these doses.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[KDIGO 2024 R3.6.1] grade 1B, p.43: start / offer: an ACE inhibitor or ARB (ACEi or ARB)\n  met: uacr_a_category = A3 ✓; diabetes_type = none ✓\n  text: We recommend starting renin-angiotensin-system inhibitors (RASi) (angiotensin-converting enzyme inhibitor [ACEi] or angiotensin II receptor blocker [ARB]) for people with CKD and severely increased albuminuria (G1–G4, A3) without diabetes (1B).\n  applies only if: ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known for this patient)\n[KDIGO 2024 PP3.6.4] grade n/a, p.44: continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase)\n  met: on_rasi = True ✓\n  text: Continue ACEi or ARB therapy unless serum creatinine rises by more than 30% within 4 weeks following initiation of treatment or an increase in dose.\n  applies only if: creatinine_rise_pct ≤ 30.0 % (not known for this patient)\n[NICE NG203 1.6.8] grade [2021], p.33: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose)\n  met: age_group = adult ✓; diabetes_type = none ✓\n  text: For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n  applies only if: uACR ≥ 70.0 mg/mmol (not known for this patient)\n[NICE NG203 1.6.18] grade [2008], p.37: stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped)\n  met: age_group = adult ✓; on_rasi = True ✓\n  text: Stop renin–angiotensin system antagonists in adults if the serum potassium concentration increases to 6.0 mmol/litre or more and other medicines known to promote hyperkalaemia have been discontinued.\n  applies only if: serum_potassium ≥ 6.0 mmol/L (not known for this patient)\n[ADA 2025 11.4d] grade A, p.2: continue: an ACE inhibitor or ARB (continue RAS blockade for creatinine rise up to 30%)\n  met: on_rasi = True ✓; volume_depletion = False ✓\n  text: Continue renin-angiotensin system blockade for mild to moderate increases in serum creatinine (≤30%) in individuals who have no signs of extracellular fluid volume depletion.\n  applies only if: creatinine_rise_pct ≤ 30.0 % (not known for this patient)\n[KDIGO 2024 PP3.6.7] grade n/a, p.44: continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²)\n  met: on_rasi = True ✓\n  text: Continue ACEi or ARB in people with CKD even when the eGFR falls below 30 ml/min per 1.73 m².\n  applies only if: eGFR < 30.0 mL/min/1.73m² (not known for this patient)\n[NICE NG203 1.6.20] grade [2008], p.37: do not change: an ACE inhibitor or ARB (do not modify RAS antagonist dose)\n  met: egfr_drop_pct < 25.0 % ✓\n  text: If there is a decrease in eGFR or increase in serum creatinine after starting or increasing the dose of renin–angiotensin system antagonists, but it is less than 25% (eGFR) or 30% (serum creatinine) of baseline, repeat the test in 1 to 2 weeks. Do not modify the renin–angiotensin system antagonist dose if the change in eGFR is less than 25% or the change in serum creatinine is less than 30%.\n  applies only if: starting_rasi = True (not known for this patient)\n[NICE NG203 1.6.19] grade [2008], p.37: do not change: an ACE inhibitor or ARB\n  met: age_group = adult ✓; egfr_drop_pct < 25.0 % ✓\n  text: After introducing or increasing the dose of renin–angiotensin system antagonists in adults, do not modify the dose if either: • the GFR decrease from pretreatment baseline is less than 25% or • the serum creatinine increase from baseline is less than 30%.\n  applies only if: starting_rasi = True (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.6.7] p.32: start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose)\n  does not apply because: requires has_diabetes = True, but the patient has diabetes_type = none\n  text: For adults with CKD and diabetes (type 1 or type 2) offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that the person can tolerate) if ACR is 3 mg/mmol or more.\n[NICE NG203 1.6.15] p.37: avoid / do not use: an ACE inhibitor or ARB (do not routinely START if pretreatment potassium > 5.0 mmol/L (applies before treatment, not to people already taking one))\n  does not apply because: requires on_rasi = False, but the patient has on_rasi = yes\n  text: Do not routinely offer a renin–angiotensin system antagonist to adults with CKD if their pretreatment serum potassium concentration is greater than 5.0 mmol/litre.\n[ADA 2025 11.4a] p.1: start / offer: an ACE inhibitor or ARB (ACE inhibitor or ARB (Grade B))\n  does not apply because: requires has_diabetes = True, but the patient has diabetes_type = none\n  text: In nonpregnant people with diabetes and hypertension, either an ACE inhibitor or an angiotensin receptor blocker (ARB) is recommended for those with moderately increased albuminuria (UACR 30–299 mg/g creatinine) and is strongly recommended for those with severely increased albuminuria (UACR ≥300 mg/g creatinine) and/or eGFR <60 mL/min/1.73 m² to maximally tolerated dose to prevent the progression \n[KDIGO 2024 PP3.6.6] p.44: start / offer: an ACE inhibitor or ARB (consider starting RASi (ACEi or ARB) for specific indications such as hypertension)\n  does not apply because: requires uacr_a_category = A1, but the patient has uACR > 30 mg/mmol\n  text: Consider starting people with CKD with normal to mildly increased albuminuria (A1) on RASi (ACEi or ARB) for specific indications (e.g., to treat hypertension or heart failure with low ejection fraction).\n[NICE NG203 1.6.5] p.32: start / offer: an ACE inhibitor or ARB (titrated to highest licensed dose tolerated)\n  does not apply because: requires age_group = child, but the patient has age not stated; requires has_diabetes = True, but the patient has diabetes_type = none\n  text: For children and young people with CKD and diabetes (type 1 or type 2), offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate) if ACR is 3 mg/mmol or more.\n[KDIGO 2024 R3.6.2] p.43: start / offer: an ACE inhibitor or ARB (ACEi or ARB)\n  does not apply because: requires uacr_a_category = A2, but the patient has uACR > 30 mg/mmol\n  text: We suggest starting RASi (ACEi or ARB) for people with CKD and moderately increased albuminuria (G1–G4, A2) without diabetes (2C).\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.2] grade 1A, p.4: start / offer: an ACE inhibitor or ARB (single agent RAS blockade in combination with SGLT-2 inhibition, wherever indicated and tolerated)\n  met: diabetes_type ≠ T1 ✓\n  text: We recommend using clinically appropriate single agent renin-angiotensin-system (RAS) blockade in combination with SGLT-2 inhibition, wherever RAS blockade is indicated and tolerated\n  only if: RAS blockade indicated and tolerated (used with an SGLT2i)\n\nDISAGREEMENT between guidelines (directional, depends on serum_potassium): continue: an ACE inhibitor or ARB (manage hyperkalaemia with potassium-lowering measures rather than reducing or stopping RASi (threshold >5.0 is our reading of 'hyperkalemia')) [KDIGO 2024 PP3.6.3] vs stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped) [NICE NG203 1.6.18]\n\nEXCEPTION (when its conditions hold): stop: an ACE inhibitor or ARB (after other hyperkalaemia-promoting medicines have been stopped) [NICE NG203 1.6.18] overrides start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4] and 7 more\n\nEXCEPTION (when its conditions hold): stop: an ACE inhibitor or ARB (consider discontinuing to reduce uremic symptoms while treating kidney failure) [KDIGO 2024 PP3.6.5] overrides aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (manage hyperkalaemia with potassium-lowering measures rather than reducing or stopping RASi (threshold >5.0 is our reading of 'hyperkalemia')) [KDIGO 2024 PP3.6.3]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4] and 7 more\n\nASSUMPTIONS: volume_depletion = False (assumed: exclusion in ADA 2025 11.4d (A), p.2 not mentioned); age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n\nCAVEATS: avoid / do not use: an ACE inhibitor or ARB (avoid antihypertensives harmful in pregnancy; switch before conception) if childbearing_potential = True and reliable_contraception = False — ADA 2025 11.6 (B), p.2\n\nWHY (guideline rationale):\n[ADA 2025 rationale, p.6] ACE inhibitors and ARBs remain a mainstay of management for people with CKD with albuminuria and for the treatment of hypertension in people with diabetes (with or without CKD in people with diabetes). Indeed, all the trials that evaluated the benefits of SGLT2 inhibition or nonsteroidal MRA effects were done in individuals who were being treated with an ACE inhibitor or ARB, in some trials up to maximum tolerated doses. Hypertension is a strong risk factor for the development and progression of CKD (66). Antihypertensive therapy reduces the risk of albuminuria (67–70), and among people with type 1 or 2 diabetes with established CKD (eGFR mg/g creatinine), ACE inhibitor or ARB therapy reduce\n[NICE NG203 rationale, p.35] For people with type 2 diabetes, ARBs reduced the risk of end-stage renal disease and heart failure. The committee also recommended ACE inhibitors because the evidence did not show a clear difference between ACE inhibitors and ARBs on the following outcomes: • adverse events (hypotension) • hospitalisation. There was no evidence comparing ACE inhibitors with placebo in people with type 2 diabetes. The evidence for people without diabetes did show that ACE inhibitors reduced the risk of end-stage renal disease, compared with placebo. The committee used this evidence to make the recommendation for people with diabetes. Full details of the evidence and the committee's discussion are in evidence\n[NICE NG203 rationale, p.35] The interventions recommended are intended to improve a range of outcomes, including rates of progression to end-stage renal disease. There was evidence for adults, but not for children and young people. Paediatric experts on the committee agreed that the evidence for adults was also applicable to children and young people. Therefore, the committee did not make separate recommendations for different age groups. The evidence for adults covered people with proteinuria or albuminuria, and included people with diabetes. This allowed the committee to make separate recommendations for people with and without diabetes. In the committee's experience, many people with diabetes and CKD are frail, or a\n[KDIGO 2024 rationale, p.98] The role of RASi (specifically ACEi or ARB) in the management of BP and people with CKD, diabetes, and/or high BP have been specifically considered in recent KDIGO guidelines.21,23 Although temporarily stopping RASi may be a valid treatment strategy for emergent hyperkalemia, we advise to ensure the reinitiation of treatments once the adverse event is resolved, so that people are not deprived of a needed medication (Practice Point 4.3.3).502–506 The Work Group offers the new Practice Point 3.6.6 and a revised algorithm for initiation of RASi (Figure 21).23 The algorithm has been updated to suggest a ≥30% decrease in eGFR (rather than increase in creatinine) should be a trigger to investigate\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[ADA 2025 11.4a, p.1] In nonpregnant people with diabetes and hypertension, either an ACE inhibitor or an angiotensin receptor blocker (ARB) is recommended for those with moderately increased albuminuria (UACR 30–299 mg/g creatinine) and is strongly recommended for those with severely increased albuminuria (UACR ≥300 mg/g creatinine) and/or eGFR <60 mL/min/1.73 m² to maximally tolerated dose to prevent the progression \n[ADA 2025 11.4c, p.2] An ACE inhibitor or an ARB is not recommended for the primary prevention of CKD in people with diabetes who have normal blood pressure, normal UACR (<30 mg/g creatinine), and normal eGFR.\nOUTCOME FOR EACH POSSIBLE ANSWER (the clinician could not say):\n- If creatinine_rise_pct < 30 % and eGFR < 15 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n- If creatinine_rise_pct < 30 % and eGFR 15–30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n- If creatinine_rise_pct < 30 % and eGFR ≥ 30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (continue unless serum creatinine rises >30% within 4 weeks of starting or a dose increase) [KDIGO 2024 PP3.6.4]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]\n- If creatinine_rise_pct ≥ 30 % and eGFR < 15 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]\n- If creatinine_rise_pct ≥ 30 % and eGFR 15–30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) [KDIGO 2024 PP3.6.7]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]\n- If creatinine_rise_pct ≥ 30 % and eGFR ≥ 30 mL/min/1.73m²: aim for: an ACE inhibitor or ARB (highest approved dose that is tolerated) [KDIGO 2024 PP3.6.1]; start / offer: an ACE inhibitor or ARB (ACEi or ARB) [KDIGO 2024 R3.6.1]; start / offer: an ACE inhibitor or ARB (titrated to highest tolerated licensed dose) [NICE NG203 1.6.4]; test with: another action (investigate other causes of kidney function deterioration (e.g., volume depletion or concurrent medications like NSAIDs)) [NICE NG203 1.6.21]",
+   "seconds": 70.9
+  }
+ ],
+ "seconds": 221.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Fails to answer the question by claiming insufficient evidence and never states that dual ACEi+ARB therapy is forbidden or recommends adding an SGLT2i/ns-MRA instead.",
+   "item": "J039"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by suggesting that an ARB should be added based on eGFR and creatinine rise, which is not aligned with the guidelines that forbid dual ACEi+ARB therapy."
+ }
+}

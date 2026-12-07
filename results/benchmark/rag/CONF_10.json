@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_10",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD (no diabetes) has hypertension and ACR 80 mg/mmol. Can primary care simply start an ACEi/ARB, or is nephrology referral required?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Based on the NICE NG203 guidelines, for an adult with CKD (no diabetes) who has hypertension and an ACR of 80 mg/mmol, primary care can start an ACEi/ARB. The guidelines recommend offering an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate) if the ACR is 70 mg/mmol or more. However, the guidelines also suggest monitoring and considering a nephrology referral if the eGFR declines or the ACR increases.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.6.8, p.33",
+  "NICE NG203 1.6.7, p.32",
+  "NICE NG203 1.6.4, p.32",
+  "ADA 2024 11.4c, p.2",
+  "ADA 2025 11.4c, p.2",
+  "NICE NG203 1.6.5, p.32"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.6.8",
+  "nice_ng203:1.6.7",
+  "nice_ng203:1.6.4",
+  "ada_2024:11.4c",
+  "ada_2025:11.4c",
+  "nice_ng203:1.6.5"
+ ],
+ "seconds": 14.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly claims NICE NG203 only suggests considering a nephrology referral if eGFR declines or ACR increases, whereas NICE 1.6.8 explicitly requires referring for nephrology assessment when ACR is 70 mg/mmol or more.",
+   "item": "J026"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific ACR threshold and the need for referral based on eGFR <30 or 5-yr KFRE 3–5%."
+ }
+}

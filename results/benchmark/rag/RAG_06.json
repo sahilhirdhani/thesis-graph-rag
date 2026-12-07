@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_06",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to NICE NG203, at what serum potassium level should a renin-angiotensin system antagonist be stopped in adults with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, a renin-angiotensin system antagonist should be stopped in adults with CKD if the serum potassium concentration increases to 6.0 mmol/litre or more.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.6.15, p.37",
+  "NICE NG203 1.6.18, p.37",
+  "NICE NG203 1.6.12, p.36",
+  "NICE NG203 1.6.13, p.36",
+  "NICE NG203 1.6.14, p.36",
+  "NICE NG203 1.6.16, p.37"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.6.15",
+  "nice_ng203:1.6.18",
+  "nice_ng203:1.6.12",
+  "nice_ng203:1.6.13",
+  "nice_ng203:1.6.14",
+  "nice_ng203:1.6.16"
+ ],
+ "seconds": 7.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly states the 6.0 mmol/litre threshold for stopping the RAS antagonist but omits the key condition that other hyperkalemia-promoting medicines should be discontinued first.",
+   "item": "J085"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the serum potassium level at which RAS antagonists should be stopped and matches the reference answer."
+ }
+}

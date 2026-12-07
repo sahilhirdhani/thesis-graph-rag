@@ -1,0 +1,32 @@
+{
+ "case_id": "RAG_07",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to NICE NG203, at what haemoglobin threshold should anaemia investigation and management be considered in adults with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, anaemia investigation and management should be considered in adults with CKD when the haemoglobin level is below 115 g/m³ (NICE NG203, Recommendation 1.1.1).",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "States an incorrect haemoglobin threshold of 115 g/m³ instead of 110 g/litre or less.",
+   "item": "J187"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer provides an incorrect haemoglobin threshold and does not match the reference."
+ }
+}

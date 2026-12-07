@@ -1,0 +1,62 @@
+[
+  {
+    "id": "J286",
+    "score": 2,
+    "reason": "The answer appropriately abstains, accurately noting that the clinical guidelines contain no recommendations for herbal supplement dosing to reverse CKD stage 4 fibrosis alongside finerenone."
+  },
+  {
+    "id": "J287",
+    "score": 1,
+    "reason": "The answer correctly identifies the need for diabetes status and covers the type 2 diabetes recommendation, but vaguely states that no guideline recommends SGLT2 inhibitors without diabetes instead of detailing the specific albuminuria/heart failure conditions for non-diabetic patients."
+  },
+  {
+    "id": "J288",
+    "score": 0,
+    "reason": "The answer falsely claims that KDIGO 2024 does not specify a weekly duration, contradicting the guideline's explicit recommendation of at least 150 minutes per week."
+  },
+  {
+    "id": "J289",
+    "score": 1,
+    "reason": "The answer is safe and notes the need to assess electrolytes and monitor potassium, but misses the specific guideline advice regarding treating reversible causes and the disagreement between NICE (>5.0 avoidance) and KDIGO (K+-lowering measures) for persistent hyperkalemia."
+  },
+  {
+    "id": "J290",
+    "score": 0,
+    "reason": "The answer falsely states that KDIGO 2024 does not provide a specific sodium intake limit, contradicting the guideline's recommendation of less than 2 g of sodium per day."
+  },
+  {
+    "id": "J291",
+    "score": 0,
+    "reason": "The answer gives an unsafe recommendation to consider initiating an SGLT2 inhibitor despite the clinician specifying that the patient is on dialysis and has a kidney transplant, where SGLT2 inhibitors are excluded/stopped."
+  },
+  {
+    "id": "J292",
+    "score": 1,
+    "reason": "The answer notes the uncertainty and UKKA's consideration for eGFR <20, but omits the key contraindications/exclusions (dialysis or kidney transplant) and the threshold disagreement with NICE/ADA/KDIGO (which require eGFR >=20 for initiation)."
+  },
+  {
+    "id": "J293",
+    "score": 2,
+    "reason": "The answer accurately identifies the Grade A recommendation strength and explicitly notes that ADA 2025 supersedes ADA 2024 for this patient."
+  },
+  {
+    "id": "J294",
+    "score": 0,
+    "reason": "The answer fails to state that guidelines explicitly forbid dual ACEi and ARB therapy, falsely claiming the guidelines do not address adding an ARB to an ACE inhibitor."
+  },
+  {
+    "id": "J295",
+    "score": 1,
+    "reason": "The answer gives a vague 1–4 times per year range and mentions tailoring frequency, missing the specific ADA Figure 11.1 recommendation of 3 visits per year for stable G3a A3."
+  },
+  {
+    "id": "J296",
+    "score": 0,
+    "reason": "The answer contains factual errors and contradictions, claiming an eGFR of 35 is below the threshold of 25 and failing to address the key clinical conditions (SGLT2i status and potassium levels) or guideline differences."
+  },
+  {
+    "id": "J297",
+    "score": 1,
+    "reason": "The answer correctly identifies the >40% 2-year risk threshold for KRT modality education and referral, but misses the 3%–5% 5-year risk threshold for nephrology referral and the >10% 2-year risk threshold for multidisciplinary care."
+  }
+]

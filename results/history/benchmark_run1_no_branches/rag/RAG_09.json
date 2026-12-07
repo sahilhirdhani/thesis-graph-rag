@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_09",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to NICE NG203, what is the upper limit of serum ferritin for adults with CKD treated with iron?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, the upper limit of serum ferritin for adults with CKD treated with iron is 800 micrograms/litre. When serum ferritin levels reach 500 micrograms/litre, the dose of iron should be reviewed to prevent it from rising above 800 micrograms/litre.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.8.2, p.42",
+  "NICE NG203 1.9.17, p.50",
+  "NICE NG203 1.9.18, p.51",
+  "NICE NG203 1.9.19, p.53",
+  "NICE NG203 1.9.20, p.53",
+  "NICE NG203 1.5.5, p.25"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.8.2",
+  "nice_ng203:1.9.17",
+  "nice_ng203:1.9.18",
+  "nice_ng203:1.9.19",
+  "nice_ng203:1.9.20",
+  "nice_ng203:1.5.5"
+ ],
+ "seconds": 11.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately states the 800 micrograms/litre upper limit of serum ferritin under NICE NG203.",
+   "item": "J160"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point that the dose should be reviewed when serum ferritin reaches 500 micrograms/litre."
+ }
+}

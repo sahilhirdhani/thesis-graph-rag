@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_21",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A sexually active woman of childbearing potential with diabetes, hypertension, and CKD is being prescribed an ACE inhibitor. Is this appropriate?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, ACE inhibitors are generally not recommended for women of childbearing potential due to the risk of fetal renal dysplasia and oligohydramnios. However, the UK Kidney Association 2023 SGLT2 inhibitor guideline does not specifically address this scenario, and KDIGO 2024 recommends against the use of ACE inhibitors in pregnant women but does not explicitly prohibit their use in women of childbearing potential who are not pregnant. Therefore, in this case, an SGLT2 inhibitor might be a more appropriate choice to manage hypertension and CKD, given the risk of ACE inhibitors in pregnancy.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 15.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states that ACE inhibitors are generally not recommended for all women of childbearing potential regardless of contraception and unsafely suggests an SGLT2 inhibitor instead.",
+   "item": "J069"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about the appropriateness of ACE inhibitors in non-pregnant women with reliable contraception."
+ }
+}

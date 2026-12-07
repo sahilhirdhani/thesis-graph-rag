@@ -1,0 +1,17 @@
+[
+  {"id": "J106", "score": 0, "reason": "The answer claims insufficient evidence and fails to state the 20% insulin reduction or avoidance of a ketogenic diet."},
+  {"id": "J107", "score": 2, "reason": "The answer accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day of dietary protein for patients on dialysis."},
+  {"id": "J108", "score": 1, "reason": "The answer advises against initiating an SGLT2i due to type 1 diabetes, which is safe, but misses the reference's specific rule about avoiding initiation and withholding until active foot disease resolves."},
+  {"id": "J109", "score": 2, "reason": "The answer accurately gives the KDIGO 2024 sodium intake limit of less than 2 g/day (<90 mmol/day or <5 g sodium chloride/day)."},
+  {"id": "J110", "score": 0, "reason": "The answer fails to address the core question forbidding dual ACEi+ARB therapy and instead focuses on unrelated creatinine rise rules."},
+  {"id": "J111", "score": 1, "reason": "The answer covers NICE's recommendation against starting an ACEi/ARB when pretreatment potassium is >5.0 mmol/L, but misses addressing reversible hyperkalemia causes and KDIGO's stance on using potassium-lowering measures to enable RASi initiation."},
+  {"id": "J112", "score": 2, "reason": "The answer correctly states that an ACEi/ARB is not recommended for primary prevention in this scenario and that annual UACR and eGFR screening should continue."},
+  {"id": "J113", "score": 1, "reason": "The answer notes that an ACEi/ARB should generally be avoided if potassium is consistently high, but claims insufficient evidence and omits addressing reversible hyperkalemia factors and KDIGO's potassium-lowering approach."},
+  {"id": "J114", "score": 2, "reason": "The answer accurately identifies the target >=30% reduction in urinary albumin to slow CKD progression."},
+  {"id": "J115", "score": 2, "reason": "Despite an unnecessary comment about diabetes type, the answer correctly concludes not to modify the ACEi dose and to recheck repeat labs in 1 to 2 weeks."},
+  {"id": "J116", "score": 1, "reason": "The answer correctly identifies the three excluded populations, but wrongly states SGLT2i should never be initiated in T1DM instead of noting it can be initiated under strict diabetes team direction."},
+  {"id": "J117", "score": 2, "reason": "The answer accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day of dietary protein for dialysis patients."},
+  {"id": "J118", "score": 2, "reason": "The answer accurately covers both no dose changes for non-hypoglycemic agents and reducing insulin/sulfonylurea doses to prevent hypoglycemia."},
+  {"id": "J119", "score": 0, "reason": "The answer fails to answer the question, claiming the guidelines do not address active foot ulceration."},
+  {"id": "J120", "score": 0, "reason": "While it correctly advises a 20% insulin reduction, it falsely states to avoid a high-carbohydrate diet instead of a ketogenic diet."}
+]

@@ -1,0 +1,17 @@
+[
+  {"id": "J061", "score": 1, "reason": "Mentions starting a GLP-1 receptor agonist for glycemic targets, but omits that it should be long-acting and fails to mention prioritizing agents with documented cardiovascular benefits."},
+  {"id": "J062", "score": 0, "reason": "Advises avoiding initiation due to K+ >5.0 mmol/L without addressing the reference's key action to treat the reversible hyperkalemia factors and recheck potassium, nor KDIGO's stance."},
+  {"id": "J063", "score": 2, "reason": "Accurately states that serum creatinine and potassium should be monitored 1–2 weeks after starting the medication and after each dose increase per NICE NG203."},
+  {"id": "J064", "score": 1, "reason": "Correctly recommends a long-acting GLP-1 RA, but omits prioritizing agents with documented cardiovascular benefits and adds an inappropriate suggestion for finerenone despite an ACR of 0 mg/mmol."},
+  {"id": "J065", "score": 1, "reason": "Gives general referral criteria across guidelines, but fails to directly confirm that eGFR < 30 warrants referral under both ADA 2025 and KDIGO 2024."},
+  {"id": "J066", "score": 2, "reason": "Correctly states that serum creatinine and potassium should be monitored within 2–4 weeks of initiating or increasing the dose of an ACEi or ARB per KDIGO 2024."},
+  {"id": "J067", "score": 0, "reason": "Correctly notes the 50% gliclazide dose reduction, but wrongly states that renal function should be re-checked early when routine early reassessment is not required."},
+  {"id": "J068", "score": 1, "reason": "Correctly confirms finerenone can be added and requires regular post-initiation potassium monitoring, but fails to state that serum potassium must be consistently normal at baseline before starting."},
+  {"id": "J069", "score": 1, "reason": "Accurately reflects NICE's recommendation against routine initiation when K+ > 5.0 mmol/L, but omits KDIGO's approach of using potassium-lowering measures to enable RASi."},
+  {"id": "J070", "score": 1, "reason": "Provides KDIGO's 0.8 g/kg/day recommendation, but fails to mention NICE's conflicting guidance or preserve the uncertainty between the two guidelines."},
+  {"id": "J071", "score": 2, "reason": "Correctly notes that an ACEi or ARB is indicated for hypertension despite the low uACR of 10 mg/g, aligning with KDIGO guidance."},
+  {"id": "J072", "score": 1, "reason": "Correctly states that an ACEi/ARB is not recommended for primary prevention, but is vague on screening frequency by citing 1–4 times/year instead of annual screening."},
+  {"id": "J073", "score": 1, "reason": "Correctly recommends a long-acting GLP-1 RA, but wrongly states that drug selection is guided by ACR and potassium rather than documented cardiovascular benefits."},
+  {"id": "J074", "score": 2, "reason": "Accurately identifies the NICE NG203 threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD."},
+  {"id": "J075", "score": 0, "reason": "Fails to answer that the ACE inhibitor is appropriate given she is not pregnant and uses reliable contraception, claiming insufficient evidence instead."}
+]

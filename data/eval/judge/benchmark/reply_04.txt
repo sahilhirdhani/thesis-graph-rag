@@ -1,0 +1,77 @@
+[
+  {
+    "id": "J046",
+    "score": 2,
+    "reason": "The answer accurately states both that ESA therapy should not be started immediately before managing absolute iron deficiency and that neither TSAT nor serum ferritin should be used alone to assess iron deficiency."
+  },
+  {
+    "id": "J047",
+    "score": 2,
+    "reason": "The answer correctly states that the ACE inhibitor dose should not be modified since the eGFR drop is under 25% (creatinine rise under 30%) and that repeat labs should be checked in 1 to 2 weeks."
+  },
+  {
+    "id": "J048",
+    "score": 2,
+    "reason": "The answer correctly states the ADA 2025 blood pressure target of <130/80 mmHg for a patient with diabetes and CKD."
+  },
+  {
+    "id": "J049",
+    "score": 2,
+    "reason": "The answer correctly advises against using standard dipstick tests for proteinuria/albuminuria screening and recommends quantitative laboratory ACR testing instead."
+  },
+  {
+    "id": "J050",
+    "score": 1,
+    "reason": "The answer correctly notes avoiding low- or very low-protein diets in metabolically unstable patients and avoiding protein intake >1.3 g/kg/day, though its opening sentence contradicts itself before clarifying the metabolic instability condition and misses older adults with frailty/sarcopenia."
+  },
+  {
+    "id": "J051",
+    "score": 2,
+    "reason": "The answer correctly concludes that guidelines (ADA, KDIGO, and UKKA across uACR categories) support initiating an SGLT2 inhibitor in a patient with type 2 diabetes and an eGFR of 52 mL/min/1.73m²."
+  },
+  {
+    "id": "J052",
+    "score": 0,
+    "reason": "While it correctly advises a 20% insulin dose reduction, it wrongly states the patient should avoid a high-carbohydrate diet instead of a ketogenic diet."
+  },
+  {
+    "id": "J053",
+    "score": 1,
+    "reason": "The answer correctly recommends adding a long-acting GLP-1 receptor agonist, but fails to specify prioritizing agents with documented cardiovascular benefits."
+  },
+  {
+    "id": "J054",
+    "score": 0,
+    "reason": "The answer states the ACE inhibitor should not be stopped based solely on the <30% creatinine rise, failing to advise addressing the volume depletion or reconsidering/holding RASi therapy in its presence."
+  },
+  {
+    "id": "J055",
+    "score": 2,
+    "reason": "The answer accurately confirms not modifying the ACE inhibitor dose because the eGFR drop is <25% (creatinine rise <30%) and recommends repeating labs in 1 to 2 weeks."
+  },
+  {
+    "id": "J056",
+    "score": 0,
+    "reason": "The answer fails to give a clear recommendation, claiming the evidence does not provide a clear answer when both ADA and NICE clearly support continuing the ACE inhibitor without dose reduction."
+  },
+  {
+    "id": "J057",
+    "score": 2,
+    "reason": "The answer correctly recommends adding a long-acting GLP-1 receptor agonist and identifies prioritizing documented cardiovascular benefits (alongside kidney benefits) to guide selection."
+  },
+  {
+    "id": "J058",
+    "score": 2,
+    "reason": "The answer accurately provides the KDIGO 2024 sodium limit of less than 2 g per day (<90 mmol/day or <5 g of sodium chloride)."
+  },
+  {
+    "id": "J059",
+    "score": 2,
+    "reason": "The answer correctly notes that both KDIGO and NICE support low-dose aspirin/antiplatelet therapy for secondary prevention in CKD with established ischemic CVD while noting the increased bleeding risk."
+  },
+  {
+    "id": "J060",
+    "score": 2,
+    "reason": "The answer accurately states the KDIGO 2024 recommendation of at least 150 minutes per week of moderate-intensity physical activity compatible with cardiovascular and physical tolerance."
+  }
+]

@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_17",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD and T2D who takes an SGLT2 inhibitor have routine early eGFR/potassium blood tests within 2 weeks?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UK Kidney Association 2023 SGLT2 inhibitor guideline, it is recommended to monitor eGFR and potassium levels in patients with CKD and T2D who are taking SGLT2 inhibitors, but the timing is not specifically detailed to within 2 weeks. However, NICE NG203 does not provide specific recommendations for the timing of these tests within the first 2 weeks. Therefore, while monitoring is advised, the exact timing is not clearly defined by these guidelines.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 12.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer falsely claims that UKKA 2023 does not specify timing within 2 weeks, missing both the recommendation against routine early checks in low-risk monotherapy and the 1–2 week check advised for high hypovolemia risk or concurrent RASi initiation.",
+   "item": "J245"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for early lab checks within 2 weeks if there is concurrent RASi start or high hypovolemia risk."
+ }
+}

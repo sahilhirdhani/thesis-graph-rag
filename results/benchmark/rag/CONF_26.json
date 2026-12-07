@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_26",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and diabetes is on a maximum-tolerated ACE inhibitor. Should an ARB be added for additional albuminuria reduction?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The guidelines do not provide specific recommendations on whether an ARB should be added to a maximum-tolerated ACE inhibitor for additional albuminuria reduction in patients with CKD and diabetes. The guidelines suggest that both ACE inhibitors and ARBs are preferred for blood pressure treatment and reducing the risk of CKD progression, but they do not explicitly state whether an ARB should be added when a patient is already on a maximum-tolerated ACE inhibitor.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2025 rationale, p.6",
+  "ADA 2025 rationale, p.6",
+  "ADA 2024 rationale, p.5",
+  "ADA 2024 rationale, p.5",
+  "ADA 2025 11.4a, p.1",
+  "ADA 2024 11.4a, p.1"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2025:c0014",
+  "ada_2025:c0015",
+  "ada_2024:c0014",
+  "ada_2024:c0013",
+  "ada_2025:11.4a",
+  "ada_2024:11.4a"
+ ],
+ "seconds": 13.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer fails to state that guidelines explicitly forbid dual ACEi and ARB therapy, falsely claiming the guidelines do not address adding an ARB to an ACE inhibitor.",
+   "item": "J294"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about the explicit recommendation against dual ACEi+ARB use."
+ }
+}

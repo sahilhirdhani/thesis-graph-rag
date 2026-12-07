@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_08",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In NICE NG203, if an adult with CKD and anaemia has iron deficiency, can ESA therapy be started immediately, and which iron tests should NOT be requested alone?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence is provided to determine if ESA therapy can be started immediately in the presence of iron deficiency. The guidelines suggest that iron deficiency should be managed before starting ESA therapy, but do not specify whether ESA therapy can be initiated immediately after iron therapy is started. Additionally, the guidelines do not explicitly state which iron tests should not be requested alone, only that iron therapy should be offered to those who are iron deficient and receiving ESA therapy.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.9.1, p.45",
+  "NICE NG203 1.8.1, p.42",
+  "NICE NG203 1.9.23, p.55",
+  "NICE NG203 1.10.8, p.57",
+  "NICE NG203 1.8.7, p.43",
+  "NICE NG203 1.9.21, p.54"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.9.1",
+  "nice_ng203:1.8.1",
+  "nice_ng203:1.9.23",
+  "nice_ng203:1.10.8",
+  "nice_ng203:1.8.7",
+  "nice_ng203:1.9.21"
+ ],
+ "seconds": 12.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly claims the guidelines do not specify whether ESA therapy can be started immediately in iron deficiency or which iron tests should not be requested alone.",
+   "item": "J186"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation against requesting TSAT or serum ferritin alone."
+ }
+}

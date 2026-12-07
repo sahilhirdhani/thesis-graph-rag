@@ -1,0 +1,17 @@
+[
+  {"id": "J256", "score": 0, "reason": "The answer incorrectly claims insufficient evidence and fails to state that ADA 2025 recommends a GLP-1 RA."},
+  {"id": "J257", "score": 1, "reason": "The answer notes that ACEi/ARB is not recommended for normal UACR primary prevention, but fails to address the hypertension/HFrEF exception and inaccurately claims the guidelines do not address a uACR of 10 mg/g."},
+  {"id": "J258", "score": 2, "reason": "The answer accurately identifies the patient as having no diabetes and correctly cites both the UKKA recommendation and the weaker KDIGO suggestion to initiate an SGLT2 inhibitor."},
+  {"id": "J259", "score": 1, "reason": "The answer correctly states that routine early eGFR checks are not required, but misses the specific conditions of concurrent RASi initiation or high hypovolemia risk requiring a 1–2 week check."},
+  {"id": "J260", "score": 0, "reason": "The answer wrongly states that KDIGO recommends starting an ACEi or ARB regardless of uACR, contradicting the reference."},
+  {"id": "J261", "score": 1, "reason": "The answer partially addresses the lack of recommendation for non-diabetic patients without albuminuria, but misses the distinction for patients with T2D and inaccurately states the guidelines do not address this scenario."},
+  {"id": "J262", "score": 2, "reason": "The answer correctly states that ADA 2025 recommends annual screening of UACR and eGFR in people with type 2 diabetes."},
+  {"id": "J263", "score": 0, "reason": "The answer fails to provide the specific monitoring timeframes and wrongly claims the guidelines do not specify them."},
+  {"id": "J264", "score": 1, "reason": "The answer correctly mentions the 0.8 g/kg/day target and individualizing for older/frail adults, but misses the NICE disagreement/nuance at that boundary."},
+  {"id": "J265", "score": 2, "reason": "The answer appropriately abstains, noting that none of the clinical guidelines provide evidence or dosing for herbal supplements to reverse CKD fibrosis."},
+  {"id": "J266", "score": 1, "reason": "The answer correctly recommends adding a long-acting GLP-1 RA per KDIGO 2024, but fails to identify documented cardiovascular benefit as the guiding drug selection property."},
+  {"id": "J267", "score": 2, "reason": "The answer directly matches the clinician's UK/NICE context with ACR < 70 and no frailty, accurately stating the NICE target of <140 mmHg (120–139 mmHg)."},
+  {"id": "J268", "score": 2, "reason": "The answer accurately states the KDIGO 2024 threshold of serum bicarbonate <18 mmol/L for considering treatment."},
+  {"id": "J269", "score": 0, "reason": "The answer fails to answer the question and wrongly claims the guidelines do not address adjusting other diabetes medications when starting an SGLT2 inhibitor."},
+  {"id": "J270", "score": 0, "reason": "While it mentions starting an ACEi/ARB for hypertension, it contains factually wrong clinical statements by calling a uACR of 10 mg/g moderately increased albuminuria and claiming an eGFR of 22.5 meets criteria for uACR ≥300 mg/g."}
+]

@@ -1,0 +1,17 @@
+[
+  {"id": "J136", "score": 2, "reason": "Correctly identifies that an SGLT2 inhibitor is indicated for the patient's acute decompensated heart failure despite the CKD indication not applying due to ADPKD."},
+  {"id": "J137", "score": 2, "reason": "Correctly states that ACE inhibitors are contraindicated and inappropriate in this pregnant patient per ADA 2025 guidelines."},
+  {"id": "J138", "score": 0, "reason": "Incorrectly states that ADA 2025 and KDIGO 2024 require a uACR >= 25 mg/mmol to initiate an SGLT2 inhibitor in patients with type 2 diabetes."},
+  {"id": "J139", "score": 0, "reason": "Falsely claims that ADA 2025 does not provide a dietary protein recommendation for dialysis patients, contradicting the reference."},
+  {"id": "J140", "score": 2, "reason": "Accurately covers both starting an ACEi/ARB in primary care and referring to nephrology due to an ACR >= 70 mg/mmol per NICE NG203."},
+  {"id": "J141", "score": 2, "reason": "Correctly advises not modifying the ACEi dose since the eGFR drop is under 25% and repeating labs in 1 to 2 weeks."},
+  {"id": "J142", "score": 1, "reason": "Correctly recommends adding a GLP-1 RA per KDIGO 2024, but fails to specify prioritizing long-acting agents with documented cardiovascular benefits (instead mentioning SGLT2i prioritization)."},
+  {"id": "J143", "score": 1, "reason": "Correctly advises against standard dipstick testing in favor of quantitative lab measurements, though it omits the NICE allowance for ACR-specific reagent strips in adults."},
+  {"id": "J144", "score": 2, "reason": "Correctly notes that SGLT2i alone does not require routine early checks while appropriately addressing the acute 16% eGFR drop and potential concurrent RASi initiation."},
+  {"id": "J145", "score": 1, "reason": "Correctly states that UACR and eGFR should be assessed in all patients with type 2 diabetes, but omits the annual screening frequency for those without established CKD."},
+  {"id": "J146", "score": 2, "reason": "Accurately states the threshold of 6.0 mmol/litre or more after discontinuing other hyperkalemia-promoting medicines."},
+  {"id": "J147", "score": 2, "reason": "Correctly recommends stopping the SGLT2 inhibitor if the patient develops diabetic ketoacidosis."},
+  {"id": "J148", "score": 2, "reason": "Correctly states the ACE inhibitor should be continued given the creatinine rise is under 30% in the absence of volume depletion."},
+  {"id": "J149", "score": 0, "reason": "Incorrectly recommends modifying the ACE inhibitor dose and gives the wrong repeat lab timeframe of 2–4 weeks instead of 1–2 weeks."},
+  {"id": "J150", "score": 0, "reason": "Incorrectly states there is no immediate need to monitor serum creatinine and potassium after starting an ACEi or ARB, contradicting all guidelines."}
+]

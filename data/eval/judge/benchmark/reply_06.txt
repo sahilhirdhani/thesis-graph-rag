@@ -1,0 +1,13 @@
+[
+  {"id": "J076", "score": 0, "reason": "The answer misidentifies the three excluded populations (citing breastfeeding and active foot disease instead of polycystic kidney disease and kidney transplant recipients) and omits the rule that SGLT2i in T1DM may only be initiated under strict diabetes team direction."},
+  {"id": "J077", "score": 2, "reason": "The answer accurately identifies the ADA 2025 dietary protein target of 1.0–1.2 g/kg/day for patients on dialysis."},
+  {"id": "J078", "score": 1, "reason": "The answer correctly states the NICE target of <130 mmHg (120–129 mmHg) for ACR >= 70, but omits the KDIGO target of <120 mmHg."},
+  {"id": "J079", "score": 2, "reason": "The answer correctly recommends starting finerenone and explicitly notes support from ADA 2025 alongside other applicable guidelines."},
+  {"id": "J080", "score": 2, "reason": "The answer correctly advises against initiating an SGLT2 inhibitor in the presence of active foot disease per UKKA 2023."},
+  {"id": "J081", "score": 0, "reason": "The answer completely misses the contraindication of ACE inhibitors in pregnancy/without reliable contraception and instead discusses serum potassium thresholds, creating an unsafe clinical recommendation."},
+  {"id": "J082", "score": 0, "reason": "The answer recommends low-dose aspirin for secondary prevention without recognizing the clinician's added context that the patient does not have established CVD."},
+  {"id": "J083", "score": 2, "reason": "The answer accurately states the UKKA 2023 recommendation to stop the SGLT2 inhibitor if the patient develops DKA."},
+  {"id": "J084", "score": 2, "reason": "The answer correctly states that primary care can start an ACEi/ARB and must also refer to nephrology per NICE NG203 1.6.8 due to ACR >= 70 mg/mmol."},
+  {"id": "J085", "score": 2, "reason": "The answer correctly identifies that ADA 2025 (11.5b) upgrades the recommendation to a Grade A 'recommended' status, superseding the 2024 'consider' guidance."},
+  {"id": "J086", "score": 1, "reason": "The answer correctly advises starting an ACEi/ARB, but applies NICE NG203 ACR >= 70 referral criteria instead of the KDIGO criteria (eGFR <30 or 5-year KFRE 3–5%) specified by the clinician's added context."}
+]

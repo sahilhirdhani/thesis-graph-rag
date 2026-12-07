@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_01",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Based on the guidelines provided, an adult with CKD G3b (eGFR 38) should maintain a protein intake of 0.8 g/kg body weight per day. This recommendation is consistent across the KDIGO 2024 guidelines and the ADA 2024 and 2025 rationales. Higher protein intakes are generally advised to be avoided, as they may lead to increased albuminuria and more rapid kidney function loss. However, individual assessment is important, especially in older adults, where protein needs may differ based on their clinical challenges.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 R3.3.1.1, p.42",
+  "KDIGO 2024 rationale, p.96",
+  "KDIGO 2024 PP3.3.1.1, p.42",
+  "ADA 2024 rationale, p.5",
+  "ADA 2025 rationale, p.5",
+  "KDIGO 2024 rationale, p.93"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:R3.3.1.1",
+  "kdigo_2024:c0174",
+  "kdigo_2024:PP3.3.1.1",
+  "ada_2024:c0011",
+  "ada_2025:c0011",
+  "kdigo_2024:c0161"
+ ],
+ "seconds": 16.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer correctly mentions the 0.8 g/kg/day target and individualizing for older/frail adults, but misses the NICE disagreement/nuance at that boundary.",
+   "item": "J264"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the mention of metabolically unstable or frail patients and the genuine disagreement around the 0.8 g/kg/day boundary."
+ }
+}

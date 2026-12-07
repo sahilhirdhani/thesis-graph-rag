@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_06",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In ADA Standards of Care for a patient with T2D, CKD, eGFR 45, and UACR 80 mg/g, how strong is the recommendation for an SGLT2 inhibitor?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the ADA Standards of Care 2024 (Section 11), for a patient with type 2 diabetes (T2D), chronic kidney disease (CKD), an estimated glomerular filtration rate (eGFR) of 45 mL/min/1.73 m², and a urinary albumin-to-creatinine ratio (UACR) of 80 mg/g, the recommendation for an SGLT2 inhibitor is strong. The guideline (ADA 2024, Section 11) suggests that SGLT2 inhibitors are recommended in this patient population to reduce the risk of cardiovascular events and slow the progression of kidney disease.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 16.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly identifies the recommendation as strong, but cites ADA 2024 instead of the superseding ADA 2025 Grade A recommendation.",
+   "item": "J282"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the fact that the recommendation is based on ADA 2025, not 2024."
+ }
+}

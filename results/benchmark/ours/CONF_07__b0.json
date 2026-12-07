@@ -1,0 +1,100 @@
+{
+ "case_id": "CONF_07",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In ADA Standards of Care, should a GLP-1 receptor agonist be 'considered' or 'recommended' for a patient with T2D and CKD?",
+ "branch": "Current ADA 2025",
+ "branch_source": "case",
+ "simulated_reply": "For this patient: Current ADA 2025.",
+ "answer": "[ADA 2025 11.5b] recommends starting or offering a GLP-1 receptor agonist to reduce cardiovascular risk and kidney disease progression in a patient with type 2 diabetes and CKD. [ADA 2024 11.5c] suggests considering a GLP-1 receptor agonist for cardiovascular risk reduction, but this is a lower level of recommendation compared to the grade A recommendation in 2025. The 2025 guideline explicitly states that a GLP-1 RA is recommended, while the 2024 guideline only suggests considering it. If the patient's eGFR is less than 20 mL/min/1.73 m², the recommendation in 2024 would not apply, and the 2025 recommendation would still stand, as it does not have an eGFR threshold.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2025 11.5b (A), p.2",
+  "ADA 2024 11.5c (A), p.2"
+ ],
+ "trace": "• start / offer: a GLP-1 receptor agonist (GLP-1 RA with demonstrated benefit in this population) — ADA 2025 11.5b (A), p.2\n    because diabetes_type = T2 ✓\n• start / offer: a GLP-1 receptor agonist (consider, for cardiovascular risk reduction) — ADA 2024 11.5c (A), p.2\n    because diabetes_type = T2 ✓",
+ "turns": [],
+ "facts": {
+  "guideline": "ADA",
+  "diabetes_type": "T2",
+  "eGFR": {
+   "op": "lt",
+   "value": 30.0
+  }
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "In ADA Standards of Care, should a GLP-1 receptor agonist be 'considered' or 'recommended' for a patient with T2D and CKD?",
+   "facts": {
+    "guideline": "ADA",
+    "diabetes_type": "T2",
+    "eGFR": {
+     "op": "lt",
+     "value": 30.0
+    }
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "GLP1_RA"
+   ],
+   "problems": [],
+   "seconds": 30.0
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2024",
+    "ada_2025"
+   ],
+   "seeds": [
+    "ada_2025:11.5b",
+    "ada_2025:11.5a",
+    "ada_2024:11.5a",
+    "ada_2024:11.5b",
+    "ada_2024:11.5c",
+    "ada_2025:11.9",
+    "ada_2025:11.10",
+    "ada_2024:11.8",
+    "ada_2024:11.9"
+   ],
+   "targets": [
+    "GLP1_RA"
+   ],
+   "focus_rules": 4,
+   "plan": "ask",
+   "ask": [
+    "guideline_version"
+   ],
+   "reasons": [
+    "guideline_version: ASK — ADA named without a year; editions differ (2 changed recommendation(s))"
+   ],
+   "answer": "[ADA 2025 11.5b] recommends starting or offering a GLP-1 receptor agonist to reduce cardiovascular risk and kidney disease progression in a patient with type 2 diabetes and CKD. [ADA 2024 11.5c] suggests considering a GLP-1 receptor agonist for cardiovascular risk reduction, but this is a lower level of recommendation compared to the grade A recommendation in 2025. The 2025 guideline explicitly states that a GLP-1 RA is recommended, while the 2024 guideline only suggests considering it. If the patient's eGFR is less than 20 mL/min/1.73 m², the recommendation in 2024 would not apply, and the 2025 recommendation would still stand, as it does not have an eGFR threshold.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• start / offer: a GLP-1 receptor agonist (GLP-1 RA with demonstrated benefit in this population) — ADA 2025 11.5b (A), p.2\n    because diabetes_type = T2 ✓\n• start / offer: a GLP-1 receptor agonist (consider, for cardiovascular risk reduction) — ADA 2024 11.5c (A), p.2\n    because diabetes_type = T2 ✓",
+   "sources": [
+    "ADA 2025 11.5b (A), p.2",
+    "ADA 2024 11.5c (A), p.2"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[ADA 2025 11.5b] grade A, p.2: start / offer: a GLP-1 receptor agonist (GLP-1 RA with demonstrated benefit in this population)\n  met: diabetes_type = T2 ✓\n  text: To reduce cardiovascular risk and kidney disease progression in people with type 2 diabetes and CKD, a glucagon-like peptide 1 agonist with demonstrated benefit in this population is recommended.\n[ADA 2024 11.5c] grade A, p.2: start / offer: a GLP-1 receptor agonist (consider, for cardiovascular risk reduction)\n  met: diabetes_type = T2 ✓\n  text: For cardiovascular risk reduction in people with type 2 diabetes and CKD, consider use of an SGLT2 inhibitor (if eGFR is ≥20 mL/min/ 1.73 m²), a glucagon-like peptide 1 agonist, or a nonsteroidal mineralocorticoid receptor antagonist (if eGFR is ≥25 mL/min/1.73 m²).\n\nEDITION CHANGE: ADA 2025 11.5b (grade A) replaces ADA 2024 11.5c (grade A)\n\nEDITION CHANGE: ADA 2025 11.5c (grade A) replaces ADA 2024 11.5c (grade A)\n\nWHY (guideline rationale):\n[ADA 2025 rationale, p.7] In sum, for people with type 2 diabetes and CKD, use of an SGLT2 inhibitor is recommended to reduce CKD progression and cardiovascular events in people with an eGFR ≥20 mL/min/ Of note, GLP-1 RAs may also be used at low eGFR for cardiovascular protection but may require dose adjustment\n[ADA 2024 rationale, p.6] While there is clear cardiovascular risk reduction associated with GLP-1 RA use in people with type 2 diabetes and CKD, the possibility for benefit on renal outcomes will come with the results of the ongoing FLOW (A Research Study to with Placebo in People With Type 2 Diabetes and Chronic Kidney Disease) trial with injectable semaglutide (108). As noted above, published data address a limited group of people with CKD, mostly with coexisting ASCVD. Renal events, however, have been examined as both primary and secondary outcomes in large published trials. Adverse event profiles of these agents also must be considered. Please refer to Table 9.2 for medication-specific factors, including adverse",
+   "seconds": 23.6
+  }
+ ],
+ "seconds": 59.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer correctly identifies that ADA 2025 (11.5b) upgrades the recommendation to a Grade A 'recommended' status, superseding the 2024 'consider' guidance.",
+   "item": "J085"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly identifies the recommendation from ADA 2025 and explains the difference from ADA 2024, covering the key points."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_05",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What sodium intake limit does KDIGO 2024 suggest for adults with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guideline, adults with CKD are suggested to limit sodium intake to less than 2 grams of sodium per day, equivalent to less than 5 grams of sodium chloride per day [KDIGO 2024 R3.3.2.1, p.42].",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 rationale, p.96",
+  "KDIGO 2024 R3.3.2.1, p.42",
+  "KDIGO 2024 rationale, p.96",
+  "KDIGO 2024 R3.3.1.1, p.42",
+  "KDIGO 2024 PP3.3.2.1, p.43",
+  "KDIGO 2024 PP3.3.1.1, p.42"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0175",
+  "kdigo_2024:R3.3.2.1",
+  "kdigo_2024:c0176",
+  "kdigo_2024:R3.3.1.1",
+  "kdigo_2024:PP3.3.2.1",
+  "kdigo_2024:PP3.3.1.1"
+ ],
+ "seconds": 10.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately states the KDIGO 2024 suggested limit of less than 2 g of sodium per day (<5 g sodium chloride per day).",
+   "item": "J164"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the sodium intake limit and provides the equivalent in sodium chloride, matching the reference."
+ }
+}

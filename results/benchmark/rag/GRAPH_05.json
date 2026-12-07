@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_05",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guideline, the next step for a patient with T2D and CKD with an eGFR of 40 and who is already on metformin and SGLT2i but has an HbA1c above the individualized target, is to consider adding a glucagon-like peptide 1 (GLP-1) agonist, provided the eGFR is at least 25 mL/min/1.73 m². This recommendation is based on the desire to mitigate risks of CKD progression and cardiovascular events. The property of the GLP-1 RAs that should guide selection is their ability to provide cardiovascular protection, though dose adjustments may be necessary at lower eGFR levels.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 rationale, p.99",
+  "ADA 2024 rationale, p.6",
+  "ADA 2025 rationale, p.7",
+  "ADA 2025 rationale, p.7",
+  "ADA 2024 rationale, p.6",
+  "ADA 2024 11.5c, p.2"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0186",
+  "ada_2024:c0018",
+  "ada_2025:c0019",
+  "ada_2025:c0028",
+  "ada_2024:c0027",
+  "ada_2024:11.5c"
+ ],
+ "seconds": 19.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Correctly recommends adding a GLP-1 receptor agonist guided by cardiovascular benefit, though it adds an unnecessary eGFR >=25 caveat.",
+   "item": "J027"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation to use a long-acting GLP-1 RA and the exact eGFR threshold of 40 mL/min/1.73 m² is not mentioned."
+ }
+}

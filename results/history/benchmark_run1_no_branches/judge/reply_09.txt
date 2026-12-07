@@ -1,0 +1,17 @@
+[
+{"id": "J121", "score": 2, "reason": "The answer correctly recommends initiating an SGLT2 inhibitor across both diabetes and non-diabetes scenarios and accurately cites the relevant KDIGO, UKKA, and ADA guidelines."},
+{"id": "J122", "score": 2, "reason": "The answer accurately identifies the ADA 2025 target of a >=30% reduction in urinary albumin for patients with CKD and albuminuria >=300 mg/g to slow CKD progression."},
+{"id": "J123", "score": 1, "reason": "The answer notes that routine early eGFR testing is not required upon starting an SGLT2i alone and mentions repeating GFR within 2 weeks when acute deterioration or RASi initiation is involved, though it conflates the 36% eGFR drop context somewhat."},
+{"id": "J124", "score": 2, "reason": "The answer correctly concludes that an SGLT2 inhibitor should not be initiated given the added clinical details that the patient is on dialysis and has a kidney transplant."},
+{"id": "J125", "score": 2, "reason": "The answer correctly advises not modifying the ACE inhibitor dose because the eGFR drop is under 25% and recommends repeating labs in 1 to 2 weeks."},
+{"id": "J126", "score": 0, "reason": "The answer incorrectly states that frailty is not a factor and recommends an intensive <130 mmHg target, contradicting the reference which states NICE favors less intensive targets in frail patients."},
+{"id": "J127", "score": 2, "reason": "The answer accurately notes that the adult KDIGO statin recommendations (ages 18-49 and >=50) do not apply because the patient is 14.4 years old."},
+{"id": "J128", "score": 2, "reason": "The answer correctly states the NICE NG203 threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD, despite a slightly contradictory second sentence."},
+{"id": "J129", "score": 0, "reason": "The answer claims primary care can start an ACEi/ARB without nephrology referral if eGFR >=30, contradicting NICE 1.6.8 which requires both starting RASi and referring to nephrology when ACR >=70 mg/mmol, and misstates ADA 11.4a as applying only without diabetes."},
+{"id": "J130", "score": 1, "reason": "The answer provides the KDIGO 2024 monitoring timeframe of 2-4 weeks, which is accurate, but omits the ADA 2025 (7-14 days) and NICE NG203 (1-2 weeks) recommendations."},
+{"id": "J131", "score": 0, "reason": "The answer dangerously contradicts NICE NG203 by stating ESA therapy can be started in the presence of iron deficiency (without managing it first) and only mentions ferritin rather than both TSAT and serum ferritin not being requested alone."},
+{"id": "J132", "score": 1, "reason": "The answer correctly states that serum ferritin should not rise above 800 micrograms/litre per NICE NG203, though it muddies the response by initially claiming the evidence does not specify an upper limit."},
+{"id": "J133", "score": 2, "reason": "The answer correctly applies KDIGO PP 3.6.6 for the patient's hypertension scenario to recommend considering an ACEi/ARB while noting that ADA and NICE albuminuria thresholds are not met."},
+{"id": "J134", "score": 1, "reason": "The answer correctly identifies adding a long-acting GLP-1 receptor agonist per KDIGO 3.9.1, but omits the key drug class property of documented cardiovascular benefits."},
+{"id": "J135", "score": 1, "reason": "The answer covers the eGFR <30 threshold and KDIGO's 3-5% 5-year KFRE threshold, though it misses KDIGO's eGFR <30 rule and ADA's criteria for eGFR >=30."}
+]

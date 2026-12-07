@@ -1,0 +1,32 @@
+{
+ "case_id": "RAG_09",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to NICE NG203, what is the upper limit of serum ferritin for adults with CKD treated with iron?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203 (2023, recommendation 1.1.1), the upper limit of serum ferritin for adults with CKD treated with iron should not exceed 1000 μg/L to avoid iron overload.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 7.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer incorrectly states the upper limit is 1000 μg/L instead of the reference value of 800 micrograms/litre.",
+   "item": "J229"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference, which states 800 μg/L instead of 1000 μg/L."
+ }
+}

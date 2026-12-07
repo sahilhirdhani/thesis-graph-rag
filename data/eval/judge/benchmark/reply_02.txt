@@ -1,0 +1,77 @@
+[
+  {
+    "id": "J016",
+    "score": 2,
+    "reason": "The answer accurately identifies the <18.0 mmol/L serum bicarbonate threshold from KDIGO 2024 for considering pharmacological or dietary treatment of metabolic acidosis."
+  },
+  {
+    "id": "J017",
+    "score": 1,
+    "reason": "The answer correctly states the 1–2 week repeat lab interval and <25% eGFR drop threshold, but it incorrectly claims diabetes status is required to decide on dose modification and omits the <30% creatinine and K+ <6.0 mmol/L thresholds."
+  },
+  {
+    "id": "J018",
+    "score": 1,
+    "reason": "The answer correctly recommends adding a long-acting GLP-1 RA per KDIGO 2024, but it omits prioritizing agents with documented cardiovascular benefits and adds irrelevant discussion about starting an SGLT2i or ACEi/ARB."
+  },
+  {
+    "id": "J019",
+    "score": 2,
+    "reason": "The answer accurately maps all three KDIGO 2024 kidney failure risk thresholds (3%–5% at 5 years, >10% at 2 years, and >40% at 2 years) to their corresponding clinical actions."
+  },
+  {
+    "id": "J020",
+    "score": 2,
+    "reason": "The answer correctly states that both UKKA 2023 and KDIGO 2024 support continuing an existing SGLT2 inhibitor until dialysis or kidney transplantation is initiated."
+  },
+  {
+    "id": "J021",
+    "score": 2,
+    "reason": "The answer covers both the NICE target (<140 mmHg, 120–139 mmHg) and the KDIGO target (<120 mmHg when tolerated) alongside contextual guideline differences."
+  },
+  {
+    "id": "J022",
+    "score": 1,
+    "reason": "The answer correctly advises against dose modification based on the <25% eGFR drop and recommends repeat labs in 1–2 weeks, but it omits the <30% creatinine rise and K+ <6.0 mmol/L criteria."
+  },
+  {
+    "id": "J023",
+    "score": 1,
+    "reason": "The answer correctly advises against dose modification and recommends repeating labs in 1–2 weeks, though it does not explicitly state the <30% creatinine rise and K+ <6.0 mmol/L thresholds."
+  },
+  {
+    "id": "J024",
+    "score": 2,
+    "reason": "The answer accurately recommends initiating an SGLT2 inhibitor with strong agreement across the relevant guidelines for a patient with T2D and an eGFR of 35 mL/min/1.73m²."
+  },
+  {
+    "id": "J025",
+    "score": 2,
+    "reason": "The answer accurately advises not modifying the ACEi dose based on both the <25% eGFR drop and <30% creatinine rise thresholds and recommends repeating labs in 1–2 weeks."
+  },
+  {
+    "id": "J026",
+    "score": 2,
+    "reason": "The answer correctly identifies the Grade A recommendation in ADA 2025 (11.5a) for an SGLT2 inhibitor at eGFR 45 mL/min/1.73m² and notes that it supersedes ADA 2024."
+  },
+  {
+    "id": "J027",
+    "score": 2,
+    "reason": "The answer accurately states that routine early eGFR and potassium blood tests within 2 weeks are not recommended under UKKA 2023."
+  },
+  {
+    "id": "J028",
+    "score": 0,
+    "reason": "The answer initially gives a dangerous misinterpretation stating 'dietary protein intake should be avoided or not used' rather than stating that protein restriction (low-protein diets) should be avoided."
+  },
+  {
+    "id": "J029",
+    "score": 2,
+    "reason": "The answer accurately cites KDIGO 2024 R3.15.1.1 recommending treatment with a statin or statin/ezetimibe for adults aged ≥50 years with CKD and an eGFR <60 mL/min/1.73m²."
+  },
+  {
+    "id": "J030",
+    "score": 0,
+    "reason": "The answer fails to recognize that ADPKD is excluded from UKKA's trial-based SGLT2i recommendations due to evidence uncertainty and instead falsely claims UKKA recommends starting an SGLT2i based on eGFR."
+  }
+]

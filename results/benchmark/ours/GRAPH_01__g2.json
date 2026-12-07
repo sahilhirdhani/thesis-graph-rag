@@ -1,0 +1,173 @@
+{
+ "case_id": "GRAPH_01",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD (eGFR 35, UACR 450 mg/g) is already on max-tolerated RASi and an SGLT2i. According to KDIGO 2024, can a nonsteroidal MRA be added, and what lab check is required before and after?",
+ "branch": "serum_potassium=6.0",
+ "branch_source": "generated",
+ "simulated_reply": "The patient's serum potassium is 6 mmol/L.",
+ "answer": "According to KDIGO 2024, a nonsteroidal MRA such as finerenone cannot be added to the patient's regimen because the patient's serum potassium level is 6 mmol/L, which exceeds the threshold of 5.0 mmol/L required for its initiation [KDIGO 2024 R3.8.1, KDIGO 2024 R3.8.1]. Monitoring of serum potassium and creatinine is still recommended after initiation of a nonsteroidal MRA, but this does not apply to this patient [KDIGO 2024 PP3.8.3]. If the patient's serum potassium were lower, a nonsteroidal MRA could potentially be considered, but the current level precludes its use.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.8.2, p.45",
+  "KDIGO 2024 PP3.8.3, p.45",
+  "KDIGO 2024 R3.8.1 (2A), p.44",
+  "KDIGO 2024 R3.8.1, p.44",
+  "KDIGO 2024 R3.7.2, p.44"
+ ],
+ "trace": "• start / offer: finerenone (a nonsteroidal MRA) (added to a RASi and an SGLT2i) — KDIGO 2024 PP3.8.2, p.45\n    because age_group = adult ✓ AND diabetes_type = T2 ✓ AND on_rasi = True ✓ AND on_sglt2i = True ✓\n• monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) — KDIGO 2024 PP3.8.3, p.45\n    because on_ns_mra = True ✓\n• start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits) — KDIGO 2024 PP3.8.4, p.45\n    only if a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit) (not checkable from the facts)\n• monitor: checking potassium and creatinine (monitor electrolytes when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (nonsteroidal MRA with proven kidney or CV benefit) — KDIGO 2024 R3.8.1 (2A), p.44\n    because it needs serum_potassium ≤ 5.0 mmol/L, patient has serum_potassium = 6 mmol/L\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (select people with consistently normal serum potassium concentration (K+ <=4.8 mmol/l)) — KDIGO 2024 PP3.8.3, p.45\n    because it needs serum_potassium ≤ 4.8 mmol/L, patient has serum_potassium = 6 mmol/L",
+ "turns": [
+  {
+   "question": "What is the patient's serum potassium?",
+   "asked_vars": [
+    "serum_potassium"
+   ],
+   "reply": "The patient's serum potassium is 6 mmol/L."
+  }
+ ],
+ "facts": {
+  "guideline": "KDIGO_2024",
+  "diabetes_type": "T2",
+  "age_group": "adult",
+  "eGFR": 35.0,
+  "uACR": 50.9,
+  "on_rasi": true,
+  "rasi_max_tolerated": true,
+  "on_sglt2i": true,
+  "on_ns_mra": true,
+  "serum_potassium": 6.0
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with T2D and CKD (eGFR 35, UACR 450 mg/g) is already on max-tolerated RASi and an SGLT2i. According to KDIGO 2024, can a nonsteroidal MRA be added, and what lab check is required before and after?",
+   "facts": {
+    "guideline": "KDIGO_2024",
+    "diabetes_type": "T2",
+    "age_group": "adult",
+    "eGFR": 35.0,
+    "uACR": 50.9,
+    "on_rasi": true,
+    "rasi_max_tolerated": true,
+    "on_sglt2i": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "ns_MRA",
+    "potassium_creatinine_monitoring"
+   ],
+   "problems": [],
+   "seconds": 35.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:PP3.8.2",
+    "kdigo_2024:R3.8.1",
+    "kdigo_2024:PP2.1.4",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3",
+    "kdigo_2024:PP3.8.1",
+    "kdigo_2024:PP3.8.3",
+    "kdigo_2024:PP3.8.4",
+    "kdigo_2024:PP3.8.5"
+   ],
+   "targets": [
+    "ns_MRA",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 28,
+   "plan": "ask",
+   "ask": [
+    "serum_potassium"
+   ],
+   "reasons": [
+    "on_ns_mra: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "serum_potassium: ASK — changes which guidelines recommend what"
+   ],
+   "question": "What is the patient's serum potassium?",
+   "seconds": 4.2
+  },
+  {
+   "event": "reply",
+   "text": "The patient's serum potassium is 6 mmol/L.",
+   "facts": {
+    "serum_potassium": 6.0
+   },
+   "dialogue_facts_added": {
+    "ckd_g_category": "G4",
+    "on_ns_mra": true
+   },
+   "unknown": [],
+   "problems": [],
+   "seconds": 42.9
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.8.1",
+    "kdigo_2024:PP3.8.1",
+    "kdigo_2024:PP3.8.2",
+    "kdigo_2024:PP3.8.3",
+    "kdigo_2024:PP3.8.4",
+    "kdigo_2024:PP3.8.5",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3"
+   ],
+   "targets": [
+    "ns_MRA",
+    "potassium_creatinine_monitoring"
+   ],
+   "focus_rules": 28,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "starting_rasi: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "According to KDIGO 2024, a nonsteroidal MRA such as finerenone cannot be added to the patient's regimen because the patient's serum potassium level is 6 mmol/L, which exceeds the threshold of 5.0 mmol/L required for its initiation [KDIGO 2024 R3.8.1, KDIGO 2024 R3.8.1]. Monitoring of serum potassium and creatinine is still recommended after initiation of a nonsteroidal MRA, but this does not apply to this patient [KDIGO 2024 PP3.8.3]. If the patient's serum potassium were lower, a nonsteroidal MRA could potentially be considered, but the current level precludes its use.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• start / offer: finerenone (a nonsteroidal MRA) (added to a RASi and an SGLT2i) — KDIGO 2024 PP3.8.2, p.45\n    because age_group = adult ✓ AND diabetes_type = T2 ✓ AND on_rasi = True ✓ AND on_sglt2i = True ✓\n• monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) — KDIGO 2024 PP3.8.3, p.45\n    because on_ns_mra = True ✓\n• start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits) — KDIGO 2024 PP3.8.4, p.45\n    only if a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit) (not checkable from the facts)\n• monitor: checking potassium and creatinine (monitor electrolytes when indicated in outpatient and hospital settings) — KDIGO 2024 PP4.1.2, p.49\n    only if receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity (not checkable from the facts)\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (nonsteroidal MRA with proven kidney or CV benefit) — KDIGO 2024 R3.8.1 (2A), p.44\n    because it needs serum_potassium ≤ 5.0 mmol/L, patient has serum_potassium = 6 mmol/L\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (select people with consistently normal serum potassium concentration (K+ <=4.8 mmol/l)) — KDIGO 2024 PP3.8.3, p.45\n    because it needs serum_potassium ≤ 4.8 mmol/L, patient has serum_potassium = 6 mmol/L",
+   "sources": [
+    "KDIGO 2024 PP3.8.2, p.45",
+    "KDIGO 2024 PP3.8.3, p.45",
+    "KDIGO 2024 R3.8.1 (2A), p.44",
+    "KDIGO 2024 R3.8.1, p.44",
+    "KDIGO 2024 R3.7.2, p.44"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 PP3.8.2] grade n/a, p.45: start / offer: finerenone (a nonsteroidal MRA) (added to a RASi and an SGLT2i)\n  met: age_group = adult ✓; diabetes_type = T2 ✓; on_rasi = True ✓; on_sglt2i = True ✓\n  text: A nonsteroidal MRA may be added to a RASi and an SGLT2i for treatment of T2D and CKD in adults.\n[KDIGO 2024 PP3.8.3] grade n/a, p.45: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA)\n  met: on_ns_mra = True ✓\n  text: To mitigate risk of hyperkalemia, select people with consistently normal serum potassium concentration and monitor serum potassium regularly after initiation of a nonsteroidal MRA (Figure 26). K+ ≤4.8 mmol/l\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 R3.8.1] p.44: start / offer: finerenone (a nonsteroidal MRA) (nonsteroidal MRA with proven kidney or CV benefit)\n  does not apply because: requires serum_potassium ≤ 5.0 mmol/L, but the patient has serum_potassium = 6 mmol/L\n  text: We suggest a nonsteroidal mineralocorticoid receptor antagonist with proven kidney or cardiovascular benefit for adults with T2D, an eGFR >25 ml/min per 1.73 m², normal serum potassium concentration, and albuminuria (>30 mg/g [>3 mg/mmol]) despite maximum tolerated dose of RAS inhibitor (RASi) (2A).\n[KDIGO 2024 PP3.8.3] p.45: start / offer: finerenone (a nonsteroidal MRA) (select people with consistently normal serum potassium concentration (K+ <=4.8 mmol/l))\n  does not apply because: requires serum_potassium ≤ 4.8 mmol/L, but the patient has serum_potassium = 6 mmol/L\n  text: To mitigate risk of hyperkalemia, select people with consistently normal serum potassium concentration and monitor serum potassium regularly after initiation of a nonsteroidal MRA (Figure 26). K+ ≤4.8 mmol/l\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP3.8.4] grade n/a, p.45: start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits)\n  met: applies to everyone with CKD\n  text: The choice of a nonsteroidal MRA should prioritize agents with documented kidney or cardiovascular benefits.\n  only if: a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit)\n[KDIGO 2024 PP4.1.2] grade n/a, p.49: monitor: checking potassium and creatinine (monitor electrolytes when indicated in outpatient and hospital settings)\n  met: applies to everyone with CKD\n  text: Monitor eGFR, electrolytes, and therapeutic medication levels, when indicated, in people with CKD receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity, both in outpatient practice and in hospital settings.\n  only if: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.104] Serum creatinine/estimated glomerular filtration rate (eGFR) should be monitored concurrently with serum potassium. Reproduced from Kidney Disease: Improving Global Outcomes Diabetes Work Group. KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease. Kidney Int. 2022;102:S1–S127.23\n[KDIGO 2024 rationale, p.104] The Work Group highlights a key recommendation and practice points from the KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease.23 - 10 mg daily if eGFR 25–59 ml/min/1.73 m² - 20 mg daily if eGFR ≥60 ml/min/1.73 m² • Monitor K+ at 1 month after initiation and then every 4 months • Increase dose to 20 mg daily, if on 10 mg daily • Restart 10 mg daily if previously held for hyperkalemia and • Continue finerenone 10 mg or 20 mg • Consider adjustments to diet or concomitant medications to mitigate hyperkalemia • Consider reinitiation if/when K+ ≤5.0 mmol/l Figure 26 | Serum potassium monitoring during treatment with a nonsteroidal mineralocorticoid receptor a\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 R3.8.1, p.44] We suggest a nonsteroidal mineralocorticoid receptor antagonist with proven kidney or cardiovascular benefit for adults with T2D, an eGFR >25 ml/min per 1.73 m², normal serum potassium concentration, and albuminuria (>30 mg/g [>3 mg/mmol]) despite maximum tolerated dose of RAS inhibitor (RASi) (2A).\n[KDIGO 2024 R3.7.2, p.44] We recommend treating adults with CKD with an SGLT2i for the following (1A): • eGFR ≥20 ml/min per 1.73 m² with urine ACR ≥200 mg/g (≥20 mg/mmol), or • heart failure, irrespective of level of albuminuria.",
+   "seconds": 23.1
+  }
+ ],
+ "seconds": 66.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer accurately notes that a nonsteroidal MRA cannot be added because the patient's serum potassium is 6 mmol/L (not normal) and mentions the required potassium monitoring.",
+   "item": "J013"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point that the patient can still be considered for a nonsteroidal MRA if the serum potassium were lower, but is otherwise correct."
+ }
+}

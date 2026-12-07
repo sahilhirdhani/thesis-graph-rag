@@ -1,0 +1,17 @@
+[
+{"id": "J031", "score": 1, "reason": "Correctly notes UKKA (1B) and KDIGO (2B) recommendations for initiating an SGLT2 inhibitor, though it omits NICE (1.6.9)."},
+{"id": "J032", "score": 2, "reason": "Accurately captures both UKKA's suggestion to consider initiation below eGFR 20 and KDIGO's threshold requiring eGFR >= 20."},
+{"id": "J033", "score": 1, "reason": "Mentions the >10% 10-year CV risk threshold for ages 18-49, but omits the other qualifying conditions (CAD, diabetes, or prior stroke) and falsely implies statins may be suggested below 10% risk without those conditions."},
+{"id": "J034", "score": 1, "reason": "Mentions the 7–14 day monitoring window under ADA 2025, though it unnecessarily hedges at the start about needing eGFR/ACR."},
+{"id": "J035", "score": 0, "reason": "Incorrectly states that starting an SGLT2 inhibitor (which the patient is already taking) is the primary recommendation instead of prioritizing a long-acting GLP-1 RA with cardiovascular benefits."},
+{"id": "J036", "score": 2, "reason": "Correctly advises not modifying the ACEi dose since the eGFR drop is under 25% and repeating labs in 1–2 weeks."},
+{"id": "J037", "score": 1, "reason": "Correctly states that UACR and eGFR should be assessed regardless of treatment, but misses the annual screening frequency for patients without established CKD."},
+{"id": "J038", "score": 0, "reason": "Advises temporarily withholding the SGLT2 inhibitor during fasting/ketogenic diet rather than advising against the ketogenic diet itself due to DKA risk."},
+{"id": "J039", "score": 0, "reason": "Fails to answer the question by claiming insufficient evidence and never states that dual ACEi+ARB therapy is forbidden or recommends adding an SGLT2i/ns-MRA instead."},
+{"id": "J040", "score": 0, "reason": "Contradicts the reference answer by recommending initiation of an SGLT2 inhibitor at eGFR 18 instead of excluding/stopping it."},
+{"id": "J041", "score": 1, "reason": "Provides a general 1–4 times/year range from ADA 2025 rather than the specific 3 visits/year recommended by ADA Fig 11.1 for G3a A3."},
+{"id": "J042", "score": 2, "reason": "Correctly identifies the >=30% reduction target in urinary albumin to slow CKD progression per ADA 2025."},
+{"id": "J043", "score": 2, "reason": "Correctly identifies that an SGLT2 inhibitor should be started/offered based on the symptomatic heart failure indication."},
+{"id": "J044", "score": 0, "reason": "Gives a wrong and contradictory recommendation by claiming a potassium of 4.9 mmol/L is above the 5.0 mmol/L threshold and advising against starting finerenone."},
+{"id": "J045", "score": 2, "reason": "Correctly states that a nonsteroidal MRA can be added to RASi + SGLT2i if baseline potassium is normal (<5.0 mmol/L) and monitored before and after."}
+]

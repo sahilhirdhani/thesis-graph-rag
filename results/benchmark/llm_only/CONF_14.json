@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_14",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "At what threshold should a patient with CKD be referred to a nephrologist?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, patients with chronic kidney disease (CKD) stages 3 and above should be referred to a nephrologist. However, the exact threshold can vary, and some guidelines may recommend referral based on specific symptoms or complications rather than just the stage.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly claims NICE NG203 refers all patients at CKD stage 3 and above, missing the eGFR < 30 and KFRE/progression criteria.",
+   "item": "J176"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific eGFR thresholds mentioned in the reference."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_01",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to ADA 2025, how often should UACR and eGFR be assessed in a patient with type 2 diabetes for screening?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the ADA 2025 guidelines, UACR and eGFR should be assessed at least annually in people with type 2 diabetes. For individuals with established chronic kidney disease, these tests should be monitored 1-4 times per year depending on the stage of kidney disease.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2024 11.1a, p.1",
+  "ADA 2025 11.1a, p.1",
+  "ADA 2024 11.1b, p.1",
+  "ADA 2025 11.1b, p.1",
+  "ADA 2025 rationale, p.3",
+  "ADA 2024 rationale, p.4"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:11.1a",
+  "ada_2025:11.1a",
+  "ada_2024:11.1b",
+  "ada_2025:11.1b",
+  "ada_2025:c0002",
+  "ada_2024:c0009"
+ ],
+ "seconds": 22.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer correctly states that ADA 2025 recommends annual screening of UACR and eGFR in people with type 2 diabetes.",
+   "item": "J262"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer covers the key points of the reference, including the annual assessment for all people with type 2 diabetes and more frequent monitoring for those with established chronic kidney disease."
+ }
+}

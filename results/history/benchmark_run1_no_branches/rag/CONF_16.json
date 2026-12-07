@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_16",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and T2D develops a 22% rise in serum creatinine 2 weeks after starting an ACE inhibitor. Should it be stopped?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Based on the guidelines provided, the ACE inhibitor should not be stopped in this case. The rise in serum creatinine by 22% is less than the 30% threshold mentioned in both the KDIGO and NICE guidelines. Additionally, the ADA guidelines support the continued use of ACE inhibitors and ARBs for increases in serum creatinine up to 30% in the absence of volume depletion. Therefore, the ACE inhibitor can be continued, and the patient should be monitored closely.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.6.4, p.44",
+  "NICE NG203 1.6.20, p.37",
+  "ADA 2025 11.4b, p.2",
+  "ADA 2024 rationale, p.4",
+  "ADA 2025 rationale, p.4",
+  "ADA 2025 rationale, p.6"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP3.6.4",
+  "nice_ng203:1.6.20",
+  "ada_2025:11.4b",
+  "ada_2024:c0007",
+  "ada_2025:c0007",
+  "ada_2025:c0016"
+ ],
+ "seconds": 13.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Correctly states the ACE inhibitor should be continued given the creatinine rise is under 30% in the absence of volume depletion.",
+   "item": "J148"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly addresses the key points from the reference, including the 30% threshold for serum creatinine increase and the guidance from ADA and NICE."
+ }
+}

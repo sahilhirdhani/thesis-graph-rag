@@ -1,0 +1,32 @@
+{
+ "case_id": "GRAPH_03",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, if an adult with CKD experiences a significant drop in eGFR (18%) and an increase in creatinine (20%) after starting an ACE inhibitor, the dose should be modified. The guideline recommends checking repeat labs in 2-4 weeks to monitor the patient's response and adjust the treatment as necessary.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly recommends modifying the ACE inhibitor dose and gives the wrong repeat lab timeframe of 2–4 weeks instead of 1–2 weeks.",
+   "item": "J149"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by recommending dose modification and a longer follow-up period, which is not in line with the guideline's recommendation to not modify the dose and to check labs in 1-2 weeks."
+ }
+}

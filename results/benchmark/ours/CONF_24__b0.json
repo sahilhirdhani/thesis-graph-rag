@@ -1,0 +1,93 @@
+{
+ "case_id": "CONF_24",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD G4 (eGFR 22) has an eGFR estimated from serum creatinine alone. Should cystatin C be measured?",
+ "branch": "Extremes of muscle mass & clinical decision affected",
+ "branch_source": "case",
+ "simulated_reply": "The patient's eGFR is estimated from serum creatinine alone, and there are extremes of muscle mass which may affect the clinical decision.",
+ "answer": "Given that the patient has CKD G4 and an eGFR estimated from serum creatinine alone, the KDIGO 2024 guideline recommends considering the use of cystatin C-based eGFR (eGFRcys) in specific circumstances [KDIGO 2024 PP1.2.2.6]. If the patient is at risk for CKD and cystatin C is available, the GFR category should be estimated from the combination of creatinine and cystatin C (eGFRcr-cys) [KDIGO 2024 R1.1.2.1]. However, if the patient's muscle mass is not a concern, the eGFR from creatinine alone may suffice. If the patient has extreme muscle mass variability, eGFRcr-cys could provide a more accurate estimate [KDIGO 2024 R1.2.2.1].",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP1.2.2.6, p.38",
+  "KDIGO 2024 R1.2.2.1 (1C), p.36",
+  "KDIGO 2024 R1.1.2.1, p.34",
+  "NICE NG203 1.1.1, p.6"
+ ],
+ "trace": "• test with: cystatin C-based eGFR (eGFRcys in specific circumstances) — KDIGO 2024 PP1.2.2.6, p.38\n    because (applies to everyone)\n• test with: cystatin C-based eGFR (eGFRcr-cys when eGFRcr is less accurate (e.g. extremes of muscle mass, Table 8)) — KDIGO 2024 R1.2.2.1 (1C), p.36\n    only if gfr_decision_critical = True (not known yet)\n• test with: cystatin C-based eGFR (if cystatin C is available, estimate GFR category from combination of creatinine and cystatin C (eGFRcr-cys)) — KDIGO 2024 R1.1.2.1 (1B), p.34\n    only if at risk for CKD; cystatin C available (not checkable from the facts)",
+ "turns": [],
+ "facts": {
+  "ckd_g_category": "G4",
+  "egfr_method": "creatinine"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with CKD G4 (eGFR 22) has an eGFR estimated from serum creatinine alone. Should cystatin C be measured?",
+   "facts": {
+    "ckd_g_category": "G4",
+    "egfr_method": "creatinine"
+   },
+   "question_type": "case",
+   "interventions": [
+    "eGFR_cystatin"
+   ],
+   "problems": [],
+   "seconds": 14.9
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "kdigo_2024:R1.1.2.1",
+    "kdigo_2024:PP1.2.2.1",
+    "kdigo_2024:PP1.2.2.8",
+    "ada_2025:11.1a",
+    "ada_2025:11.1b",
+    "kdigo_2024:R1.2.2.1"
+   ],
+   "targets": [
+    "eGFR_cystatin"
+   ],
+   "focus_rules": 4,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "gfr_decision_critical: not asked — no value of it changes which guidelines recommend what"
+   ],
+   "answer": "Given that the patient has CKD G4 and an eGFR estimated from serum creatinine alone, the KDIGO 2024 guideline recommends considering the use of cystatin C-based eGFR (eGFRcys) in specific circumstances [KDIGO 2024 PP1.2.2.6]. If the patient is at risk for CKD and cystatin C is available, the GFR category should be estimated from the combination of creatinine and cystatin C (eGFRcr-cys) [KDIGO 2024 R1.1.2.1]. However, if the patient's muscle mass is not a concern, the eGFR from creatinine alone may suffice. If the patient has extreme muscle mass variability, eGFRcr-cys could provide a more accurate estimate [KDIGO 2024 R1.2.2.1].",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• test with: cystatin C-based eGFR (eGFRcys in specific circumstances) — KDIGO 2024 PP1.2.2.6, p.38\n    because (applies to everyone)\n• test with: cystatin C-based eGFR (eGFRcr-cys when eGFRcr is less accurate (e.g. extremes of muscle mass, Table 8)) — KDIGO 2024 R1.2.2.1 (1C), p.36\n    only if gfr_decision_critical = True (not known yet)\n• test with: cystatin C-based eGFR (if cystatin C is available, estimate GFR category from combination of creatinine and cystatin C (eGFRcr-cys)) — KDIGO 2024 R1.1.2.1 (1B), p.34\n    only if at risk for CKD; cystatin C available (not checkable from the facts)",
+   "sources": [
+    "KDIGO 2024 PP1.2.2.6, p.38",
+    "KDIGO 2024 R1.2.2.1 (1C), p.36",
+    "KDIGO 2024 R1.1.2.1, p.34",
+    "NICE NG203 1.1.1, p.6"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 PP1.2.2.6] grade n/a, p.38: test with: cystatin C-based eGFR (eGFRcys in specific circumstances)\n  met: applies to everyone with CKD\n  text: Consider the use of cystatin C–based estimated glomerular filtration rate (eGFRcys) in some specific circumstances.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[KDIGO 2024 R1.2.2.1] grade 1C, p.36: test with: cystatin C-based eGFR (eGFRcr-cys when eGFRcr is less accurate (e.g. extremes of muscle mass, Table 8))\n  met: applies to everyone with CKD\n  text: We recommend using eGFRcr-cys in clinical situations when eGFRcr is less accurate and GFR affects clinical decision-making (Table 8127-142) (1C).\n  applies only if: gfr_decision_critical = True (not known for this patient)\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 R1.1.2.1] grade 1B, p.34: test with: cystatin C-based eGFR (if cystatin C is available, estimate GFR category from combination of creatinine and cystatin C (eGFRcr-cys))\n  met: age_group = adult ✓\n  text: In adults at risk for CKD, we recommend using creatinine-based estimated glomerular filtration rate (eGFRcr). If cystatin C is available, the GFR category should be estimated from the combination of creatinine and cystatin C (creatinine and cystatin C–based estimated glomerular filtration rate [eGFRcr-cys]) (1B).\n  only if: at risk for CKD; cystatin C available\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.65] We describe a framework for the evaluation of GFR beginning with an initial test and followed by additional supportive tests (Figure 11, Table 7). Cystatin C is an alternative endogenous filtration marker that is now increasingly available. Its assay can be put on autoanalyzers, and therefore its utilization could be increased with clinical demand. eGFRcr-cys provides the most accurate estimate and is recommended as the primary supportive test for people in whom there are concerns about eGFRcr accuracy (Table 8127–142). However, there remain residual errors with some groups of people having a very high level of errors. In such people, we advocate using mGFR. We anticipate that such considera\n[KDIGO 2024 rationale, p.60] The kidney has many functions, including excretory, endocrine, and metabolic functions. GFR is one component of excretory function but is widely accepted as the best overall index of kidney function because it is generally reduced after widespread structural damage and most other kidney functions decline in parallel with GFR in CKD. In this section, we describe the overall approach for the evaluation of GFR. As in the previous KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease,1 the first method to evaluate GFR should be eGFRcr. If necessary for greater accuracy, the approach then recommends subsequent supportive tests from either the more accurate \n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 R1.1.2.1, p.34] In adults at risk for CKD, we recommend using creatinine-based estimated glomerular filtration rate (eGFRcr). If cystatin C is available, the GFR category should be estimated from the combination of creatinine and cystatin C (creatinine and cystatin C–based estimated glomerular filtration rate [eGFRcr-cys]) (1B).\n[NICE NG203 1.1.1, p.6] Whenever a request for serum creatinine measurement is made, clinical laboratories should report an estimate (eGFRcreatinine) using a prediction equation (see recommendation 1.1.2) in addition to reporting the serum creatinine result. eGFRcreatinine may be less reliable in certain situations (for example, acute kidney injury, pregnancy, oedematous states, muscle wasting disorders, and in adults wh",
+   "seconds": 26.6
+  }
+ ],
+ "seconds": 46.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer captures KDIGO's recommendation to use eGFRcr-cys in extremes of muscle mass, but it misses NICE's advice to use caution with eGFRcr and consider measured GFR when high accuracy is needed.",
+   "item": "J009"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly addresses the need for eGFRcr-cys in the presence of muscle mass extremes, aligning with the reference."
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "case_id": "GRAPH_01",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD (eGFR 35, UACR 450 mg/g) is already on max-tolerated RASi and an SGLT2i. According to KDIGO 2024, can a nonsteroidal MRA be added, and what lab check is required before and after?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024 (Recommendation 11.1.2), a nonsteroidal MRA can be considered for patients with T2D and CKD (eGFR 35, UACR 450 mg/g) who are already on maximum tolerated RASi and SGLT2i. Before starting an MRA, serum potassium and creatinine levels should be checked. After initiation, these should be reassessed within 2-4 weeks.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 12.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer correctly states that a nonsteroidal MRA can be added for this patient and that serum potassium levels must be checked before and after initiation.",
+   "item": "J043"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly identifies the conditions and the need for lab checks, aligning with the reference."
+ }
+}

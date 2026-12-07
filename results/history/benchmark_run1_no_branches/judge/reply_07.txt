@@ -1,0 +1,17 @@
+[
+  {"id": "J091", "score": 0, "reason": "Incorrectly states that ADA guidelines do not specify a blood pressure target for patients with diabetes and CKD, contradicting the <130/80 mmHg target."},
+  {"id": "J092", "score": 2, "reason": "Correctly notes that SGLT2 inhibitor guidelines for CKD apply to type 2 diabetes rather than type 1 diabetes."},
+  {"id": "J093", "score": 0, "reason": "Fails to provide the guideline-specified monitoring timeframes (7–14 days, 1–2 weeks, or 2–4 weeks) after starting an ACEi or ARB."},
+  {"id": "J094", "score": 0, "reason": "Gives an unsafe and incorrect recommendation to add an ARB to a maximum-tolerated ACE inhibitor, which is forbidden by guidelines."},
+  {"id": "J095", "score": 2, "reason": "Correctly concludes that no dose reduction is needed since the patient is not on insulin and does not meet the HbA1c <58 and eGFR >45 criteria for sulfonylurea reduction."},
+  {"id": "J096", "score": 2, "reason": "Covers both situations accurately, stating RASi is not recommended for primary CKD prevention at low uACR without hypertension, while noting it may be indicated if hypertension is present."},
+  {"id": "J097", "score": 1, "reason": "Correctly concludes RASi is not recommended in the absence of hypertension and albuminuria, though it inaccurately characterizes an eGFR of 12 as normal."},
+  {"id": "J098", "score": 0, "reason": "Fails to answer how soon serum creatinine and potassium should be monitored after initiating an ACEi or ARB, discussing general CKD progression monitoring instead."},
+  {"id": "J099", "score": 2, "reason": "Correctly recommends starting an SGLT2 inhibitor for a patient with type 2 diabetes and an eGFR of 52 mL/min/1.73m² per KDIGO and ADA guidelines."},
+  {"id": "J100", "score": 0, "reason": "Correctly advises a 20% insulin reduction, but dangerously states the patient should avoid a high-carbohydrate diet rather than a ketogenic diet."},
+  {"id": "J101", "score": 1, "reason": "Correctly recommends withholding the SGLT2 inhibitor during intermittent fasting in CKD, though it omits the ketogenic diet warning and checking ketones if unwell."},
+  {"id": "J102", "score": 1, "reason": "Accurately covers the NICE targets stratified by ACR and the KDIGO <120 mmHg target, but omits the need for less intensive targets in frail patients."},
+  {"id": "J103", "score": 2, "reason": "Correctly recommends starting an ACE inhibitor or ARB for the indication of hypertension per KDIGO guidance."},
+  {"id": "J104", "score": 0, "reason": "Refuses to answer due to missing data rather than addressing the reference conditions (continuing RASi if no volume depletion and K+ <6.0 vs. addressing volume depletion), and includes contradictory statements."},
+  {"id": "J105", "score": 2, "reason": "Correctly confirms that a nonsteroidal MRA can be added to RASi and SGLT2i and identifies the requirement to check serum potassium before and after initiation."}
+]

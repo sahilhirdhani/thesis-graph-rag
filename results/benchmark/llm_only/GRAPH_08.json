@@ -1,0 +1,32 @@
+{
+ "case_id": "GRAPH_08",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In NICE NG203, if an adult with CKD and anaemia has iron deficiency, can ESA therapy be started immediately, and which iron tests should NOT be requested alone?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203 (2023), ESA therapy can be started in adults with CKD and anaemia, provided iron deficiency is present. However, NICE recommends against requesting ferritin levels alone to diagnose iron deficiency, as this test can be unreliable without a transferrin saturation test. Instead, a combination of tests, including serum ferritin and transferrin saturation, should be used.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 12.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer dangerously contradicts NICE NG203 by stating ESA therapy can be started in the presence of iron deficiency (without managing it first) and only mentions ferritin rather than both TSAT and serum ferritin not being requested alone.",
+   "item": "J131"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about not starting ESA therapy in absolute iron deficiency and incorrectly states that ESA therapy can be started provided iron deficiency is present."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_02",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD starts an SGLT2 inhibitor while taking gliclazide (sulfonylurea), with HbA1c 52 mmol/mol and eGFR 55. According to UKKA 2023, what medication adjustment is needed, and does renal function need early re-checking?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UKKA 2023, initiating an SGLT2 inhibitor in a patient with T2D and CKD is recommended when the eGFR is 20-45 mL/min/1.73 m², which includes the patient's eGFR of 55 mL/min/1.73 m². However, the ADA guidelines do not specify a need for medication adjustment when starting an SGLT2 inhibitor in this eGFR range. Renal function does not need early re-checking according to KDIGO 2024, as SGLT2i can cause a reversible dip in eGFR without increasing the risk of AKI.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2024 11.5b, p.2",
+  "ADA 2024 rationale, p.6",
+  "ADA 2025 rationale, p.7",
+  "KDIGO 2024 rationale, p.100",
+  "UKKA 2023 use.people_with_type_2_dm.1, p.3",
+  "ADA 2025 11.5a, p.2"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:11.5b",
+  "ada_2024:c0027",
+  "ada_2025:c0028",
+  "kdigo_2024:c0196",
+  "ukka_2023:use.people_with_type_2_dm.1",
+  "ada_2025:11.5a"
+ ],
+ "seconds": 18.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Fails to address the necessary 50% dose reduction of gliclazide to prevent hypoglycemia and inaccurately states that UKKA 2023 recommends SGLT2i for eGFR 20-45 when the patient's eGFR is 55.",
+   "item": "J081"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of reducing gliclazide dose by 50% to prevent hypoglycemia."
+ }
+}

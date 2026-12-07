@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_09",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What blood pressure target does ADA specify for a patient with diabetes and CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specify a particular blood pressure target for patients with diabetes and CKD. They emphasize the importance of blood pressure control but do not provide a specific target value.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 rationale, p.4",
+  "ADA 2024 11.4c, p.2",
+  "ADA 2025 11.4c, p.2",
+  "ADA 2025 rationale, p.5",
+  "ADA 2024 11.2, p.1",
+  "ADA 2024 11.3, p.1"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:c0010",
+  "ada_2024:11.4c",
+  "ada_2025:11.4c",
+  "ada_2025:c0010",
+  "ada_2024:11.2",
+  "ada_2024:11.3"
+ ],
+ "seconds": 7.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states that ADA guidelines do not specify a blood pressure target for patients with diabetes and CKD, contradicting the <130/80 mmHg target.",
+   "item": "J091"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by not specifying the target blood pressure and instead stating there is no specified target, which is incorrect."
+ }
+}

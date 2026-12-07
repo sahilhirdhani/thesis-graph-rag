@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_09",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to KDIGO 2024, when should an adult with CKD and proteinuria avoid a low-protein diet, and what high-protein threshold should be avoided?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024, adults with CKD and proteinuria should avoid a high-protein diet (>1.3 g/kg body weight/d) and should not be prescribed a low- or very low-protein diet in metabolically unstable conditions. KDIGO suggests maintaining a protein intake of 0.8 g/kg body weight/d in adults with CKD G3–G5. NICE NG203 does not recommend offering low-protein diets (less than 0.6 to 0.8 g/kg/day) to adults with CKD. For older adults, protein intakes of 1.0–1.2 g/kg body weight/d may be appropriate to prevent age-related malnutrition and sarcopenia, but protein restriction may be necessary in those with significant CKD progression, provided they are metabolically stable.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.3.1.1, p.42",
+  "KDIGO 2024 PP3.3.1.3, p.42",
+  "KDIGO 2024 PP3.3.1.2, p.42",
+  "NICE NG203 1.4.9, p.24",
+  "KDIGO 2024 R3.3.1.1, p.42",
+  "KDIGO 2024 rationale, p.96"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP3.3.1.1",
+  "kdigo_2024:PP3.3.1.3",
+  "kdigo_2024:PP3.3.1.2",
+  "nice_ng203:1.4.9",
+  "kdigo_2024:R3.3.1.1",
+  "kdigo_2024:c0174"
+ ],
+ "seconds": 20.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Covers all key points from KDIGO 2024: avoiding low/very low-protein diets in metabolically unstable adults, considering higher targets in older adults with sarcopenia/frailty, and avoiding protein intake >1.3 g/kg/day.",
+   "item": "J209"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies the protein intake thresholds and conditions for avoiding low-protein diets, matching the reference."
+ }
+}

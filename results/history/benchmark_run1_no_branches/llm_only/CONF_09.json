@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_09",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What blood pressure target does ADA specify for a patient with diabetes and CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The American Diabetes Association (ADA) specifies a blood pressure target of less than 140/90 mmHg for patients with diabetes and chronic kidney disease (CKD), as recommended in the ADA Standards of Care 2024 and 2025 (Section 11).",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 10.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states an ADA blood pressure target of <140/90 mmHg instead of <130/80 mmHg.",
+   "item": "J182"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by specifying a higher blood pressure target than what ADA 2025 recommends."
+ }
+}

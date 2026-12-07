@@ -1,0 +1,17 @@
+[
+{"id": "J226", "score": 0, "reason": "The answer correctly states the 50% gliclazide reduction, but wrongly states that renal function should be re-checked early, directly contradicting the reference answer."},
+{"id": "J227", "score": 1, "reason": "The answer correctly states that an ACEi/ARB is not recommended for primary prevention, but fails to provide the annual screening frequency."},
+{"id": "J228", "score": 1, "reason": "The answer cites a 0.6-0.8 g/kg/day protein target without addressing metabolic stability or the specific guideline disagreement between KDIGO and NICE at 0.8 g/kg/day."},
+{"id": "J229", "score": 0, "reason": "The answer incorrectly states the upper limit is 1000 μg/L instead of the reference value of 800 micrograms/litre."},
+{"id": "J230", "score": 2, "reason": "The answer correctly identifies that hyperkalemia (6 mmol/L) prevents starting finerenone and notes the conditional requirement for prior SGLT2i use under NICE NG203."},
+{"id": "J231", "score": 1, "reason": "The answer concludes finerenone should be started immediately based on ADA/KDIGO, missing the key disagreement that NICE NG203 requires adding an SGLT2 inhibitor first."},
+{"id": "J232", "score": 2, "reason": "The answer accurately addresses the added pregnancy context by stating the ACE inhibitor is inappropriate and must be switched to a safer antihypertensive per ADA 11.6."},
+{"id": "J233", "score": 0, "reason": "The answer incorrectly maps the 5-year 3%-5% risk threshold to multidisciplinary care instead of nephrology referral."},
+{"id": "J234", "score": 2, "reason": "The answer accurately covers both the eGFR <30 threshold and the 5-year KFRE threshold alongside progressive decline and diagnostic uncertainty."},
+{"id": "J235", "score": 0, "reason": "The answer fails to provide the monitoring timeframes after ACEi/ARB initiation (7–14 days / 1–2 weeks / 2–4 weeks) and wrongly claims 1–2 week monitoring does not apply."},
+{"id": "J236", "score": 2, "reason": "The answer correctly advises both starting an ACEi/ARB in primary care and referring to nephrology given the severe albuminuria and eGFR <30."},
+{"id": "J237", "score": 2, "reason": "The answer correctly states that ESA therapy should not be started before managing iron deficiency and that neither TSAT nor serum ferritin should be requested alone."},
+{"id": "J238", "score": 1, "reason": "The answer correctly advises continuing the ACE inhibitor for a <25% creatinine rise and checking potassium, though it misses the explicit volume depletion condition."},
+{"id": "J239", "score": 1, "reason": "The answer appropriately addresses the significant eGFR drop by recommending a repeat check within 2 weeks and cautious interpretation, though it misses the baseline distinction regarding routine labs on SGLT2i monotherapy."},
+{"id": "J240", "score": 0, "reason": "The answer inverts the KDIGO criteria for patients aged 18–49, falsely claiming a statin may be appropriate if 10-year CV risk is <10% and that no recommendation exists for >=10%."}
+]

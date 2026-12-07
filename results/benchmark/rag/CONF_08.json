@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_08",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "When starting an ACEi or ARB in a patient with diabetes and CKD, how soon should serum creatinine and potassium be monitored?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The passages do not provide specific timing for monitoring serum creatinine and potassium levels when starting an ACEi or ARB in a patient with diabetes and CKD. The passages mention monitoring periodically and at routine visits, but do not specify a time frame such as 7-14 days after initiation or after a dose change.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 11.4b, p.2",
+  "ADA 2025 11.4b, p.2",
+  "ADA 2024 rationale, p.4",
+  "ADA 2025 rationale, p.4",
+  "ADA 2025 rationale, p.4",
+  "ADA 2024 rationale, p.4"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:11.4b",
+  "ada_2025:11.4b",
+  "ada_2024:c0007",
+  "ada_2025:c0007",
+  "ada_2025:c0008",
+  "ada_2024:c0008"
+ ],
+ "seconds": 10.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer fails to provide the specific monitoring timeframes and wrongly claims the guidelines do not specify them.",
+   "item": "J263"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer does not provide the specific timing recommended by the references and contradicts the explicit guidance given."
+ }
+}

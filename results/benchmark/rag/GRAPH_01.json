@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_01",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD (eGFR 35, UACR 450 mg/g) is already on max-tolerated RASi and an SGLT2i. According to KDIGO 2024, can a nonsteroidal MRA be added, and what lab check is required before and after?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024, a nonsteroidal MRA can be added to the patient's regimen, as their eGFR is 35 ml/min/1.73 m², which is above the threshold of 25 ml/min/1.73 m². However, the patient's UACR of 450 mg/g is above the threshold of 30 mg/g, which may limit the recommendation. Before adding the MRA, serum potassium levels should be checked due to the risk of hyperkalemia. After initiation, close monitoring of eGFR and serum potassium is recommended to ensure safety.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.8.2, p.45",
+  "KDIGO 2024 R3.8.1, p.44",
+  "KDIGO 2024 rationale, p.82",
+  "ADA 2025 11.5c, p.2",
+  "ADA 2025 rationale, p.9",
+  "UKKA 2023 rationale, p.12"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP3.8.2",
+  "kdigo_2024:R3.8.1",
+  "kdigo_2024:c0120",
+  "ada_2025:11.5c",
+  "ada_2025:c0033",
+  "ukka_2023:c0015"
+ ],
+ "seconds": 17.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states that a UACR of 450 mg/g (above 30 mg/g) may limit the recommendation, when UACR >=30 mg/g is actually an eligibility requirement, and omits that serum potassium must be normal at baseline.",
+   "item": "J076"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the requirement for T2D and the need to be on max-tolerated RASi, but correctly identifies the need for serum potassium monitoring."
+ }
+}

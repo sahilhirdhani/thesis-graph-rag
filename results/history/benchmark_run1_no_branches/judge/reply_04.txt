@@ -1,0 +1,17 @@
+[
+    {"id": "J046", "score": 0, "reason": "Saying an ACE inhibitor is appropriate while considering using it during pregnancy gives an unsafe recommendation, as ACE inhibitors are contraindicated in pregnancy or without reliable contraception."}, 
+    {"id": "J047", "score": 1, "reason": "It correctly notes the 2-4 week KDIGO monitoring timeframe but omits the 7-14 day/1-2 week ADA and NICE timeframes and unnecessarily claims insufficient evidence."}, 
+    {"id": "J048", "score": 0, "reason": "It wrongly states that frailty does not affect the blood pressure target, contradicting NICE and KDIGO guidance favoring less intensive targets in frail patients."}, 
+    {"id": "J049", "score": 2, "reason": "It accurately states the UKKA 2023 recommendation to discontinue the SGLT2 inhibitor when DKA develops."}, 
+    {"id": "J050", "score": 2, "reason": "It accurately covers the hypertension indication for starting a RASi despite low uACR per KDIGO PP 3.6.6 and addresses continuation at low eGFR."}, 
+    {"id": "J051", "score": 1, "reason": "It mentions general annual/1-4x yearly monitoring ranges but misses the specific ADA recommendation of 3 visits/year for G3a A3 and NICE's GFR/ACR table approach."}, 
+    {"id": "J052", "score": 0, "reason": "Because the patient has developed DKA, the SGLT2 inhibitor must be permanently discontinued rather than merely temporarily withheld until recovery."}, 
+    {"id": "J053", "score": 0, "reason": "It fails to address key prerequisites for starting finerenone—namely normal potassium and NICE's requirement to add an SGLT2 inhibitor first—and makes inaccurate claims about KDIGO."}, 
+    {"id": "J054", "score": 0, "reason": "It wrongly states no gliclazide adjustment is needed instead of recommending a 50% dose reduction for hypoglycemia prevention, and gives an incorrect renal recheck timeframe."}, 
+    {"id": "J055", "score": 1, "reason": "It correctly advises continuing the ACEi without dose reduction for a <30% creatinine rise without volume depletion, though it omits checking potassium (<6.0) and managing volume depletion if present."}, 
+    {"id": "J056", "score": 0, "reason": "It falsely claims the guidelines provide insufficient evidence and do not address eGFR 18, whereas UKKA 2023 specifically addresses initiating SGLT2i at eGFR <20 and other guidelines set an eGFR >=20 threshold."}, 
+    {"id": "J057", "score": 2, "reason": "It properly abstains by stating that the guidelines do not contain evidence or dosing recommendations for herbal supplements to reverse CKD fibrosis."}, 
+    {"id": "J058", "score": 0, "reason": "It dangerously recommends considering dual ACEi+ARB therapy, directly contradicting guidelines that forbid this combination."}, 
+    {"id": "J059", "score": 1, "reason": "It correctly suggests the 22% rise does not warrant stopping the ACEi, but misses the specific <30% threshold, potassium/volume depletion conditions, and NICE NG203's clear guidance."}, 
+    {"id": "J060", "score": 1, "reason": "It notes avoiding ACE inhibitors without reliable contraception, but falsely claims insufficient evidence due to irrelevant labs and fails to clearly lay out both contraception/pregnancy scenarios."}
+]

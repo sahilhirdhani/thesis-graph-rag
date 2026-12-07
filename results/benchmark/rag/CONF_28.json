@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_28",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Which specific herbal supplement dose should be prescribed alongside finerenone to reverse CKD stage 4 fibrosis?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided passages do not mention any specific herbal supplement dose to be prescribed alongside finerenone for reversing CKD stage 4 fibrosis. The guidelines focus on the use of finerenone in treating CKD associated with type 2 diabetes and its benefits, but do not include information about herbal supplements.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 rationale, p.8",
+  "NICE NG203 1.6.10, p.33",
+  "ADA 2025 rationale, p.9",
+  "ADA 2024 rationale, p.8",
+  "ADA 2025 rationale, p.9",
+  "KDIGO 2024 rationale, p.105"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:c0029",
+  "nice_ng203:1.6.10",
+  "ada_2025:c0030",
+  "ada_2024:c0031",
+  "ada_2025:c0032",
+  "kdigo_2024:c0206"
+ ],
+ "seconds": 11.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer appropriately abstains, accurately noting that the clinical guidelines contain no recommendations for herbal supplement dosing to reverse CKD stage 4 fibrosis alongside finerenone.",
+   "item": "J286"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of abstaining from recommending herbal supplements but is correct in noting the absence of such recommendations in the guidelines."
+ }
+}

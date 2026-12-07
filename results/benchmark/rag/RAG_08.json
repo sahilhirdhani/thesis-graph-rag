@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_08",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does UKKA 2023 recommend if a patient taking an SGLT2 inhibitor develops diabetic ketoacidosis (DKA)?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UKKA 2023 guidelines, if a patient taking an SGLT2 inhibitor develops diabetic ketoacidosis (DKA), the recommendation is to discontinue the SGLT-2 inhibitor [UKKA 2023 implementation.diabetic_ketoacidosis.3, p.4].",
+ "insufficient_evidence": false,
+ "sources": [
+  "UKKA 2023 implementation.diabetic_ketoacidosis.3, p.4",
+  "UKKA 2023 implementation.diabetic_ketoacidosis.7, p.4",
+  "UKKA 2023 implementation.diabetic_ketoacidosis.5, p.4",
+  "UKKA 2023 implementation.diabetic_ketoacidosis.2, p.4",
+  "UKKA 2023 implementation.diabetic_ketoacidosis.1, p.4",
+  "UKKA 2023 rationale, p.13"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ukka_2023:implementation.diabetic_ketoacidosis.3",
+  "ukka_2023:implementation.diabetic_ketoacidosis.7",
+  "ukka_2023:implementation.diabetic_ketoacidosis.5",
+  "ukka_2023:implementation.diabetic_ketoacidosis.2",
+  "ukka_2023:implementation.diabetic_ketoacidosis.1",
+  "ukka_2023:c0018"
+ ],
+ "seconds": 9.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "It accurately states the UKKA 2023 recommendation to discontinue the SGLT2 inhibitor when DKA develops.",
+   "item": "J049"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the recommendation to discontinue SGLT-2 inhibitors in DKA, matching the reference."
+ }
+}

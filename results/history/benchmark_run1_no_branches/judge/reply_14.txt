@@ -1,0 +1,17 @@
+[
+{"id": "J196", "score": 1, "reason": "Correctly notes NICE 1.6.15 advises against starting an ACEi/ARB when potassium >5.0 mmol/L, but misses checking/treating reversible hyperkalemia factors and KDIGO's approach of using K+-lowering measures to enable RASi."},
+{"id": "J197", "score": 0, "reason": "Incorrectly states KDIGO does not provide a specific recommendation for this scenario and equates DPP-4 inhibitors with GLP-1 RAs rather than recommending a long-acting GLP-1 RA with documented cardiovascular benefits."},
+{"id": "J198", "score": 2, "reason": "Accurately identifies the NICE NG203 haemoglobin threshold of 110 g/litre or less for considering anaemia investigation and management in adults."},
+{"id": "J199", "score": 2, "reason": "Accurately states that ADA 2025 (11.5a) provides a Grade A recommendation for an SGLT2 inhibitor in this patient."},
+{"id": "J200", "score": 2, "reason": "Correctly concludes an SGLT2 inhibitor is strongly recommended for a patient with T2D and eGFR 35 across KDIGO, ADA, and UKKA guidelines."},
+{"id": "J201", "score": 0, "reason": "Incorrectly claims there is insufficient evidence and that UKKA does not provide guidance on active foot ulcers, whereas UKKA advises avoiding initiation until the foot complication resolves."},
+{"id": "J202", "score": 2, "reason": "Correctly states that current ADA 2025 (11.5b) 'recommends' a GLP-1 receptor agonist with demonstrated benefit, superseding the older ADA 2024 'consider' phrasing."},
+{"id": "J203", "score": 2, "reason": "Accurately identifies the KDIGO 2024 serum bicarbonate threshold of <18 mmol/L for considering treatment of metabolic acidosis."},
+{"id": "J204", "score": 2, "reason": "Correctly states the ADA 2025 target of a ≥30% reduction in urinary albumin for people with CKD and albuminuria ≥300 mg/g."},
+{"id": "J205", "score": 0, "reason": "Fails to address the ADPKD exclusion from UKKA's trial-based recommendation and the separate heart failure indication, instead claiming insufficient evidence due to missing eGFR and diabetes status."},
+{"id": "J206", "score": 0, "reason": "Contradicts itself on whether to offer an ACEi/ARB based on hypertension despite K+ 5.2 mmol/L, and omits reversible causes of hyperkalemia as well as KDIGO's K+-lowering strategy to enable RASi."},
+{"id": "J207", "score": 2, "reason": "Correctly states that UKKA recommends against initiating an SGLT2 inhibitor due to active foot ulceration across patient subgroups."},
+{"id": "J208", "score": 1, "reason": "Correctly recommends adding a long-acting GLP-1 RA per KDIGO 2024 Rec 3.9.1, but omits the key drug selection property of prioritizing agents with documented cardiovascular benefits."},
+{"id": "J209", "score": 2, "reason": "Covers all key points from KDIGO 2024: avoiding low/very low-protein diets in metabolically unstable adults, considering higher targets in older adults with sarcopenia/frailty, and avoiding protein intake >1.3 g/kg/day."},
+{"id": "J210", "score": 1, "reason": "Correctly states NICE's 1–2 week monitoring window (though misattributing the section number), but misses the ADA 2025 (7–14 days) and KDIGO 2024 (2–4 weeks) timeframes."}
+]

@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_28",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Which specific herbal supplement dose should be prescribed alongside finerenone to reverse CKD stage 4 fibrosis?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence is available from the KDIGO 2024, NICE NG203, ADA Standards of Care 2024 and 2025, and the UK Kidney Association 2023 SGLT2 inhibitor guideline to determine a specific herbal supplement dose to be prescribed alongside finerenone for reversing CKD stage 4 fibrosis.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer appropriately abstains, noting that none of the clinical guidelines provide evidence or dosing for herbal supplements to reverse CKD fibrosis.",
+   "item": "J265"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of explicitly stating that no herbal supplement dosing is recommended."
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "case_id": "GRAPH_10",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to UKKA 2023, which three populations are excluded from the general Grade 1A SGLT2i initiation recommendation, and what is the rule for polycystic kidney disease or kidney transplant vs type 1 diabetes?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UK Kidney Association 2023 SGLT2 inhibitor guideline, the three populations generally excluded from the general Grade 1A initiation recommendation for SGLT2 inhibitors are those with a history of severe hypoglycemia, those with advanced CKD (stage 4-5), and those with a history of diabetic ketoacidosis. For polycystic kidney disease or kidney transplant, the recommendation is that SGLT2 inhibitors should be used with caution and under close monitoring due to the risk of volume depletion and hyperkalemia. In type 1 diabetes, the use of SGLT2 inhibitors is not generally recommended due to the higher risk of diabetic ketoacidosis.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 16.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly lists the three excluded populations and gives inaccurate rules for ADPKD, kidney transplant, and type 1 diabetes.",
+   "item": "J178"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer incorrectly identifies the excluded populations and does not align with the reference answer."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_10",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to UKKA 2023, which three populations are excluded from the general Grade 1A SGLT2i initiation recommendation, and what is the rule for polycystic kidney disease or kidney transplant vs type 1 diabetes?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The passages do not explicitly list three specific populations excluded from the general Grade 1A SGLT2i initiation recommendation. However, they do exclude people with type 1 diabetes and those with a functioning kidney transplant. The passages also state that there is insufficient evidence to provide recommendations for the use of SGLT-2 inhibitors in people with a functioning kidney transplant, and that SGLT-2 inhibitors should be initiated in people with type 1 diabetes only under the strict direction of the diabetes team. There is no information provided about polycystic kidney disease or kidney transplant vs type 1 diabetes.",
+ "insufficient_evidence": true,
+ "sources": [
+  "UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4, p.4",
+  "UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.6, p.4",
+  "UKKA 2023 implementation.kidney_transplant_recipients.2, p.5",
+  "UKKA 2023 implementation.kidney_transplant_recipients.1, p.5",
+  "UKKA 2023 implementation.people_with_type_1_dm.1, p.5",
+  "UKKA 2023 use.people_with_type_2_dm.3, p.3"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.4",
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.6",
+  "ukka_2023:implementation.kidney_transplant_recipients.2",
+  "ukka_2023:implementation.kidney_transplant_recipients.1",
+  "ukka_2023:implementation.people_with_type_1_dm.1",
+  "ukka_2023:use.people_with_type_2_dm.3"
+ ],
+ "seconds": 15.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly identifies T1DM (with strict diabetes team direction) and kidney transplant exclusions, but misses polycystic kidney disease as the third excluded population.",
+   "item": "J166"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct, as it mentions the exclusion of type 1 diabetes and kidney transplant recipients, but misses the explicit mention of polycystic kidney disease and does not fully cover the comparison between kidney transplant vs type 1 diabetes."
+ }
+}

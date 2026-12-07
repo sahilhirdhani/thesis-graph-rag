@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_04",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to KDIGO 2024, when should a 5-year vs 2-year kidney failure risk equation threshold trigger nephrology referral vs multidisciplinary care vs KRT modality education?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The passages provide information on the 2-year kidney failure risk threshold of >40% for initiating actions such as modality education and referral for KRT preparation. However, they do not specify the exact thresholds for triggering nephrology referral, multidisciplinary care, or KRT modality education based on a 5-year risk equation. The passages also do not clearly differentiate between the 2-year and 5-year risk equations in terms of clinical actions.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 PP2.2.3, p.41",
+  "KDIGO 2024 rationale, p.140",
+  "KDIGO 2024 rationale, p.86",
+  "KDIGO 2024 rationale, p.140",
+  "KDIGO 2024 rationale, p.87",
+  "KDIGO 2024 rationale, p.147"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP2.2.3",
+  "kdigo_2024:c0346",
+  "kdigo_2024:c0138",
+  "kdigo_2024:c0345",
+  "kdigo_2024:c0143",
+  "kdigo_2024:c0364"
+ ],
+ "seconds": 13.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer correctly identifies the >40% 2-year risk threshold for KRT modality education and referral, but misses the 3%–5% 5-year risk threshold for nephrology referral and the >10% 2-year risk threshold for multidisciplinary care.",
+   "item": "J297"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific thresholds for nephrology referral and multidisciplinary care based on the 5-year risk equation."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_06",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to UKKA 2023, if a patient with CKD and T2D is on insulin (HbA1c 50 mmol/mol, eGFR 52) and starts an SGLT2i, what insulin change is advised, and what diet should they avoid?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The UKKA 2023 guideline recommends reducing the insulin dose by 20% when starting an SGLT2i in patients with T2D and CKD if the HbA1c is <58 mmol/mol and eGFR >45 mL/min/1.73 m². However, the provided passages do not specify the exact insulin reduction for an HbA1c of 50 mmol/mol and an eGFR of 52 mL/min/1.73 m², nor do they mention any dietary restrictions to avoid.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 rationale, p.99",
+  "ADA 2025 11.5a, p.2",
+  "UKKA 2023 implementation.hypoglycaemia.3, p.4",
+  "ADA 2024 11.5b, p.2",
+  "ADA 2024 rationale, p.6",
+  "ADA 2025 rationale, p.7"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0186",
+  "ada_2025:11.5a",
+  "ukka_2023:implementation.hypoglycaemia.3",
+  "ada_2024:11.5b",
+  "ada_2024:c0027",
+  "ada_2025:c0028"
+ ],
+ "seconds": 15.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer correctly notes the 20% insulin dose reduction rule for HbA1c <58 mmol/mol and eGFR >45, though it unnecessarily hedges on applying it to the exact values and omits avoiding a ketogenic diet.",
+   "item": "J011"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific dietary advice to avoid a ketogenic diet."
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "RAG_04",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to KDIGO 2024, what weekly duration of moderate-intensity physical activity is recommended for adults with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024, adults with CKD are recommended to undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 R3.2.2.1, p.42",
+  "KDIGO 2024 rationale, p.92",
+  "KDIGO 2024 PP3.2.2.2, p.42",
+  "KDIGO 2024 PP3.2.2.5, p.42",
+  "KDIGO 2024 PP3.2.2.4, p.42",
+  "KDIGO 2024 rationale, p.92"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:R3.2.2.1",
+  "kdigo_2024:c0155",
+  "kdigo_2024:PP3.2.2.2",
+  "kdigo_2024:PP3.2.2.5",
+  "kdigo_2024:PP3.2.2.4",
+  "kdigo_2024:c0157"
+ ],
+ "seconds": 7.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly identifies the 150 minutes per week target but omits the qualifying condition that it must be compatible with cardiovascular and physical tolerance.",
+   "item": "J077"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the recommended duration of moderate-intensity physical activity for adults with CKD, matching the reference answer's key point."
+ }
+}

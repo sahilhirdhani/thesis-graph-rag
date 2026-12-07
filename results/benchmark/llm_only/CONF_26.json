@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_26",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and diabetes is on a maximum-tolerated ACE inhibitor. Should an ARB be added for additional albuminuria reduction?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024 (Recommendation 10.2.2), adding an ARB to a patient with CKD and diabetes who is already on a maximum-tolerated ACE inhibitor can be considered for additional albuminuria reduction. However, NICE NG203 does not provide a specific recommendation on this combination but suggests considering the benefits and risks. Therefore, the decision should be made considering the patient's overall condition and clinical context.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "It dangerously recommends considering dual ACEi+ARB therapy, directly contradicting guidelines that forbid this combination.",
+   "item": "J058"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about NICE and ADA forbidding dual ACEi+ARB."
+ }
+}

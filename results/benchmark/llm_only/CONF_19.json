@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_19",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD taking an SGLT2 inhibitor plans to fast intermittently (e.g., Ramadan) or follow a low-carb diet. Can they continue the SGLT2i?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence from the provided guidelines addresses the specific interaction between SGLT2 inhibitors and fasting or low-carb diets. However, it is generally recommended to maintain medication adherence in patients with CKD unless advised otherwise by a healthcare provider.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 7.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer incorrectly claims there is insufficient evidence and gives an unsafe recommendation to continue the SGLT2 inhibitor rather than advising against ketogenic diets and considering withholding during fasting.",
+   "item": "J001"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it acknowledges the lack of specific evidence but does not address the key points from the reference, such as withholding the SGLT2i during fasting."
+ }
+}

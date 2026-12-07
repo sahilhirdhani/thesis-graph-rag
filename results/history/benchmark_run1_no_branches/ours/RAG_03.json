@@ -1,0 +1,89 @@
+{
+ "case_id": "RAG_03",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What dietary protein intake does ADA 2025 recommend for patients on dialysis?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[ADA 2025 11.8] recommends aiming for a dietary protein intake of 1.0–1.2 g/kg/day for patients on dialysis. This recommendation is based on the need to address protein-energy wasting, which is a significant issue for individuals undergoing dialysis.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2025 11.8 (A/B), p.2",
+  "ADA 2025 11.7, p.2",
+  "ADA 2025 11.5b, p.2"
+ ],
+ "trace": "• aim for: dietary protein intake (consider 1.0–1.2 g/kg/day) — ADA 2025 11.8 (A/B), p.2\n    because dialysis = True ✓",
+ "turns": [],
+ "facts": {
+  "guideline": "ADA_2025",
+  "dialysis": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "What dietary protein intake does ADA 2025 recommend for patients on dialysis?",
+   "facts": {
+    "guideline": "ADA_2025",
+    "dialysis": true
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "dietary_protein"
+   ],
+   "problems": [],
+   "seconds": 12.4
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025"
+   ],
+   "seeds": [
+    "ada_2025:11.8",
+    "ada_2025:11.7",
+    "ada_2025:11.2",
+    "ada_2025:11.3",
+    "ada_2025:11.4c",
+    "ada_2025:11.5b",
+    "ada_2025:11.4b",
+    "ada_2025:11.5c",
+    "ada_2025:11.5a"
+   ],
+   "targets": [
+    "dietary_protein"
+   ],
+   "focus_rules": 13,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[ADA 2025 11.8] recommends aiming for a dietary protein intake of 1.0–1.2 g/kg/day for patients on dialysis. This recommendation is based on the need to address protein-energy wasting, which is a significant issue for individuals undergoing dialysis.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• aim for: dietary protein intake (consider 1.0–1.2 g/kg/day) — ADA 2025 11.8 (A/B), p.2\n    because dialysis = True ✓",
+   "sources": [
+    "ADA 2025 11.8 (A/B), p.2",
+    "ADA 2025 11.7, p.2",
+    "ADA 2025 11.5b, p.2"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[ADA 2025 11.8] grade A/B, p.2: aim for: dietary protein intake (consider 1.0–1.2 g/kg/day)\n  met: dialysis = True ✓\n  text: For people with non–dialysisdependent stage G3 or higher CKD, protein intake should be 0.8 g/kg body weight per day, as for the general population. For individuals on dialysis, protein intake of 1.0–1.2 g/kg/day should be considered since protein energy wasting is a major problem for some individuals on dialysis.\n\nWHY (guideline rationale):\n[ADA 2025 rationale, p.5] Low-protein eating patterns should only be followed alongside guidance from a health care professional experienced in managing nutrition for people with CKD. <2,300 mg/day) may be useful to manage blood pressure and reduce cardiovascular risk (49,50), and individualization of dietary potassium may be necessary to manage serum potassium concentrations (28,38–40). These interventions may be most important for individuals with reduced eGFR, for whom urinary excretion of sodium and potassium may be impaired. For individuals on dialysis, higher levels of dietary protein intake should be considered since protein-energy wasting is a major problem for some individuals on dialysis (51). Recommendatio\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[ADA 2025 11.7, p.2] Aim to reduce urinary albumin by ≥30% in people with CKD and albuminuria ≥300 mg/g to slow CKD progression.\n[ADA 2025 11.5b, p.2] To reduce cardiovascular risk and kidney disease progression in people with type 2 diabetes and CKD, a glucagon-like peptide 1 agonist with demonstrated benefit in this population is recommended.",
+   "seconds": 9.3
+  }
+ ],
+ "seconds": 21.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "The answer accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day of dietary protein for dialysis patients.",
+   "item": "J117"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the recommended protein intake range and provides a relevant context, matching the reference answer."
+ }
+}

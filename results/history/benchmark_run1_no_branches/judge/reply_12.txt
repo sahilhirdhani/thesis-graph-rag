@@ -1,0 +1,77 @@
+[
+  {
+    "id": "J166",
+    "score": 1,
+    "reason": "Correctly identifies T1DM (with strict diabetes team direction) and kidney transplant exclusions, but misses polycystic kidney disease as the third excluded population."
+  },
+  {
+    "id": "J167",
+    "score": 2,
+    "reason": "Correctly states that low/very low-protein diets should be avoided in metabolically unstable patients and identifies the >1.3 g/kg/day high-protein threshold to avoid."
+  },
+  {
+    "id": "J168",
+    "score": 1,
+    "reason": "Identifies low muscle mass as a reason to measure cystatin C, but omits whether clinical decision-making is affected and incorrectly suggests eGFRcr-cys as an initial test in the absence of modifying factors."
+  },
+  {
+    "id": "J169",
+    "score": 2,
+    "reason": "Accurately states the NICE NG203 upper limit of 800 micrograms/litre for serum ferritin despite an awkward introductory disclaimer."
+  },
+  {
+    "id": "J170",
+    "score": 2,
+    "reason": "Correctly identifies that ADA 2025 (11.5b) states a GLP-1 receptor agonist is 'recommended' for T2D and CKD."
+  },
+  {
+    "id": "J171",
+    "score": 0,
+    "reason": "Incorrectly claims NICE NG203 specifies no serum potassium threshold for stopping RAS antagonists, missing the 6.0 mmol/litre cutoff."
+  },
+  {
+    "id": "J172",
+    "score": 1,
+    "reason": "Covers the NICE <140 mmHg (ACR <70) and KDIGO <120 mmHg targets, but omits the NICE <130 mmHg target for ACR >= 70 and the less intensive target consideration for frailty/fall risk."
+  },
+  {
+    "id": "J173",
+    "score": 1,
+    "reason": "Covers the age >= 50 recommendation and diabetes in ages 18–49, but misses the other qualifying risk factors for ages 18–49 (CAD, prior stroke, or >10% 10-year CV risk) and wrongly states statins are not recommended without diabetes."
+  },
+  {
+    "id": "J174",
+    "score": 2,
+    "reason": "Accurately matches the patient's profile (ADPKD without heart failure) and states that ADPKD is excluded from the UKKA 2023 initiation recommendation."
+  },
+  {
+    "id": "J175",
+    "score": 1,
+    "reason": "Approves continuing the ACE inhibitor because the patient is not pregnant, but fails to address the critical requirement for reliable contraception in a sexually active woman of childbearing potential."
+  },
+  {
+    "id": "J176",
+    "score": 0,
+    "reason": "Incorrectly claims NICE NG203 refers all patients at CKD stage 3 and above, missing the eGFR < 30 and KFRE/progression criteria."
+  },
+  {
+    "id": "J177",
+    "score": 2,
+    "reason": "Accurately specifies at least 150 minutes per week of moderate-intensity physical activity compatible with cardiovascular and physical tolerance."
+  },
+  {
+    "id": "J178",
+    "score": 0,
+    "reason": "Incorrectly lists the three excluded populations and gives inaccurate rules for ADPKD, kidney transplant, and type 1 diabetes."
+  },
+  {
+    "id": "J179",
+    "score": 1,
+    "reason": "Correctly notes that SGLT2 inhibitors should be discontinued during DKA, though it inaccurately claims UKKA 2023 lacks a specific recommendation."
+  },
+  {
+    "id": "J180",
+    "score": 1,
+    "reason": "Addresses withholding the SGLT2 inhibitor during intermittent fasting in CKD, but completely misses the ketogenic/low-carb diet scenario and advising against ketogenic diets."
+  }
+]

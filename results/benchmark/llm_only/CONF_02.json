@@ -1,0 +1,32 @@
+{
+ "case_id": "CONF_02",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD and hypertension asks what systolic blood pressure target to aim for.",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, adults with CKD should aim for a systolic blood pressure below 130 mmHg. However, the KDIGO 2024 guideline recommends a target of <130/80 mmHg for adults with CKD stages 3-5, which is more stringent. The ADA Standards of Care 2024 and 2025 do not specify a target but recommend individualized goals based on patient characteristics. Therefore, the more stringent target from KDIGO should be considered.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 15.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer misstates KDIGO 2024's systolic blood pressure target as <130/80 mmHg instead of <120 mmHg and omits the ACR-dependent targets and frailty considerations.",
+   "item": "J042"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the mention of different targets based on ACR levels and frailty, and includes irrelevant information about ADA guidelines."
+ }
+}

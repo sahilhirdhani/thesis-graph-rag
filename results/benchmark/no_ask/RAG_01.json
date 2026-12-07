@@ -1,0 +1,91 @@
+{
+ "case_id": "RAG_01",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to ADA 2025, how often should UACR and eGFR be assessed in a patient with type 2 diabetes for screening?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[ADA 2025 11.1a] According to the ADA 2025 guidelines, UACR and eGFR should be assessed in all people with type 2 diabetes regardless of treatment. [ADA 2025 11.1b] For individuals with established chronic kidney disease, monitoring should occur 1 to 4 times per year depending on the stage of kidney disease. If the patient has established chronic kidney disease, the frequency of assessment should be 1 to 4 times per year. If the patient does not have established chronic kidney disease, the assessment should be performed at the initial screening and may be repeated based on clinical judgment.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2025 11.1a, p.1",
+  "ADA 2025 11.1b, p.1"
+ ],
+ "trace": "• No guideline rule applied to this case.",
+ "turns": [],
+ "facts": {
+  "guideline": "ADA_2025",
+  "diabetes_type": "T2"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "According to ADA 2025, how often should UACR and eGFR be assessed in a patient with type 2 diabetes for screening?",
+   "facts": {
+    "guideline": "ADA_2025",
+    "diabetes_type": "T2"
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "eGFR_creatinine",
+    "uACR_test"
+   ],
+   "problems": [
+    "dropped has_diabetes=True (derived from diabetes_type)"
+   ],
+   "seconds": 16.7
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025"
+   ],
+   "seeds": [
+    "ada_2025:11.1a",
+    "ada_2025:11.1b",
+    "ada_2025:11.9",
+    "ada_2025:11.10",
+    "ada_2025:11.4b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "ada_2025:11.4a",
+    "ada_2025:11.4c"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "uACR_test"
+   ],
+   "focus_rules": 83,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[ADA 2025 11.1a] According to the ADA 2025 guidelines, UACR and eGFR should be assessed in all people with type 2 diabetes regardless of treatment. [ADA 2025 11.1b] For individuals with established chronic kidney disease, monitoring should occur 1 to 4 times per year depending on the stage of kidney disease. If the patient has established chronic kidney disease, the frequency of assessment should be 1 to 4 times per year. If the patient does not have established chronic kidney disease, the assessment should be performed at the initial screening and may be repeated based on clinical judgment.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• No guideline rule applied to this case.",
+   "sources": [
+    "ADA 2025 11.1a, p.1",
+    "ADA 2025 11.1b, p.1"
+   ],
+   "evidence": "\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[ADA 2025 11.1a, p.1] Assess kidney function (i.e., spot urine albumin-to-creatinine ratio [UACR]) and estimated glomerular filtration rate [eGFR] in people with type 1 diabetes with duration of ≥5 years and in all people with type 2 diabetes regardless of treatment.\n[ADA 2025 11.1b, p.1] In people with established chronic kidney disease (CKD), monitor urinary albumin (e.g., spot UACR) and eGFR 1–4 times per year depending on the stage of the kidney disease (Fig. 11.1).",
+   "seconds": 17.3
+  }
+ ],
+ "seconds": 37.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly states that UACR and eGFR should be assessed in all patients with type 2 diabetes, but omits the annual screening frequency for those without established CKD.",
+   "item": "J145"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of annual screening for all patients with type 2 diabetes, only covers the frequency for those with established chronic kidney disease."
+ }
+}

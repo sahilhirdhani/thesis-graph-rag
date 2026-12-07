@@ -1,0 +1,106 @@
+{
+ "case_id": "CONF_01",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "The recommended daily dietary protein intake for an adult with CKD G3b (eGFR 38) is 0.8 g/kg/day, as per the ADA 2025 guidelines [ADA 2025 11.8]. This recommendation is based on the fact that the patient is not on dialysis and has a moderate stage of CKD. The KDIGO 2024 guidelines also suggest maintaining a protein intake of 0.8 g/kg body weight/day [KDIGO 2024 R3.3.1.1]. However, if the patient is willing and able and at risk of kidney failure, a very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) may be considered under close supervision [KDIGO 2024 PP3.3.1.2], but this is not the primary recommendation for this patient.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.4.9 ([2014]), p.24",
+  "KDIGO 2024 PP3.3.1.1, p.42",
+  "ADA 2025 11.8 (A/B), p.2",
+  "KDIGO 2024 R3.3.1.1 (2C), p.42",
+  "KDIGO 2024 PP3.3.1.4, p.42",
+  "NICE NG203 1.11.4 ([2013]), p.59",
+  "KDIGO 2024 PP3.3.1.2, p.42"
+ ],
+ "trace": "• avoid / do not use: dietary protein intake (do not offer low-protein diets (< 0.6-0.8 g/kg/day)) — NICE NG203 1.4.9 ([2014]), p.24\n    because age_group = adult ✓\n• avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression) — KDIGO 2024 PP3.3.1.1, p.42\n    because age_group = adult ✓\n• aim for: dietary protein intake (0.8 g/kg/day, as for the general population) — ADA 2025 11.8 (A/B), p.2\n    because ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓ AND dialysis = False ✓\n• aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) — KDIGO 2024 R3.3.1.1 (2C), p.42\n    because age_group = adult ✓ AND ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n• aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) — KDIGO 2024 PP3.3.1.2, p.42\n    only if willing and able; at risk of kidney failure (not checkable from the facts)\n• Does NOT apply: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: start / offer: dietary protein intake (Offer a nutritional supplement with a lower phosphate content if needed to maintain protein intake) — NICE NG203 1.11.4 ([2013]), p.59\n    because it needs age_group = child, patient has age not stated\n• Assumed: dialysis = False (assumed: eGFR 38.0 and dialysis not mentioned)\n• Caveat: avoid / do not use: dietary protein intake (low- or very low-protein diets) if metabolically_unstable = True — KDIGO 2024 PP3.3.1.3, p.42",
+ "turns": [],
+ "facts": {
+  "age_group": "adult",
+  "eGFR": 38.0
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.",
+   "facts": {
+    "age_group": "adult",
+    "eGFR": 38.0
+   },
+   "question_type": "case",
+   "interventions": [
+    "dietary_protein"
+   ],
+   "problems": [
+    "dropped ckd_g_category='G3b' (derived from eGFR)"
+   ],
+   "seconds": 20.2
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.3.1.1",
+    "kdigo_2024:PP3.3.1.5",
+    "kdigo_2024:PP3.3.1.1",
+    "ada_2025:11.8",
+    "kdigo_2024:PP3.3.1.2",
+    "kdigo_2024:PP3.3.1.3",
+    "nice_ng203:1.4.9"
+   ],
+   "targets": [
+    "dietary_protein"
+   ],
+   "focus_rules": 13,
+   "plan": "ask",
+   "ask": [
+    "jurisdiction"
+   ],
+   "reasons": [
+    "dialysis: exclusion, not mentioned -> assumed absent",
+    "metabolically_unstable: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "jurisdiction: ASK — guidelines from ['UK', 'US', 'international'] disagree and no patient fact resolves it"
+   ],
+   "answer": "The recommended daily dietary protein intake for an adult with CKD G3b (eGFR 38) is 0.8 g/kg/day, as per the ADA 2025 guidelines [ADA 2025 11.8]. This recommendation is based on the fact that the patient is not on dialysis and has a moderate stage of CKD. The KDIGO 2024 guidelines also suggest maintaining a protein intake of 0.8 g/kg body weight/day [KDIGO 2024 R3.3.1.1]. However, if the patient is willing and able and at risk of kidney failure, a very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) may be considered under close supervision [KDIGO 2024 PP3.3.1.2], but this is not the primary recommendation for this patient.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• avoid / do not use: dietary protein intake (do not offer low-protein diets (< 0.6-0.8 g/kg/day)) — NICE NG203 1.4.9 ([2014]), p.24\n    because age_group = adult ✓\n• avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression) — KDIGO 2024 PP3.3.1.1, p.42\n    because age_group = adult ✓\n• aim for: dietary protein intake (0.8 g/kg/day, as for the general population) — ADA 2025 11.8 (A/B), p.2\n    because ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓ AND dialysis = False ✓\n• aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) — KDIGO 2024 R3.3.1.1 (2C), p.42\n    because age_group = adult ✓ AND ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n• aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) — KDIGO 2024 PP3.3.1.2, p.42\n    only if willing and able; at risk of kidney failure (not checkable from the facts)\n• Does NOT apply: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: start / offer: dietary protein intake (Offer a nutritional supplement with a lower phosphate content if needed to maintain protein intake) — NICE NG203 1.11.4 ([2013]), p.59\n    because it needs age_group = child, patient has age not stated\n• Assumed: dialysis = False (assumed: eGFR 38.0 and dialysis not mentioned)\n• Caveat: avoid / do not use: dietary protein intake (low- or very low-protein diets) if metabolically_unstable = True — KDIGO 2024 PP3.3.1.3, p.42",
+   "sources": [
+    "NICE NG203 1.4.9 ([2014]), p.24",
+    "KDIGO 2024 PP3.3.1.1, p.42",
+    "ADA 2025 11.8 (A/B), p.2",
+    "KDIGO 2024 R3.3.1.1 (2C), p.42",
+    "KDIGO 2024 PP3.3.1.4, p.42",
+    "NICE NG203 1.11.4 ([2013]), p.59",
+    "KDIGO 2024 PP3.3.1.2, p.42"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.4.9] grade [2014], p.24: avoid / do not use: dietary protein intake (do not offer low-protein diets (< 0.6-0.8 g/kg/day))\n  met: age_group = adult ✓\n  text: Do not offer low-protein diets (dietary protein intake less than 0.6 to 0.8 g/kg/ day) to adults with CKD.\n[KDIGO 2024 PP3.3.1.1] grade n/a, p.42: avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression)\n  met: age_group = adult ✓\n  text: Avoid high protein intake (>1.3 g/kg body weight/d) in adults with CKD at risk of progression.\n[ADA 2025 11.8] grade A/B, p.2: aim for: dietary protein intake (0.8 g/kg/day, as for the general population)\n  met: ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓; dialysis = False ✓\n  text: For people with non–dialysisdependent stage G3 or higher CKD, protein intake should be 0.8 g/kg body weight per day, as for the general population. For individuals on dialysis, protein intake of 1.0–1.2 g/kg/day should be considered since protein energy wasting is a major problem for some individuals on dialysis.\n[KDIGO 2024 R3.3.1.1] grade 2C, p.42: aim for: dietary protein intake (maintain 0.8 g/kg body weight/day)\n  met: age_group = adult ✓; ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n  text: We suggest maintaining a protein intake of 0.8 g/kg body weight/d in adults with CKD G3–G5 (2C).\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.3.1.4] p.42: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Do not restrict protein intake in children with CKD due to the risk of growth impairment. The target protein and energy intake in children with CKD G2–G5 should be at the upper end of the normal range for healthy children to promote optimal growth. Older adults.\n[KDIGO 2024 PP3.3.1.4] p.42: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Do not restrict protein intake in children with CKD due to the risk of growth impairment. The target protein and energy intake in children with CKD G2–G5 should be at the upper end of the normal range for healthy children to promote optimal growth. Older adults.\n[NICE NG203 1.11.4] p.59: start / offer: dietary protein intake (Offer a nutritional supplement with a lower phosphate content if needed to maintain protein intake)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: If a nutritional supplement is needed to maintain protein intake in children and young people with hyperphosphataemia, offer a supplement with a lower phosphate content, taking into account the person's preference and other nutritional requirements.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP3.3.1.2] grade n/a, p.42: aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision)\n  met: age_group = adult ✓\n  text: In adults with CKD who are willing and able, and who are at risk of kidney failure, consider prescribing, under close supervision, a very low–protein diet (0.3–0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d).\n  only if: willing and able; at risk of kidney failure\n\nDISAGREEMENT between guidelines (threshold, applies now): aim for: dietary protein intake (0.8 g/kg/day, as for the general population) [ADA 2025 11.8] vs aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) [KDIGO 2024 R3.3.1.1]\n\nEXCEPTION (when its conditions hold): aim for: dietary protein intake (0.8 g/kg/day, as for the general population) [ADA 2025 11.8] overrides aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) [KDIGO 2024 PP3.3.1.2]; aim for: dietary protein intake (consider higher protein and calorie dietary targets) [KDIGO 2024 PP3.3.1.5]\n\nCOVERAGE DIFFERENCE on dietary protein intake: recommended by ADA 2025, KDIGO 2024; no applicable recommendation in NICE NG203\n\nASSUMPTIONS: dialysis = False (assumed: eGFR 38.0 and dialysis not mentioned)\n\nCAVEATS: avoid / do not use: dietary protein intake (low- or very low-protein diets) if metabolically_unstable = True — KDIGO 2024 PP3.3.1.3, p.42\n\nWHY (guideline rationale):\n[ADA 2025 rationale, p.5] For people with stages 3–5 non–dialysisdependent CKD, dietary protein intake should be \u00180.8 g/kg body weight per day (the recommended daily allowance) (1). Compared with higher levels of dietary protein intake, this level slowed GFR decline with evidence of a greater effect over time. Higher levels of dietary protein intake (>20% of daily calories from protein or >1.3 g/kg/day) have been associated with increased albuminuria, more rapid kidney function loss, and CVD mortality and therefore should be avoided. Reducing the amount of dietary protein below the recommended daily allowance of 0.8 g/kg/day is not recommended because it does not alter blood glucose levels, cardiovascular risk measur\n[KDIGO 2024 rationale, p.93] Balance of benefits and harms. The Work Group considered that maintaining a protein intake of 0.8 g/kg body weight per day in adults in the absence of indications for a higher or lower protein intake was congruent with a person’s culture and QoL. Considerations for protein restriction in the context of individual preferences, true impact on CKD progression based on etiology, and other factors need to be considered and weighed against any potential adverse impacts, such as malnutrition. In many societies, most adults and older adults consume more protein than recommended, with average protein intakes of 1.2 g/kg/d.453,454 There is general agreement that, in the absence of intercurrent disease\n[KDIGO 2024 rationale, p.93] The estimated average requirement for protein intake in adults is approximately 0.5–0.6 g/kg body weight/d, which corresponds to the amount of protein required to avoid negative nitrogen balance.456 Thus under correct supervision, these diets may not lead to malnutrition. Malnutrition may arise if the reduction in protein is followed by a reduction in energy intake. This may be preventable by adequate patient education on food choices and close supervision by renal dietitians or accredited nutrition specialists. A patient-centered approach involves a shared understanding of treatment goals, effective communication to alleviate anxieties around food or food misconceptions, individualized advi\n[NICE NG203 rationale, p.28] New evidence found a UK validation of the 4-variable Kidney Failure Risk Equation for adults, which can be used as one of the referral criteria (5-year risk of needing renal replacement therapy greater than 5%). The results of both the validation study and cost-effectiveness modelling undertaken for the guideline showed using this equation and threshold as a referral criteria (rather than an eGFR threshold) was likely to be both more sensitive and more specific than the criteria in the 2014 NICE guideline, meaning people who will progress to needing renal replacement therapy are identified earlier, and there are fewer unnecessary referrals to secondary care. The benefits of this approach ove\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP3.3.1.2, p.42] In adults with CKD who are willing and able, and who are at risk of kidney failure, consider prescribing, under close supervision, a very low–protein diet (0.3–0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d).",
+   "seconds": 33.0
+  }
+ ],
+ "seconds": 53.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer correctly cites KDIGO's 0.8 g/kg/day protein target for stable adults, but omits NICE's guidance against restricting below 0.6–0.8 g/kg/day, the metabolic instability/frailty exception, and the guideline disagreement.",
+   "item": "J253"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly addresses the primary recommendation of 0.8 g/kg/day protein intake for a metabolically stable adult with CKD G3b, aligns with the reference on KDIGO guidelines, and mentions the alternative for those at risk of kidney failure, though it does not explicitly state the disagreement on the boundary."
+ }
+}

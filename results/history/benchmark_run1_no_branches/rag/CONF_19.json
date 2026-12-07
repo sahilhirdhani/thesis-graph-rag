@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_19",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD taking an SGLT2 inhibitor plans to fast intermittently (e.g., Ramadan) or follow a low-carb diet. Can they continue the SGLT2i?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specifically address the continuation of SGLT2 inhibitors during fasting periods or low-carb diets. The UKKA guideline suggests considering withholding SGLT-2 inhibitors during fasting, but it does not provide a clear recommendation for those with CKD. The ADA guidelines focus on the benefits of SGLT2 inhibitors for CKD progression and cardiovascular events but do not explicitly address the impact of fasting or low-carb diets on their use.",
+ "insufficient_evidence": true,
+ "sources": [
+  "UKKA 2023 implementation.diabetic_ketoacidosis.8, p.4",
+  "ADA 2024 11.5b, p.2",
+  "ADA 2025 11.5a, p.2",
+  "ADA 2024 11.5a, p.2",
+  "ADA 2025 rationale, p.7",
+  "ADA 2024 rationale, p.6"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ukka_2023:implementation.diabetic_ketoacidosis.8",
+  "ada_2024:11.5b",
+  "ada_2025:11.5a",
+  "ada_2024:11.5a",
+  "ada_2025:c0028",
+  "ada_2024:c0027"
+ ],
+ "seconds": 12.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer notes the UKKA guidance to consider withholding SGLT2 inhibitors during fasting, but it omits the recommendation against ketogenic/low-carb diets due to DKA risk and checking ketones if unwell.",
+   "item": "J041"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation to consider withholding SGLT2i during fasting as per the UKKA guideline."
+ }
+}

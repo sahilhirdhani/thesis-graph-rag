@@ -1,0 +1,159 @@
+{
+ "case_id": "CONF_01",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.",
+ "branch": "If metabolically stable adult",
+ "branch_source": "case",
+ "simulated_reply": "The patient is a metabolically stable adult.",
+ "answer": "The patient should aim for a dietary protein intake of 0.8 g/kg body weight per day [KDIGO 2024 R3.3.1.1]. This recommendation applies to adults with CKD G3a, G3b, G4, or G5. There is no need to avoid high protein intake >1.3 g/kg/day [KDIGO 2024 PP3.3.1.1] since the patient is metabolically stable. If the patient is willing and able and at risk of kidney failure, a very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision may be considered [KDIGO 2024 PP3.3.1.2], but this is not applicable to the current case.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.3.1.1, p.42",
+  "KDIGO 2024 R3.3.1.1 (2C), p.42",
+  "KDIGO 2024 PP3.3.1.4, p.42",
+  "KDIGO 2024 PP3.3.1.3, p.42",
+  "KDIGO 2024 R3.15.1.2, p.47"
+ ],
+ "trace": "• avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression) — KDIGO 2024 PP3.3.1.1, p.42\n    because age_group = adult ✓\n• aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) — KDIGO 2024 R3.3.1.1 (2C), p.42\n    because age_group = adult ✓ AND ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n• aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) — KDIGO 2024 PP3.3.1.2, p.42\n    only if willing and able; at risk of kidney failure (not checkable from the facts)\n• Does NOT apply: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (low- or very low-protein diets) — KDIGO 2024 PP3.3.1.3, p.42\n    because it needs metabolically_unstable = True, patient has metabolically_unstable = no",
+ "turns": [
+  {
+   "question": "Is the patient managed under UK (NICE/UKKA), US (ADA), or international (KDIGO) practice?",
+   "asked_vars": [
+    "jurisdiction"
+   ],
+   "reply": "The patient is a metabolically stable adult."
+  }
+ ],
+ "facts": {
+  "age_group": "adult",
+  "eGFR": 38.0,
+  "metabolically_unstable": false,
+  "jurisdiction": "international"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.",
+   "facts": {
+    "age_group": "adult",
+    "eGFR": 38.0
+   },
+   "question_type": "case",
+   "interventions": [
+    "dietary_protein"
+   ],
+   "problems": [
+    "dropped ckd_g_category='G3b' (derived from eGFR)"
+   ],
+   "seconds": 18.6
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.3.1.1",
+    "kdigo_2024:PP3.3.1.5",
+    "kdigo_2024:PP3.3.1.1",
+    "ada_2025:11.8",
+    "kdigo_2024:PP3.3.1.2",
+    "kdigo_2024:PP3.3.1.3",
+    "nice_ng203:1.4.9"
+   ],
+   "targets": [
+    "dietary_protein"
+   ],
+   "focus_rules": 13,
+   "plan": "ask",
+   "ask": [
+    "jurisdiction"
+   ],
+   "reasons": [
+    "dialysis: exclusion, not mentioned -> assumed absent",
+    "metabolically_unstable: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "jurisdiction: ASK — guidelines from ['UK', 'US', 'international'] disagree and no patient fact resolves it"
+   ],
+   "question": "Is the patient managed under UK (NICE/UKKA), US (ADA), or international (KDIGO) practice?",
+   "seconds": 5.1
+  },
+  {
+   "event": "reply",
+   "text": "The patient is a metabolically stable adult.",
+   "facts": {
+    "jurisdiction": "international"
+   },
+   "dialogue_facts_added": {
+    "ckd_g_category": "G3b",
+    "metabolically_unstable": false
+   },
+   "unknown": [],
+   "problems": [],
+   "seconds": 24.2
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.3.1.1",
+    "kdigo_2024:R3.15.1.2",
+    "kdigo_2024:PP3.3.1.3",
+    "kdigo_2024:PP3.3.1.1",
+    "kdigo_2024:PP3.3.1.5",
+    "kdigo_2024:PP3.3.1.2",
+    "kdigo_2024:PP3.3.1.4",
+    "kdigo_2024:R1.2.4.1",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3",
+    "kdigo_2024:PP3.11.5.1",
+    "kdigo_2024:PP3.11.5.2"
+   ],
+   "targets": [
+    "dietary_protein"
+   ],
+   "focus_rules": 13,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "The patient should aim for a dietary protein intake of 0.8 g/kg body weight per day [KDIGO 2024 R3.3.1.1]. This recommendation applies to adults with CKD G3a, G3b, G4, or G5. There is no need to avoid high protein intake >1.3 g/kg/day [KDIGO 2024 PP3.3.1.1] since the patient is metabolically stable. If the patient is willing and able and at risk of kidney failure, a very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision may be considered [KDIGO 2024 PP3.3.1.2], but this is not applicable to the current case.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression) — KDIGO 2024 PP3.3.1.1, p.42\n    because age_group = adult ✓\n• aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) — KDIGO 2024 R3.3.1.1 (2C), p.42\n    because age_group = adult ✓ AND ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n• aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) — KDIGO 2024 PP3.3.1.2, p.42\n    only if willing and able; at risk of kidney failure (not checkable from the facts)\n• Does NOT apply: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (low- or very low-protein diets) — KDIGO 2024 PP3.3.1.3, p.42\n    because it needs metabolically_unstable = True, patient has metabolically_unstable = no",
+   "sources": [
+    "KDIGO 2024 PP3.3.1.1, p.42",
+    "KDIGO 2024 R3.3.1.1 (2C), p.42",
+    "KDIGO 2024 PP3.3.1.4, p.42",
+    "KDIGO 2024 PP3.3.1.3, p.42",
+    "KDIGO 2024 R3.15.1.2, p.47"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 PP3.3.1.1] grade n/a, p.42: avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression)\n  met: age_group = adult ✓\n  text: Avoid high protein intake (>1.3 g/kg body weight/d) in adults with CKD at risk of progression.\n[KDIGO 2024 R3.3.1.1] grade 2C, p.42: aim for: dietary protein intake (maintain 0.8 g/kg body weight/day)\n  met: age_group = adult ✓; ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n  text: We suggest maintaining a protein intake of 0.8 g/kg body weight/d in adults with CKD G3–G5 (2C).\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.3.1.4] p.42: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Do not restrict protein intake in children with CKD due to the risk of growth impairment. The target protein and energy intake in children with CKD G2–G5 should be at the upper end of the normal range for healthy children to promote optimal growth. Older adults.\n[KDIGO 2024 PP3.3.1.4] p.42: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Do not restrict protein intake in children with CKD due to the risk of growth impairment. The target protein and energy intake in children with CKD G2–G5 should be at the upper end of the normal range for healthy children to promote optimal growth. Older adults.\n[KDIGO 2024 PP3.3.1.3] p.42: avoid / do not use: dietary protein intake (low- or very low-protein diets)\n  does not apply because: requires metabolically_unstable = True, but the patient has metabolically_unstable = no\n  text: Do not prescribe low- or very low–protein diets in metabolically unstable people with CKD.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP3.3.1.2] grade n/a, p.42: aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision)\n  met: age_group = adult ✓\n  text: In adults with CKD who are willing and able, and who are at risk of kidney failure, consider prescribing, under close supervision, a very low–protein diet (0.3–0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d).\n  only if: willing and able; at risk of kidney failure\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.93] The estimated average requirement for protein intake in adults is approximately 0.5–0.6 g/kg body weight/d, which corresponds to the amount of protein required to avoid negative nitrogen balance.456 Thus under correct supervision, these diets may not lead to malnutrition. Malnutrition may arise if the reduction in protein is followed by a reduction in energy intake. This may be preventable by adequate patient education on food choices and close supervision by renal dietitians or accredited nutrition specialists. A patient-centered approach involves a shared understanding of treatment goals, effective communication to alleviate anxieties around food or food misconceptions, individualized advi\n[KDIGO 2024 rationale, p.93] Balance of benefits and harms. The Work Group considered that maintaining a protein intake of 0.8 g/kg body weight per day in adults in the absence of indications for a higher or lower protein intake was congruent with a person’s culture and QoL. Considerations for protein restriction in the context of individual preferences, true impact on CKD progression based on etiology, and other factors need to be considered and weighed against any potential adverse impacts, such as malnutrition. In many societies, most adults and older adults consume more protein than recommended, with average protein intakes of 1.2 g/kg/d.453,454 There is general agreement that, in the absence of intercurrent disease\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 R3.15.1.2, p.47] In adults aged ≥50 years with CKD and eGFR ≥60 ml/min per 1.73 m² (GFR categories G1–G2), we recommend treatment with a statin (1B).\n[KDIGO 2024 PP3.3.1.3, p.42] Do not prescribe low- or very low–protein diets in metabolically unstable people with CKD.",
+   "seconds": 26.3
+  }
+ ],
+ "seconds": 77.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly states the KDIGO recommendation of 0.8 g/kg/day for a metabolically stable adult, but omits the NICE guideline perspective and makes an inaccurate statement about avoiding >1.3 g/kg/day.",
+   "item": "J165"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly identifies the 0.8 g/kg/day recommendation and considers the patient's metabolic stability, aligning with the reference."
+ }
+}

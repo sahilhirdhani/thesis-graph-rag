@@ -1,0 +1,47 @@
+{
+ "case_id": "GRAPH_03",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not explicitly address the specific scenario of an eGFR drop of 18% and a creatinine rise of 20% after starting an ACE inhibitor, nor do they provide a clear recommendation on modifying the dose in this case. The guidelines suggest monitoring in 1 to 2 weeks if the change is less than 25% in eGFR or 30% in serum creatinine, but this does not directly apply to the 18% eGFR drop observed. Additionally, the guidelines do not specify a potassium level threshold for dose modification in this context.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.6.20, p.37",
+  "NICE NG203 1.6.9, p.33",
+  "KDIGO 2024 rationale, p.98",
+  "NICE NG203 1.1.6, p.8",
+  "NICE NG203 1.6.8, p.33",
+  "KDIGO 2024 PP3.6.7, p.44"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.6.20",
+  "nice_ng203:1.6.9",
+  "kdigo_2024:c0185",
+  "nice_ng203:1.1.6",
+  "nice_ng203:1.6.8",
+  "kdigo_2024:PP3.6.7"
+ ],
+ "seconds": 16.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly claims the guidelines do not address an 18% eGFR drop and 20% creatinine rise and contradicts itself by saying the <25%/30% rule does not apply to an 18% drop.",
+   "item": "J067"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it acknowledges the guidelines do not directly address the specific scenario but does not provide a clear recommendation on dose modification."
+ }
+}

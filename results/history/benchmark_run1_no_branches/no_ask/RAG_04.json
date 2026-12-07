@@ -1,0 +1,99 @@
+{
+ "case_id": "RAG_04",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to KDIGO 2024, what weekly duration of moderate-intensity physical activity is recommended for adults with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "According to KDIGO 2024, adults with CKD are recommended to undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week, or to a level compatible with their cardiovascular and physical tolerance [KDIGO 2024 R3.2.2.1]. This recommendation applies to everyone with CKD and does not depend on any unknown facts. If the patient has a higher risk of falls, healthcare providers should provide advice on the intensity of physical activity and the type of exercises [KDIGO 2024 PP3.2.2.3], but this does not apply to this patient as fall risk is unknown.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.2.2.3, p.42",
+  "KDIGO 2024 R3.2.2.1 (1D), p.42",
+  "KDIGO 2024 PP3.2.1, p.41",
+  "KDIGO 2024 PP3.2.2.2, p.42",
+  "KDIGO 2024 PP3.2.2.5, p.42",
+  "KDIGO 2024 PP3.2.2.4, p.42"
+ ],
+ "trace": "• advise on: physical activity (moderate intensity, ≥150 min/week, or as tolerated) — KDIGO 2024 R3.2.2.1 (1D), p.42\n    because (applies to everyone)\n• advise on: physical activity (compatible with cardiovascular health, tolerance, and level of frailty) — KDIGO 2024 PP3.2.1, p.41\n    because (applies to everyone)\n• advise on: physical activity (avoid sedentary behavior) — KDIGO 2024 PP3.2.2.2, p.42\n    because (applies to everyone)\n• advise on: physical activity (intensity of physical activity (low, moderate, or vigorous) and type of exercises (aerobic vs. resistance, or both)) — KDIGO 2024 PP3.2.2.3, p.42\n    only if fall_risk = True (not known yet)\n• Does NOT apply: advise on: physical activity (WHO-advised levels (>=60 minutes daily)) — KDIGO 2024 PP3.2.2.5, p.42\n    because it needs age_group = child, patient has age not stated",
+ "turns": [],
+ "facts": {
+  "guideline": "KDIGO_2024",
+  "age_group": "adult"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "According to KDIGO 2024, what weekly duration of moderate-intensity physical activity is recommended for adults with CKD?",
+   "facts": {
+    "guideline": "KDIGO_2024",
+    "age_group": "adult"
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "physical_activity"
+   ],
+   "problems": [],
+   "seconds": 11.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.2.2.1",
+    "kdigo_2024:PP3.2.2.2",
+    "kdigo_2024:PP3.2.2.3",
+    "kdigo_2024:PP3.2.2.4",
+    "kdigo_2024:PP3.2.2.5",
+    "kdigo_2024:PP5.2.3.2",
+    "kdigo_2024:PP5.2.3.3",
+    "kdigo_2024:R3.3.1.1",
+    "kdigo_2024:PP1.1.3.1",
+    "kdigo_2024:PP1.1.3.3",
+    "kdigo_2024:PP5.1.1"
+   ],
+   "targets": [
+    "physical_activity"
+   ],
+   "focus_rules": 6,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "fall_risk: not asked — no value of it changes which guidelines recommend what"
+   ],
+   "answer": "According to KDIGO 2024, adults with CKD are recommended to undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week, or to a level compatible with their cardiovascular and physical tolerance [KDIGO 2024 R3.2.2.1]. This recommendation applies to everyone with CKD and does not depend on any unknown facts. If the patient has a higher risk of falls, healthcare providers should provide advice on the intensity of physical activity and the type of exercises [KDIGO 2024 PP3.2.2.3], but this does not apply to this patient as fall risk is unknown.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• advise on: physical activity (moderate intensity, ≥150 min/week, or as tolerated) — KDIGO 2024 R3.2.2.1 (1D), p.42\n    because (applies to everyone)\n• advise on: physical activity (compatible with cardiovascular health, tolerance, and level of frailty) — KDIGO 2024 PP3.2.1, p.41\n    because (applies to everyone)\n• advise on: physical activity (avoid sedentary behavior) — KDIGO 2024 PP3.2.2.2, p.42\n    because (applies to everyone)\n• advise on: physical activity (intensity of physical activity (low, moderate, or vigorous) and type of exercises (aerobic vs. resistance, or both)) — KDIGO 2024 PP3.2.2.3, p.42\n    only if fall_risk = True (not known yet)\n• Does NOT apply: advise on: physical activity (WHO-advised levels (>=60 minutes daily)) — KDIGO 2024 PP3.2.2.5, p.42\n    because it needs age_group = child, patient has age not stated",
+   "sources": [
+    "KDIGO 2024 PP3.2.2.3, p.42",
+    "KDIGO 2024 R3.2.2.1 (1D), p.42",
+    "KDIGO 2024 PP3.2.1, p.41",
+    "KDIGO 2024 PP3.2.2.2, p.42",
+    "KDIGO 2024 PP3.2.2.5, p.42",
+    "KDIGO 2024 PP3.2.2.4, p.42"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 R3.2.2.1] grade 1D, p.42: advise on: physical activity (moderate intensity, ≥150 min/week, or as tolerated)\n  met: applies to everyone with CKD\n  text: We recommend that people with CKD be advised to undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week, or to a level compatible with their cardiovascular and physical tolerance (1D).\n[KDIGO 2024 PP3.2.1] grade n/a, p.41: advise on: physical activity (compatible with cardiovascular health, tolerance, and level of frailty)\n  met: applies to everyone with CKD\n  text: Encourage people with CKD to undertake physical activity compatible with cardiovascular health, tolerance, and level of frailty; achieve an optimal body mass index (BMI); and not to use tobacco products. Referral to providers and programs (e.g., psychologists, renal dietitians or accredited nutrition providers, pharmacists, physical and occupational therapy, and smoking cessation programs) should be offered where indicated and available.\n[KDIGO 2024 PP3.2.2.2] grade n/a, p.42: advise on: physical activity (avoid sedentary behavior)\n  met: applies to everyone with CKD\n  text: People with CKD should be advised to avoid sedentary behavior.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[KDIGO 2024 PP3.2.2.3] grade n/a, p.42: advise on: physical activity (intensity of physical activity (low, moderate, or vigorous) and type of exercises (aerobic vs. resistance, or both))\n  met: applies to everyone with CKD\n  text: For people at higher risk of falls, healthcare providers should provide advice on the intensity of physical activity (low, moderate, or vigorous) and the type of exercises (aerobic vs. resistance, or both).\n  applies only if: fall_risk = True (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.2.2.5] p.42: advise on: physical activity (WHO-advised levels (>=60 minutes daily))\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Encourage children with CKD to undertake physical activity aiming for World Health Organization (WHO)-advised levels (i.e., ≥60 minutes daily) and to achieve a healthy weight.\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.92] The Work Group concurs with all the recommendation and practice points relating to physical activity from the KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease23 and considers that they should extend to all adults with CKD. We draw attention to the following statements:\n[KDIGO 2024 rationale, p.90] • Prevention and treatment of clinical symptoms and signs (including blood pressure) • Maximize health-related quality of life, physical function, capacity to work, and ability to socialize • Appropriate monitoring and treatment of laboratory abnormalities of CKD associated with implications for health (e.g., anemia, CKD-MBD, potassium disorders, acidosis) • Minimize risk of progression to kidney failure • Manage risk and appropriate treatment of complications, including cardiovascular diseases, hospitalization, gout, infections, etc. Figure 17 | Chronic kidney disease (CKD) treatment and risk modification. CKD-MBD, chronic kidney disease-mineral and bone disorders. tolerated dose (if HTN) r\n[KDIGO 2024 rationale, p.92] BMI relates to levels of adiposity on a population scale (though imperfectly), and a BMI of over 25 kg/m2 in adults (i.e., overweight or obese) is associated with an increased risk of multiple chronic diseases including development of CKD.439,440 Such adiposityCKD associations appear to be causal.441,442 BMI can overestimate risk in people with high muscle mass,443 and risk for a given BMI may vary by ethnicity (with Asians being at higher risk of metabolic disorders at lower BMIs than Europeans).443,444 Nevertheless, it is important to provide people with CKD advice about their weight using BMI in conjunction with other information, including ethnicity, diet, comorbidity, physical activity \n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP3.2.2.5, p.42] Encourage children with CKD to undertake physical activity aiming for World Health Organization (WHO)-advised levels (i.e., ≥60 minutes daily) and to achieve a healthy weight.\n[KDIGO 2024 PP3.2.2.4, p.42] Physicians should consider advising/encouraging people with obesity and CKD to lose weight.",
+   "seconds": 19.6
+  }
+ ],
+ "seconds": 30.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately specifies at least 150 minutes per week of moderate-intensity physical activity compatible with cardiovascular and physical tolerance.",
+   "item": "J177"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the recommended duration and compatibility with tolerance, and aligns with the reference answer."
+ }
+}

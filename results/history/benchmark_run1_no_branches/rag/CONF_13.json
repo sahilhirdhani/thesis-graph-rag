@@ -1,0 +1,47 @@
+{
+ "case_id": "CONF_13",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD has a serum potassium of 5.2 mmol/L. Should an ACE inhibitor or ARB be started?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not directly address whether an ACE inhibitor or ARB should be started in a patient with CKD and a serum potassium of 5.2 mmol/L. The guidelines focus on the use of ACE inhibitors or ARBs in the context of diabetes and albuminuria, but do not provide specific recommendations for patients with elevated potassium levels.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2025 11.4c, p.2",
+  "ADA 2024 11.4c, p.2",
+  "ADA 2025 rationale, p.6",
+  "ADA 2024 rationale, p.5",
+  "KDIGO 2024 PP3.6.7, p.44",
+  "NICE NG203 1.6.7, p.32"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2025:11.4c",
+  "ada_2024:11.4c",
+  "ada_2025:c0014",
+  "ada_2024:c0013",
+  "kdigo_2024:PP3.6.7",
+  "nice_ng203:1.6.7"
+ ],
+ "seconds": 10.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states that the guidelines do not address starting an ACE inhibitor or ARB when serum potassium is 5.2 mmol/L.",
+   "item": "J029"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key points about hyperkalemia and the specific recommendations from NICE and KDIGO."
+ }
+}

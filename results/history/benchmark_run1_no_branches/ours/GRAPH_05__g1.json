@@ -1,0 +1,389 @@
+{
+ "case_id": "GRAPH_05",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?",
+ "branch": "uACR=3.2; intermittent_fasting=False; on_rasi=False",
+ "branch_source": "generated",
+ "simulated_reply": "The patient's urine albumin-to-creatinine ratio (ACR) is 3.2 mg/mmol. The patient is not planning prolonged or intermittent fasting. The patient is not taking an ACE inhibitor or ARB.",
+ "answer": "Based on the available evidence, the KDIGO 2024 guidelines recommend starting or offering an ACE inhibitor or ARB [KDIGO 2024 R3.6.3] for the patient, given their T2D, CKD with an eGFR of 40 mL/min/1.73m², and moderately-to-severely increased albuminuria (uACR 3.2 mg/mmol). Additionally, the guidelines suggest starting or offering an SGLT2 inhibitor [KDIGO 2024 R3.7.1] due to the patient's T2D and CKD. However, since the patient is not taking an ACE inhibitor or ARB and is not on a nonsteroidal MRA, the guidelines do not recommend finerenone. The decision between starting an ACE inhibitor or ARB and an SGLT2 inhibitor should be guided by the drug class properties and the patient's individualized glycemic target.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 R3.9.1 (1B), p.45",
+  "KDIGO 2024 R3.6.3 (1B), p.43",
+  "KDIGO 2024 R3.7.1 (1A), p.44",
+  "KDIGO 2024 R3.7.3 (2B), p.44",
+  "KDIGO 2024 R3.8.1 (2A), p.44",
+  "KDIGO 2024 PP3.8.2, p.45",
+  "KDIGO 2024 R3.6.2 (2C), p.43",
+  "KDIGO 2024 PP3.7.1, p.44",
+  "KDIGO 2024 R3.6.1 (1B), p.43",
+  "KDIGO 2024 PP3.6.7, p.44",
+  "KDIGO 2024 R3.7.2, p.44"
+ ],
+ "trace": "• start / offer: an ACE inhibitor or ARB — KDIGO 2024 R3.6.3 (1B), p.43\n    because has_diabetes = True ✓ AND ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] ✓ AND uacr_a_category in ['A2', 'A3'] ✓\n• start / offer: an SGLT2 inhibitor — KDIGO 2024 R3.7.1 (1A), p.44\n    because diabetes_type = T2 ✓ AND eGFR ≥ 20.0 mL/min/1.73m² ✓\n• start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) — KDIGO 2024 R3.9.1 (1B), p.45\n    because age_group = adult ✓ AND diabetes_type = T2 ✓ AND on_metformin = True ✓ AND on_sglt2i = True ✓\n• start / offer: an SGLT2 inhibitor (suggest (2B)) — KDIGO 2024 R3.7.3 (2B), p.44\n    because age_group = adult ✓ AND eGFR between 20.0–45.0 mL/min/1.73m² ✓ AND uACR < 22.62 mg/mmol ✓\n• continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) — KDIGO 2024 PP3.7.3, p.44\n    only if reversible decrease in eGFR on initiation (not checkable from the facts)\n• start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits) — KDIGO 2024 PP3.8.4, p.45\n    only if a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit) (not checkable from the facts)\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (nonsteroidal MRA with proven kidney or CV benefit) — KDIGO 2024 R3.8.1 (2A), p.44\n    because it needs rasi_max_tolerated = True, patient has rasi_max_tolerated = no\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (added to a RASi and an SGLT2i) — KDIGO 2024 PP3.8.2, p.45\n    because it needs on_rasi = True, patient has on_rasi = no\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.2 (2C), p.43\n    because it needs diabetes_type = none, patient has diabetes_type = T2\n• Does NOT apply: continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) — KDIGO 2024 PP3.7.1, p.44\n    because it needs eGFR < 20.0 mL/min/1.73m², patient has eGFR = 40 mL/min/1.73m²\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.1 (1B), p.43\n    because it needs uacr_a_category = A3, patient has uACR = 3.2 mg/mmol; needs diabetes_type = none, patient has diabetes_type = T2\n• Does NOT apply: continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) — KDIGO 2024 PP3.6.7, p.44\n    because it needs on_rasi = True, patient has on_rasi = no; needs eGFR < 30.0 mL/min/1.73m², patient has eGFR = 40 mL/min/1.73m²\n• Not known, so each possibility is shown:\n    if on_ns_mra = yes and sglt2i_unsuitable = yes: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]; start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n    if on_ns_mra = yes and sglt2i_unsuitable = no: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]; start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n    if on_ns_mra = no and sglt2i_unsuitable = yes: start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n    if on_ns_mra = no and sglt2i_unsuitable = no: start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]",
+ "turns": [
+  {
+   "question": "What is the patient's urine albumin-to-creatinine ratio (ACR) in mg/mmol? Is the patient planning prolonged or intermittent fasting (e.g. Ramadan)? Is the patient taking an ACE inhibitor or ARB?",
+   "asked_vars": [
+    "uACR",
+    "intermittent_fasting",
+    "on_rasi"
+   ],
+   "reply": "The patient's urine albumin-to-creatinine ratio (ACR) is 3.2 mg/mmol. The patient is not planning prolonged or intermittent fasting. The patient is not taking an ACE inhibitor or ARB."
+  },
+  {
+   "question": "Is the ACE inhibitor/ARB at the maximum tolerated dose? What is the patient's serum potassium? (in mmol/L) Is surgery or an elective procedure planned?",
+   "asked_vars": [
+    "rasi_max_tolerated",
+    "serum_potassium",
+    "surgery_planned"
+   ],
+   "reply": "I don't know; no further information is available."
+  }
+ ],
+ "facts": {
+  "guideline": "KDIGO_2024",
+  "diabetes_type": "T2",
+  "eGFR": 40.0,
+  "on_sglt2i": true,
+  "on_metformin": true,
+  "hba1c": {
+   "op": "gt",
+   "value": 53.0
+  },
+  "uACR": 3.2,
+  "intermittent_fasting": false,
+  "on_rasi": false,
+  "rasi_max_tolerated": false,
+  "surgery_planned": false
+ },
+ "branches_shown": [
+  {
+   "labels": [
+    "on_ns_mra = yes and sglt2i_unsuitable = yes"
+   ],
+   "applies": [
+    "monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]",
+    "start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]",
+    "start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]",
+    "start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]",
+    "start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]",
+    "start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]"
+   ]
+  },
+  {
+   "labels": [
+    "on_ns_mra = yes and sglt2i_unsuitable = no"
+   ],
+   "applies": [
+    "monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]",
+    "start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]",
+    "start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]",
+    "start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]",
+    "start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]"
+   ]
+  },
+  {
+   "labels": [
+    "on_ns_mra = no and sglt2i_unsuitable = yes"
+   ],
+   "applies": [
+    "start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]",
+    "start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]",
+    "start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]",
+    "start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]",
+    "start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]"
+   ]
+  },
+  {
+   "labels": [
+    "on_ns_mra = no and sglt2i_unsuitable = no"
+   ],
+   "applies": [
+    "start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]",
+    "start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]",
+    "start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]",
+    "start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]"
+   ]
+  }
+ ],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?",
+   "facts": {
+    "guideline": "KDIGO_2024",
+    "diabetes_type": "T2",
+    "eGFR": 40.0,
+    "on_sglt2i": true,
+    "on_metformin": true,
+    "hba1c": {
+     "op": "gt",
+     "value": 53.0
+    }
+   },
+   "question_type": "case",
+   "interventions": [
+    "ACEi_ARB",
+    "GLP1_RA",
+    "SGLT2i",
+    "ns_MRA"
+   ],
+   "problems": [],
+   "seconds": 28.4
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3",
+    "kdigo_2024:R3.9.1",
+    "kdigo_2024:R3.15.1.2",
+    "kdigo_2024:R2.2.1",
+    "kdigo_2024:PP2.2.1",
+    "kdigo_2024:PP2.2.2",
+    "kdigo_2024:PP2.2.3",
+    "kdigo_2024:PP2.2.5",
+    "kdigo_2024:PP3.2.1"
+   ],
+   "targets": [
+    "ACEi_ARB",
+    "GLP1_RA",
+    "SGLT2i",
+    "ns_MRA"
+   ],
+   "focus_rules": 97,
+   "plan": "ask",
+   "ask": [
+    "uACR",
+    "intermittent_fasting",
+    "on_rasi"
+   ],
+   "reasons": [
+    "sglt2i_unsuitable: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "hyperkalemia_uncontrolled: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "symptomatic_hypotension: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "rasi_max_tolerated: not asked — no value of it changes which guidelines recommend what",
+    "creatinine_rise_pct: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "uACR: ASK — changes which guidelines recommend what",
+    "intermittent_fasting: ASK — changes which guidelines recommend what",
+    "on_rasi: ASK — changes which guidelines recommend what"
+   ],
+   "question": "What is the patient's urine albumin-to-creatinine ratio (ACR) in mg/mmol? Is the patient planning prolonged or intermittent fasting (e.g. Ramadan)? Is the patient taking an ACE inhibitor or ARB?",
+   "seconds": 6.8
+  },
+  {
+   "event": "reply",
+   "text": "The patient's urine albumin-to-creatinine ratio (ACR) is 3.2 mg/mmol. The patient is not planning prolonged or intermittent fasting. The patient is not taking an ACE inhibitor or ARB.",
+   "facts": {
+    "uACR": 3.2,
+    "intermittent_fasting": false,
+    "on_rasi": false
+   },
+   "dialogue_facts_added": {},
+   "unknown": [],
+   "problems": [],
+   "seconds": 50.0
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:PP1.3.1.2",
+    "kdigo_2024:PP1.3.1.3",
+    "kdigo_2024:PP2.1.5",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:R3.14.2",
+    "kdigo_2024:PP5.1.1",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:PP5.1.2",
+    "kdigo_2024:R3.7.3"
+   ],
+   "targets": [
+    "ACEi_ARB",
+    "GLP1_RA",
+    "SGLT2i",
+    "ns_MRA"
+   ],
+   "focus_rules": 97,
+   "plan": "ask",
+   "ask": [
+    "rasi_max_tolerated",
+    "serum_potassium",
+    "surgery_planned"
+   ],
+   "reasons": [
+    "sglt2i_unsuitable: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "rasi_max_tolerated: ASK — changes which guidelines recommend what",
+    "serum_potassium: ASK — changes which guidelines recommend what",
+    "surgery_planned: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Is the ACE inhibitor/ARB at the maximum tolerated dose? What is the patient's serum potassium? (in mmol/L) Is surgery or an elective procedure planned?",
+   "seconds": 5.6
+  },
+  {
+   "event": "reply",
+   "text": "I don't know; no further information is available.",
+   "facts": {
+    "rasi_max_tolerated": false,
+    "surgery_planned": false
+   },
+   "dialogue_facts_added": {},
+   "unknown": [
+    "anaemia",
+    "bmi",
+    "contrast_procedure",
+    "diabetes_duration_years",
+    "dialysis_modality",
+    "eGFR",
+    "esa_resistance",
+    "family_history_kidney_disease",
+    "genetic_ckd_suspected",
+    "glycemic_target_met",
+    "gout",
+    "hba1c",
+    "intermittent_fasting",
+    "ketogenic_diet",
+    "limited_life_expectancy",
+    "on_diuretic",
+    "on_esa",
+    "on_glp1ra",
+    "on_insulin",
+    "on_lithium_or_cni",
+    "on_meglitinide",
+    "on_metformin",
+    "on_multiple_antiplatelets",
+    "on_ns_mra",
+    "on_nsaid",
+    "on_rasi",
+    "on_sglt2i",
+    "on_sulfonylurea",
+    "renal_artery_stenosis_suspected",
+    "secondary_hyperparathyroidism",
+    "sglt2i_unsuitable",
+    "smoker",
+    "starting_rasi"
+   ],
+   "problems": [
+    "serum_potassium=0 outside plausible range (1.5, 9.0)",
+    "could not convert string to float: ''"
+   ],
+   "seconds": 117.5
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP2.1.5",
+    "kdigo_2024:PP1.3.1.2",
+    "kdigo_2024:PP1.3.1.3",
+    "kdigo_2024:PP5.1.1",
+    "kdigo_2024:R3.14.2",
+    "kdigo_2024:R3.7.3",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.16.1",
+    "kdigo_2024:PP3.16.2",
+    "kdigo_2024:PP3.16.3",
+    "kdigo_2024:PP3.6.7"
+   ],
+   "targets": [
+    "ACEi_ARB",
+    "GLP1_RA",
+    "SGLT2i",
+    "ns_MRA"
+   ],
+   "focus_rules": 97,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "sglt2i_unsuitable: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "Based on the available evidence, the KDIGO 2024 guidelines recommend starting or offering an ACE inhibitor or ARB [KDIGO 2024 R3.6.3] for the patient, given their T2D, CKD with an eGFR of 40 mL/min/1.73m², and moderately-to-severely increased albuminuria (uACR 3.2 mg/mmol). Additionally, the guidelines suggest starting or offering an SGLT2 inhibitor [KDIGO 2024 R3.7.1] due to the patient's T2D and CKD. However, since the patient is not taking an ACE inhibitor or ARB and is not on a nonsteroidal MRA, the guidelines do not recommend finerenone. The decision between starting an ACE inhibitor or ARB and an SGLT2 inhibitor should be guided by the drug class properties and the patient's individualized glycemic target.",
+   "insufficient_evidence": true,
+   "unknown": [
+    "anaemia",
+    "bmi",
+    "contrast_procedure",
+    "diabetes_duration_years",
+    "dialysis_modality",
+    "esa_resistance",
+    "family_history_kidney_disease",
+    "genetic_ckd_suspected",
+    "glycemic_target_met",
+    "gout",
+    "ketogenic_diet",
+    "limited_life_expectancy",
+    "on_diuretic",
+    "on_esa",
+    "on_glp1ra",
+    "on_insulin",
+    "on_lithium_or_cni",
+    "on_meglitinide",
+    "on_multiple_antiplatelets",
+    "on_ns_mra",
+    "on_nsaid",
+    "on_sulfonylurea",
+    "renal_artery_stenosis_suspected",
+    "secondary_hyperparathyroidism",
+    "serum_potassium",
+    "sglt2i_unsuitable",
+    "smoker",
+    "starting_rasi"
+   ],
+   "trace": "• start / offer: an ACE inhibitor or ARB — KDIGO 2024 R3.6.3 (1B), p.43\n    because has_diabetes = True ✓ AND ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] ✓ AND uacr_a_category in ['A2', 'A3'] ✓\n• start / offer: an SGLT2 inhibitor — KDIGO 2024 R3.7.1 (1A), p.44\n    because diabetes_type = T2 ✓ AND eGFR ≥ 20.0 mL/min/1.73m² ✓\n• start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) — KDIGO 2024 R3.9.1 (1B), p.45\n    because age_group = adult ✓ AND diabetes_type = T2 ✓ AND on_metformin = True ✓ AND on_sglt2i = True ✓\n• start / offer: an SGLT2 inhibitor (suggest (2B)) — KDIGO 2024 R3.7.3 (2B), p.44\n    because age_group = adult ✓ AND eGFR between 20.0–45.0 mL/min/1.73m² ✓ AND uACR < 22.62 mg/mmol ✓\n• continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) — KDIGO 2024 PP3.7.3, p.44\n    only if reversible decrease in eGFR on initiation (not checkable from the facts)\n• start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits) — KDIGO 2024 PP3.8.4, p.45\n    only if a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit) (not checkable from the facts)\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (nonsteroidal MRA with proven kidney or CV benefit) — KDIGO 2024 R3.8.1 (2A), p.44\n    because it needs rasi_max_tolerated = True, patient has rasi_max_tolerated = no\n• Does NOT apply: start / offer: finerenone (a nonsteroidal MRA) (added to a RASi and an SGLT2i) — KDIGO 2024 PP3.8.2, p.45\n    because it needs on_rasi = True, patient has on_rasi = no\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.2 (2C), p.43\n    because it needs diabetes_type = none, patient has diabetes_type = T2\n• Does NOT apply: continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) — KDIGO 2024 PP3.7.1, p.44\n    because it needs eGFR < 20.0 mL/min/1.73m², patient has eGFR = 40 mL/min/1.73m²\n• Does NOT apply: start / offer: an ACE inhibitor or ARB (ACEi or ARB) — KDIGO 2024 R3.6.1 (1B), p.43\n    because it needs uacr_a_category = A3, patient has uACR = 3.2 mg/mmol; needs diabetes_type = none, patient has diabetes_type = T2\n• Does NOT apply: continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²) — KDIGO 2024 PP3.6.7, p.44\n    because it needs on_rasi = True, patient has on_rasi = no; needs eGFR < 30.0 mL/min/1.73m², patient has eGFR = 40 mL/min/1.73m²\n• Not known, so each possibility is shown:\n    if on_ns_mra = yes and sglt2i_unsuitable = yes: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]; start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n    if on_ns_mra = yes and sglt2i_unsuitable = no: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]; start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n    if on_ns_mra = no and sglt2i_unsuitable = yes: start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n    if on_ns_mra = no and sglt2i_unsuitable = no: start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]",
+   "sources": [
+    "KDIGO 2024 R3.9.1 (1B), p.45",
+    "KDIGO 2024 R3.6.3 (1B), p.43",
+    "KDIGO 2024 R3.7.1 (1A), p.44",
+    "KDIGO 2024 R3.7.3 (2B), p.44",
+    "KDIGO 2024 R3.8.1 (2A), p.44",
+    "KDIGO 2024 PP3.8.2, p.45",
+    "KDIGO 2024 R3.6.2 (2C), p.43",
+    "KDIGO 2024 PP3.7.1, p.44",
+    "KDIGO 2024 R3.6.1 (1B), p.43",
+    "KDIGO 2024 PP3.6.7, p.44",
+    "KDIGO 2024 R3.7.2, p.44"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 R3.6.3] grade 1B, p.43: start / offer: an ACE inhibitor or ARB\n  met: has_diabetes = True ✓; ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] ✓; uacr_a_category in ['A2', 'A3'] ✓\n  text: We recommend starting RASi (ACEi or ARB) for people with CKD and moderately-to-severely increased albuminuria (G1–G4, A2 and A3) with diabetes (1B).\n[KDIGO 2024 R3.7.1] grade 1A, p.44: start / offer: an SGLT2 inhibitor\n  met: diabetes_type = T2 ✓; eGFR ≥ 20.0 mL/min/1.73m² ✓\n  text: We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR ≥20 ml/min per 1.73 m² with an SGLT2i (1A).\n[KDIGO 2024 R3.9.1] grade 1B, p.45: start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved)\n  met: age_group = adult ✓; diabetes_type = T2 ✓; on_metformin = True ✓; on_sglt2i = True ✓\n  text: In adults with T2D and CKD who have not achieved individualized glycemic targets despite use of metformin and SGLT2 inhibitor treatment, or who are unable to use those medications, we recommend a long-acting GLP-1 RA (1B).\n[KDIGO 2024 R3.7.3] grade 2B, p.44: start / offer: an SGLT2 inhibitor (suggest (2B))\n  met: age_group = adult ✓; eGFR between 20.0–45.0 mL/min/1.73m² ✓; uACR < 22.62 mg/mmol ✓\n  text: We suggest treating adults with eGFR 20 to 45 ml/min per 1.73 m² with urine ACR <200 mg/g (<20 mg/mmol) with an SGLT2i (2B).\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 R3.8.1] p.44: start / offer: finerenone (a nonsteroidal MRA) (nonsteroidal MRA with proven kidney or CV benefit)\n  does not apply because: requires rasi_max_tolerated = True, but the patient has rasi_max_tolerated = no\n  text: We suggest a nonsteroidal mineralocorticoid receptor antagonist with proven kidney or cardiovascular benefit for adults with T2D, an eGFR >25 ml/min per 1.73 m², normal serum potassium concentration, and albuminuria (>30 mg/g [>3 mg/mmol]) despite maximum tolerated dose of RAS inhibitor (RASi) (2A).\n[KDIGO 2024 PP3.8.2] p.45: start / offer: finerenone (a nonsteroidal MRA) (added to a RASi and an SGLT2i)\n  does not apply because: requires on_rasi = True, but the patient has on_rasi = no\n  text: A nonsteroidal MRA may be added to a RASi and an SGLT2i for treatment of T2D and CKD in adults.\n[KDIGO 2024 R3.6.2] p.43: start / offer: an ACE inhibitor or ARB (ACEi or ARB)\n  does not apply because: requires diabetes_type = none, but the patient has diabetes_type = T2\n  text: We suggest starting RASi (ACEi or ARB) for people with CKD and moderately increased albuminuria (G1–G4, A2) without diabetes (2C).\n[KDIGO 2024 PP3.7.1] p.44: continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated)\n  does not apply because: requires eGFR < 20.0 mL/min/1.73m², but the patient has eGFR = 40 mL/min/1.73m²\n  text: Once an SGLT2i is initiated, it is reasonable to continue an SGLT2i even if the eGFR falls below 20 ml/min per 1.73 m², unless it is not tolerated or KRT is initiated.\n[KDIGO 2024 R3.6.1] p.43: start / offer: an ACE inhibitor or ARB (ACEi or ARB)\n  does not apply because: requires uacr_a_category = A3, but the patient has uACR = 3.2 mg/mmol; requires diabetes_type = none, but the patient has diabetes_type = T2\n  text: We recommend starting renin-angiotensin-system inhibitors (RASi) (angiotensin-converting enzyme inhibitor [ACEi] or angiotensin II receptor blocker [ARB]) for people with CKD and severely increased albuminuria (G1–G4, A3) without diabetes (1B).\n[KDIGO 2024 PP3.6.7] p.44: continue: an ACE inhibitor or ARB (even when eGFR falls below 30 ml/min per 1.73 m²)\n  does not apply because: requires on_rasi = True, but the patient has on_rasi = no; requires eGFR < 30.0 mL/min/1.73m², but the patient has eGFR = 40 mL/min/1.73m²\n  text: Continue ACEi or ARB in people with CKD even when the eGFR falls below 30 ml/min per 1.73 m².\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP3.7.3] grade n/a, p.44: continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy)\n  met: on_sglt2i = True ✓\n  text: SGLT2i initiation or use does not necessitate alteration of frequency of CKD monitoring and the reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy.\n  only if: reversible decrease in eGFR on initiation\n[KDIGO 2024 PP3.8.4] grade n/a, p.45: start / offer: finerenone (a nonsteroidal MRA) (prioritize agents with documented kidney or cardiovascular benefits)\n  met: applies to everyone with CKD\n  text: The choice of a nonsteroidal MRA should prioritize agents with documented kidney or cardiovascular benefits.\n  only if: a nonsteroidal MRA is indicated (choice of agent: documented kidney or CV benefit)\n\nEXCEPTION (when its conditions hold): temporarily withhold: an SGLT2 inhibitor (withhold during critical medical illness) [KDIGO 2024 PP3.7.2] overrides continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) [KDIGO 2024 PP3.7.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.103] The Work Group judged that fully informed adults without diabetes and low levels of albuminuria (urine ACR <200 mg/g [<20 mg/mmol]) who have established CKD and an eGFR of 20–45 ml/min per 1.73 m² may be particularly motivated to take SGLT2i for the benefits identified on rate of decline in GFR as they already have substantially reduced GFR. Adults with established CKD are highly likely to want to start treatment early to maximize benefits. Extrapolation of the findings from eGFR slope analyses (Figure 25) could mean substantial delays in any future requirement for KRT. People with CKD may also be motivated by the potential for SGLT2i to reduce risk of AKI, hospitalization, serious hyperkale\n[KDIGO 2024 rationale, p.99] Use of SGLT2i in people with T2D is recommended in previous guidelines irrespective of level of albuminuria. This new recommendation (3.7.2) places high value on the importance of reducing risk of kidney failure, cardiovascular mortality, and heart failure in people with CKD and high value on the large relative reductions in risk for kidney disease progression in a series of large, placebocontrolled RCTs. It also places moderate value on the benefits of SGLT2i on risk of AKI, hospitalization for heart failure and myocardial infarction, risk of hospitalization from any cause, and high value on the demonstrable net absolute benefits versus absolute harms in people with CKD (particularly in tho\n[KDIGO 2024 rationale, p.106] The adjusted adult prevalence of serum bicarbonate <22 mmol/l was 7.7% and 6.7% in those with and without diabetes at stage G3, A1, respectively, increasing to 38.3% and 35.9% by CKD stage G5, A3. Figure 28 | Association between estimated glomerular filtration rate (eGFR) with serum bicarbonate concentration in general population and high-risk cohorts from the Chronic Kidney Disease Prognosis Consortium, by level of albuminuria (A1–A3). The y axis represents the meta-analyzed absolute difference from the mean adjusted value at an eGFR of 80 ml/min per 1.73 m² and albumin excretion <30 mg/g (<3 mg/mmol). Reproduced from American Journal of Kidney Diseases, volume 73, issue 2, Inker LA, Grams \n[KDIGO 2024 rationale, p.98] The role of RASi (specifically ACEi or ARB) in the management of BP and people with CKD, diabetes, and/or high BP have been specifically considered in recent KDIGO guidelines.21,23 Although temporarily stopping RASi may be a valid treatment strategy for emergent hyperkalemia, we advise to ensure the reinitiation of treatments once the adverse event is resolved, so that people are not deprived of a needed medication (Practice Point 4.3.3).502–506 The Work Group offers the new Practice Point 3.6.6 and a revised algorithm for initiation of RASi (Figure 21).23 The algorithm has been updated to suggest a ≥30% decrease in eGFR (rather than increase in creatinine) should be a trigger to investigate\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 R3.7.2, p.44] We recommend treating adults with CKD with an SGLT2i for the following (1A): • eGFR ≥20 ml/min per 1.73 m² with urine ACR ≥200 mg/g (≥20 mg/mmol), or • heart failure, irrespective of level of albuminuria.\n[KDIGO 2024 PP3.6.7, p.44] Continue ACEi or ARB in people with CKD even when the eGFR falls below 30 ml/min per 1.73 m².\nOUTCOME FOR EACH POSSIBLE ANSWER (the clinician could not say):\n- If on_ns_mra = yes and sglt2i_unsuitable = yes: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]; start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n- If on_ns_mra = yes and sglt2i_unsuitable = no: monitor: checking potassium and creatinine (monitor serum potassium regularly after initiation of a nonsteroidal MRA) [KDIGO 2024 PP3.8.3]; start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n- If on_ns_mra = no and sglt2i_unsuitable = yes: start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: a GLP-1 receptor agonist (long-acting, if unable to use metformin and SGLT2i) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]\n- If on_ns_mra = no and sglt2i_unsuitable = no: start / offer: a GLP-1 receptor agonist (long-acting, if individualized glycemic target not achieved) [KDIGO 2024 R3.9.1]; start / offer: an ACE inhibitor or ARB [KDIGO 2024 R3.6.3]; start / offer: an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3]; start / offer: an SGLT2 inhibitor [KDIGO 2024 R3.7.1]",
+   "seconds": 36.6
+  }
+ ],
+ "seconds": 209.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Fails to answer the question about adding a long-acting GLP-1 RA with cardiovascular benefit, instead recommending an ACEi/ARB and an SGLT2i (which the patient is already taking).",
+   "item": "J159"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference, which recommends adding a long-acting GLP-1 RA, not an ACE inhibitor or ARB."
+ }
+}

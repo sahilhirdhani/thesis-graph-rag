@@ -64,5 +64,305 @@
   "branch": "If KDIGO / international",
   "reply": "For this patient: KDIGO / international.",
   "how": "fallback"
+ },
+ "CONF_01 || If metabolically unstable or frail": {
+  "case_id": "CONF_01",
+  "branch": "If metabolically unstable or frail",
+  "reply": "The patient is metabolically unstable or frail.",
+  "how": "llm"
+ },
+ "CONF_01 || If metabolically stable adult": {
+  "case_id": "CONF_01",
+  "branch": "If metabolically stable adult",
+  "reply": "The patient is a metabolically stable adult.",
+  "how": "llm"
+ },
+ "CONF_02 || ACR < 70, no frailty": {
+  "case_id": "CONF_02",
+  "branch": "ACR < 70, no frailty",
+  "reply": "The patient's ACR is less than 70 and there is no frailty.",
+  "how": "llm"
+ },
+ "CONF_02 || ACR >= 70, no frailty": {
+  "case_id": "CONF_02",
+  "branch": "ACR >= 70, no frailty",
+  "reply": "The patient's ACR is >= 70 and there is no mention of frailty.",
+  "how": "llm"
+ },
+ "CONF_02 || Frail / high fall risk": {
+  "case_id": "CONF_02",
+  "branch": "Frail / high fall risk",
+  "reply": "The patient is frail or has a high fall risk.",
+  "how": "llm"
+ },
+ "CONF_03 || Already on SGLT2i & not on dialysis": {
+  "case_id": "CONF_03",
+  "branch": "Already on SGLT2i & not on dialysis",
+  "reply": "The patient is already on an SGLT2 inhibitor and not on dialysis.",
+  "how": "llm"
+ },
+ "CONF_03 || On dialysis or kidney transplant": {
+  "case_id": "CONF_03",
+  "branch": "On dialysis or kidney transplant",
+  "reply": "The patient is not on dialysis or kidney transplant.",
+  "how": "llm"
+ },
+ "CONF_03 || Treatment-naive, not on dialysis": {
+  "case_id": "CONF_03",
+  "branch": "Treatment-naive, not on dialysis",
+  "reply": "The patient is treatment-naive and not on dialysis.",
+  "how": "llm"
+ },
+ "CONF_04 || T2D present": {
+  "case_id": "CONF_04",
+  "branch": "T2D present",
+  "reply": "The patient has type 2 diabetes.",
+  "how": "llm"
+ },
+ "CONF_04 || No diabetes & ACR < 22.6 mg/mmol": {
+  "case_id": "CONF_04",
+  "branch": "No diabetes & ACR < 22.6 mg/mmol",
+  "reply": "The patient does not have diabetes and ACR is less than 22.6 mg/mmol.",
+  "how": "llm"
+ },
+ "CONF_05 || On SGLT2i + normal K+": {
+  "case_id": "CONF_05",
+  "branch": "On SGLT2i + normal K+",
+  "reply": "The patient is on SGLT2i and has normal potassium levels.",
+  "how": "llm"
+ },
+ "CONF_05 || Not on SGLT2i (and SGLT2i suitable) + normal K+": {
+  "case_id": "CONF_05",
+  "branch": "Not on SGLT2i (and SGLT2i suitable) + normal K+",
+  "reply": "The patient is not on SGLT2i and SGLT2i is suitable, and the potassium level is normal.",
+  "how": "llm"
+ },
+ "CONF_06 || Current ADA 2025": {
+  "case_id": "CONF_06",
+  "branch": "Current ADA 2025",
+  "reply": "Current ADA 2025.",
+  "how": "llm"
+ },
+ "CONF_07 || Current ADA 2025": {
+  "case_id": "CONF_07",
+  "branch": "Current ADA 2025",
+  "reply": "For this patient: Current ADA 2025.",
+  "how": "fallback"
+ },
+ "CONF_08 || ADA 2025": {
+  "case_id": "CONF_08",
+  "branch": "ADA 2025",
+  "reply": "For this patient: ADA 2025.",
+  "how": "fallback"
+ },
+ "CONF_08 || NICE NG203": {
+  "case_id": "CONF_08",
+  "branch": "NICE NG203",
+  "reply": "For this patient: NICE NG203.",
+  "how": "fallback"
+ },
+ "CONF_08 || KDIGO 2024": {
+  "case_id": "CONF_08",
+  "branch": "KDIGO 2024",
+  "reply": "For this patient: KDIGO 2024.",
+  "how": "fallback"
+ },
+ "CONF_09 || ADA 2025": {
+  "case_id": "CONF_09",
+  "branch": "ADA 2025",
+  "reply": "For this patient: ADA 2025.",
+  "how": "fallback"
+ },
+ "CONF_10 || UK / NICE": {
+  "case_id": "CONF_10",
+  "branch": "UK / NICE",
+  "reply": "The patient does not have diabetes.",
+  "how": "llm"
+ },
+ "CONF_10 || International / KDIGO": {
+  "case_id": "CONF_10",
+  "branch": "International / KDIGO",
+  "reply": "The patient meets the International/KDIGO criteria.",
+  "how": "llm"
+ },
+ "CONF_11 || T2D present": {
+  "case_id": "CONF_11",
+  "branch": "T2D present",
+  "reply": "The patient has type 2 diabetes.",
+  "how": "llm"
+ },
+ "CONF_11 || No diabetes": {
+  "case_id": "CONF_11",
+  "branch": "No diabetes",
+  "reply": "The patient does not have diabetes.",
+  "how": "llm"
+ },
+ "CONF_12 || Age >= 50, non-dialysis": {
+  "case_id": "CONF_12",
+  "branch": "Age >= 50, non-dialysis",
+  "reply": "The patient is 50 years or older and not on dialysis.",
+  "how": "llm"
+ },
+ "CONF_12 || Age 18–49": {
+  "case_id": "CONF_12",
+  "branch": "Age 18–49",
+  "reply": "The patient is 18–49 years old.",
+  "how": "llm"
+ },
+ "CONF_13 || Reversible cause present": {
+  "case_id": "CONF_13",
+  "branch": "Reversible cause present",
+  "reply": "A reversible cause is present.",
+  "how": "llm"
+ },
+ "CONF_13 || Persistent K+ 5.2": {
+  "case_id": "CONF_13",
+  "branch": "Persistent K+ 5.2",
+  "reply": "The patient's serum potassium is 5.2 mmol/L.",
+  "how": "llm"
+ },
+ "CONF_14 || eGFR < 30": {
+  "case_id": "CONF_14",
+  "branch": "eGFR < 30",
+  "reply": "If eGFR < 30, the patient should be referred to a nephrologist.",
+  "how": "llm"
+ },
+ "CONF_14 || eGFR >= 30 & 5-yr KFRE 3–5%": {
+  "case_id": "CONF_14",
+  "branch": "eGFR >= 30 & 5-yr KFRE 3–5%",
+  "reply": "The patient's eGFR is 30 or above and the 5-year kidney failure risk is 3–5%.",
+  "how": "llm"
+ },
+ "CONF_15 || Normal BP & eGFR >= 60": {
+  "case_id": "CONF_15",
+  "branch": "Normal BP & eGFR >= 60",
+  "reply": "The patient has normal BP and an eGFR of 60 or greater.",
+  "how": "llm"
+ },
+ "CONF_15 || Hypertension or HFrEF present": {
+  "case_id": "CONF_15",
+  "branch": "Hypertension or HFrEF present",
+  "reply": "Hypertension or HFrEF is present.",
+  "how": "llm"
+ },
+ "CONF_16 || No volume depletion & K+ < 6.0": {
+  "case_id": "CONF_16",
+  "branch": "No volume depletion & K+ < 6.0",
+  "reply": "There is no volume depletion and potassium level is less than 6.0.",
+  "how": "llm"
+ },
+ "CONF_16 || Volume depletion present": {
+  "case_id": "CONF_16",
+  "branch": "Volume depletion present",
+  "reply": "Volume depletion is present.",
+  "how": "llm"
+ },
+ "CONF_17 || SGLT2i alone, low hypovolemia risk": {
+  "case_id": "CONF_17",
+  "branch": "SGLT2i alone, low hypovolemia risk",
+  "reply": "The patient is on an SGLT2 inhibitor and has a low risk of hypovolemia.",
+  "how": "llm"
+ },
+ "CONF_17 || Concurrent RASi start or high hypovolemia risk": {
+  "case_id": "CONF_17",
+  "branch": "Concurrent RASi start or high hypovolemia risk",
+  "reply": "The patient has concurrent RASi start or high hypovolemia risk.",
+  "how": "llm"
+ },
+ "CONF_18 || On metformin/DPP4i/GLP-1 only": {
+  "case_id": "CONF_18",
+  "branch": "On metformin/DPP4i/GLP-1 only",
+  "reply": "The patient is on metformin, DPP4i, and GLP-1 for their diabetes.",
+  "how": "llm"
+ },
+ "CONF_18 || On SU/insulin with HbA1c <58 & eGFR >45": {
+  "case_id": "CONF_18",
+  "branch": "On SU/insulin with HbA1c <58 & eGFR >45",
+  "reply": "The patient is on SU/insulin, has an HbA1c <58, and an eGFR >45.",
+  "how": "llm"
+ },
+ "CONF_19 || Ketogenic diet": {
+  "case_id": "CONF_19",
+  "branch": "Ketogenic diet",
+  "reply": "The patient is following a ketogenic diet.",
+  "how": "llm"
+ },
+ "CONF_19 || Intermittent fasting + CKD/elderly/diuretics": {
+  "case_id": "CONF_19",
+  "branch": "Intermittent fasting + CKD/elderly/diuretics",
+  "reply": "The patient with CKD is planning to fast intermittently.",
+  "how": "llm"
+ },
+ "CONF_20 || Active foot disease present": {
+  "case_id": "CONF_20",
+  "branch": "Active foot disease present",
+  "reply": "Active foot disease is present.",
+  "how": "llm"
+ },
+ "CONF_21 || Pregnant or no reliable contraception": {
+  "case_id": "CONF_21",
+  "branch": "Pregnant or no reliable contraception",
+  "reply": "She is either pregnant or not on reliable contraception.",
+  "how": "llm"
+ },
+ "CONF_21 || Not pregnant + reliable contraception": {
+  "case_id": "CONF_21",
+  "branch": "Not pregnant + reliable contraception",
+  "reply": "She is not pregnant and is using reliable contraception.",
+  "how": "llm"
+ },
+ "CONF_22 || Established ischemic CVD": {
+  "case_id": "CONF_22",
+  "branch": "Established ischemic CVD",
+  "reply": "The patient has established ischemic CVD.",
+  "how": "llm"
+ },
+ "CONF_22 || No established CVD": {
+  "case_id": "CONF_22",
+  "branch": "No established CVD",
+  "reply": "The patient does not have established CVD.",
+  "how": "llm"
+ },
+ "CONF_23 || ADPKD without HF": {
+  "case_id": "CONF_23",
+  "branch": "ADPKD without HF",
+  "reply": "The patient has ADPKD without heart failure.",
+  "how": "llm"
+ },
+ "CONF_23 || ADPKD + symptomatic HF": {
+  "case_id": "CONF_23",
+  "branch": "ADPKD + symptomatic HF",
+  "reply": "The patient has ADPKD and symptomatic HF.",
+  "how": "llm"
+ },
+ "CONF_24 || Extremes of muscle mass & clinical decision affected": {
+  "case_id": "CONF_24",
+  "branch": "Extremes of muscle mass & clinical decision affected",
+  "reply": "The patient's eGFR is estimated from serum creatinine alone, and there are extremes of muscle mass which may affect the clinical decision.",
+  "how": "llm"
+ },
+ "CONF_25 || Child or standard dipstick": {
+  "case_id": "CONF_25",
+  "branch": "Child or standard dipstick",
+  "reply": "A standard dipstick test is to be used.",
+  "how": "llm"
+ },
+ "CONF_25 || Adult + ACR-specific strip": {
+  "case_id": "CONF_25",
+  "branch": "Adult + ACR-specific strip",
+  "reply": "The patient is an adult using an ACR-specific strip.",
+  "how": "llm"
+ },
+ "CONF_26 || Any persistent albuminuria": {
+  "case_id": "CONF_26",
+  "branch": "Any persistent albuminuria",
+  "reply": "There is any persistent albuminuria.",
+  "how": "llm"
+ },
+ "CONF_27 || Stable G3a A3": {
+  "case_id": "CONF_27",
+  "branch": "Stable G3a A3",
+  "reply": "The patient is stable G3a A3.",
+  "how": "llm"
  }
 }

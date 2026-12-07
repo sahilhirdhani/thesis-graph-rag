@@ -1,0 +1,305 @@
+{
+ "case_id": "CONF_23",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "How should an SGLT2 inhibitor be used in a patient with CKD who has polycystic kidney disease (ADPKD)?",
+ "branch": "unknown",
+ "branch_source": "generated",
+ "simulated_reply": "I don't know; no further information is available.",
+ "answer": "Insufficient evidence is available to determine the specific use of an SGLT2 inhibitor in this patient with chronic kidney disease and polycystic kidney disease (ADPKD). The guidelines suggest that an SGLT2 inhibitor can be continued until the need for dialysis or kidney transplantation arises [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4], but this recommendation applies only if the patient does not have type 1 diabetes and is already taking an SGLT2 inhibitor. The guidelines also recommend treating adults with CKD with an SGLT2 inhibitor if their eGFR is ≥20 mL/min/1.73 m², regardless of diabetes status [KDIGO 2024 R3.7.1], but this applies only if the patient's eGFR is ≥20 mL/min/1.73 m². Since the patient's eGFR and diabetes status are unknown, the decision on whether to start or continue an SGLT2 inhibitor cannot be made based on the provided evidence.",
+ "insufficient_evidence": true,
+ "sources": [
+  "UKKA 2023 use.people_without_dm.3 (2B), p.3",
+  "UKKA 2023 use.people_without_dm.2 (1B), p.3",
+  "KDIGO 2024 PP3.7.1, p.44",
+  "UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4",
+  "UKKA 2023 use.people_with_type_2_dm.3 (2B), p.3",
+  "KDIGO 2024 R3.7.2 (1A), p.44",
+  "KDIGO 2024 R3.7.1 (1A), p.44",
+  "UKKA 2023 use.people_with_type_2_dm.2 (2B), p.3",
+  "ADA 2025 11.5a (A), p.2",
+  "KDIGO 2024 R3.7.3 (2B), p.44",
+  "UKKA 2023 use.people_with_type_2_dm.1 (1A), p.3",
+  "UKKA 2023 use.people_without_dm.1 (1A), p.3",
+  "UKKA 2023 implementation.acute_decompensated_heart_failure.1 (2B), p.5",
+  "UKKA 2023 implementation.acute_decompensated_heart_failure.1, p.5",
+  "UKKA 2023 use.people_with_type_2_dm.1, p.3"
+ ],
+ "trace": "• continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4\n    only if diabetes_type ≠ T1 AND on_sglt2i = True (not known yet)\n• continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) — KDIGO 2024 PP3.7.1, p.44\n    only if on_sglt2i = True AND eGFR < 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (to slow progression of kidney disease) — UKKA 2023 use.people_without_dm.3 (2B), p.3\n    only if diabetes_type = none AND eGFR < 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (to slow rate of kidney function decline) — UKKA 2023 use.people_without_dm.2 (1B), p.3\n    only if diabetes_type = none AND eGFR between 20.0–45.0 mL/min/1.73m² AND uACR < 25.0 mg/mmol (not known yet)\n• start / offer: an SGLT2 inhibitor (consider initiating to slow progression) — UKKA 2023 use.people_with_type_2_dm.3 (2B), p.3\n    only if diabetes_type = T2 AND eGFR < 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor — KDIGO 2024 R3.7.2 (1A), p.44\n    only if eGFR ≥ 20.0 mL/min/1.73m² AND uACR ≥ 22.62 mg/mmol (not known yet)\n• start / offer: an SGLT2 inhibitor — KDIGO 2024 R3.7.1 (1A), p.44\n    only if diabetes_type = T2 AND eGFR ≥ 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (to modify cardiovascular risk and slow kidney function decline (eGFR > 45–60 mL/min/1.73 m²)) — UKKA 2023 use.people_with_type_2_dm.2 (2B), p.3\n    only if diabetes_type = T2 AND eGFR > 45.0 mL/min/1.73m² AND uACR < 25.0 mg/mmol (not known yet)\n• start / offer: an SGLT2 inhibitor (SGLT2 inhibitor with demonstrated benefit) — ADA 2025 11.5a (A), p.2\n    only if diabetes_type = T2 AND eGFR ≥ 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (suggest (2B)) — KDIGO 2024 R3.7.3 (2B), p.44\n    only if eGFR between 20.0–45.0 mL/min/1.73m² AND uACR < 22.62 mg/mmol (not known yet)\n• Does NOT apply: start / offer: an SGLT2 inhibitor — UKKA 2023 use.people_with_type_2_dm.1 (1A), p.3\n    because it needs primary_kidney_disease ≠ ADPKD, patient has primary_kidney_disease = ADPKD\n• Does NOT apply: start / offer: an SGLT2 inhibitor — UKKA 2023 use.people_without_dm.1 (1A), p.3\n    because it needs primary_kidney_disease ≠ ADPKD, patient has primary_kidney_disease = ADPKD\n• Does NOT apply: start / offer: an SGLT2 inhibitor — UKKA 2023 implementation.acute_decompensated_heart_failure.1 (2B), p.5\n    because it needs acute_decompensated_hf = True, patient has acute_decompensated_hf = no\n• Assumed: sglt2i_unsuitable = False (assumed: exclusion in KDIGO 2024 PP3.7.1, p.44 not mentioned)\n• Caveat: temporarily withhold: an SGLT2 inhibitor (for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD) if on_sglt2i = True and intermittent_fasting = True — UKKA 2023 implementation.diabetic_ketoacidosis.8 (2D), p.4\n• Caveat: temporarily withhold: an SGLT2 inhibitor (temporarily during acute illness (sick-day guidance)) if on_sglt2i = True and acute_illness = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5 (1C), p.4\n• Caveat: avoid / do not use: an SGLT2 inhibitor (do not use in women who are breastfeeding) if sex = female and breastfeeding = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3 (2D), p.5\n• Caveat: temporarily withhold: an SGLT2 inhibitor (withhold during prolonged fasting) if on_sglt2i = True and intermittent_fasting = True — KDIGO 2024 PP3.7.2, p.44\n• Caveat: stop: an SGLT2 inhibitor if planning_pregnancy = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.2 (2D), p.5",
+ "turns": [
+  {
+   "question": "What is the patient's current eGFR in mL/min/1.73m²? Does the patient have diabetes, and if so which type (options: none, T1, T2)? Is the patient admitted with acute decompensated heart failure?",
+   "asked_vars": [
+    "eGFR",
+    "diabetes_type",
+    "acute_decompensated_hf"
+   ],
+   "reply": "I don't know; no further information is available."
+  },
+  {
+   "question": "Does the patient have symptomatic heart failure?",
+   "asked_vars": [
+    "heart_failure"
+   ],
+   "reply": "I don't know; no further information is available."
+  }
+ ],
+ "facts": {
+  "primary_kidney_disease": "ADPKD",
+  "dialysis": false,
+  "kidney_transplant": false,
+  "acute_decompensated_hf": false,
+  "heart_failure": false
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "How should an SGLT2 inhibitor be used in a patient with CKD who has polycystic kidney disease (ADPKD)?",
+   "facts": {
+    "primary_kidney_disease": "ADPKD"
+   },
+   "question_type": "case",
+   "interventions": [
+    "SGLT2i"
+   ],
+   "problems": [],
+   "seconds": 11.5
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.2",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "ukka_2023:use.people_without_dm.1",
+    "ukka_2023:use.people_with_type_2_dm.1",
+    "ukka_2023:use.people_with_type_2_dm.3",
+    "ukka_2023:use.people_without_dm.3",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3",
+    "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.5"
+   ],
+   "targets": [
+    "SGLT2i"
+   ],
+   "focus_rules": 40,
+   "plan": "ask",
+   "ask": [
+    "eGFR",
+    "diabetes_type",
+    "acute_decompensated_hf"
+   ],
+   "reasons": [
+    "uACR: not asked — no value of it changes which guidelines recommend what",
+    "dialysis: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "sglt2i_unsuitable: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "intermittent_fasting: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "kidney_transplant: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "acute_illness: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "rasi_max_tolerated: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "breastfeeding: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "sex: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "planning_pregnancy: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "genital_infection: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "pregnant: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "active_foot_disease: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "surgery_planned: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "dka_episode: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: ASK — changes which guidelines recommend what",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "acute_decompensated_hf: ASK — changes which guidelines recommend what"
+   ],
+   "question": "What is the patient's current eGFR in mL/min/1.73m²? Does the patient have diabetes, and if so which type (options: none, T1, T2)? Is the patient admitted with acute decompensated heart failure?",
+   "seconds": 7.3
+  },
+  {
+   "event": "reply",
+   "text": "I don't know; no further information is available.",
+   "facts": {
+    "acute_decompensated_hf": false
+   },
+   "dialogue_facts_added": {
+    "dialysis": false,
+    "kidney_transplant": false
+   },
+   "unknown": [
+    "diabetes_type",
+    "eGFR"
+   ],
+   "problems": [
+    "could not convert string to float: 'unknown'",
+    "diabetes_type: 'unknown' not in ('none', 'T1', 'T2')",
+    "dropped guideline='ADA' (not mentioned in the text)"
+   ],
+   "seconds": 36.3
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "ukka_2023:use.people_with_type_2_dm.1",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3",
+    "nice_ng203:1.6.9",
+    "ukka_2023:use.people_without_dm.3",
+    "ukka_2023:implementation.acute_decompensated_heart_failure.1",
+    "ukka_2023:use.people_without_dm.1"
+   ],
+   "targets": [
+    "SGLT2i"
+   ],
+   "focus_rules": 40,
+   "plan": "ask",
+   "ask": [
+    "heart_failure"
+   ],
+   "reasons": [
+    "sglt2i_unsuitable: exclusion, not mentioned -> assumed absent",
+    "diabetes_type: already asked, user could not say -> left unknown",
+    "eGFR: already asked, user could not say -> left unknown",
+    "uACR: not asked — no value of it changes which guidelines recommend what",
+    "on_sglt2i: not asked — treatment prerequisite and no current treatment was mentioned; the answer states it as a condition",
+    "intermittent_fasting: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "acute_illness: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "rasi_max_tolerated: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "breastfeeding: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "sex: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "planning_pregnancy: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "genital_infection: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "pregnant: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "active_foot_disease: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "surgery_planned: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "dka_episode: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "heart_failure: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Does the patient have symptomatic heart failure?",
+   "seconds": 4.0
+  },
+  {
+   "event": "reply",
+   "text": "I don't know; no further information is available.",
+   "facts": {
+    "heart_failure": false
+   },
+   "dialogue_facts_added": {},
+   "unknown": [
+    "heart_failure"
+   ],
+   "problems": [
+    "dropped guideline='ADA' (not mentioned in the text)"
+   ],
+   "seconds": 30.6
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ukka_2023:implementation.acute_decompensated_heart_failure.1",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "ukka_2023:use.people_with_type_2_dm.1",
+    "ukka_2023:use.people_without_dm.3",
+    "nice_ng203:1.6.9",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3"
+   ],
+   "targets": [
+    "SGLT2i"
+   ],
+   "focus_rules": 40,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "sglt2i_unsuitable: exclusion, not mentioned -> assumed absent",
+    "diabetes_type: already asked, user could not say -> left unknown",
+    "eGFR: already asked, user could not say -> left unknown",
+    "uACR: not asked — no value of it changes which guidelines recommend what",
+    "on_sglt2i: not asked — treatment prerequisite and no current treatment was mentioned; the answer states it as a condition",
+    "intermittent_fasting: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "acute_illness: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "rasi_max_tolerated: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "breastfeeding: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "sex: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "planning_pregnancy: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "genital_infection: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "pregnant: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "active_foot_disease: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "surgery_planned: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "dka_episode: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "Insufficient evidence is available to determine the specific use of an SGLT2 inhibitor in this patient with chronic kidney disease and polycystic kidney disease (ADPKD). The guidelines suggest that an SGLT2 inhibitor can be continued until the need for dialysis or kidney transplantation arises [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4], but this recommendation applies only if the patient does not have type 1 diabetes and is already taking an SGLT2 inhibitor. The guidelines also recommend treating adults with CKD with an SGLT2 inhibitor if their eGFR is ≥20 mL/min/1.73 m², regardless of diabetes status [KDIGO 2024 R3.7.1], but this applies only if the patient's eGFR is ≥20 mL/min/1.73 m². Since the patient's eGFR and diabetes status are unknown, the decision on whether to start or continue an SGLT2 inhibitor cannot be made based on the provided evidence.",
+   "insufficient_evidence": true,
+   "unknown": [
+    "diabetes_type",
+    "eGFR"
+   ],
+   "trace": "• continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4\n    only if diabetes_type ≠ T1 AND on_sglt2i = True (not known yet)\n• continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) — KDIGO 2024 PP3.7.1, p.44\n    only if on_sglt2i = True AND eGFR < 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (to slow progression of kidney disease) — UKKA 2023 use.people_without_dm.3 (2B), p.3\n    only if diabetes_type = none AND eGFR < 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (to slow rate of kidney function decline) — UKKA 2023 use.people_without_dm.2 (1B), p.3\n    only if diabetes_type = none AND eGFR between 20.0–45.0 mL/min/1.73m² AND uACR < 25.0 mg/mmol (not known yet)\n• start / offer: an SGLT2 inhibitor (consider initiating to slow progression) — UKKA 2023 use.people_with_type_2_dm.3 (2B), p.3\n    only if diabetes_type = T2 AND eGFR < 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor — KDIGO 2024 R3.7.2 (1A), p.44\n    only if eGFR ≥ 20.0 mL/min/1.73m² AND uACR ≥ 22.62 mg/mmol (not known yet)\n• start / offer: an SGLT2 inhibitor — KDIGO 2024 R3.7.1 (1A), p.44\n    only if diabetes_type = T2 AND eGFR ≥ 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (to modify cardiovascular risk and slow kidney function decline (eGFR > 45–60 mL/min/1.73 m²)) — UKKA 2023 use.people_with_type_2_dm.2 (2B), p.3\n    only if diabetes_type = T2 AND eGFR > 45.0 mL/min/1.73m² AND uACR < 25.0 mg/mmol (not known yet)\n• start / offer: an SGLT2 inhibitor (SGLT2 inhibitor with demonstrated benefit) — ADA 2025 11.5a (A), p.2\n    only if diabetes_type = T2 AND eGFR ≥ 20.0 mL/min/1.73m² (not known yet)\n• start / offer: an SGLT2 inhibitor (suggest (2B)) — KDIGO 2024 R3.7.3 (2B), p.44\n    only if eGFR between 20.0–45.0 mL/min/1.73m² AND uACR < 22.62 mg/mmol (not known yet)\n• Does NOT apply: start / offer: an SGLT2 inhibitor — UKKA 2023 use.people_with_type_2_dm.1 (1A), p.3\n    because it needs primary_kidney_disease ≠ ADPKD, patient has primary_kidney_disease = ADPKD\n• Does NOT apply: start / offer: an SGLT2 inhibitor — UKKA 2023 use.people_without_dm.1 (1A), p.3\n    because it needs primary_kidney_disease ≠ ADPKD, patient has primary_kidney_disease = ADPKD\n• Does NOT apply: start / offer: an SGLT2 inhibitor — UKKA 2023 implementation.acute_decompensated_heart_failure.1 (2B), p.5\n    because it needs acute_decompensated_hf = True, patient has acute_decompensated_hf = no\n• Assumed: sglt2i_unsuitable = False (assumed: exclusion in KDIGO 2024 PP3.7.1, p.44 not mentioned)\n• Caveat: temporarily withhold: an SGLT2 inhibitor (for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD) if on_sglt2i = True and intermittent_fasting = True — UKKA 2023 implementation.diabetic_ketoacidosis.8 (2D), p.4\n• Caveat: temporarily withhold: an SGLT2 inhibitor (temporarily during acute illness (sick-day guidance)) if on_sglt2i = True and acute_illness = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5 (1C), p.4\n• Caveat: avoid / do not use: an SGLT2 inhibitor (do not use in women who are breastfeeding) if sex = female and breastfeeding = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3 (2D), p.5\n• Caveat: temporarily withhold: an SGLT2 inhibitor (withhold during prolonged fasting) if on_sglt2i = True and intermittent_fasting = True — KDIGO 2024 PP3.7.2, p.44\n• Caveat: stop: an SGLT2 inhibitor if planning_pregnancy = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.2 (2D), p.5",
+   "sources": [
+    "UKKA 2023 use.people_without_dm.3 (2B), p.3",
+    "UKKA 2023 use.people_without_dm.2 (1B), p.3",
+    "KDIGO 2024 PP3.7.1, p.44",
+    "UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4",
+    "UKKA 2023 use.people_with_type_2_dm.3 (2B), p.3",
+    "KDIGO 2024 R3.7.2 (1A), p.44",
+    "KDIGO 2024 R3.7.1 (1A), p.44",
+    "UKKA 2023 use.people_with_type_2_dm.2 (2B), p.3",
+    "ADA 2025 11.5a (A), p.2",
+    "KDIGO 2024 R3.7.3 (2B), p.44",
+    "UKKA 2023 use.people_with_type_2_dm.1 (1A), p.3",
+    "UKKA 2023 use.people_without_dm.1 (1A), p.3",
+    "UKKA 2023 implementation.acute_decompensated_heart_failure.1 (2B), p.5",
+    "UKKA 2023 implementation.acute_decompensated_heart_failure.1, p.5",
+    "UKKA 2023 use.people_with_type_2_dm.1, p.3"
+   ],
+   "evidence": "\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4] grade 1A, p.4: continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises)\n  met: dialysis = False ✓; kidney_transplant = False ✓\n  text: We recommend that SGLT-2 inhibition can be continued until the need for dialysis or kidney transplantation arises\n  applies only if: diabetes_type ≠ T1 AND on_sglt2i = True (not known for this patient)\n[KDIGO 2024 PP3.7.1] grade n/a, p.44: continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated)\n  met: sglt2i_unsuitable = False ✓; dialysis = False ✓\n  text: Once an SGLT2i is initiated, it is reasonable to continue an SGLT2i even if the eGFR falls below 20 ml/min per 1.73 m², unless it is not tolerated or KRT is initiated.\n  applies only if: on_sglt2i = True AND eGFR < 20.0 mL/min/1.73m² (not known for this patient)\n[UKKA 2023 use.people_without_dm.3] grade 2B, p.3: start / offer: an SGLT2 inhibitor (to slow progression of kidney disease)\n  met: applies to everyone with CKD\n  text: We suggest clinicians consider initiating SGLT-2 inhibition in people with an eGFR below 20 mL/min/1.73 m² to slow progression of kidney disease\n  applies only if: diabetes_type = none AND eGFR < 20.0 mL/min/1.73m² (not known for this patient)\n[UKKA 2023 use.people_without_dm.2] grade 1B, p.3: start / offer: an SGLT2 inhibitor (to slow rate of kidney function decline)\n  met: applies to everyone with CKD\n  text: We recommend initiating SGLT-2 inhibition to slow rate of kidney function decline in people with an eGFR of 20–45 mL/min/1.73 m² and a uACR of < 25 mg/mmol [Footnote b: urinary protein-to-creatinine ratio of 35 mg/mmol can be considered equivalent]\n  applies only if: diabetes_type = none AND eGFR between 20.0–45.0 mL/min/1.73m² AND uACR < 25.0 mg/mmol (not known for this patient)\n[UKKA 2023 use.people_with_type_2_dm.3] grade 2B, p.3: start / offer: an SGLT2 inhibitor (consider initiating to slow progression)\n  met: applies to everyone with CKD\n  text: We suggest clinicians consider initiating SGLT-2 inhibition in people with an eGFR below 20 mL/min/1.73 m² to slow progression of kidney disease\n  applies only if: diabetes_type = T2 AND eGFR < 20.0 mL/min/1.73m² (not known for this patient)\n[KDIGO 2024 R3.7.2] grade 1A, p.44: start / offer: an SGLT2 inhibitor\n  met: age_group = adult ✓\n  text: We recommend treating adults with CKD with an SGLT2i for the following (1A): • eGFR ≥20 ml/min per 1.73 m² with urine ACR ≥200 mg/g (≥20 mg/mmol), or • heart failure, irrespective of level of albuminuria.\n  applies only if: eGFR ≥ 20.0 mL/min/1.73m² AND uACR ≥ 22.62 mg/mmol (not known for this patient)\n[KDIGO 2024 R3.7.1] grade 1A, p.44: start / offer: an SGLT2 inhibitor\n  met: applies to everyone with CKD\n  text: We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR ≥20 ml/min per 1.73 m² with an SGLT2i (1A).\n  applies only if: diabetes_type = T2 AND eGFR ≥ 20.0 mL/min/1.73m² (not known for this patient)\n[UKKA 2023 use.people_with_type_2_dm.2] grade 2B, p.3: start / offer: an SGLT2 inhibitor (to modify cardiovascular risk and slow kidney function decline (eGFR > 45–60 mL/min/1.73 m²))\n  met: applies to everyone with CKD\n  text: We suggest initiating SGLT-2 inhibition to modify cardiovascular risk and slow rate of kidney function decline in people with an eGFR > 45–60 mL/min/1.73 m² and a uACR of < 25 mg/mmol, recognising effects on glycaemic control will be limited\n  applies only if: diabetes_type = T2 AND eGFR > 45.0 mL/min/1.73m² AND uACR < 25.0 mg/mmol (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[UKKA 2023 use.people_with_type_2_dm.1] p.3: start / offer: an SGLT2 inhibitor\n  does not apply because: requires primary_kidney_disease ≠ ADPKD, but the patient has primary_kidney_disease = ADPKD\n  text: We recommend initiating SGLT-2 inhibition in people with chronic kidney disease and type 2 diabetes, irrespective of primary kidney disease, for any of the following 4 clinical scenarios: a) eGFR of 20–45 mL/min/1.73 m² b) eGFR of > 45 mL/min/1.73 m² and a urinary albumin-to-creatinine ratio (uACR) of ≥ 25 mg/mmol c) Symptomatic heart failure, irrespective of ejection fraction d) Established coron\n[UKKA 2023 use.people_without_dm.1] p.3: start / offer: an SGLT2 inhibitor\n  does not apply because: requires primary_kidney_disease ≠ ADPKD, but the patient has primary_kidney_disease = ADPKD\n  text: We recommend initiating SGLT-2 inhibition in people with chronic kidney disease, irrespective of primary kidney disease, for any of the following clinical scenarios: (a) eGFR of ≥ 20 mL/min/1.73 m² and a urinary albumin-to-creatinine ratio (uACR) of ≥ 25 mg/mmol (b) Symptomatic heart failure, irrespective of ejection fraction [Footnote a: excludes people with polycystic kidney disease, type 1 diab\n[UKKA 2023 implementation.acute_decompensated_heart_failure.1] p.5: start / offer: an SGLT2 inhibitor\n  does not apply because: requires acute_decompensated_hf = True, but the patient has acute_decompensated_hf = no\n  text: We suggest initiating SGLT-2 inhibition in people with CKD (eGFR ≥ 20 mL/min/1.73 m²) with acute decompensated heart failure\n\nASSUMPTIONS: sglt2i_unsuitable = False (assumed: exclusion in KDIGO 2024 PP3.7.1, p.44 not mentioned)\n\nCAVEATS: temporarily withhold: an SGLT2 inhibitor (for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD) if on_sglt2i = True and intermittent_fasting = True — UKKA 2023 implementation.diabetic_ketoacidosis.8 (2D), p.4; temporarily withhold: an SGLT2 inhibitor (temporarily during acute illness (sick-day guidance)) if on_sglt2i = True and acute_illness = True — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5 (1C), p.4; avoid / do not use: an SGLT2 inhibitor (do not use in women who are breastfeeding) if sex = female and breastfeeding = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3 (2D), p.5; temporarily withhold: an SGLT2 inhibitor (withhold during prolonged fasting) if on_sglt2i = True and intermittent_fasting = True — KDIGO 2024 PP3.7.2, p.44; stop: an SGLT2 inhibitor if planning_pregnancy = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.2 (2D), p.5\n\nWHY (guideline rationale):\n[ADA 2025 rationale, p.7] In sum, for people with type 2 diabetes and CKD, use of an SGLT2 inhibitor is recommended to reduce CKD progression and cardiovascular events in people with an eGFR ≥20 mL/min/ Of note, GLP-1 RAs may also be used at low eGFR for cardiovascular protection but may require dose adjustment\n[UKKA 2023 rationale, p.11] Two of the four clinical trials of SGLT-2 inhibition conducted in people with CKD have enrolled people without diabetes (DAPA-CKD and EMPA-KIDNEY), and in both trials SGLT-2 inhibition has been continued below an eGFR of 20 mL/min/1.73 m² without evidence of increased adverse events [1, 3]. In EMPA- KIDNEY, in which over half of the participants did not have diabetes, SGLT-2 inhibition was shown to have consistent relative benefits across the spectrum of eGFR, including among people with eGFR < 20 mL/ min/1.73 m² (Fig. 4) [3]. Given that people with low eGFR are at high risk of progression to kidney failure, the absolute benefit is likely to be considerable for this population, irrespective \n[KDIGO 2024 rationale, p.99] (SGLT2i) The Work Group concurs with the KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease, which stated: “We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR ≥20 ml/min per 1.73 m² with an SGLT2i (1A).”23 However, in this guideline, we offer a more general 1A recommendation for adults with CKD. We also highlight practice points from the KDIGO Diabetes guideline for diabetes management in CKD, which are also relevant for people with CKD without diabetes:\n[UKKA 2023 rationale, p.9] Clinical trials of SGLT-2 inhibition conducted in populations with CKD have continued SGLT-2 inhibition until the initiation of kidney replacement therapy, providing indirect evidence to support the use of this SGLT-2 inhibition in this population [1–3]. Furthermore, data from EMPA-KIDNEY indicates that the benefit of SGLT-2 inhibition in terms of progression of kidney disease is not attenuated in people with an eGFR < 20 mL/min/1.73 m² (Fig. 4). There is no suggestion from the data that kidney benefits of SGLT-2 inhibition begin to attenuate down to an eGFR of 15 mL/min/1.73 m² , and those with very low eGFR are at particularly high risk (Fig. 4). We outcome of EMPA-KIDNEY, by baseline eGFR\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[UKKA 2023 implementation.acute_decompensated_heart_failure.1, p.5] We suggest initiating SGLT-2 inhibition in people with CKD (eGFR ≥ 20 mL/min/1.73 m²) with acute decompensated heart failure\n[UKKA 2023 use.people_with_type_2_dm.1, p.3] We recommend initiating SGLT-2 inhibition in people with chronic kidney disease and type 2 diabetes, irrespective of primary kidney disease, for any of the following 4 clinical scenarios: a) eGFR of 20–45 mL/min/1.73 m² b) eGFR of > 45 mL/min/1.73 m² and a urinary albumin-to-creatinine ratio (uACR) of ≥ 25 mg/mmol c) Symptomatic heart failure, irrespective of ejection fraction d) Established coron",
+   "seconds": 36.5
+  }
+ ],
+ "seconds": 107.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Fails to address the ADPKD exclusion from UKKA's trial-based recommendation and the separate heart failure indication, instead claiming insufficient evidence due to missing eGFR and diabetes status.",
+   "item": "J205"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it addresses the uncertainty and provides relevant guidelines, but it does not specifically address the situation of ADPKD with or without HF as mentioned in the reference."
+ }
+}
