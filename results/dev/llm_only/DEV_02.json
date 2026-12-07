@@ -1,0 +1,17 @@
+{
+ "case_id": "DEV_02",
+ "branch": null,
+ "simulated_reply": null,
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does UKKA 2023 advise about an SGLT2 inhibitor while acute pyelonephritis is being treated?",
+ "answer": "The UK Kidney Association 2023 guideline does not provide specific advice on the use of SGLT2 inhibitors during acute pyelonephritis treatment. Therefore, there is insufficient evidence to draw a conclusion from the provided guidelines.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 7.5
+}

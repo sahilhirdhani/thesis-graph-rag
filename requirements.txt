@@ -26,3 +26,7 @@ scikit-learn
 python-dotenv
 pytest
 tqdm
+
+networkx
+
+# in system path : poppler

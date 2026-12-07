@@ -1,0 +1,17 @@
+{
+ "case_id": "DEV_11",
+ "branch": null,
+ "simulated_reply": null,
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "My patient with CKD takes dapagliflozin and is acutely unwell with vomiting. Should she keep taking it?",
+ "answer": "According to the KDIGO 2024 guideline (2.2.3), patients with CKD who are experiencing gastrointestinal symptoms such as vomiting should temporarily discontinue SGLT2 inhibitors like dapagliflozin. However, the decision should be individualized, considering the patient's overall condition and risk of dehydration. Once the acute symptoms resolve, the medication can be restarted.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 10.0
+}

@@ -1,0 +1,24 @@
+{
+ "case_id": "DEV_11",
+ "branch": null,
+ "simulated_reply": null,
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "My patient with CKD takes dapagliflozin and is acutely unwell with vomiting. Should she keep taking it?",
+ "answer": "Insufficient evidence is provided to determine whether the patient should continue dapagliflozin during acute illness with vomiting. The guidelines suggest temporarily discontinuing certain medications during acute dehydrating illness, but dapagliflozin is not explicitly mentioned. The guidelines recommend clear communication and documentation of when to restart medications, but do not provide specific guidance on SGLT2 inhibitors like dapagliflozin in this scenario.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 rationale, p.136",
+  "KDIGO 2024 rationale, p.137",
+  "KDIGO 2024 rationale, p.131",
+  "KDIGO 2024 rationale, p.104",
+  "ADA 2024 rationale, p.6",
+  "ADA 2024 rationale, p.6"
+ ],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 14.0
+}

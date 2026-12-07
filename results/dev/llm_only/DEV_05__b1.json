@@ -1,0 +1,17 @@
+{
+ "case_id": "DEV_05",
+ "branch": "If hypertension, no diabetes",
+ "simulated_reply": "The patient is hypertension, no diabetes.",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD has an ACR of 40 mg/mmol. Should an ARB be offered?",
+ "answer": "According to the KDIGO 2024 guideline (Recommendation 10.1.1), an angiotensin receptor blocker (ARB) may be considered for patients with chronic kidney disease (CKD) and albuminuria, including an albumin-to-creatinine ratio (ACR) of 40 mg/mmol, to reduce the risk of progression of kidney disease and cardiovascular events. However, the decision should be made in consultation with the patient considering the potential benefits and risks.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 13.4
+}

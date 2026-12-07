@@ -1,0 +1,17 @@
+{
+ "case_id": "DEV_09",
+ "branch": "If pregnant or planning pregnancy",
+ "simulated_reply": "The patient is pregnant or planning pregnancy.",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 34-year-old woman with type 2 diabetes and CKD (eGFR 50, ACR 40 mg/mmol) — should she start an SGLT2 inhibitor?",
+ "answer": "According to the UK Kidney Association 2023 SGLT2 inhibitor guideline, SGLT2 inhibitors may be considered for patients with type 2 diabetes and CKD stage 3a (eGFR 45-59 mL/min/1.73 m²) to reduce the risk of cardiovascular events. However, the NICE NG203 guideline does not specifically recommend SGLT2 inhibitors for CKD stage 3a without additional risk factors. Given the patient's eGFR of 50 mL/min/1.73 m², which is at the lower end of stage 3a, the decision should be made on an individual basis considering other risk factors and potential benefits.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 17.9
+}

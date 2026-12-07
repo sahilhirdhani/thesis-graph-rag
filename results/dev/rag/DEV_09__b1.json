@@ -1,0 +1,24 @@
+{
+ "case_id": "DEV_09",
+ "branch": "If not pregnant and not planning",
+ "simulated_reply": "Regarding the patient: not pregnant and not planning.",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 34-year-old woman with type 2 diabetes and CKD (eGFR 50, ACR 40 mg/mmol) — should she start an SGLT2 inhibitor?",
+ "answer": "Based on the provided guidelines, the 34-year-old woman with type 2 diabetes and CKD (eGFR 50, ACR 40 mg/mmol) should consider starting an SGLT2 inhibitor. Both the ADA 2024 and 2025 guidelines recommend the use of SGLT2 inhibitors for reducing CKD progression and cardiovascular events in individuals with an eGFR ≥20 mL/min/1.73 m², which applies to this patient. Additionally, NICE NG203 supports the use of SGLT2 inhibitors in similar scenarios, making it a suitable option for her management.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2024 11.5b, p.2",
+  "ADA 2025 11.5a, p.2",
+  "ADA 2024 11.5a, p.2",
+  "ADA 2024 rationale, p.6",
+  "ADA 2025 rationale, p.7",
+  "NICE NG203 1.6.9, p.33"
+ ],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 17.5
+}

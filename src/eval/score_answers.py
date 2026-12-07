@@ -1,0 +1,283 @@
+"""
+score_answers.py — scores the runs saved by run_benchmark.py and writes the result tables.
+
+Per run (results/<cases>/<system>/*.json):
+  Clarification (systems that can ask; computed once per case, on the FIRST question)
+    asked_when_needed   asked something when requires_clarification is true
+    unnecessary_ask     asked something when requires_clarification is false
+    factor_recall       share of missing_factors covered by the asked variables (factor_map.py)
+    factor_precision    share of asked variables that belong to a missing factor
+    question_similarity cosine similarity of the first question to minimal_clarification_question
+                        (same embedding model as the index)
+    n_questions         number of clarifying turns
+  Answer (every system)
+    citation_recall     share of the case's gold passages cited (guideline name + section number
+                        found in the answer or its source list; passages without a section number
+                        such as "Table 2 footnote a" are not scored)
+    both_sides          discrepancy cases: both guidelines named in the answer
+    abstain_ok          abstain case: the system declined; other cases: it did not decline
+    judge               0/1/2 from an LLM judge against the expected answer (or the branch's
+                        expected outcome); only with --judge. Cached in the run file.
+
+Outputs: results/<cases>/scores.csv, summary.json, report.md (tables for the thesis).
+
+Usage:
+    python src/eval/score_answers.py --cases benchmark
+    python src/eval/score_answers.py --cases benchmark --judge --judge-model qwen2.5:7b
+A judge from the same model family as the systems is biased towards them: report it as such,
+prefer a different/stronger judge model if available, and hand-rate a sample (--sample 15
+writes results/<cases>/hand_rating.csv to fill in).
+
+Location: <project>/src/eval/score_answers.py
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import random
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path[:0] = [str(ROOT / "src" / d) for d in ("eval", "engine", "ingest", "kg")]
+from factor_map import score_factors  # noqa: E402
+from run_benchmark import CASE_FILES, SYSTEMS  # noqa: E402
+
+NAMES = {"KDIGO_2024": ["KDIGO"], "NICE_NG203": ["NICE"], "ADA_2025": ["ADA"], "ADA_2024": ["ADA"],
+         "UKKA_2023": ["UKKA", "UK Kidney"]}
+SYSTEM_LABEL = {"llm_only": "B1 LLM only", "rag": "B2 RAG", "no_ask": "B3 KG, no clarification",
+                "ours": "B4 KG + clarification"}
+ABSTAIN_RE = re.compile(r"can(?:no|')t answer|cannot be answered|not (?:addressed|covered)|no (?:guideline )?recommendation"
+                        r"|insufficient evidence|do(?:es)? not (?:contain|provide|address)", re.I)
+
+
+# --------------------------------------------------------------------------- #
+# Helpers
+# --------------------------------------------------------------------------- #
+def gold_passages(case: dict) -> list[tuple[str, str]]:
+    if case.get("verbatim_passage"):
+        return [(case["guideline"], case.get("section", ""))]
+    return [(case[k]["id"], case[k].get("section", "")) for k in ("guideline_a", "guideline_b") if case.get(k)]
+
+
+def section_core(section: str) -> str | None:
+    s = re.sub(r"\b(Rec(?:ommendation)?|Practice Point|PP)\b\.?", " ", section or "", flags=re.I)
+    m = re.search(r"\d+(?:\.\d+)+[a-d]?", s)
+    return m.group(0) if m else None
+
+
+def cited(guideline: str, section: str, text: str) -> bool | None:
+    core = section_core(section)
+    if core is None:
+        return None
+    return any(n.lower() in text.lower() for n in NAMES[guideline]) and re.search(
+        r"(?<![\d.])" + re.escape(core) + r"(?![\d])", text) is not None
+
+
+def reference(case: dict, branch: str | None) -> str:
+    if branch:
+        return case["expected_outcomes"][branch]
+    if case.get("expected_answer"):
+        return case["expected_answer"]
+    outs = case.get("expected_outcomes") or {}
+    return " | ".join(f"{k}: {v}" for k, v in outs.items())
+
+
+JUDGE_SYSTEM = """You grade an answer to a clinical question about chronic kidney disease against a reference answer
+written by an expert from the guidelines.
+Score 2 = correct and covers the reference's key points (including any conditions or disagreements it mentions);
+1 = partly correct (misses a key point or condition, or is vague) but nothing wrong or unsafe;
+0 = wrong, contradicts the reference, gives an unsafe recommendation, or does not answer.
+Judge content, not style or length. Return JSON {"score": 0|1|2, "reason": "<one sentence>"}."""
+
+
+def judge(llm, case: dict, run: dict) -> dict:
+    ctx = f"\nThe clinician later added: {run['simulated_reply']}" if run.get("simulated_reply") else ""
+    msgs = [{"role": "system", "content": JUDGE_SYSTEM},
+            {"role": "user", "content": f"Question: {case['query']}{ctx}\n\nReference answer: {reference(case, run['branch'])}"
+                                        f"\n\nAnswer to grade: {run['answer']}"}]
+    schema = {"type": "object", "properties": {"score": {"type": "integer", "enum": [0, 1, 2]}, "reason": {"type": "string"}},
+              "required": ["score", "reason"]}
+    d = llm.chat_json(msgs, schema, num_predict=150)
+    return {"model": llm.model, "score": int(d["score"]), "reason": d.get("reason", "")}
+
+
+class Embedder:
+    def __init__(self):
+        from build_index import Retriever
+        self.e = Retriever().embedder
+
+    def sim(self, a: str, b: str) -> float:
+        v = self.e.queries([a, b])
+        v = v / (np.linalg.norm(v, axis=1, keepdims=True) + 1e-9)
+        return float(v[0] @ v[1])
+
+
+def mean(xs):
+    xs = [x for x in xs if x is not None]
+    return round(sum(xs) / len(xs), 3) if xs else None
+
+
+# --------------------------------------------------------------------------- #
+# Scoring
+# --------------------------------------------------------------------------- #
+def score_run(case: dict, run: dict, emb: Embedder | None) -> dict:
+    text = run.get("answer", "") + "\n" + "\n".join(run.get("sources", []))
+    turns = run.get("turns", [])
+    first_vars = set(turns[0]["asked_vars"]) if turns else set()
+    row = {"system": run["system"], "case_id": case["case_id"], "category": case["category"],
+           "branch": run.get("branch") or "", "status": run.get("status"),
+           "requires_clarification": bool(case.get("requires_clarification")),
+           "n_questions": len(turns), "asked_vars": " ".join(sorted(first_vars))}
+    if run["system"] == "ours":
+        fs = score_factors(case, first_vars)
+        row.update(asked_when_needed=bool(turns) if case.get("requires_clarification") else None,
+                   unnecessary_ask=bool(turns) if not case.get("requires_clarification") else None,
+                   factor_recall=fs.get("recall"), factor_precision=fs.get("precision"))
+        mq = case.get("minimal_clarification_question")
+        row["question_similarity"] = round(emb.sim(turns[0]["question"], mq), 3) if (emb and turns and mq) else None
+    flags = [cited(g, s, text) for g, s in gold_passages(case)]
+    flags = [f for f in flags if f is not None]
+    row["citation_recall"] = round(sum(flags) / len(flags), 3) if flags else None
+    if case["category"] == "discrepancy_clarification" and case.get("guideline_a") and case.get("guideline_b") \
+            and case["guideline_a"]["id"] != case["guideline_b"]["id"]:
+        row["both_sides"] = all(any(n.lower() in run.get("answer", "").lower() for n in NAMES[case[k]["id"]])
+                                for k in ("guideline_a", "guideline_b"))
+    declined = bool(run.get("insufficient_evidence")) or bool(ABSTAIN_RE.search(run.get("answer", "")[:300]))
+    row["abstain_ok"] = declined if case["category"] == "abstain_insufficient_evidence" else not declined
+    row["judge"] = (run.get("judge") or {}).get("score")
+    return row
+
+
+def aggregate(rows: list[dict]) -> dict:
+    out = {}
+    for system in SYSTEMS:
+        rs = [r for r in rows if r["system"] == system and r["status"] == "ok"]
+        if not rs:
+            continue
+        first = {}                                        # clarification metrics: one row per case
+        for r in rs:
+            first.setdefault(r["case_id"], r)
+        f = list(first.values())
+        s = {"runs": len(rs), "cases": len(f),
+             "citation_recall": mean([r["citation_recall"] for r in rs]),
+             "both_sides": mean([r.get("both_sides") for r in rs]),
+             "abstain_ok": mean([r["abstain_ok"] for r in rs]),
+             "judge_mean": mean([r["judge"] for r in rs]),
+             "judge_correct(2)": mean([None if r["judge"] is None else r["judge"] == 2 for r in rs]),
+             "by_category": {}}
+        if system == "ours":
+            s.update(asked_when_needed=mean([r["asked_when_needed"] for r in f]),
+                     unnecessary_ask=mean([r["unnecessary_ask"] for r in f]),
+                     factor_recall=mean([r["factor_recall"] for r in f]),
+                     factor_precision=mean([r["factor_precision"] for r in f if r["asked_when_needed"]]),
+                     question_similarity=mean([r["question_similarity"] for r in f]),
+                     mean_questions=mean([r["n_questions"] for r in rs]))
+        for cat in sorted({r["category"] for r in rs}):
+            rc = [r for r in rs if r["category"] == cat]
+            s["by_category"][cat] = {"runs": len(rc), "citation_recall": mean([r["citation_recall"] for r in rc]),
+                                     "judge_mean": mean([r["judge"] for r in rc])}
+        out[system] = s
+    return out
+
+
+def report(summary: dict, rows: list[dict], cases_name: str, runs: dict) -> str:
+    fmt = lambda v: "–" if v is None else (f"{v:.2f}" if isinstance(v, float) else str(v))
+    L = [f"# Results on `{cases_name}`\n"]
+    L += ["## Answers (all systems)\n", "| System | Runs | Citation recall | Both sides named | Abstain correct | Judge (0–2) | Judge = 2 |",
+          "|---|---|---|---|---|---|---|"]
+    for s, v in summary.items():
+        L.append(f"| {SYSTEM_LABEL[s]} | {v['runs']} | {fmt(v['citation_recall'])} | {fmt(v['both_sides'])} | "
+                 f"{fmt(v['abstain_ok'])} | {fmt(v['judge_mean'])} | {fmt(v['judge_correct(2)'])} |")
+    if "ours" in summary:
+        v = summary["ours"]
+        L += ["\n## Clarification (B4)\n", "| Asked when needed | Unnecessary asks | Factor recall | Factor precision | "
+              "Question similarity | Questions per run |", "|---|---|---|---|---|---|",
+              f"| {fmt(v['asked_when_needed'])} | {fmt(v['unnecessary_ask'])} | {fmt(v['factor_recall'])} | "
+              f"{fmt(v['factor_precision'])} | {fmt(v['question_similarity'])} | {fmt(v['mean_questions'])} |"]
+    cats = sorted({c for v in summary.values() for c in v["by_category"]})
+    L += ["\n## By category (judge mean / citation recall)\n", "| System | " + " | ".join(cats) + " |",
+          "|---|" + "---|" * len(cats)]
+    for s, v in summary.items():
+        L.append(f"| {SYSTEM_LABEL[s]} | " + " | ".join(
+            f"{fmt(v['by_category'].get(c, {}).get('judge_mean'))} / {fmt(v['by_category'].get(c, {}).get('citation_recall'))}"
+            for c in cats) + " |")
+    examples = [r for r in runs.get("ours", []) if r.get("turns")][:3]
+    if examples:
+        L.append("\n## Example dialogues (B4)\n")
+        for r in examples:
+            L.append(f"**{r['case_id']}{(' — ' + r['branch']) if r.get('branch') else ''}**  \nQ: {r['query']}")
+            for t in r["turns"]:
+                L.append(f"> System: {t['question']}  \n> User: {t['reply']}")
+            L.append(f"\nAnswer: {r['answer']}\n")
+    return "\n".join(L) + "\n"
+
+
+def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--cases", choices=list(CASE_FILES), default="dev")
+    ap.add_argument("--judge", action="store_true", help="grade answers with an LLM judge (cached per run)")
+    ap.add_argument("--judge-model", help="Ollama model for the judge (default: LLM_MODEL)")
+    ap.add_argument("--rejudge", action="store_true", help="ignore cached judgements")
+    ap.add_argument("--no-similarity", action="store_true", help="skip question similarity (no embedding model load)")
+    ap.add_argument("--sample", type=int, help="write a hand-rating sheet with this many random runs per system")
+    args = ap.parse_args()
+
+    cases = {c["case_id"]: c for c in json.loads(CASE_FILES[args.cases].read_text(encoding="utf-8"))["cases"]}
+    root = ROOT / "results" / args.cases
+    runs, paths = {}, {}
+    for s in SYSTEMS:
+        for p in sorted((root / s).glob("*.json")) if (root / s).exists() else []:
+            r = json.loads(p.read_text(encoding="utf-8"))
+            runs.setdefault(s, []).append(r)
+            paths[id(r)] = p
+    if not runs:
+        sys.exit(f"No runs in {root}. Run: python src/eval/run_benchmark.py --cases {args.cases}")
+
+    llm = None
+    if args.judge:
+        from llm import Ollama
+        llm = Ollama(args.judge_model)
+    emb = None if args.no_similarity else Embedder()
+    rows = []
+    for system, rs in runs.items():
+        for run in rs:
+            case = cases[run["case_id"]]
+            if llm and run.get("status") == "ok" and (args.rejudge or "judge" not in run):
+                run["judge"] = judge(llm, case, run)
+                paths[id(run)].write_text(json.dumps(run, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+            rows.append(score_run(case, run, emb))
+
+    keys = sorted({k for r in rows for k in r}, key=lambda k: (k not in ("system", "case_id", "branch"), k))
+    with (root / "scores.csv").open("w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=keys)
+        w.writeheader()
+        w.writerows(rows)
+    summary = aggregate(rows)
+    (root / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
+    (root / "report.md").write_text(report(summary, rows, args.cases, runs), encoding="utf-8")
+    if args.sample:
+        rnd = random.Random(42)
+        with (root / "hand_rating.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)
+            w.writerow(["system", "case_id", "branch", "query", "reply", "reference", "answer", "your_score_0_1_2", "notes"])
+            for system, rs in runs.items():
+                for r in rnd.sample(rs, min(args.sample, len(rs))):
+                    w.writerow([system, r["case_id"], r.get("branch") or "", r["query"], r.get("simulated_reply") or "",
+                                reference(cases[r["case_id"]], r.get("branch")), r.get("answer", ""), "", ""])
+    for s, v in summary.items():
+        print(f"{SYSTEM_LABEL[s]:26s} runs {v['runs']:3d}  citation {v['citation_recall']}  judge {v['judge_mean']}"
+              + (f"  asked-when-needed {v['asked_when_needed']}  unnecessary {v['unnecessary_ask']}  "
+                 f"factor R/P {v['factor_recall']}/{v['factor_precision']}" if s == "ours" else ""))
+    print(f"Saved {root.relative_to(ROOT)}/scores.csv, summary.json, report.md")
+
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,24 @@
+{
+ "case_id": "DEV_06",
+ "branch": null,
+ "simulated_reply": null,
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD (eGFR 55), no diabetes and normal blood pressure has an ACR of 85 mg/mmol. Should an ACE inhibitor be started, and is a referral needed?",
+ "answer": "The guidelines do not provide specific recommendations for starting an ACE inhibitor in an adult with CKD (eGFR 55), no diabetes, and normal blood pressure when the ACR is 85 mg/mmol. The guidelines suggest referral for nephrology assessment and offer of an ACE inhibitor or ARB if the ACR is 70 mg/mmol or more, but do not specify the exact threshold for initiating treatment in this scenario.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.6.8, p.33",
+  "NICE NG203 1.6.7, p.32",
+  "ADA 2024 11.4c, p.2",
+  "ADA 2025 11.4c, p.2",
+  "NICE NG203 1.6.4, p.32",
+  "NICE NG203 1.6.6, p.32"
+ ],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 12.6
+}

@@ -1,0 +1,24 @@
+{
+ "case_id": "DEV_05",
+ "branch": "If neither diabetes nor hypertension",
+ "simulated_reply": "The patient is neither diabetes nor hypertension.",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD has an ACR of 40 mg/mmol. Should an ARB be offered?",
+ "answer": "The provided guidelines do not explicitly address the situation where a patient with CKD has an ACR of 40 mg/mmol without specifying diabetes or hypertension. The guidelines suggest offering an ARB or ACE inhibitor for ACR values of 30 mg/mmol or more in certain conditions, but the exact threshold and context for this patient are not clearly defined.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.6.7, p.32",
+  "NICE NG203 1.6.4, p.32",
+  "NICE NG203 1.6.8, p.33",
+  "NICE NG203 1.6.5, p.32",
+  "NICE NG203 1.6.6, p.32",
+  "ADA 2024 11.4c, p.2"
+ ],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 11.0
+}

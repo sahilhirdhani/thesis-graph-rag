@@ -1,0 +1,17 @@
+{
+ "case_id": "DEV_10",
+ "branch": null,
+ "simulated_reply": null,
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD on lisinopril has a serum potassium of 5.6 mmol/L. Should lisinopril be stopped?",
+ "answer": "According to the NICE NG203 guideline, a serum potassium level of 5.6 mmol/L is within the range where potassium-sparing diuretics or potassium-binding resins might be considered, but not necessarily a reason to stop lisinopril. However, KDIGO 2024 does not provide a specific recommendation for this scenario, so the decision may depend on clinical judgment and other factors. Therefore, stopping lisinopril is not typically recommended based on this potassium level alone.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "seconds": 13.6
+}
