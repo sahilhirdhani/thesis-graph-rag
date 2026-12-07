@@ -54,7 +54,7 @@ MAX_RETRIEVED = 2      # extra retrieved recommendations shown to the LLM (marke
 
 def load_retriever():
     try:
-        from build_index import Retriever
+        from build_index import Retriever # type:ignore
         return Retriever()
     except (FileNotFoundError, ImportError) as e:
         print(f"[warning] no retrieval index ({e}); continuing with the graph only", file=sys.stderr)

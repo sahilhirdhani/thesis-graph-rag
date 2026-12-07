@@ -108,7 +108,7 @@ def judge(llm, case: dict, run: dict) -> dict:
 
 class Embedder:
     def __init__(self):
-        from build_index import Retriever
+        from build_index import Retriever # type:ignore
         self.e = Retriever().embedder
 
     def sim(self, a: str, b: str) -> float:
@@ -242,7 +242,7 @@ def main() -> None:
 
     llm = None
     if args.judge:
-        from llm import Ollama
+        from llm import Ollama # type:ignore
         llm = Ollama(args.judge_model)
     emb = None if args.no_similarity else Embedder()
     rows = []

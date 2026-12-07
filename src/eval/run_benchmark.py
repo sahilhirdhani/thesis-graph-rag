@@ -71,21 +71,21 @@ def condition_reply(key: str) -> str:
 # --------------------------------------------------------------------------- #
 class Runner:
     def __init__(self, model: str | None, num_ctx: int, timeout: int):
-        from llm import Ollama
+        from llm import Ollama # type:ignore
         self.llm = Ollama(model, num_ctx=num_ctx, timeout=timeout)
         self._graph = self._retriever = None
 
     @property
     def graph(self):
         if self._graph is None:
-            import evaluator as E
+            import evaluator as E # type:ignore
             self._graph = E.Graph()
         return self._graph
 
     @property
     def retriever(self):
         if self._retriever is None:
-            from build_index import Retriever
+            from build_index import Retriever # type:ignore
             self._retriever = Retriever()
         return self._retriever
 
@@ -93,13 +93,13 @@ class Runner:
         query = case["query"]
         t0 = time.time()
         if system == "llm_only":
-            import llm_only
+            import llm_only # type:ignore
             res, turns, log = llm_only.answer(self.llm, query), [], []
         elif system == "rag":
-            import rag
+            import rag # type:ignore
             res, turns, log = rag.answer(self.llm, self.retriever, query), [], []
         else:
-            import app
+            import app # type:ignore
             s = app.Session(self.llm, self.graph, self.retriever, ask=(system == "ours"))
             res, turns = s.start(query), []
             while res["type"] == "question":
