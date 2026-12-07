@@ -6,11 +6,9 @@
 .venv
 .env
 
-/data
-/results
+# /data
+# /results
 
 --pycache__/
 *.py[cod]
 *$py.class
-
-/extraction_check

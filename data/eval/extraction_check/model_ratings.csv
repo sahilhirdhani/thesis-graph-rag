@@ -1,0 +1,46 @@
+item,rec_id,rule_no,rating,missing_rule,note
+1,nice_ng203:1.11.11,1,correct,no,'target' used for 'titrate'; >1 binder kept as unmodelled
+2,nice_ng203:1.10.10,1,correct,no,
+3,nice_ng203:1.11.1,1,minor,no,"section context (hyperphosphataemia, CKD G4-5) not captured; rule applies to everyone"
+4,nice_ng203:1.10.9,1,correct,no,haematology referral mapped to target 'other' (no haematology target)
+5,nice_ng203:1.9.5,1,correct,no,"service organisation, no patient-level rule"
+6,nice_ng203:1.4.6,1,correct,no,
+6,nice_ng203:1.4.6,2,correct,,
+6,nice_ng203:1.4.6,3,correct,,
+7,nice_ng203:1.4.11,1,correct,no,
+8,nice_ng203:1.3.8,1,correct,no,caution about prolonged use only in detail text
+9,nice_ng203:1.1.6,1,correct,no,"lab interpretation, no action"
+10,nice_ng203:1.1.15,1,correct,no,
+10,nice_ng203:1.1.15,2,correct,,
+11,nice_ng203:1.1.5,1,correct,no,"lab reporting, no patient-level rule"
+12,nice_ng203:1.9.19,1,minor,no,text: hypochromic<6% OR retic Hb>29 OR (TSAT>20% AND ferritin>100); rule makes ferritin>100 mandatory; verb continue vs offer
+13,kdigo_2024:R3.15.1.3,1,correct,no,prior ischaemic stroke folded into ischemic_cvd
+13,kdigo_2024:R3.15.1.3,2,correct,,
+13,kdigo_2024:R3.15.1.3,3,correct,,
+14,kdigo_2024:PP3.4.1,1,correct,no,
+14,kdigo_2024:PP3.4.1,2,correct,,
+14,kdigo_2024:PP3.4.1,3,correct,,
+14,kdigo_2024:PP3.4.1,4,correct,,
+15,kdigo_2024:R3.7.1,1,correct,no,
+16,kdigo_2024:PP2.1.5,1,minor,no,'doubling' approximated by uacr_increasing; 'warrants evaluation' as uACR test
+17,kdigo_2024:PP5.4.5,1,minor,no,"adds egfr_rapid_decline, which the text does not require"
+18,kdigo_2024:R3.6.3,1,correct,no,
+19,kdigo_2024:PP3.15.1.3,1,correct,no,
+20,kdigo_2024:PP1.1.3.1,1,correct,no,ways to establish chronicity turned into tests for everyone; biopsy for everyone is a wrong reading
+20,kdigo_2024:PP1.1.3.1,2,correct,,
+20,kdigo_2024:PP1.1.3.1,3,minor,,
+20,kdigo_2024:PP1.1.3.1,4,wrong,,
+21,kdigo_2024:PP3.11.5.2,1,correct,no,
+22,kdigo_2024:PP4.1.4,1,correct,no,
+23,kdigo_2024:PP4.3.1.2,1,correct,no,"organisational, no patient-level rule"
+24,kdigo_2024:PP1.4.3,1,correct,no,"device evaluation, no patient-level rule"
+25,ukka_2023:implementation.diabetic_ketoacidosis.5,1,correct,no,
+26,ukka_2023:implementation.diabetic_ketoacidosis.7,1,correct,no,
+26,ukka_2023:implementation.diabetic_ketoacidosis.7,2,correct,,
+27,ukka_2023:implementation.multimorbidity_and_frailty.1,1,minor,no,multimorbidity not captured (no variable); frailty only
+28,ukka_2023:implementation.people_with_type_1_dm.2,1,correct,no,
+29,ada_2024:11.9,1,correct,no,
+29,ada_2024:11.9,2,correct,,
+30,ada_2025:11.9,1,correct,no,
+30,ada_2025:11.9,2,correct,,
+30,ada_2025:11.9,3,correct,,

@@ -1,0 +1,489 @@
+{"batch": "batch_15", "results": {
+  "ukka_2023:use.people_without_dm.3": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""},
+          {"var": "eGFR", "op": "lt", "value": 20, "unit": "mL/min/1.73m²"}
+        ],
+        "action": {
+          "verb": "start",
+          "target": "SGLT2i",
+          "detail": "to slow progression of kidney disease"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "ne", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "start",
+          "target": "SGLT2i",
+          "detail": "use SGLT-2 inhibitors with demonstrated efficacy for their given indications"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.2": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "ne", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "start",
+          "target": "ACEi_ARB",
+          "detail": "single agent RAS blockade in combination with SGLT-2 inhibition, wherever indicated and tolerated"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.3": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "ne", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": "follow NICE NG203 guidelines on use of uACR for screening of albuminuria"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.4": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "ne", "value": "T1", "unit": ""},
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "dialysis", "op": "eq", "value": false, "unit": ""},
+          {"var": "kidney_transplant", "op": "eq", "value": false, "unit": ""}
+        ],
+        "action": {
+          "verb": "continue",
+          "target": "SGLT2i",
+          "detail": "until the need for dialysis or kidney transplantation arises"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.5": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "ne", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "start",
+          "target": "ns_MRA",
+          "detail": "co-prescription with SGLT-2 inhibition can be considered where each are individually indicated"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "ne", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "start",
+          "target": "steroidal_MRA",
+          "detail": "co-prescription with SGLT-2 inhibition can be considered where each are individually indicated"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.6": {
+    "rules": []
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "eq", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "diabetes_team",
+          "detail": "initiate SGLT-2 inhibitors only under the strict direction of the diabetes team"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.2": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""},
+          {"var": "dka_risk", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "diabetes_team",
+          "detail": "initiate SGLT-2 inhibitors with caution after discussion with the diabetes team"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.4": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "dka_episode", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "patient_education",
+          "detail": "discuss with person and clinical team whether benefits of re-introducing SGLT-2i outweigh risks when a clear contributing factor was identified"
+        },
+        "unmodelled": ["clear contributing factor for DKA identified"]
+      }
+    ]
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.5": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "sick_day_guidance",
+          "detail": "advise on signs and symptoms of DKA and instruct to temporarily withhold SGLT-2i and seek immediate medical advice if symptoms develop"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.6": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "sick_day_guidance",
+          "detail": "offer advice on sick day guidance when initiating SGLT-2 inhibitors"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "sick_day_guidance",
+          "detail": "remind of sick day guidance at every medication review"
+        },
+        "unmodelled": ["at medication review"]
+      }
+    ]
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.7": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "patient_education",
+          "detail": "advise against following a ketogenic diet"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.8": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "intermittent_fasting", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "withhold",
+          "target": "SGLT2i",
+          "detail": "for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "intermittent_fasting", "op": "eq", "value": true, "unit": ""},
+          {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""},
+          {"var": "acute_illness", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "monitor",
+          "target": "ketone_monitoring",
+          "detail": "undertake ketone testing if unwell during intermittent fasting"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.hypoglycaemia.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_insulin", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "reduce_dose",
+          "target": "insulin",
+          "detail": "consider reducing insulin dose to reduce risk of hypoglycaemia"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_sulfonylurea", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "reduce_dose",
+          "target": "sulfonylurea",
+          "detail": "consider reducing sulphonylurea dose to reduce risk of hypoglycaemia"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_meglitinide", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "reduce_dose",
+          "target": "meglitinide",
+          "detail": "consider reducing meglitinide dose to reduce risk of hypoglycaemia"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.hypoglycaemia.3": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_insulin", "op": "eq", "value": true, "unit": ""},
+          {"var": "hba1c", "op": "lt", "value": 58, "unit": "mmol/mol"},
+          {"var": "eGFR", "op": "gt", "value": 45, "unit": "mL/min/1.73m²"}
+        ],
+        "action": {
+          "verb": "reduce_dose",
+          "target": "insulin",
+          "detail": "reduce insulin dose by 20% to avoid hypoglycaemia"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.hypoglycaemia.4": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_metformin", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_insulin", "op": "eq", "value": false, "unit": ""},
+          {"var": "on_sulfonylurea", "op": "eq", "value": false, "unit": ""},
+          {"var": "on_meglitinide", "op": "eq", "value": false, "unit": ""}
+        ],
+        "action": {
+          "verb": "do_not_modify",
+          "target": "metformin",
+          "detail": "no dosage adjustment necessary"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_glp1ra", "op": "eq", "value": true, "unit": ""},
+          {"var": "on_insulin", "op": "eq", "value": false, "unit": ""},
+          {"var": "on_sulfonylurea", "op": "eq", "value": false, "unit": ""},
+          {"var": "on_meglitinide", "op": "eq", "value": false, "unit": ""}
+        ],
+        "action": {
+          "verb": "do_not_modify",
+          "target": "GLP1_RA",
+          "detail": "no dosage adjustment necessary"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "avoid",
+          "target": "potassium_creatinine_monitoring",
+          "detail": "do not routinely require early assessment of kidney function or serum potassium following initiation"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "continue",
+          "target": "SGLT2i",
+          "detail": "interpret early eGFR decline within first few weeks post-initiation with caution as expected drug effect to avoid unwarranted discontinuation"
+        },
+        "unmodelled": ["kidney function assessment within first few weeks post-initiation showing eGFR decline"]
+      }
+    ]
+  },
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.3": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "on_diuretic", "op": "eq", "value": true, "unit": ""},
+          {"var": "starting_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "patient_education",
+          "detail": "counsel on symptoms of hypovolaemia and advise to seek medical attention if symptoms develop after starting SGLT-2 inhibition"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.4": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "hypovolemia_risk", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "monitor",
+          "target": "other",
+          "detail": "consider early clinical review"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "hypovolemia_risk", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "reduce_dose",
+          "target": "diuretic",
+          "detail": "consider diuretic dose reduction if appropriate"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "hypovolemia_risk", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "reduce_dose",
+          "target": "antihypertensive",
+          "detail": "consider antihypertensive dose reduction if appropriate"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.5": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""},
+          {"var": "acute_illness", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "withhold",
+          "target": "SGLT2i",
+          "detail": "temporarily withhold during acute illness per sick-day guidance"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.2": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "amputation_risk", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "patient_education",
+          "detail": "shared decision-making on risks/benefits of treatment and importance of routine preventative foot care measures"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "active_foot_disease", "op": "eq", "value": false, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "patient_education",
+          "detail": "shared decision-making and counselling on risks/benefits and routine preventative foot care before re-initiating SGLT-2i after resolution of a foot complication"
+        },
+        "unmodelled": ["prior foot complication that occurred while taking SGLT-2 inhibitors, now treated and resolved"]
+      }
+    ]
+  },
+  "ukka_2023:implementation.fracture_risk.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "on_sglt2i", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "monitor",
+          "target": "bone_mineral_test",
+          "detail": "monitor bone parameters including calcium, phosphate and PTH as appropriate for CKD stage (see NICE NG203)"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ukka_2023:implementation.multimorbidity_and_frailty.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "frailty", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "patient_education",
+          "detail": "establish goals, values and priorities, balance disease and treatment burden, and agree an individualised management plan"
+        },
+        "unmodelled": []
+      }
+    ]
+  }
+}}

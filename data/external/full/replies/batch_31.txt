@@ -1,0 +1,199 @@
+{
+  "batch": "batch_31",
+  "results": {
+    "nice_ng203:1.12.3": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "age_group", "op": "eq", "value": "adult", "unit": "" },
+            { "var": "eGFR", "op": "ge", "value": 30, "unit": "ml/min/1.73 m²" },
+            { "var": "ckd_g_category", "op": "in", "value": ["G1", "G2", "G3a", "G3b"], "unit": "" }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "bisphosphonates if indicated for prevention and treatment of osteoporosis"
+          },
+          "unmodelled": ["indicated for prevention and treatment of osteoporosis"]
+        }
+      ]
+    },
+    "nice_ng203:1.12.5": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "age_group", "op": "eq", "value": "adult", "unit": "" },
+            { "var": "vitamin_d_deficiency", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "vitamin_D",
+            "detail": "colecalciferol or ergocalciferol"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.12.6": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "age_group", "op": "eq", "value": "adult", "unit": "" },
+            { "var": "eGFR", "op": "lt", "value": 30, "unit": "ml/min/1.73 m²" },
+            { "var": "ckd_g_category", "op": "in", "value": ["G4", "G5"], "unit": "" }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "vitamin_D",
+            "detail": "alfacalcidol or calcitriol"
+          },
+          "unmodelled": ["vitamin D deficiency corrected", "persistent symptoms of CKD-mineral and bone disorders"]
+        }
+      ]
+    },
+    "nice_ng203:1.12.7": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "age_group", "op": "eq", "value": "adult", "unit": "" }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "bone_mineral_test",
+            "detail": "serum calcium and phosphate concentrations"
+          },
+          "unmodelled": ["receiving alfacalcidol or calcitriol supplements"]
+        }
+      ]
+    },
+    "ukka_2023:use.people_with_type_2_dm.2": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "diabetes_type", "op": "eq", "value": "T2", "unit": "" },
+            { "var": "eGFR", "op": "gt", "value": 45, "unit": "mL/min/1.73 m²" },
+            { "var": "uACR", "op": "lt", "value": 25, "unit": "mg/mmol" }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": "to modify cardiovascular risk and slow kidney function decline (eGFR > 45–60 mL/min/1.73 m²)"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.diabetic_ketoacidosis.4": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "dka_episode", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "SGLT2i",
+            "detail": "discuss with person and clinical team whether benefits of re-introducing SGLT2i outweigh risks"
+          },
+          "unmodelled": ["clear contributing factor for DKA identified"]
+        }
+      ]
+    },
+    "ukka_2023:implementation.diabetic_ketoacidosis.6": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "starting_sglt2i", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "sick_day_guidance",
+            "detail": "offer advice on sick day guidance when initiating SGLT2i"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            { "var": "on_sglt2i", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "sick_day_guidance",
+            "detail": "remind of sick day guidance at every medication review"
+          },
+          "unmodelled": ["at medication review"]
+        }
+      ]
+    },
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "on_sglt2i", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "interpret early post-initiation eGFR decline with caution as expected drug effect to avoid unwarranted discontinuation"
+          },
+          "unmodelled": ["kidney function assessment within first few weeks post initiation", "decline in eGFR"]
+        }
+      ]
+    },
+    "ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.2": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "amputation_risk", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "shared decision-making on risks/benefits of SGLT2i and routine preventative foot care measures"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "shared decision-making on risks/benefits of re-initiating SGLT2i and routine preventative foot care measures"
+          },
+          "unmodelled": ["considering re-initiation of SGLT2i after satisfactory resolution of foot complication during SGLT2i therapy"]
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "on_sglt2i", "op": "eq", "value": true, "unit": "" },
+            { "var": "genital_infection", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "prophylactic anti-fungal treatment; review after 6 months or earlier if clinically indicated"
+          },
+          "unmodelled": ["history of recurrent mycotic genital infections"]
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.5": {
+      "rules": [
+        {
+          "conditions": [
+            { "var": "on_sglt2i", "op": "eq", "value": true, "unit": "" },
+            { "var": "genital_infection", "op": "eq", "value": true, "unit": "" }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "continue during treatment of mycotic genital infections"
+          },
+          "unmodelled": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,940 @@
+{
+  "batch": "batch_25",
+  "results": {
+    "kdigo_2024:R1.1.2.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "eGFR_creatinine",
+            "detail": "use eGFRcr for staging; if cystatin C is available, estimate GFR category from eGFRcr-cys"
+          },
+          "unmodelled": [
+            "at risk for CKD"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "eGFR_cystatin",
+            "detail": "if cystatin C is available, estimate GFR category from combination of creatinine and cystatin C (eGFRcr-cys)"
+          },
+          "unmodelled": [
+            "at risk for CKD",
+            "cystatin C available"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP1.1.3.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "consider initiation of treatments for CKD at first presentation of decreased GFR or elevated ACR if CKD is deemed likely due to other clinical indicators"
+          },
+          "unmodelled": [
+            "first presentation of decreased GFR or elevated ACR",
+            "CKD deemed likely due to presence of other clinical indicators"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP2.1.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "gfr_decision_critical",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "eGFR_uACR_monitoring",
+            "detail": "assess albuminuria and GFR more often when measurement will impact therapeutic decisions"
+          },
+          "unmodelled": [
+            "individuals at higher risk of CKD progression"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP2.1.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "egfr_drop_pct",
+              "op": "gt",
+              "value": 30,
+              "unit": "%"
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "eGFR_creatinine",
+            "detail": "GFR reductions >30% on subsequent testing after initiating hemodynamically active therapies exceed expected variability and warrant evaluation"
+          },
+          "unmodelled": [
+            "initiating hemodynamically active therapies"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP2.2.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "primary_kidney_disease",
+              "op": "eq",
+              "value": "ADPKD",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "use disease-specific, externally validated prediction equations"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "primary_kidney_disease",
+              "op": "eq",
+              "value": "glomerular",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "use disease-specific, externally validated prediction equations for immunoglobulin A nephropathy (IgAN)"
+          },
+          "unmodelled": [
+            "immunoglobulin A nephropathy (IgAN)"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.2.2.4": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "weight_loss",
+            "detail": "advise/encourage people with obesity and CKD to lose weight"
+          },
+          "unmodelled": [
+            "obesity"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.3.1.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "dietary_protein",
+            "detail": "very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision"
+          },
+          "unmodelled": [
+            "willing and able",
+            "at risk of kidney failure"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.3.1.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "frailty",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "dietary_protein",
+            "detail": "consider higher protein and calorie dietary targets"
+          },
+          "unmodelled": [
+            "older adults",
+            "sarcopenia"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.3.2.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "sodium_wasting_nephropathy",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "avoid",
+            "target": "dietary_sodium",
+            "detail": "dietary sodium restriction is usually not appropriate"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.3.2.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_sodium",
+            "detail": "follow age-based Recommended Daily Intake when counseling about sodium intake"
+          },
+          "unmodelled": [
+            "systolic and/or diastolic blood pressure >90th percentile for age, sex, and height"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.4.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "frailty",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "BP_target",
+            "detail": "consider less intensive BP-lowering therapy"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "fall_risk",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "BP_target",
+            "detail": "consider less intensive BP-lowering therapy"
+          },
+          "unmodelled": [
+            "high risk of fractures"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "limited_life_expectancy",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "BP_target",
+            "detail": "consider less intensive BP-lowering therapy"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "symptomatic_hypotension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "BP_target",
+            "detail": "consider less intensive BP-lowering therapy"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.4.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "symptomatic_hypotension",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "BP_target",
+            "detail": "manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available"
+          },
+          "unmodelled": [
+            "ABPM not available"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "creatinine_rise_pct",
+              "op": "le",
+              "value": 30,
+              "unit": "%"
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "ACEi_ARB",
+            "detail": "continue ACEi or ARB therapy unless serum creatinine rises by >30% within 4 weeks following initiation or dose increase"
+          },
+          "unmodelled": [
+            "within 4 weeks following initiation of treatment or an increase in dose"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "symptomatic_hypotension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ACEi_ARB",
+            "detail": "consider reducing the dose"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "symptomatic_hypotension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "stop",
+            "target": "ACEi_ARB",
+            "detail": "consider discontinuing"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "hyperkalemia_uncontrolled",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ACEi_ARB",
+            "detail": "consider reducing the dose"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "hyperkalemia_uncontrolled",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "stop",
+            "target": "ACEi_ARB",
+            "detail": "consider discontinuing"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 15,
+              "unit": "ml/min per 1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ACEi_ARB",
+            "detail": "consider reducing the dose to reduce uremic symptoms while treating kidney failure"
+          },
+          "unmodelled": [
+            "uremic symptoms"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 15,
+              "unit": "ml/min per 1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "stop",
+            "target": "ACEi_ARB",
+            "detail": "consider discontinuing to reduce uremic symptoms while treating kidney failure"
+          },
+          "unmodelled": [
+            "uremic symptoms"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "uacr_a_category",
+              "op": "eq",
+              "value": "A1",
+              "unit": ""
+            },
+            {
+              "var": "hypertension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ACEi_ARB",
+            "detail": "consider starting RASi (ACEi or ARB) for specific indications such as hypertension"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "uacr_a_category",
+              "op": "eq",
+              "value": "A1",
+              "unit": ""
+            },
+            {
+              "var": "heart_failure",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ACEi_ARB",
+            "detail": "consider starting RASi (ACEi or ARB) for specific indications such as heart failure with low ejection fraction"
+          },
+          "unmodelled": [
+            "low ejection fraction"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.7.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "intermittent_fasting",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "SGLT2i",
+            "detail": "withhold during prolonged fasting"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "surgery_planned",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "SGLT2i",
+            "detail": "withhold during surgery"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "acute_illness",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "SGLT2i",
+            "detail": "withhold during critical medical illness"
+          },
+          "unmodelled": [
+            "critical medical illness"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.7.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "starting_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "do_not_modify",
+            "target": "eGFR_uACR_monitoring",
+            "detail": "SGLT2i initiation or use does not necessitate alteration of frequency of CKD monitoring"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy"
+          },
+          "unmodelled": [
+            "reversible decrease in eGFR on initiation"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T2",
+              "unit": ""
+            },
+            {
+              "var": "albuminuria_persistent",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ns_MRA",
+            "detail": "most appropriate for adults with T2D at high risk of CKD progression and CV events with persistent albuminuria despite standard-of-care therapies"
+          },
+          "unmodelled": [
+            "high risk of CKD progression and cardiovascular events",
+            "despite other standard-of-care therapies"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "serum_potassium",
+              "op": "le",
+              "value": 4.8,
+              "unit": "mmol/l"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ns_MRA",
+            "detail": "select people with consistently normal serum potassium concentration (K+ <=4.8 mmol/l)"
+          },
+          "unmodelled": [
+            "consistently normal serum potassium concentration"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_ns_mra",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "potassium_creatinine_monitoring",
+            "detail": "monitor serum potassium regularly after initiation of a nonsteroidal MRA"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "heart_failure",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "steroidal_MRA",
+            "detail": "may be used for treatment of heart failure; monitor for hyperkalemia or reversible decline in GFR"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "resistant_hypertension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "steroidal_MRA",
+            "detail": "may be used for treatment of refractory hypertension; monitor for hyperkalemia or reversible decline in GFR"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "steroidal_MRA",
+            "detail": "may be used for treatment of hyperaldosteronism"
+          },
+          "unmodelled": [
+            "hyperaldosteronism"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.11.5.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G3a",
+                "G3b",
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_potassium",
+            "detail": "individualized dietary and pharmacologic approach with assessment and education through a renal dietitian or accredited nutrition provider"
+          },
+          "unmodelled": [
+            "emergent hyperkalemia"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G3a",
+                "G3b",
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "potassium_binder",
+            "detail": "individualized dietary and pharmacologic interventions for emergent hyperkalemia considering comorbidities and QoL"
+          },
+          "unmodelled": [
+            "emergent hyperkalemia"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.11.5.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G3a",
+                "G3b",
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_potassium",
+            "detail": "advise limiting intake of foods rich in bioavailable potassium (e.g., processed foods)"
+          },
+          "unmodelled": [
+            "history of hyperkalemia or during disease periods where hyperkalemia risk is a concern"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:R3.14.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "symptomatic_hyperuricemia",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "offer uric acid-lowering intervention"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.14.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "gout",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "consider initiating uric acid-lowering therapy after first episode of gout (particularly if no avoidable precipitant or serum uric acid >9 mg/dl [535 mmol/l])"
+          },
+          "unmodelled": [
+            "first episode of gout",
+            "no avoidable precipitant",
+            "serum uric acid >9 mg/dl"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.14.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "symptomatic_hyperuricemia",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "prescribe xanthine oxidase inhibitors in preference to uricosuric agents"
+          },
+          "unmodelled": []
+        }
+      ]
+    }
+  }
+}

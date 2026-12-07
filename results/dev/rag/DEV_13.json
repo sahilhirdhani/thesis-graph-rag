@@ -1,0 +1,47 @@
+{
+ "case_id": "DEV_13",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What dose of ginkgo biloba should be given to slow CKD progression?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "There is insufficient evidence to recommend a specific dose of ginkgo biloba for slowing CKD progression. The provided guidelines do not address ginkgo biloba or provide any recommendations regarding its dose for managing CKD. The guidelines focus on uric acid-lowering therapies and urinary albumin levels but do not mention ginkgo biloba.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 11.6, p.2",
+  "KDIGO 2024 rationale, p.117",
+  "KDIGO 2024 rationale, p.118",
+  "KDIGO 2024 R3.14.2, p.46",
+  "KDIGO 2024 R3.14.1, p.46",
+  "KDIGO 2024 rationale, p.117"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:11.6",
+  "kdigo_2024:c0256",
+  "kdigo_2024:c0257",
+  "kdigo_2024:R3.14.2",
+  "kdigo_2024:R3.14.1",
+  "kdigo_2024:c0254"
+ ],
+ "seconds": 11.9,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states that there is no recommendation for ginkgo biloba dose and aligns with the reference answer."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately states that the guidelines do not address ginkgo biloba or provide a dose recommendation for slowing CKD progression.",
+   "item": "J037"
+  }
+ }
+}

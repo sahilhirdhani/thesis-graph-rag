@@ -1,0 +1,296 @@
+{
+  "batch": "batch_24",
+  "results": {
+    "nice_ng203:1.12.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "ge",
+              "value": 30,
+              "unit": "ml/min/1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "bisphosphonates if indicated for prevention and treatment of osteoporosis"
+          },
+          "unmodelled": [
+            "indicated for prevention and treatment of osteoporosis"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.12.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "vitamin_D",
+            "detail": "colecalciferol or ergocalciferol"
+          },
+          "unmodelled": [
+            "vitamin D deficiency"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.12.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/ min/1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "vitamin_D",
+            "detail": "alfacalcidol or calcitriol"
+          },
+          "unmodelled": [
+            "vitamin D deficiency corrected and symptoms of CKD-mineral and bone disorders persist"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.12.7": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "bone_mineral_test",
+            "detail": "serum calcium and phosphate concentrations"
+          },
+          "unmodelled": [
+            "receiving alfacalcidol or calcitriol supplements"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:use.people_with_type_2_dm.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T2",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "gt",
+              "value": 45,
+              "unit": "mL/min/1.73 m²"
+            },
+            {
+              "var": "uACR",
+              "op": "lt",
+              "value": 25,
+              "unit": "mg/mmol"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": "to modify CV risk and slow kidney function decline (recognising effects on glycaemic control will be limited)"
+          },
+          "unmodelled": [
+            "eGFR > 45-60 mL/min/1.73 m²"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.diabetic_ketoacidosis.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "dka_episode",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "SGLT2i",
+            "detail": "discuss with person and clinical team whether benefits of re-introducing SGLT2i outweigh risks"
+          },
+          "unmodelled": [
+            "clear contributing factor for DKA identified"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.diabetic_ketoacidosis.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "starting_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "sick_day_guidance",
+            "detail": "offer advice when initiating SGLT2i and remind at every medication review"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "sick_day_guidance",
+            "detail": "remind of sick day guidance at every medication review"
+          },
+          "unmodelled": [
+            "at medication review"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "interpret eGFR decline in first few weeks post-initiation with caution as an expected drug effect to avoid unwarranted discontinuation"
+          },
+          "unmodelled": [
+            "kidney function assessment within first few weeks post SGLT2i initiation showing eGFR decline"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "amputation_risk",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "SGLT2i",
+            "detail": "shared decision-making, risks/benefits of treatment, and routine preventative foot care measures"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "SGLT2i",
+            "detail": "shared decision-making, risks/benefits of treatment, and routine preventative foot care measures before re-initiation"
+          },
+          "unmodelled": [
+            "re-initiation of SGLT2i after treatment and satisfactory resolution of a foot complication that occurred while taking SGLT2i"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "prophylactic anti-fungal treatment; review after 6 months or earlier if clinically indicated"
+          },
+          "unmodelled": [
+            "history of recurrent mycotic genital infections"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "during treatment of mycotic genital infections"
+          },
+          "unmodelled": [
+            "during treatment of mycotic genital infections"
+          ]
+        }
+      ]
+    }
+  }
+}

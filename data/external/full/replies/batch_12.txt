@@ -1,0 +1,410 @@
+{
+  "batch": "batch_12",
+  "results": {
+    "nice_ng203:1.8.10": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "other",
+            "detail": "vitamin C, folic acid or carnitine supplements as adjuvants for anaemia of CKD"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.8.11": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "other",
+            "detail": "androgens for anaemia of CKD"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.8.12": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "in",
+              "value": ["adult", "child"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "treat clinically relevant secondary hyperparathyroidism to improve anaemia management"
+          },
+          "unmodelled": ["clinically relevant secondary hyperparathyroidism", "anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.8.13": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "cinacalcet as an option for refractory secondary hyperparathyroidism (see TA117)"
+          },
+          "unmodelled": ["refractory secondary hyperparathyroidism", "end-stage renal disease"]
+        }
+      ]
+    },
+    "nice_ng203:1.8.14": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "etelcalcetide for secondary hyperparathyroidism if calcimimetic indicated and cinacalcet unsuitable (see TA448)"
+          },
+          "unmodelled": ["on haemodialysis", "secondary hyperparathyroidism", "calcimimetic indicated", "cinacalcet not suitable"]
+        }
+      ]
+    },
+    "nice_ng203:1.8.15": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "in",
+              "value": ["adult", "child"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "inform patients offered ESA therapy and their GPs why ESA is needed, how it works, benefits and side effects"
+          },
+          "unmodelled": ["offered ESA therapy"]
+        }
+      ]
+    },
+    "nice_ng203:1.8.16": {
+      "rules": []
+    },
+    "nice_ng203:1.8.17": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "explain importance of concordance with ESA therapy and consequences of poor adherence"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.8.18": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "consider preferences on supervised/self-administration, dose frequency, injection pain, supply method and storage when prescribing ESA"
+          },
+          "unmodelled": ["prescribing ESA therapy"]
+        }
+      ]
+    },
+    "nice_ng203:1.8.19": {
+      "rules": []
+    },
+    "nice_ng203:1.8.20": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "in",
+              "value": ["adult", "child"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "culturally and age-appropriate education on anaemia management, knowledge, support, lifestyle and adaptation; repeat as needed"
+          },
+          "unmodelled": ["diagnosed with anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "in",
+              "value": ["adult", "child"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ESA",
+            "detail": "if likely to benefit in quality of life and physical function"
+          },
+          "unmodelled": ["anaemia of CKD", "likely to benefit in terms of quality of life and physical function"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "other",
+            "detail": "avoid blood transfusions if possible when kidney transplant is a treatment option"
+          },
+          "unmodelled": ["anaemia of CKD", "kidney transplant is a treatment option"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "other",
+            "target": "other",
+            "detail": "follow NICE guideline on blood transfusion if clinically indicated"
+          },
+          "unmodelled": ["anaemia of CKD", "blood transfusion clinically indicated"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.4": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "discuss ESA choice at start and review considering dialysis status, administration route, availability and comparative efficacy evidence"
+          },
+          "unmodelled": ["anaemia of CKD", "starting or reviewing ESA treatment"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.5": {
+      "rules": []
+    },
+    "nice_ng203:1.9.6": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "agree person-centred ESA treatment plan covering supply continuity, delivery/administration flexibility, lifestyle, cost, self-care and regular review"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.7": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "agree and revise ESA administration route considering dialysis status, injection pain, frequency, lifestyle, efficacy and cost"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.8": {
+      "rules": []
+    },
+    "nice_ng203:1.9.9": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "adjust ESA dose and frequency by duration/route to keep Hb increase between 10 and 20 g/litre/month"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.10": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "determine individual aspirational Hb ranges taking into account preferences, symptoms, comorbidities and necessary treatment"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.11": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "in",
+              "value": ["adult", "child"],
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "avoid",
+            "target": "haemoglobin_target",
+            "detail": "do not routinely correct Hb to normal levels; avoid Hb >120 g/litre"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age",
+              "op": "ge",
+              "value": 2,
+              "unit": "years"
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "maintain aspirational Hb 100-120 g/litre; adjust treatment within 5 g/litre of limits"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age",
+              "op": "lt",
+              "value": 2,
+              "unit": "years"
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "maintain aspirational Hb 95-115 g/litre; adjust treatment within 5 g/litre of limits"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "haemoglobin_monitoring",
+            "detail": "close monitoring to ensure lowest approved ESA dose is used for adequate symptom control"
+          },
+          "unmodelled": ["anaemia of CKD"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.12": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "consider accepting Hb below aspirational range if high ESA doses needed (>175 IU/kg/wk HD, >125 IU/kg/wk PD, >100 IU/kg/wk non-dialysis) or range not achieved despite escalation"
+          },
+          "unmodelled": ["high ESA doses needed or aspirational Hb range not achieved despite escalating ESA doses"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.13": {
+      "rules": []
+    },
+    "nice_ng203:1.9.14": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "optimise iron status before or when starting ESAs and during ESA maintenance treatment"
+          },
+          "unmodelled": ["starting or maintaining ESA treatment"]
+        }
+      ]
+    }
+  }
+}

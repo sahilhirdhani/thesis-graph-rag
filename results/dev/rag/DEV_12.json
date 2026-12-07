@@ -1,0 +1,47 @@
+{
+ "case_id": "DEV_12",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What systolic blood pressure should we aim for in an adult with CKD, hypertension and an ACR of 10 mg/mmol?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specify a target systolic blood pressure for an adult with CKD, hypertension, and an ACR of 10 mg/mmol. The guidelines suggest a target below 130 mmHg for those with an ACR of 70 mg/mmol or more, but this does not directly apply to the given ACR value. There is insufficient evidence to determine a precise target for this specific scenario.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.6.2, p.30",
+  "NICE NG203 1.6.1, p.30",
+  "NICE NG203 1.6.4, p.32",
+  "NICE NG203 1.6.3, p.30",
+  "NICE NG203 1.6.8, p.33",
+  "NICE NG203 rationale, p.31"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.6.2",
+  "nice_ng203:1.6.1",
+  "nice_ng203:1.6.4",
+  "nice_ng203:1.6.3",
+  "nice_ng203:1.6.8",
+  "nice_ng203:c0015"
+ ],
+ "seconds": 15.2,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by not addressing the specific ACR value and providing an unsafe recommendation."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states that the guidelines do not specify a target systolic blood pressure for this scenario, failing to provide either the NICE (<140 mmHg) or KDIGO (<120 mmHg) targets.",
+   "item": "J023"
+  }
+ }
+}

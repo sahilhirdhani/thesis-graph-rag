@@ -1,0 +1,343 @@
+{
+  "batch": "batch_16",
+  "results": {
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "starting_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "counsel on risks of mycotic genital infections prior to initiation of SGLT2i"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "self-care to maintain good genital hygiene"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "symptoms of mycotic genital infections and how to seek help including self-management"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "prophylactic anti-fungal treatment, reviewed after 6 months or earlier if clinically indicated"
+          },
+          "unmodelled": [
+            "history of recurrent mycotic genital infections"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "during treatment of mycotic genital infections"
+          },
+          "unmodelled": [
+            "mycotic genital infection"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.6": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "counsel on symptoms of Fournier's gangrene and advise to stop SGLT2i and seek urgent help if symptoms develop"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.urinary_tract_infection.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "SGLT2i",
+            "detail": "temporarily discontinue when treating acute pyelonephritis or urosepsis (follow sick-day guidance)"
+          },
+          "unmodelled": [
+            "acute pyelonephritis or urosepsis"
+          ]
+        }
+      ]
+    },
+    "ukka_2023:implementation.children_pregnancy_and_breastfeeding.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "sex",
+              "op": "eq",
+              "value": "female",
+              "unit": ""
+            },
+            {
+              "var": "childbearing_potential",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "counsel prior to conception on the risks of SGLT-2 inhibitors during pregnancy"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.children_pregnancy_and_breastfeeding.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "sex",
+              "op": "eq",
+              "value": "female",
+              "unit": ""
+            },
+            {
+              "var": "breastfeeding",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "avoid",
+            "target": "SGLT2i",
+            "detail": "do not use in women who are breastfeeding"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.people_with_type_1_dm.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T1",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": "initiate only under the strict direction of the diabetes team"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.people_with_type_1_dm.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T1",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "ge",
+              "value": 20,
+              "unit": "mL/min/1.73 m²"
+            },
+            {
+              "var": "uACR",
+              "op": "ge",
+              "value": 25,
+              "unit": "mg/mmol"
+            },
+            {
+              "var": "rasi_max_tolerated",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "diabetes_team",
+            "detail": "refer to specialist diabetes team for consideration of an SGLT2i"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.people_with_type_1_dm.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T1",
+              "unit": ""
+            },
+            {
+              "var": "starting_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "ketone_monitoring",
+            "detail": "provide ketone monitoring; seek immediate medical advice if ketones > 0.6 mmol/L"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T1",
+              "unit": ""
+            },
+            {
+              "var": "starting_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "advise on signs and symptoms of DKA and to seek immediate medical advice if symptoms develop or ketones > 0.6 mmol/L"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.kidney_transplant_recipients.1": {
+      "rules": []
+    },
+    "ukka_2023:implementation.kidney_transplant_recipients.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "kidney_transplant",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "has_diabetes",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "multidisciplinary_care",
+            "detail": "evaluate any use of SGLT2i to treat diabetes mellitus by multi-disciplinary discussion"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:implementation.acute_decompensated_heart_failure.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "eGFR",
+              "op": "ge",
+              "value": 20,
+              "unit": "mL/min/1.73 m²"
+            },
+            {
+              "var": "acute_decompensated_hf",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": ""
+          },
+          "unmodelled": []
+        }
+      ]
+    }
+  }
+}

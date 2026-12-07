@@ -1,0 +1,90 @@
+{"batch": "batch_10", "results": {
+  "nice_ng203:1.4.1": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "patient_education", "detail": "tailored to severity, cause, complications, and progression risk"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.4.2": {"rules": []},
+  "nice_ng203:1.4.3": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "high-quality information or education programmes appropriate to severity"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.4.4": {"rules": []},
+  "nice_ng203:1.4.5": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "other", "detail": "psychological support (support groups, counselling, or specialist nurse)"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.4.6": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "physical_activity", "detail": "encourage exercise"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "weight_loss", "detail": "achieve a healthy weight"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "smoking_cessation", "detail": "stop smoking"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.4.7": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "dietary_potassium", "detail": "appropriate to severity of CKD"}, "unmodelled": []},
+    {"conditions": [], "action": {"verb": "counsel", "target": "dietary_phosphate", "detail": "appropriate to severity of CKD"}, "unmodelled": []},
+    {"conditions": [], "action": {"verb": "counsel", "target": "dietary_sodium", "detail": "appropriate to severity of CKD"}, "unmodelled": []},
+    {"conditions": [], "action": {"verb": "counsel", "target": "other", "detail": "dietary advice on calorie intake appropriate to severity of CKD"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.4.8": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "patient_education", "detail": "alongside dietary assessment and supervision to prevent malnutrition"}, "unmodelled": ["dietary intervention agreed"]}
+  ]},
+  "nice_ng203:1.4.10": {"rules": []},
+  "nice_ng203:1.4.11": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "access to medical data through information systems to support self-management"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.5.1": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "KFRE", "detail": "5-year risk of needing renal replacement therapy using 4-variable KFRE"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.5.2": {"rules": []},
+  "nice_ng203:1.5.3": {"rules": []},
+  "nice_ng203:1.5.4": {"rules": []},
+  "nice_ng203:1.5.5": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "kfre_5yr", "op": "gt", "value": 5, "unit": "%"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "4-variable KFRE"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mmol"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["unless known to be caused by diabetes and already appropriately treated"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "egfr_drop_pct", "op": "ge", "value": 25, "unit": "%"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["sustained decrease and change in eGFR category within 12 months"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "sustained decrease in eGFR of 15 ml/min/1.73 m² or more per year"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["poorly controlled above individual target despite at least 4 antihypertensive medicines at therapeutic doses"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["known or suspected rare or genetic causes of CKD"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["suspected renal artery stenosis"]}
+  ]},
+  "nice_ng203:1.5.6": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "uACR", "op": "ge", "value": 3, "unit": "mg/mmol"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "confirmed on a repeat early morning urine sample"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["any decrease in eGFR"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["known or suspected rare or genetic causes of CKD"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["suspected renal artery stenosis"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": ["renal outflow obstruction"]}
+  ]},
+  "nice_ng203:1.5.7": {"rules": [
+    {"conditions": [], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "discuss management with specialist by letter, email, telephone, or virtual meeting"}, "unmodelled": ["concerns present but person does not need to see specialist"]}
+  ]},
+  "nice_ng203:1.5.8": {"rules": [
+    {"conditions": [], "action": {"verb": "refer", "target": "urology_referral", "detail": "unless urgent treatment is needed"}, "unmodelled": ["renal outflow obstruction"]}
+  ]},
+  "nice_ng203:1.5.9": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "other", "detail": "agree, document and date a care plan after referral"}, "unmodelled": ["after referral"]}
+  ]},
+  "nice_ng203:1.6.3": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mol"}], "action": {"verb": "target", "target": "BP_target", "detail": "clinic systolic blood pressure below 50th percentile for height"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.6.4": {"rules": [
+    {"conditions": [{"var": "hypertension", "op": "eq", "value": true, "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}], "action": {"verb": "start", "target": "ACEi_ARB", "detail": "titrated to highest licensed dose tolerated"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.6.5": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}, {"var": "uACR", "op": "ge", "value": 3, "unit": "mg/mmol"}], "action": {"verb": "start", "target": "ACEi_ARB", "detail": "titrated to highest licensed dose tolerated"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.6.6": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mol"}], "action": {"verb": "start", "target": "ACEi_ARB", "detail": "titrated to highest licensed dose tolerated"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "uACR", "op": "lt", "value": 70, "unit": "mg/mmol"}], "action": {"verb": "monitor", "target": "eGFR_uACR_monitoring", "detail": "in line with recommendations 1.3.1 and 1.3.2"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "uACR", "op": "lt", "value": 70, "unit": "mg/mmol"}, {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "consider discussing with a nephrologist"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "uACR", "op": "lt", "value": 70, "unit": "mg/mmol"}, {"var": "uacr_increasing", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "consider discussing with a nephrologist"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.6.7": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}, {"var": "uACR", "op": "ge", "value": 3, "unit": "mg/mmol"}], "action": {"verb": "start", "target": "ACEi_ARB", "detail": "titrated to highest licensed dose tolerated"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.6.8": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mmol"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": ""}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mmol"}], "action": {"verb": "start", "target": "ACEi_ARB", "detail": "titrated to highest licensed dose tolerated"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "uACR", "op": "lt", "value": 70, "unit": "mg/mmol"}], "action": {"verb": "monitor", "target": "eGFR_uACR_monitoring", "detail": "in line with recommendations 1.3.1 and 1.3.2"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "uACR", "op": "lt", "value": 70, "unit": "mg/mmol"}, {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "consider discussing with a nephrologist"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "uACR", "op": "lt", "value": 70, "unit": "mg/mmol"}, {"var": "uacr_increasing", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "consider discussing with a nephrologist"}, "unmodelled": []}
+  ]}
+}}

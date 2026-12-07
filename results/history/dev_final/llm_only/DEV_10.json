@@ -1,0 +1,32 @@
+{
+ "case_id": "DEV_10",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD on lisinopril has a serum potassium of 5.6 mmol/L. Should lisinopril be stopped?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, a serum potassium level of 5.6 mmol/L is within the range where potassium-sparing diuretics or potassium-binding resins might be considered, but not necessarily a reason to stop lisinopril. However, KDIGO 2024 does not provide specific recommendations for this scenario, so the decision may depend on clinical judgment and other factors. Therefore, lisinopril should not be stopped solely based on this potassium level, but monitoring and management of potassium levels should be considered.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 14.8,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly addresses the key points from the reference, including the NICE guideline threshold and the need for monitoring, without contradicting the reference."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer gives the right final conclusion ('should not be stopped') and mentions managing potassium, but it omits NICE's specific 6.0 mmol/L stopping threshold, falsely claims KDIGO 2024 lacks specific recommendations (when KDIGO explicitly advises managing hyperkalaemia rather than stopping/reducing RASi), and inaccurately suggests considering potassium-sparing diuretics (which worsen hyperkalaemia).",
+   "item": "J061"
+  }
+ }
+}

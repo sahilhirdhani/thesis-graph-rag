@@ -1,0 +1,1205 @@
+{
+ "_about": "Hand-written reference rules for the extraction pilot (src/kg/extract_rules.py --pilot). Every patient is assumed to have CKD, so no rule has a CKD condition. uACR is in mg/mmol (mg/g divided by 8.84). Conditions inside one rule are AND; separate rules are OR. Review clinically before relying on the pilot scores.",
+ "recs": {
+  "ada_2025:11.5a": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "SGLT2 inhibitor with demonstrated benefit"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.5b": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "GLP1_RA",
+      "detail": "GLP-1 RA with demonstrated benefit in this population"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.5c": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 3.39
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 25
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ns_MRA",
+      "detail": "nonsteroidal MRA shown effective in trials"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 3.39
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 25
+      },
+      {
+       "var": "on_ns_mra",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "monitor",
+      "target": "potassium_creatinine_monitoring",
+      "detail": "monitor potassium"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.4a": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "pregnant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "uACR",
+       "op": "between",
+       "value": [
+        3.39,
+        33.82
+       ]
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ACEi_ARB",
+      "detail": "ACE inhibitor or ARB (Grade B)"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "pregnant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 33.94
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ACEi_ARB",
+      "detail": "strongly recommended, to maximally tolerated dose (Grade A)"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "pregnant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "eGFR",
+       "op": "lt",
+       "value": 60
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ACEi_ARB",
+      "detail": "strongly recommended, to maximally tolerated dose (Grade A)"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.4b": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "on_rasi",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "monitor",
+      "target": "potassium_creatinine_monitoring",
+      "detail": "at routine visits and 7-14 days after initiation or dose change"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "on_ns_mra",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "monitor",
+      "target": "potassium_creatinine_monitoring",
+      "detail": "at routine visits and 7-14 days after initiation or dose change"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "on_diuretic",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "monitor",
+      "target": "potassium_creatinine_monitoring",
+      "detail": "for hypokalaemia"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.4c": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "uACR",
+       "op": "lt",
+       "value": 3.39
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 60
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "ACEi_ARB",
+      "detail": "not recommended for primary prevention of CKD"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.4d": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "on_rasi",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "creatinine_rise_pct",
+       "op": "le",
+       "value": 30
+      },
+      {
+       "var": "volume_depletion",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "continue",
+      "target": "ACEi_ARB",
+      "detail": "continue RAS blockade for creatinine rise up to 30%"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.6": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "childbearing_potential",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "reliable_contraception",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "ACEi_ARB",
+      "detail": "avoid antihypertensives harmful in pregnancy; switch before conception"
+     }
+    }
+   ]
+  },
+  "ada_2025:11.9": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "uacr_increasing",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "refer",
+      "target": "nephrology_referral",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "egfr_rapid_decline",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "refer",
+      "target": "nephrology_referral",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "eGFR",
+       "op": "lt",
+       "value": 30
+      }
+     ],
+     "action": {
+      "verb": "refer",
+      "target": "nephrology_referral",
+      "detail": ""
+     }
+    }
+   ]
+  },
+  "ukka_2023:use.people_with_type_2_dm.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "eGFR",
+       "op": "between",
+       "value": [
+        20,
+        45
+       ]
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "primary_kidney_disease",
+       "op": "ne",
+       "value": "ADPKD"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "eGFR",
+       "op": "gt",
+       "value": 45
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 25
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "primary_kidney_disease",
+       "op": "ne",
+       "value": "ADPKD"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "heart_failure",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "primary_kidney_disease",
+       "op": "ne",
+       "value": "ADPKD"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "ischemic_cvd",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "primary_kidney_disease",
+       "op": "ne",
+       "value": "ADPKD"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "established coronary disease"
+     }
+    }
+   ]
+  },
+  "ukka_2023:use.people_without_dm.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "none"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 25
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "primary_kidney_disease",
+       "op": "ne",
+       "value": "ADPKD"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "none"
+      },
+      {
+       "var": "heart_failure",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "primary_kidney_disease",
+       "op": "ne",
+       "value": "ADPKD"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ]
+  },
+  "ukka_2023:use.people_without_dm.2": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "none"
+      },
+      {
+       "var": "eGFR",
+       "op": "between",
+       "value": [
+        20,
+        45
+       ]
+      },
+      {
+       "var": "uACR",
+       "op": "lt",
+       "value": 25
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "to slow rate of kidney function decline"
+     }
+    }
+   ]
+  },
+  "ukka_2023:use.people_with_type_2_dm.3": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "eGFR",
+       "op": "lt",
+       "value": 20
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "consider initiating to slow progression"
+     }
+    }
+   ]
+  },
+  "ukka_2023:implementation.children_pregnancy_and_breastfeeding.2": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "pregnant",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "planning_pregnancy",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ]
+  },
+  "ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "active_foot_disease",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_sglt2i",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "SGLT2i",
+      "detail": "avoid initiation"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "active_foot_disease",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_sglt2i",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "withhold",
+      "target": "SGLT2i",
+      "detail": "withhold while foot complication is active"
+     }
+    }
+   ]
+  },
+  "ukka_2023:implementation.hypoglycaemia.2": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "starting_sglt2i",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_sulfonylurea",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hba1c",
+       "op": "lt",
+       "value": 58
+      },
+      {
+       "var": "eGFR",
+       "op": "gt",
+       "value": 45
+      }
+     ],
+     "action": {
+      "verb": "reduce_dose",
+      "target": "sulfonylurea",
+      "detail": "reduce by 50%"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "starting_sglt2i",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_meglitinide",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hba1c",
+       "op": "lt",
+       "value": 58
+      },
+      {
+       "var": "eGFR",
+       "op": "gt",
+       "value": 45
+      }
+     ],
+     "action": {
+      "verb": "reduce_dose",
+      "target": "meglitinide",
+      "detail": "reduce by 50%"
+     }
+    }
+   ]
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.3": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "dka_episode",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_sglt2i",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ]
+  },
+  "nice_ng203:1.6.15": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "on_rasi",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "serum_potassium",
+       "op": "gt",
+       "value": 5.0
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "ACEi_ARB",
+      "detail": "do not routinely START if pretreatment potassium > 5.0 mmol/L (applies before treatment, not to people already taking one)"
+     }
+    }
+   ]
+  },
+  "nice_ng203:1.6.18": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "on_rasi",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "serum_potassium",
+       "op": "ge",
+       "value": 6.0
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "ACEi_ARB",
+      "detail": "after other hyperkalaemia-promoting medicines have been stopped"
+     }
+    }
+   ]
+  },
+  "nice_ng203:1.6.19": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "starting_rasi",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "egfr_drop_pct",
+       "op": "lt",
+       "value": 25
+      }
+     ],
+     "action": {
+      "verb": "do_not_modify",
+      "target": "ACEi_ARB",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "starting_rasi",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "creatinine_rise_pct",
+       "op": "lt",
+       "value": 30
+      }
+     ],
+     "action": {
+      "verb": "do_not_modify",
+      "target": "ACEi_ARB",
+      "detail": ""
+     }
+    }
+   ]
+  },
+  "nice_ng203:1.6.10": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "in",
+       "value": [
+        "G3a",
+        "G3b",
+        "G4"
+       ]
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 3
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 25
+      },
+      {
+       "var": "rasi_max_tolerated",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_sglt2i",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ns_MRA",
+      "detail": "finerenone as add-on to optimised standard care"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "in",
+       "value": [
+        "G3a",
+        "G3b",
+        "G4"
+       ]
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 3
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 25
+      },
+      {
+       "var": "rasi_max_tolerated",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "sglt2i_unsuitable",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ns_MRA",
+      "detail": "finerenone; SGLT2i unsuitable"
+     }
+    }
+   ]
+  },
+  "nice_ng203:1.4.9": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "dietary_protein",
+      "detail": "do not offer low-protein diets (< 0.6-0.8 g/kg/day)"
+     }
+    }
+   ]
+  },
+  "nice_ng203:1.6.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "uACR",
+       "op": "lt",
+       "value": 70
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "BP_target",
+      "detail": "clinic SBP < 140 (120-139), DBP < 90 mmHg"
+     }
+    }
+   ]
+  },
+  "nice_ng203:1.6.2": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 70
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "BP_target",
+      "detail": "clinic SBP < 130 (120-129), DBP < 80 mmHg"
+     }
+    }
+   ]
+  },
+  "kdigo_2024:R3.7.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ]
+  },
+  "kdigo_2024:R3.8.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "T2"
+      },
+      {
+       "var": "eGFR",
+       "op": "gt",
+       "value": 25
+      },
+      {
+       "var": "serum_potassium",
+       "op": "le",
+       "value": 5.0
+      },
+      {
+       "var": "uACR",
+       "op": "gt",
+       "value": 3
+      },
+      {
+       "var": "rasi_max_tolerated",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ns_MRA",
+      "detail": "nonsteroidal MRA with proven kidney or CV benefit"
+     }
+    }
+   ]
+  },
+  "kdigo_2024:R3.3.1.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "in",
+       "value": [
+        "G3a",
+        "G3b",
+        "G4",
+        "G5"
+       ]
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "dietary_protein",
+      "detail": "maintain 0.8 g/kg body weight/day"
+     }
+    }
+   ]
+  },
+  "kdigo_2024:R3.4.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "BP_target",
+      "detail": "SBP < 120 mmHg when tolerated, standardized office measurement"
+     }
+    }
+   ]
+  },
+  "kdigo_2024:R3.6.4": {
+   "rules": [
+    {
+     "conditions": [],
+     "action": {
+      "verb": "avoid",
+      "target": "dual_RAS_blockade",
+      "detail": "any combination of ACEi, ARB and direct renin inhibitor"
+     }
+    }
+   ]
+  },
+  "kdigo_2024:R3.15.1.1": {
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age",
+       "op": "ge",
+       "value": 50
+      },
+      {
+       "var": "eGFR",
+       "op": "lt",
+       "value": 60
+      },
+      {
+       "var": "dialysis",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "statin",
+      "detail": "statin or statin/ezetimibe combination"
+     }
+    }
+   ]
+  }
+ }
+}

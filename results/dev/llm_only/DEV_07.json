@@ -1,0 +1,32 @@
+{
+ "case_id": "DEV_07",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and type 2 diabetes on basal insulin is starting empagliflozin; eGFR is 60. Should the insulin dose be changed?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guideline (1.2.5), starting SGLT2 inhibitors like empagliflozin in patients with CKD and type 2 diabetes does not generally require a change in insulin dose. However, the NICE NG203 guideline (10.10) suggests monitoring for hypoglycemia and adjusting insulin if necessary, especially in patients with an eGFR of 60. Therefore, while a change is not typically recommended, clinicians should be vigilant for signs of hypoglycemia and be prepared to adjust the insulin dose if needed.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 14.8,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific HbA1c threshold and the recommendation for reducing insulin by 20% if HbA1c <58 mmol/mol."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer mentions monitoring and adjusting insulin for hypoglycemia if necessary, but misses the specific HbA1c <58 mmol/mol 20% reduction rule and UKKA guidance.",
+   "item": "J059"
+  }
+ }
+}

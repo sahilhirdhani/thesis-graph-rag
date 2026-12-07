@@ -1,0 +1,664 @@
+{
+  "batch": "batch_14",
+  "results": {
+    "nice_ng203:1.11.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_phosphate",
+            "detail": "control intake of phosphate-rich foods and phosphate additives while maintaining protein intake at or above minimum recommended level"
+          },
+          "unmodelled": ["hyperphosphataemia"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_protein",
+            "detail": "take into account possible dialysate protein losses when maintaining protein intake"
+          },
+          "unmodelled": ["hyperphosphataemia"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "dietary_protein",
+            "detail": "nutritional supplement with lower phosphate content if needed to maintain protein intake"
+          },
+          "unmodelled": ["hyperphosphataemia", "nutritional supplement needed to maintain protein intake"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "in",
+              "value": ["adult", "child"],
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_phosphate",
+            "detail": "optimise diet before starting phosphate binders"
+          },
+          "unmodelled": ["before starting phosphate binders"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "in",
+              "value": ["adult", "child"],
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "other",
+            "target": "other",
+            "detail": "optimise dialysis before starting phosphate binders"
+          },
+          "unmodelled": ["before starting phosphate binders"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.6": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "explain reason, risks of not taking, side effects, and exact timing with phosphate-containing food when offering phosphate binder"
+          },
+          "unmodelled": ["being offered a phosphate binder"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.7": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "phosphate_binder",
+            "detail": "take into account person's preferences on phosphate binders"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.11.8": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "consider switching to the next recommended phosphate binder"
+          },
+          "unmodelled": ["problems taking the first phosphate binder offered"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.9": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "calcium-based phosphate binder to control serum phosphate levels"
+          },
+          "unmodelled": ["hyperphosphataemia"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.10": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "test",
+            "target": "bone_mineral_test",
+            "detail": "investigate possible causes of increased serum calcium other than phosphate binder"
+          },
+          "unmodelled": ["serum calcium increases towards or above age-adjusted upper normal limit"]
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "phosphate_binder",
+            "detail": "reduce dose of calcium-based phosphate binder and add sevelamer carbonate"
+          },
+          "unmodelled": ["serum calcium increases towards or above age-adjusted upper normal limit"]
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "switch to sevelamer carbonate alone"
+          },
+          "unmodelled": ["serum calcium increases towards or above age-adjusted upper normal limit"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.11": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "phosphate_binder",
+            "detail": "titrate dosage to control serum phosphate while keeping serum calcium below upper normal limit"
+          },
+          "unmodelled": ["taking more than 1 phosphate binder"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.12": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "calcium acetate to control serum phosphate levels"
+          },
+          "unmodelled": ["hyperphosphataemia"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.13": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "sevelamer carbonate"
+          },
+          "unmodelled": ["calcium acetate not indicated or not tolerated"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.14": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "sucroferric oxyhydroxide"
+          },
+          "unmodelled": ["calcium acetate and sevelamer carbonate cannot be used", "calcium-based phosphate binder is not needed"]
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "calcium carbonate"
+          },
+          "unmodelled": ["calcium acetate and sevelamer carbonate cannot be used", "calcium-based phosphate binder is needed"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.15": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "lanthanum carbonate"
+          },
+          "unmodelled": ["other phosphate binders cannot be used"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.16": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "phosphate_binder",
+            "detail": "check adherence to calcium-based phosphate binder"
+          },
+          "unmodelled": ["hyperphosphataemic after taking maximum recommended or tolerated dose of calcium-based phosphate binder"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "combine calcium-based phosphate binder with a non-calcium-based phosphate binder"
+          },
+          "unmodelled": ["hyperphosphataemic after taking maximum recommended or tolerated dose of calcium-based phosphate binder"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.17": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "phosphate_binder",
+            "detail": "titrate dosage to control serum phosphate while keeping serum calcium below upper normal limit"
+          },
+          "unmodelled": ["taking more than 1 phosphate binder"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.18": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "monitor",
+            "target": "bone_mineral_test",
+            "detail": "assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.12.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "ge",
+              "value": 30,
+              "unit": "ml/min/1.73 m²"
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G1", "G2", "G3a", "G3b"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "avoid",
+            "target": "bone_mineral_test",
+            "detail": "do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.12.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/min/1.73 m²"
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "bone_mineral_test",
+            "detail": "measure serum calcium, phosphate and parathyroid hormone concentrations"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/min/1.73 m²"
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "seek specialist opinion if doubt exists"
+          },
+          "unmodelled": ["if doubt exists"]
+        }
+      ]
+    },
+    "nice_ng203:1.12.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "ge",
+              "value": 30,
+              "unit": "ml/min/1.73 m²"
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G1", "G2", "G3a", "G3b"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "bisphosphonates if indicated for prevention and treatment of osteoporosis"
+          },
+          "unmodelled": ["indicated for prevention and treatment of osteoporosis"]
+        }
+      ]
+    },
+    "nice_ng203:1.12.4": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "vitamin_D",
+            "detail": "do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.12.5": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "vitamin_D",
+            "detail": "colecalciferol or ergocalciferol to treat vitamin D deficiency"
+          },
+          "unmodelled": ["vitamin D deficiency"]
+        }
+      ]
+    },
+    "nice_ng203:1.12.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/ min/1.73 m²"
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "vitamin_D",
+            "detail": "alfacalcidol or calcitriol"
+          },
+          "unmodelled": ["vitamin D deficiency corrected", "symptoms of CKD-mineral and bone disorders persist"]
+        }
+      ]
+    },
+    "nice_ng203:1.12.7": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "monitor",
+            "target": "bone_mineral_test",
+            "detail": "monitor serum calcium and phosphate concentrations"
+          },
+          "unmodelled": ["receiving alfacalcidol or calcitriol supplements"]
+        }
+      ]
+    },
+    "nice_ng203:1.12.8": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/min/1.73 m²"
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            },
+            {
+              "var": "serum_bicarbonate",
+              "op": "lt",
+              "value": 20,
+              "unit": "mmol/litre"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "bicarbonate",
+            "detail": "oral sodium bicarbonate supplementation"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "ukka_2023:use.people_with_type_2_dm.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T2",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "gt",
+              "value": 45,
+              "unit": "mL/min/1.73 m²"
+            },
+            {
+              "var": "uACR",
+              "op": "lt",
+              "value": 25,
+              "unit": "mg/mmol"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": "SGLT-2 inhibition to modify cardiovascular risk and slow rate of kidney function decline"
+          },
+          "unmodelled": ["eGFR > 45–60 mL/min/1.73 m²"]
+        }
+      ]
+    }
+  }
+}

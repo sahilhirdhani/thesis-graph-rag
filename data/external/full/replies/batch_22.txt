@@ -1,0 +1,926 @@
+{
+  "batch": "batch_22",
+  "results": {
+    "nice_ng203:1.8.14": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "etelcalcetide for secondary hyperparathyroidism if calcimimetic indicated and cinacalcet unsuitable"
+          },
+          "unmodelled": [
+            "on haemodialysis",
+            "secondary hyperparathyroidism",
+            "calcimimetic indicated",
+            "cinacalcet not suitable"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.8.15": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "information about why ESA therapy is needed, how it works, benefits and side effects to patients and GPs"
+          },
+          "unmodelled": [
+            "offered ESA therapy"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.8.18": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "ESA",
+            "detail": "consider preferences on supervised/self-administration, dose frequency, injection pain, supply method, and storage"
+          },
+          "unmodelled": [
+            "prescribing ESA therapy"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.8.20": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "culturally and age-appropriate anaemia education programmes covering management, knowledge, support, lifestyle, and adaptation"
+          },
+          "unmodelled": [
+            "diagnosed with anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "ESA",
+            "detail": "for anaemia of CKD when likely to benefit in quality of life and physical function"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "likely to benefit in quality of life and physical function"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "other",
+            "detail": "avoid blood transfusions if possible when kidney transplant is a treatment option"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "kidney transplant is a treatment option"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "follow NICE guideline on blood transfusion if transfusion is clinically indicated"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "transfusion clinically indicated"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.4": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "ESA",
+            "detail": "discuss ESA choice at start and review considering dialysis status, route, local availability, and comparative efficacy evidence"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.6": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "ESA",
+            "detail": "agree person-centred ESA treatment plan covering supply continuity, delivery/administration flexibility, preferences, cost, self-care, and review"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.7": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "ESA",
+            "detail": "agree and revise ESA route of administration considering population, injection pain, frequency, preferences, efficacy, and cost"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.9": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "adjust ESA dose/frequency based on duration and route to keep Hb increase between 10 and 20 g/litre/month"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.10": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "determine individual aspirational Hb ranges taking into account preferences, symptoms, comorbidities, and necessary treatment"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.11": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "ESA",
+            "detail": "do not routinely correct Hb to normal levels; avoid Hb above 120 g/litre"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age",
+              "op": "ge",
+              "value": 2,
+              "unit": "years"
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "maintain aspirational Hb range between 100 and 120 g/litre; adjust treatment within 5 g/litre of range limits"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age",
+              "op": "lt",
+              "value": 2,
+              "unit": "years"
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "maintain aspirational Hb range between 95 and 115 g/litre; adjust treatment within 5 g/litre of range limits"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "haemoglobin_monitoring",
+            "detail": "close monitoring to ensure lowest approved ESA dose is used for adequate symptom control"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.12": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "consider accepting Hb below aspirational range if high ESA doses (>175 IU/kg/week HD; >125 IU/kg/week PD) needed or range not achieved"
+          },
+          "unmodelled": [
+            "high ESA doses (>175 IU/kg/week for HD or >125 IU/kg/week for PD) needed or aspirational range not achieved despite escalating ESA doses"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "haemoglobin_target",
+            "detail": "consider accepting Hb below aspirational range if high ESA doses (>100 IU/kg/week) needed or range not achieved"
+          },
+          "unmodelled": [
+            "high ESA doses (>100 IU/kg/week) needed or aspirational range not achieved despite escalating ESA doses"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.14": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "optimise iron status before or at start of ESA and during ESA maintenance treatment"
+          },
+          "unmodelled": [
+            "starting or on maintenance ESA therapy"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.16": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "investigate cause of unexpected change in Hb level (intercurrent illness or bleeding)"
+          },
+          "unmodelled": [
+            "unexpected change in Hb level"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "haemoglobin",
+              "op": "lt",
+              "value": 105,
+              "unit": "g/litre"
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "ESA",
+            "detail": "increase ESA dose and/or frequency when Hb falls below action threshold (<105 g/litre)"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "haemoglobin",
+              "op": "gt",
+              "value": 115,
+              "unit": "g/litre"
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ESA",
+            "detail": "decrease ESA dose and/or frequency when Hb rises above action threshold (>115 g/litre) or rate of change >10 g/litre/month"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.9.17": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "serum_ferritin",
+              "op": "le",
+              "value": 800,
+              "unit": "micrograms/litre"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "500-1,000 mg in adults (or equivalent in children) to achieve hypochromic RBCs <6%, reticulocyte Hb >29 pg, or TSAT >20% and ferritin >100 micrograms/litre"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.18": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "eq",
+              "value": "G5",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "high-dose intravenous iron regimen (or bioequivalent dose) for in-centre haemodialysis"
+          },
+          "unmodelled": [
+            "in-centre (hospital or satellite unit) haemodialysis"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "eq",
+              "value": "G5",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "serum_ferritin",
+              "op": "le",
+              "value": 800,
+              "unit": "micrograms/litre"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "high-dose intravenous iron regimen using maximum dosing regimen in BNFc"
+          },
+          "unmodelled": [
+            "in-centre (hospital or satellite unit) haemodialysis"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "eq",
+              "value": "G5",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "serum_ferritin",
+              "op": "gt",
+              "value": 800,
+              "unit": "micrograms/litre"
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "iron",
+            "detail": "withhold high-dose intravenous iron when serum ferritin >800 micrograms/litre"
+          },
+          "unmodelled": [
+            "in-centre (hospital or satellite unit) haemodialysis"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.19": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "serum_ferritin",
+              "op": "gt",
+              "value": 100,
+              "unit": "micrograms/litre"
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "iron",
+            "detail": "maintenance iron (e.g. 50-60 mg IV/week in adults or 1 mg/kg/week in children on haemodialysis)"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "hypochromic RBCs <6% or reticulocyte Hb >29 pg or transferrin saturation >20%"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.20": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "serum_ferritin",
+              "op": "le",
+              "value": 800,
+              "unit": "micrograms/litre"
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "iron",
+            "detail": "maintain hypochromic RBCs <6%, reticulocyte Hb >29 pg, TSAT >20%, and serum ferritin >100 micrograms/litre"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "iron_status_test",
+            "detail": "monitor every 1 to 3 months in haemodialysis; every 3 months in peritoneal dialysis"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "iron_status_test",
+            "detail": "typically monitor every 3 months in pre-dialysis (little benefit if full blood count is normal)"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.9.21": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "offer iron therapy before discussing ESA therapy; discuss risks and benefits"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "consider trial of oral iron before IV iron; offer IV iron if intolerant or target Hb not reached within 3 months"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "not having haemodialysis"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "offer IV iron for haemodialysis; offer oral iron only if IV iron contraindicated or declined after discussion"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "having haemodialysis"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.22": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "iron",
+            "detail": "discuss results of iron therapy with patient (and family/carers if appropriate)"
+          },
+          "unmodelled": [
+            "completed iron therapy"
+          ]
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "ESA",
+            "detail": "offer ESA therapy if needed after iron therapy"
+          },
+          "unmodelled": [
+            "ESA therapy needed after iron therapy"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.23": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "offer intravenous iron therapy; discuss risks and benefits"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "offer intravenous iron therapy for children on haemodialysis; discuss risks and benefits"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "having haemodialysis"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "iron_deficiency",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "consider oral iron; offer IV iron if intolerant or target Hb not reached within 3 months"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "not having haemodialysis"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.24": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "offer oral iron only if IV iron is contraindicated or declined after discussing efficacy and side effects"
+          },
+          "unmodelled": [
+            "IV iron contraindicated or patient declines IV iron"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.9.25": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "iron",
+            "detail": "consider high-dose low-frequency IV iron (max 2 infusions, >=500 mg per infusion) for iron repletion"
+          },
+          "unmodelled": [
+            "not having haemodialysis",
+            "iron repletion needed"
+          ]
+        }
+      ]
+    }
+  }
+}

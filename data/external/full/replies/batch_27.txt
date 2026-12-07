@@ -1,0 +1,137 @@
+{"batch": "batch_27", "results": {
+  "kdigo_2024:PP5.3.1.2.3": {"rules": [
+    {"conditions": [], "action": {"verb": "monitor", "target": "other", "detail": "assess young people more frequently than older people with same CKD stage"}, "unmodelled": ["young people transitioning from pediatric to adult care"]},
+    {"conditions": [], "action": {"verb": "multidisciplinary_care", "target": "other", "detail": "include caregivers or significant other in care with agreement in first 1-3 years post-transfer"}, "unmodelled": ["young people transitioning from pediatric to adult care"]}
+  ]},
+  "kdigo_2024:PP5.4.2": {"rules": [
+    {"conditions": [], "action": {"verb": "start", "target": "KRT_preparation", "detail": "initiate dialysis if symptoms/signs attributable to kidney failure (e.g., uremic neurological signs, pericarditis, anorexia, medically resistant acid-base/electrolyte abnormalities, intractable pruritus, serositis), often at GFR 5-10 ml/min/1.73m²"}, "unmodelled": ["symptoms or signs attributable to kidney failure"]},
+    {"conditions": [], "action": {"verb": "start", "target": "KRT_preparation", "detail": "initiate dialysis if inability to control volume status or blood pressure, often at GFR 5-10 ml/min/1.73m²"}, "unmodelled": ["inability to control volume status or blood pressure"]},
+    {"conditions": [], "action": {"verb": "start", "target": "KRT_preparation", "detail": "initiate dialysis if progressive deterioration in nutritional status refractory to dietary intervention or cognitive impairment, often at GFR 5-10 ml/min/1.73m²"}, "unmodelled": ["progressive deterioration in nutritional status refractory to dietary intervention or cognitive impairment"]}
+  ]},
+  "kdigo_2024:PP5.4.4": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "start", "target": "KRT_preparation", "detail": "initiate KRT for poor growth refractory to optimized nutrition, growth hormone, and medical management"}, "unmodelled": ["poor growth refractory to optimized nutrition, growth hormone, and medical management"]}
+  ]},
+  "kdigo_2024:PP5.4.5": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "KRT_preparation", "detail": "pursue living or deceased donor preemptive kidney transplantation as treatment of choice (usually at eGFR 5-15 ml/min/1.73m²)"}, "unmodelled": ["evidence of progressive and irreversible CKD"]}
+  ]},
+  "kdigo_2024:PP5.5.2": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "multidisciplinary_care", "detail": "support comprehensive conservative management as an option for people choosing not to pursue KRT"}, "unmodelled": ["chooses not to pursue KRT"]}
+  ]},
+  "kdigo_2024:PP5.5.3": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "patient_education", "detail": "provide access to resources enabling advanced care planning for end-of-life care, including those on comprehensive conservative care"}, "unmodelled": ["recognized need for end-of-life care"]}
+  ]},
+  "ada_2024:11.1a": {"rules": [
+    {"conditions": [{"var": "diabetes_type", "op": "eq", "value": "T1", "unit": ""}, {"var": "diabetes_duration_years", "op": "ge", "value": 5, "unit": "years"}], "action": {"verb": "test", "target": "uACR_test", "detail": "at least annually"}, "unmodelled": []},
+    {"conditions": [{"var": "diabetes_type", "op": "eq", "value": "T1", "unit": ""}, {"var": "diabetes_duration_years", "op": "ge", "value": 5, "unit": "years"}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "at least annually"}, "unmodelled": []},
+    {"conditions": [{"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "at least annually regardless of treatment"}, "unmodelled": []},
+    {"conditions": [{"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "at least annually regardless of treatment"}, "unmodelled": []}
+  ]},
+  "ada_2024:11.4c": {"rules": [
+    {"conditions": [{"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}, {"var": "hypertension", "op": "eq", "value": false, "unit": ""}, {"var": "uACR", "op": "lt", "value": 30, "unit": "mg/g"}], "action": {"verb": "avoid", "target": "ACEi_ARB", "detail": "not recommended for primary prevention of CKD"}, "unmodelled": ["normal eGFR"]}
+  ]},
+  "ada_2024:11.9": {"rules": [
+    {"conditions": [{"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "promptly refer"}, "unmodelled": []},
+    {"conditions": [], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "promptly refer for uncertainty about etiology of kidney disease or difficult management issues"}, "unmodelled": ["uncertainty about the etiology of kidney disease or difficult management issues"]}
+  ]},
+  "ada_2025:11.10": {"rules": [
+    {"conditions": [{"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "refer"}, "unmodelled": []},
+    {"conditions": [], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "refer for uncertainty about etiology of kidney disease or difficult management issues"}, "unmodelled": ["uncertainty about the etiology of kidney disease or difficult management issues"]}
+  ]},
+  "nice_ng203:1.1.8": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "eGFR", "op": "lt", "value": 60, "unit": "ml/min/1.73 m²"}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "repeat within 2 weeks in an adult not previously tested; allow for ±5% serum creatinine variability"}, "unmodelled": ["not previously tested"]}
+  ]},
+  "nice_ng203:1.1.14": {"rules": [
+    {"conditions": [{"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "measure proteinuria with urine ACR"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "eGFR", "op": "lt", "value": 60, "unit": "ml/min/1.73 m²"}], "action": {"verb": "test", "target": "uACR_test", "detail": "measure proteinuria with urine ACR"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "eGFR", "op": "ge", "value": 60, "unit": "ml/min/1.73 m²"}], "action": {"verb": "test", "target": "uACR_test", "detail": "measure proteinuria with urine ACR if strong suspicion of CKD"}, "unmodelled": ["strong suspicion of CKD"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": false, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "measure proteinuria with urine ACR if creatinine above upper limit of age-appropriate reference range"}, "unmodelled": ["creatinine above upper limit of age-appropriate reference range"]},
+    {"conditions": [{"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mmol"}], "action": {"verb": "test", "target": "other", "detail": "PCR can be used as an alternative to ACR"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.1.15": {"rules": [
+    {"conditions": [], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing if unexplained proteinuria is an incidental finding on a reagent strip"}, "unmodelled": ["unexplained proteinuria is an incidental finding on a reagent strip"]},
+    {"conditions": [], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing if unexplained proteinuria is an incidental finding on a reagent strip"}, "unmodelled": ["unexplained proteinuria is an incidental finding on a reagent strip"]}
+  ]},
+  "nice_ng203:1.1.16": {"rules": [
+    {"conditions": [], "action": {"verb": "test", "target": "reagent_strip", "detail": "test for haematuria; evaluate further for results of 1+ or higher; do not use urine microscopy to confirm a positive result"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.1.18": {"rules": [
+    {"conditions": [{"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "other", "detail": "investigate persistent invisible haematuria (with or without proteinuria) for urinary tract malignancy in appropriate age groups"}, "unmodelled": ["persistent invisible haematuria", "appropriate age groups"]}
+  ]},
+  "nice_ng203:1.1.19": {"rules": [
+    {"conditions": [{"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "reagent_strip", "detail": "annual repeat testing for haematuria while it persists (in absence of proteinuria)"}, "unmodelled": ["persistent invisible haematuria", "absence of proteinuria"]},
+    {"conditions": [{"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "uACR_test", "detail": "annual repeat testing for proteinuria or albuminuria while haematuria persists (in absence of proteinuria)"}, "unmodelled": ["persistent invisible haematuria", "absence of proteinuria"]},
+    {"conditions": [{"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "eGFR_creatinine", "detail": "annual GFR monitoring while haematuria persists (in absence of proteinuria)"}, "unmodelled": ["persistent invisible haematuria", "absence of proteinuria"]},
+    {"conditions": [{"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "BP_target", "detail": "annual blood pressure monitoring while haematuria persists (in absence of proteinuria)"}, "unmodelled": ["persistent invisible haematuria", "absence of proteinuria"]}
+  ]},
+  "nice_ng203:1.1.20": {"rules": [
+    {"conditions": [{"var": "on_lithium_or_cni", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "eGFR_creatinine", "detail": "monitor GFR at least annually"}, "unmodelled": []},
+    {"conditions": [{"var": "on_nsaid", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "eGFR_creatinine", "detail": "monitor GFR at least annually (long-term chronic use of NSAIDs)"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.1.21": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "aki_history", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "aki_history", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "ischemic_cvd", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD (also applies to peripheral vascular disease)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "ischemic_cvd", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD (also applies to peripheral vascular disease)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "heart_failure", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "heart_failure", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "urinary_tract_obstruction", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD (structural renal tract disease, recurrent calculi, or prostatic hypertrophy)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "urinary_tract_obstruction", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD (structural renal tract disease, recurrent calculi, or prostatic hypertrophy)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "gout", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "gout", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "family_history_kidney_disease", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "family_history_kidney_disease", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria"}, "unmodelled": ["multisystem diseases with potential kidney involvement or incidental proteinuria"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria"}, "unmodelled": ["multisystem diseases with potential kidney involvement or incidental proteinuria"]}
+  ]},
+  "nice_ng203:1.1.22": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "aki_history", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "offer testing for CKD (also applies to solitary functioning kidney)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "aki_history", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "offer testing for CKD (also applies to solitary functioning kidney)"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.1.23": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "heart_failure", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "consider testing for CKD (cardiac disease)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "heart_failure", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "consider testing for CKD (cardiac disease)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "urinary_tract_obstruction", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "consider testing for CKD (structural renal tract disease or recurrent calculi)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "urinary_tract_obstruction", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "consider testing for CKD (structural renal tract disease or recurrent calculi)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "family_history_kidney_disease", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "family_history_kidney_disease", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "consider testing for CKD"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "consider testing for CKD in children/young people with low birth weight (<=2,500 g), multisystem diseases (e.g. SLE), or incidental proteinuria"}, "unmodelled": ["low birth weight <=2,500 g, multisystem diseases with potential kidney involvement, or incidental proteinuria"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "test", "target": "uACR_test", "detail": "consider testing for CKD in children/young people with low birth weight (<=2,500 g), multisystem diseases (e.g. SLE), or incidental proteinuria"}, "unmodelled": ["low birth weight <=2,500 g, multisystem diseases with potential kidney involvement, or incidental proteinuria"]}
+  ]},
+  "nice_ng203:1.1.24": {"rules": [
+    {"conditions": [], "action": {"verb": "avoid", "target": "eGFR_creatinine", "detail": "do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD"}, "unmodelled": []},
+    {"conditions": [], "action": {"verb": "avoid", "target": "uACR_test", "detail": "do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.2.6": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "family_history_kidney_disease", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "advise about implications of an abnormal result before arranging a renal ultrasound scan"}, "unmodelled": ["renal ultrasound scan being arranged"]}
+  ]},
+  "nice_ng203:1.3.4": {"rules": [
+    {"conditions": [], "action": {"verb": "monitor", "target": "eGFR_creatinine", "detail": "obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist)"}, "unmodelled": ["new finding of reduced GFR"]}
+  ]},
+  "nice_ng203:1.3.7": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "ischemic_cvd", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "heart_failure", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "aki_history", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "smoker", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "on_nsaid", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health (chronic use of NSAIDs)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "urinary_tract_obstruction", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults to optimise their health (untreated urinary outflow tract obstruction)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "counsel", "target": "patient_education", "detail": "work with adults with proteinuria or African, African-Caribbean or Asian family origin to optimise their health"}, "unmodelled": ["proteinuria or African, African-Caribbean or Asian family origin"]}
+  ]},
+  "nice_ng203:1.4.8": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "patient_education", "detail": "if dietary intervention is agreed, provide it alongside education, detailed dietary assessment and supervision to prevent malnutrition"}, "unmodelled": ["dietary intervention is agreed"]}
+  ]}
+}}

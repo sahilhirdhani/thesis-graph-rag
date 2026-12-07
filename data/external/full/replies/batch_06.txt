@@ -1,0 +1,692 @@
+{
+  "batch": "batch_06",
+  "results": {
+    "kdigo_2024:PP4.1.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "childbearing_potential",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "review teratogenicity potential and provide regular reproductive and contraceptive counseling when prescribing medications"
+          },
+          "unmodelled": [
+            "prescribing medications"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.2.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "other",
+            "detail": "consider GFR when dosing medications cleared by the kidneys"
+          },
+          "unmodelled": [
+            "prescribing medications cleared by the kidneys"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.2.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "test",
+            "target": "eGFR_creatinine",
+            "detail": "use validated eGFR equations using SCr for drug dosing in most people and clinical settings"
+          },
+          "unmodelled": [
+            "drug dosing"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.2.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "gfr_decision_critical",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "eGFR_cystatin",
+            "detail": "use equations combining creatinine and cystatin C"
+          },
+          "unmodelled": [
+            "drug-related decision-making (e.g., narrow therapeutic/toxic range)"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "gfr_decision_critical",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "measured_GFR",
+            "detail": "use measured GFR"
+          },
+          "unmodelled": [
+            "drug-related decision-making (e.g., narrow therapeutic/toxic range)"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "muscle_mass_extreme",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "eGFR_cystatin",
+            "detail": "use equations combining creatinine and cystatin C where eGFRcr estimates may be unreliable"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "muscle_mass_extreme",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "measured_GFR",
+            "detail": "use measured GFR where eGFRcr estimates may be unreliable"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP4.2.4": {
+      "rules": []
+    },
+    "kdigo_2024:PP4.2.5": {
+      "rules": []
+    },
+    "kdigo_2024:PP4.3.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "perform thorough medication review periodically and at transitions of care to assess adherence, continued indication, and drug interactions"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP4.3.2": {
+      "rules": []
+    },
+    "kdigo_2024:PP4.3.3": {
+      "rules": []
+    },
+    "kdigo_2024:PP4.3.1.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "educate and inform regarding expected benefits and possible risks of medications to identify and report adverse events"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP4.3.1.2": {
+      "rules": []
+    },
+    "kdigo_2024:PP4.4.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "consider indication for imaging studies per general population indications and determine risks and benefits individually"
+          },
+          "unmodelled": [
+            "indication for imaging studies"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.4.1.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "monitor",
+            "target": "contrast_media",
+            "detail": "assess risk for AKI using validated tools"
+          },
+          "unmodelled": [
+            "receiving intra-arterial contrast for cardiac procedures"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.4.1.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "aki_history",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "contrast_media",
+            "detail": "manage intravenous administration of radiocontrast media in accordance with consensus statements from radiology societies"
+          },
+          "unmodelled": [
+            "undergoing elective investigation with intravenous radiocontrast media"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 60,
+              "unit": "ml/min per 1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "contrast_media",
+            "detail": "manage intravenous administration of radiocontrast media in accordance with consensus statements from radiology societies"
+          },
+          "unmodelled": [
+            "undergoing elective investigation with intravenous radiocontrast media"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G3a",
+                "G3b",
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "contrast_media",
+            "detail": "manage intravenous administration of radiocontrast media in accordance with consensus statements from radiology societies"
+          },
+          "unmodelled": [
+            "undergoing elective investigation with intravenous radiocontrast media"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.4.2.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/min per 1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "contrast_media",
+            "detail": "preferentially offer American College of Radiology group II and III gadolinium-based contrast agents"
+          },
+          "unmodelled": [
+            "require gadolinium-containing contrast media"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "contrast_media",
+            "detail": "preferentially offer American College of Radiology group II and III gadolinium-based contrast agents"
+          },
+          "unmodelled": [
+            "require gadolinium-containing contrast media"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP5.1.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "in the circumstances listed in Figure 48"
+          },
+          "unmodelled": [
+            "circumstances listed in Figure 48"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP5.1.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "uACR",
+              "op": "ge",
+              "value": 30,
+              "unit": "mg/g"
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "confirmed on repeat first morning void sample when well and not during menstruation"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "PCR >= 200 mg/g (20 mg/mmol), confirmed on repeat first morning void sample when well and not during menstruation"
+          },
+          "unmodelled": [
+            "PCR >= 200 mg/g (20 mg/mmol)"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "haematuria",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "persistent hematuria"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "egfr_rapid_decline",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "any sustained decrease in eGFR"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "hypertension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "hypertension"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "kidney outflow obstruction or anomalies of the kidney and urinary tract"
+          },
+          "unmodelled": [
+            "kidney outflow obstruction or anomalies of the kidney and urinary tract"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "known or suspected CKD"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "recurrent urinary tract infection"
+          },
+          "unmodelled": [
+            "recurrent urinary tract infection"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP5.2.2.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "egfr_rapid_decline",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "ask about uremic symptoms (reduced appetite, nausea, fatigue/lethargy) at each consultation using a standardized validated assessment tool"
+          },
+          "unmodelled": [
+            "progressive CKD"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP5.2.3.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "use evidence-informed management strategies to support living well with CKD and improve health-related quality of life"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP5.2.3.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "screen twice annually for malnutrition using a validated assessment tool"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age",
+              "op": "gt",
+              "value": 65,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "screen twice annually for malnutrition using a validated assessment tool"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "screen twice annually for malnutrition using a validated assessment tool"
+          },
+          "unmodelled": [
+            "poor growth"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "frailty",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "screen twice annually for malnutrition using a validated assessment tool"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "monitor",
+            "target": "other",
+            "detail": "screen twice annually for malnutrition using a validated assessment tool"
+          },
+          "unmodelled": [
+            "symptoms such as involuntary weight loss or poor appetite"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP5.2.3.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "refer",
+            "target": "multidisciplinary_care",
+            "detail": "enable availability of appropriate medical nutrition therapy under supervision of renal dietitians or accredited nutrition providers"
+          },
+          "unmodelled": [
+            "signs of malnutrition"
+          ]
+        }
+      ]
+    },
+    "kdigo_2024:PP5.3.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "refer",
+            "target": "multidisciplinary_care",
+            "detail": "enable access to patient-centered multidisciplinary care team (dietary counseling, medication management, education, KRT modalities, transplant, dialysis access, ethical/psychological/social care)"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP5.3.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "provide education programs involving care partners where indicated"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP5.3.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "consider telehealth technologies (web-based, mobile apps, virtual visiting, wearable devices) in delivery of education and care"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP5.3.1.1.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "age",
+              "op": "between",
+              "value": [
+                11,
+                14
+              ],
+              "unit": "years"
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "prepare adolescents and families for transfer to adult-oriented care using checklists and conducting part of each visit without parent/guardian present"
+          },
+          "unmodelled": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+ "case_id": "DEV_02",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does UKKA 2023 advise about an SGLT2 inhibitor while acute pyelonephritis is being treated?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UKKA 2023 guidelines, SGLT2 inhibitors should be temporarily discontinued during the treatment of acute pyelonephritis or urosepsis. This recommendation is based on the increased risk of urinary tract infections associated with these drugs, although the risk is considered small.",
+ "insufficient_evidence": false,
+ "sources": [
+  "UKKA 2023 implementation.urinary_tract_infection.1, p.5",
+  "UKKA 2023 rationale, p.15",
+  "UKKA 2023 implementation.kidney_transplant_recipients.2, p.5",
+  "UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5, p.4",
+  "UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.1, p.4",
+  "UKKA 2023 implementation.kidney_transplant_recipients.1, p.5"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ukka_2023:implementation.urinary_tract_infection.1",
+  "ukka_2023:c0025",
+  "ukka_2023:implementation.kidney_transplant_recipients.2",
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.5",
+  "ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.1",
+  "ukka_2023:implementation.kidney_transplant_recipients.1"
+ ],
+ "seconds": 10.3,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key point of temporarily discontinuing SGLT2 inhibitors during acute pyelonephritis treatment as advised by the reference."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Correctly states that UKKA 2023 advises temporarily discontinuing SGLT2 inhibitors during treatment for acute pyelonephritis or urosepsis.",
+   "item": "J040"
+  }
+ }
+}

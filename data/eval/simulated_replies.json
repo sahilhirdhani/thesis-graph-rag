@@ -1,0 +1,68 @@
+{
+ "DEV_04 || If eGFR <30": {
+  "case_id": "DEV_04",
+  "branch": "If eGFR <30",
+  "reply": "Her eGFR is <30.",
+  "how": "llm"
+ },
+ "DEV_05 || If diabetes": {
+  "case_id": "DEV_05",
+  "branch": "If diabetes",
+  "reply": "The patient has diabetes.",
+  "how": "llm"
+ },
+ "DEV_04 || If eGFR ≥30": {
+  "case_id": "DEV_04",
+  "branch": "If eGFR ≥30",
+  "reply": "The patient's eGFR is 30 or greater.",
+  "how": "llm"
+ },
+ "DEV_05 || If hypertension, no diabetes": {
+  "case_id": "DEV_05",
+  "branch": "If hypertension, no diabetes",
+  "reply": "The patient has hypertension and no diabetes.",
+  "how": "llm"
+ },
+ "DEV_05 || If neither diabetes nor hypertension": {
+  "case_id": "DEV_05",
+  "branch": "If neither diabetes nor hypertension",
+  "reply": "The patient does not have diabetes or hypertension.",
+  "how": "llm"
+ },
+ "DEV_07 || If HbA1c <58 mmol/mol": {
+  "case_id": "DEV_07",
+  "branch": "If HbA1c <58 mmol/mol",
+  "reply": "Her HbA1c is less than 58 mmol/mol.",
+  "how": "llm"
+ },
+ "DEV_07 || If HbA1c ≥58 mmol/mol": {
+  "case_id": "DEV_07",
+  "branch": "If HbA1c ≥58 mmol/mol",
+  "reply": "Her HbA1c is ≥58 mmol/mol.",
+  "how": "llm"
+ },
+ "DEV_09 || If pregnant or planning pregnancy": {
+  "case_id": "DEV_09",
+  "branch": "If pregnant or planning pregnancy",
+  "reply": "She is pregnant or planning a pregnancy.",
+  "how": "llm"
+ },
+ "DEV_09 || If not pregnant and not planning": {
+  "case_id": "DEV_09",
+  "branch": "If not pregnant and not planning",
+  "reply": "She is not pregnant and not planning a pregnancy.",
+  "how": "llm"
+ },
+ "DEV_12 || If UK (NICE)": {
+  "case_id": "DEV_12",
+  "branch": "If UK (NICE)",
+  "reply": "For this patient: UK (NICE).",
+  "how": "fallback"
+ },
+ "DEV_12 || If KDIGO / international": {
+  "case_id": "DEV_12",
+  "branch": "If KDIGO / international",
+  "reply": "For this patient: KDIGO / international.",
+  "how": "fallback"
+ }
+}

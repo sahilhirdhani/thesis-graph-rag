@@ -1,0 +1,32 @@
+{
+ "case_id": "DEV_05",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD has an ACR of 40 mg/mmol. Should an ARB be offered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guideline (Recommendation 10.1.1), an angiotensin receptor blocker (ARB) may be considered for patients with chronic kidney disease (CKD) and an albuminuria level of 300 mg/g or more, which is equivalent to an ACR of 30 mg/mmol or more. Therefore, an ARB could be offered to the patient with an ACR of 40 mg/mmol.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 12.3,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the distinction between diabetes and hypertension, and does not cover the NICE guideline."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Only addresses one guideline position and fails to cover the distinct conditions (diabetes, hypertension, or neither) and the NICE vs. KDIGO disagreement when neither is present.",
+   "item": "J020"
+  }
+ }
+}

@@ -1,0 +1,296 @@
+{"batch": "batch_07", "results": {
+  "kdigo_2024:PP5.3.1.1.2": {"rules": []},
+  "kdigo_2024:PP5.3.1.1.3": {"rules": [
+    {
+      "conditions": [
+        {"var": "age", "op": "lt", "value": 25, "unit": "years"}
+      ],
+      "action": {"verb": "refer", "target": "multidisciplinary_care", "detail": "transfer from pediatric to adult care during times of medical and social stability where possible"},
+      "unmodelled": ["transitioning from pediatric to adult care", "medical and social stability"]
+    }
+  ]},
+  "kdigo_2024:PP5.3.1.2.1": {"rules": []},
+  "kdigo_2024:PP5.3.1.2.2": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "counsel", "target": "patient_education", "detail": "encourage young people to informally visit the adult care clinic before the first appointment"},
+      "unmodelled": ["young people transitioning from pediatric to adult care"]
+    }
+  ]},
+  "kdigo_2024:PP5.3.1.2.3": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "monitor", "target": "eGFR_uACR_monitoring", "detail": "assess more frequently than older people with same stage of CKD"},
+      "unmodelled": ["young people", "first 1-3 years following transfer from pediatric care"]
+    },
+    {
+      "conditions": [],
+      "action": {"verb": "counsel", "target": "patient_education", "detail": "include caregivers or significant other in care with young person's agreement for at least first 1-3 years after transfer"},
+      "unmodelled": ["young people", "first 1-3 years following transfer from pediatric care", "agreement of young person"]
+    }
+  ]},
+  "kdigo_2024:PP5.4.1": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "start", "target": "KRT_preparation", "detail": "initiate dialysis based on composite assessment of symptoms, signs, QoL, preferences, GFR level, and laboratory abnormalities"},
+      "unmodelled": []
+    }
+  ]},
+  "kdigo_2024:PP5.4.2": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "start", "target": "KRT_preparation", "detail": "initiate dialysis if uremic symptoms/signs, uncontrolled volume/BP, progressive nutritional deterioration refractory to diet, or cognitive impairment (often eGFR 5-10 ml/min per 1.73 m²)"},
+      "unmodelled": ["uremic symptoms/signs, pericarditis, anorexia, medically resistant acid-base/electrolyte abnormalities, intractable pruritus, serositis, uncontrolled volume/BP, refractory nutritional deterioration, or cognitive impairment"]
+    }
+  ]},
+  "kdigo_2024:PP5.4.3": {"rules": [
+    {
+      "conditions": [
+        {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+        {"var": "eGFR", "op": "lt", "value": 20, "unit": "ml/min per 1.73 m²"}
+      ],
+      "action": {"verb": "refer", "target": "KRT_preparation", "detail": "consider planning for preemptive kidney transplantation and/or dialysis access when GFR <15-20 ml/min per 1.73 m²"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+        {"var": "kfre_2yr", "op": "gt", "value": 40, "unit": "%"}
+      ],
+      "action": {"verb": "refer", "target": "KRT_preparation", "detail": "consider planning for preemptive kidney transplantation and/or dialysis access when 2-year KRT risk >40%"},
+      "unmodelled": []
+    }
+  ]},
+  "kdigo_2024:PP5.4.4": {"rules": [
+    {
+      "conditions": [
+        {"var": "age_group", "op": "eq", "value": "child", "unit": ""}
+      ],
+      "action": {"verb": "start", "target": "KRT_preparation", "detail": "initiate KRT for adult indications or poor growth refractory to optimized nutrition, growth hormone, and medical management"},
+      "unmodelled": ["poor growth refractory to optimized nutrition, growth hormone, and medical management, or adult dialysis indications"]
+    }
+  ]},
+  "kdigo_2024:PP5.4.5": {"rules": [
+    {
+      "conditions": [
+        {"var": "age_group", "op": "eq", "value": "child", "unit": ""}
+      ],
+      "action": {"verb": "refer", "target": "KRT_preparation", "detail": "pursue living or deceased donor preemptive kidney transplantation (usually at eGFR 5-15 ml/min per 1.73 m²)"},
+      "unmodelled": ["progressive and irreversible CKD"]
+    }
+  ]},
+  "kdigo_2024:PP5.5.1": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "counsel", "target": "patient_education", "detail": "inform about options for KRT and comprehensive conservative care"},
+      "unmodelled": []
+    }
+  ]},
+  "kdigo_2024:PP5.5.2": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "counsel", "target": "multidisciplinary_care", "detail": "support comprehensive conservative management for people who choose not to pursue KRT"},
+      "unmodelled": ["chooses not to pursue KRT"]
+    }
+  ]},
+  "kdigo_2024:PP5.5.3": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "refer", "target": "multidisciplinary_care", "detail": "provide access to resources for advanced care planning for those needing end-of-life care, including comprehensive conservative care"},
+      "unmodelled": ["recognized need for end-of-life care"]
+    }
+  ]},
+  "ada_2024:11.1a": {"rules": [
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T1", "unit": ""}
+      ],
+      "action": {"verb": "test", "target": "uACR_test", "detail": "assess urinary albumin (e.g., spot UACR) at least annually"},
+      "unmodelled": ["diabetes duration ≥5 years"]
+    },
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T1", "unit": ""}
+      ],
+      "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "assess eGFR at least annually"},
+      "unmodelled": ["diabetes duration ≥5 years"]
+    },
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}
+      ],
+      "action": {"verb": "test", "target": "uACR_test", "detail": "assess urinary albumin (e.g., spot UACR) at least annually regardless of treatment"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}
+      ],
+      "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "assess eGFR at least annually regardless of treatment"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.1b": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "monitor", "target": "eGFR_uACR_monitoring", "detail": "monitor urinary albumin (spot UACR) and eGFR 1-4 times per year depending on stage of kidney disease"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.2": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "target", "target": "glycemic_target", "detail": "optimize glucose management to reduce risk or slow progression of CKD"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.3": {"rules": [
+    {
+      "conditions": [],
+      "action": {"verb": "target", "target": "BP_target", "detail": "optimize blood pressure control and reduce blood pressure variability to reduce CKD risk/progression and cardiovascular risk"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.4a": {"rules": [
+    {
+      "conditions": [
+        {"var": "pregnant", "op": "eq", "value": false, "unit": ""},
+        {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""},
+        {"var": "hypertension", "op": "eq", "value": true, "unit": ""},
+        {"var": "uACR", "op": "between", "value": [30, 299], "unit": "mg/g"}
+      ],
+      "action": {"verb": "start", "target": "ACEi_ARB", "detail": "recommended for moderately increased albuminuria (UACR 30-299 mg/g creatinine)"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "pregnant", "op": "eq", "value": false, "unit": ""},
+        {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""},
+        {"var": "hypertension", "op": "eq", "value": true, "unit": ""},
+        {"var": "uACR", "op": "ge", "value": 300, "unit": "mg/g"}
+      ],
+      "action": {"verb": "start", "target": "ACEi_ARB", "detail": "strongly recommended for severely increased albuminuria (UACR ≥300 mg/g creatinine)"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "pregnant", "op": "eq", "value": false, "unit": ""},
+        {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""},
+        {"var": "hypertension", "op": "eq", "value": true, "unit": ""},
+        {"var": "eGFR", "op": "lt", "value": 60, "unit": "mL/min/1.73m²"}
+      ],
+      "action": {"verb": "start", "target": "ACEi_ARB", "detail": "strongly recommended for eGFR <60 mL/min/1.73 m²"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.4b": {"rules": [
+    {
+      "conditions": [
+        {"var": "on_rasi", "op": "eq", "value": true, "unit": ""}
+      ],
+      "action": {"verb": "monitor", "target": "potassium_creatinine_monitoring", "detail": "periodically monitor for increased serum creatinine and potassium levels"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "on_ns_mra", "op": "eq", "value": true, "unit": ""}
+      ],
+      "action": {"verb": "monitor", "target": "potassium_creatinine_monitoring", "detail": "periodically monitor for increased serum creatinine and potassium levels"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "on_diuretic", "op": "eq", "value": true, "unit": ""}
+      ],
+      "action": {"verb": "monitor", "target": "potassium_creatinine_monitoring", "detail": "periodically monitor for hypokalemia"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.4c": {"rules": [
+    {
+      "conditions": [
+        {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""},
+        {"var": "hypertension", "op": "eq", "value": false, "unit": ""},
+        {"var": "uACR", "op": "lt", "value": 30, "unit": "mg/g"}
+      ],
+      "action": {"verb": "avoid", "target": "ACEi_ARB", "detail": "not recommended for primary prevention of CKD when BP, UACR (<30 mg/g), and eGFR are normal"},
+      "unmodelled": ["normal eGFR"]
+    }
+  ]},
+  "ada_2024:11.4d": {"rules": [
+    {
+      "conditions": [
+        {"var": "on_rasi", "op": "eq", "value": true, "unit": ""},
+        {"var": "creatinine_rise_pct", "op": "le", "value": 30, "unit": "%"},
+        {"var": "volume_depletion", "op": "eq", "value": false, "unit": ""}
+      ],
+      "action": {"verb": "continue", "target": "ACEi_ARB", "detail": "do not discontinue RAS blockade for mild to moderate serum creatinine increases ≤30% without volume depletion"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.5a": {"rules": [
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""},
+        {"var": "eGFR", "op": "ge", "value": 20, "unit": "mL/min/1.73m²"},
+        {"var": "uACR", "op": "ge", "value": 200, "unit": "mg/g"}
+      ],
+      "action": {"verb": "start", "target": "SGLT2i", "detail": "recommended to reduce CKD progression and cardiovascular events"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.5b": {"rules": [
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""},
+        {"var": "eGFR", "op": "ge", "value": 20, "unit": "mL/min/1.73m²"},
+        {"var": "uACR", "op": "le", "value": 200, "unit": "mg/g"}
+      ],
+      "action": {"verb": "start", "target": "SGLT2i", "detail": "recommended to reduce CKD progression and cardiovascular events for urinary albumin from normal to 200 mg/g"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.5c": {"rules": [
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""},
+        {"var": "eGFR", "op": "ge", "value": 20, "unit": "mL/min/1.73m²"}
+      ],
+      "action": {"verb": "start", "target": "SGLT2i", "detail": "consider for cardiovascular risk reduction"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}
+      ],
+      "action": {"verb": "start", "target": "GLP1_RA", "detail": "consider for cardiovascular risk reduction"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""},
+        {"var": "eGFR", "op": "ge", "value": 25, "unit": "mL/min/1.73m²"}
+      ],
+      "action": {"verb": "start", "target": "ns_MRA", "detail": "consider for cardiovascular risk reduction"},
+      "unmodelled": []
+    }
+  ]},
+  "ada_2024:11.5d": {"rules": [
+    {
+      "conditions": [
+        {"var": "uacr_a_category", "op": "in", "value": ["A2", "A3"], "unit": ""},
+        {"var": "eGFR", "op": "ge", "value": 25, "unit": "mL/min/1.73m²"}
+      ],
+      "action": {"verb": "start", "target": "ns_MRA", "detail": "recommended to reduce cardiovascular events and CKD progression"},
+      "unmodelled": []
+    },
+    {
+      "conditions": [
+        {"var": "uacr_a_category", "op": "in", "value": ["A2", "A3"], "unit": ""},
+        {"var": "eGFR", "op": "ge", "value": 25, "unit": "mL/min/1.73m²"}
+      ],
+      "action": {"verb": "monitor", "target": "potassium_creatinine_monitoring", "detail": "monitor potassium levels"},
+      "unmodelled": []
+    }
+  ]}
+}}

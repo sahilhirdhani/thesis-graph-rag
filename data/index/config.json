@@ -1,0 +1,11 @@
+{
+ "model_key": "bge-small",
+ "model_name": "BAAI/bge-small-en-v1.5",
+ "similarity": "cosine",
+ "dim": 384,
+ "n_items": 934,
+ "fingerprint": "7960abdb5dfd0e19",
+ "selected_by": "comparison",
+ "built": "2026-12-07 04:31",
+ "seconds": 18.5
+}

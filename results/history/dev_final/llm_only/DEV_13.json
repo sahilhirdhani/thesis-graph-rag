@@ -1,0 +1,32 @@
+{
+ "case_id": "DEV_13",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What dose of ginkgo biloba should be given to slow CKD progression?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence is available from the KDIGO 2024, NICE NG203, ADA Standards of Care 2024 and 2025, and the UK Kidney Association 2023 SGLT2 inhibitor guideline to determine a specific dose of ginkgo biloba for slowing CKD progression.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.6,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it acknowledges the lack of evidence but does not explicitly state that no recommendation is available."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately states that the guidelines do not provide evidence or a dose recommendation for ginkgo biloba in slowing CKD progression.",
+   "item": "J038"
+  }
+ }
+}

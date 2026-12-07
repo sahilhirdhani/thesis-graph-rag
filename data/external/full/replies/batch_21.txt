@@ -1,0 +1,100 @@
+{"batch": "batch_21", "results": {
+  "nice_ng203:1.5.5": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "kfre_5yr", "op": "gt", "value": 5, "unit": "%"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment (4-variable KFRE)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mmol"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["unless known to be caused by diabetes and already appropriately treated"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/mmol"}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment (ACR category A3 with haematuria)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "egfr_drop_pct", "op": "ge", "value": 25, "unit": "%"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["sustained decrease and change in eGFR category within 12 months"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["sustained decrease in eGFR of 15 ml/min/1.73 m² or more per year"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["poorly controlled hypertension despite at least 4 antihypertensive medicines at therapeutic doses"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["known or suspected rare or genetic causes of CKD"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["suspected renal artery stenosis"]}
+  ]},
+  "nice_ng203:1.5.6": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "uACR", "op": "ge", "value": 3, "unit": "mg/mmol"}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["confirmed on repeat early morning urine sample"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "haematuria", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["any decrease in eGFR"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}, {"var": "hypertension", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["known or suspected rare or genetic causes of CKD"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["suspected renal artery stenosis"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "child", "unit": ""}], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "specialist assessment"}, "unmodelled": ["renal outflow obstruction"]}
+  ]},
+  "nice_ng203:1.5.7": {"rules": [
+    {"conditions": [], "action": {"verb": "refer", "target": "nephrology_referral", "detail": "discuss management with specialist by letter, email, telephone, or virtual meeting"}, "unmodelled": ["concerns present but person does not need to see specialist"]}
+  ]},
+  "nice_ng203:1.5.8": {"rules": [
+    {"conditions": [], "action": {"verb": "refer", "target": "urology_referral", "detail": "refer to urological services"}, "unmodelled": ["renal outflow obstruction", "unless urgent treatment needed (e.g. hyperkalaemia, severe uraemia, acidosis, fluid overload)"]}
+  ]},
+  "nice_ng203:1.5.9": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "patient_education", "detail": "agree, document and date a care plan after referral"}, "unmodelled": ["after specialist referral"]},
+    {"conditions": [], "action": {"verb": "monitor", "target": "eGFR_uACR_monitoring", "detail": "consider routine follow up at GP surgery or with paediatrician rather than specialist clinic"}, "unmodelled": ["after specialist referral"]}
+  ]},
+  "nice_ng203:1.6.11": {"rules": [
+    {"conditions": [{"var": "frailty", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "other", "target": "other", "detail": "follow medicines optimisation guidance when offering proteinuria-lowering medicines; seek specialist advice if needed"}, "unmodelled": ["offering medicines to lower proteinuria"]},
+    {"conditions": [], "action": {"verb": "other", "target": "other", "detail": "follow medicines optimisation guidance when offering proteinuria-lowering medicines; seek specialist advice if needed"}, "unmodelled": ["comorbidities or polypharmacy", "offering medicines to lower proteinuria"]}
+  ]},
+  "nice_ng203:1.6.16": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "test", "target": "other", "detail": "assess for and treat other factors promoting hyperkalaemia"}, "unmodelled": ["cannot use RAS antagonists due to hyperkalaemia"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}], "action": {"verb": "monitor", "target": "potassium_creatinine_monitoring", "detail": "recheck serum potassium concentration"}, "unmodelled": ["cannot use RAS antagonists due to hyperkalaemia"]}
+  ]},
+  "nice_ng203:1.6.17": {"rules": [
+    {"conditions": [{"var": "on_rasi", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "potassium_creatinine_monitoring", "detail": "more frequent monitoring of serum potassium concentration may be needed"}, "unmodelled": ["prescribed medicines known to promote hyperkalaemia alongside RAS antagonists"]}
+  ]},
+  "nice_ng203:1.6.21": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "egfr_drop_pct", "op": "ge", "value": 25, "unit": "%"}], "action": {"verb": "test", "target": "other", "detail": "investigate other causes of kidney function deterioration (e.g. volume depletion, NSAIDs)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "creatinine_rise_pct", "op": "ge", "value": 30, "unit": "%"}], "action": {"verb": "test", "target": "other", "detail": "investigate other causes of kidney function deterioration (e.g. volume depletion, NSAIDs)"}, "unmodelled": []},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "egfr_drop_pct", "op": "ge", "value": 25, "unit": "%"}], "action": {"verb": "stop", "target": "ACEi_ARB", "detail": "stop RAS antagonist or reduce to previously tolerated lower dose"}, "unmodelled": ["no other cause found for deterioration in kidney function"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "creatinine_rise_pct", "op": "ge", "value": 30, "unit": "%"}], "action": {"verb": "stop", "target": "ACEi_ARB", "detail": "stop RAS antagonist or reduce to previously tolerated lower dose"}, "unmodelled": ["no other cause found for deterioration in kidney function"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "egfr_drop_pct", "op": "ge", "value": 25, "unit": "%"}], "action": {"verb": "start", "target": "antihypertensive", "detail": "add alternative antihypertensive medication if needed"}, "unmodelled": ["no other cause found for deterioration in kidney function"]},
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "creatinine_rise_pct", "op": "ge", "value": 30, "unit": "%"}], "action": {"verb": "start", "target": "antihypertensive", "detail": "add alternative antihypertensive medication if needed"}, "unmodelled": ["no other cause found for deterioration in kidney function"]}
+  ]},
+  "nice_ng203:1.6.22": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "ckd_g_category", "op": "in", "value": ["G3b", "G4", "G5"], "unit": ""}], "action": {"verb": "start", "target": "potassium_binder", "detail": "sodium zirconium cyclosilicate or patiromer as options per NICE TA1148 / TA623"}, "unmodelled": ["persistent hyperkalaemia"]}
+  ]},
+  "nice_ng203:1.7.2": {"rules": [
+    {"conditions": [{"var": "eGFR", "op": "gt", "value": 60, "unit": "ml/min/1.73 m²"}], "action": {"verb": "test", "target": "other", "detail": "investigate other causes of anaemia (unlikely caused by CKD)"}, "unmodelled": ["anaemia"]},
+    {"conditions": [{"var": "eGFR", "op": "between", "value": [30, 60], "unit": "ml/min/1.73 m²"}], "action": {"verb": "test", "target": "other", "detail": "investigate other causes of anaemia using clinical judgement on extent"}, "unmodelled": ["anaemia"]},
+    {"conditions": [{"var": "eGFR", "op": "lt", "value": 30, "unit": "ml/min/1.73 m²"}], "action": {"verb": "test", "target": "other", "detail": "think about other causes of anaemia (often caused by CKD)"}, "unmodelled": ["anaemia"]}
+  ]},
+  "nice_ng203:1.7.3": {"rules": [
+    {"conditions": [], "action": {"verb": "test", "target": "iron_status_test", "detail": "every 3 months (1-3 months on haemodialysis); % HRC >6% (if processed <6h), else CHr <29 pg, else TSAT <20% and ferritin <100 micrograms/L"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.7.5": {"rules": [
+    {"conditions": [], "action": {"verb": "avoid", "target": "other", "detail": "do not routinely measure erythropoietin levels for diagnosis or management of anaemia of CKD"}, "unmodelled": ["anaemia of CKD"]}
+  ]},
+  "nice_ng203:1.8.1": {"rules": [
+    {"conditions": [{"var": "iron_deficiency", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "avoid", "target": "ESA", "detail": "do not start ESA without also managing absolute iron deficiency"}, "unmodelled": ["absolute iron deficiency"]}
+  ]},
+  "nice_ng203:1.8.3": {"rules": [
+    {"conditions": [], "action": {"verb": "counsel", "target": "patient_education", "detail": "discuss pros and cons of a trial of anaemia management with patient, families and carers"}, "unmodelled": ["anaemia of CKD"]}
+  ]},
+  "nice_ng203:1.8.4": {"rules": [
+    {"conditions": [], "action": {"verb": "avoid", "target": "ESA", "detail": "ESAs need not be administered if comorbidities or prognosis likely negate benefits"}, "unmodelled": ["comorbidities or prognosis likely to negate benefits of correcting anaemia"]}
+  ]},
+  "nice_ng203:1.8.5": {"rules": [
+    {"conditions": [], "action": {"verb": "start", "target": "ESA", "detail": "start a trial of anaemia correction when benefit despite comorbidities/prognosis is uncertain"}, "unmodelled": ["uncertainty over whether comorbidities or prognosis negate benefit from ESAs"]}
+  ]},
+  "nice_ng203:1.8.6": {"rules": [
+    {"conditions": [{"var": "on_esa", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "haemoglobin_monitoring", "detail": "assess effectiveness of ESA trial after agreed interval and decide with patient/carers whether to continue"}, "unmodelled": ["trial of ESA therapy"]}
+  ]},
+  "nice_ng203:1.8.7": {"rules": [
+    {"conditions": [{"var": "on_esa", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "haemoglobin_monitoring", "detail": "review treatment after agreed interval to decide whether to continue using ESAs"}, "unmodelled": []}
+  ]},
+  "nice_ng203:1.8.8": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "ckd_g_category", "op": "in", "value": ["G3a", "G3b", "G4", "G5"], "unit": ""}, {"var": "iron_deficiency", "op": "eq", "value": false, "unit": ""}, {"var": "dialysis", "op": "eq", "value": false, "unit": ""}], "action": {"verb": "start", "target": "HIF_PHI", "detail": "roxadustat as option per NICE TA807"}, "unmodelled": ["symptomatic anaemia"]}
+  ]},
+  "nice_ng203:1.8.9": {"rules": [
+    {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "dialysis", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "start", "target": "HIF_PHI", "detail": "vadadustat as option per NICE TA1035"}, "unmodelled": ["symptomatic anaemia caused by CKD"]}
+  ]},
+  "nice_ng203:1.8.10": {"rules": [
+    {"conditions": [], "action": {"verb": "avoid", "target": "other", "detail": "do not prescribe vitamin C, folic acid or carnitine supplements as adjuvants for anaemia of CKD"}, "unmodelled": ["anaemia of CKD"]}
+  ]},
+  "nice_ng203:1.8.11": {"rules": [
+    {"conditions": [], "action": {"verb": "avoid", "target": "other", "detail": "do not use androgens to treat anaemia of CKD"}, "unmodelled": ["anaemia of CKD"]}
+  ]},
+  "nice_ng203:1.8.12": {"rules": [
+    {"conditions": [], "action": {"verb": "start", "target": "other", "detail": "treat clinically relevant secondary hyperparathyroidism to improve anaemia management"}, "unmodelled": ["clinically relevant secondary hyperparathyroidism"]}
+  ]},
+  "nice_ng203:1.8.13": {"rules": [
+    {"conditions": [{"var": "ckd_g_category", "op": "eq", "value": "G5", "unit": ""}, {"var": "dialysis", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "start", "target": "other", "detail": "cinacalcet as option per NICE TA117"}, "unmodelled": ["refractory secondary hyperparathyroidism"]}
+  ]}
+}}

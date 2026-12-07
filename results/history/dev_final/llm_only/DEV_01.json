@@ -1,0 +1,32 @@
+{
+ "case_id": "DEV_01",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to KDIGO 2024, should uric acid-lowering drugs be used to slow CKD progression in someone with asymptomatic hyperuricaemia?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence is available from the KDIGO 2024 guidelines to recommend the use of uric acid-lowering drugs to slow CKD progression in individuals with asymptomatic hyperuricaemia. The guidelines do not provide specific recommendations on this topic.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.0,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it acknowledges the lack of specific recommendations but does not directly state the KDIGO position."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly claims that KDIGO 2024 provides no specific recommendation on this topic, whereas KDIGO 2024 explicitly suggests not using uric acid-lowering agents (2D).",
+   "item": "J039"
+  }
+ }
+}

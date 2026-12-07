@@ -1,0 +1,529 @@
+{
+  "batch": "batch_05",
+  "results": {
+    "kdigo_2024:PP3.11.5.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G3a", "G3b", "G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_potassium",
+            "detail": "limit intake of foods rich in bioavailable potassium (e.g., processed foods)"
+          },
+          "unmodelled": ["history of hyperkalemia or during disease periods with hyperkalemia risk"]
+        }
+      ]
+    },
+    "kdigo_2024:R3.14.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "uric acid-lowering intervention"
+          },
+          "unmodelled": ["symptomatic hyperuricemia"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.14.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "uric acid-lowering therapy"
+          },
+          "unmodelled": ["after first episode of gout (particularly where no avoidable precipitant or serum uric acid >9 mg/dl [535 mmol/l])"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.14.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "xanthine oxidase inhibitors in preference to uricosuric agents"
+          },
+          "unmodelled": ["symptomatic hyperuricemia"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.14.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "low-dose colchicine or intra-articular/oral glucocorticoids in preference to NSAIDs"
+          },
+          "unmodelled": ["acute gout"]
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "NSAIDs",
+            "detail": "prefer low-dose colchicine or glucocorticoids for acute gout"
+          },
+          "unmodelled": ["acute gout"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.14.4": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "other",
+            "detail": "limit alcohol, meats, and high-fructose corn syrup intake to help prevent gout"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:R3.14.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "other",
+            "detail": "agents to lower serum uric acid to delay CKD progression"
+          },
+          "unmodelled": ["asymptomatic hyperuricemia"]
+        }
+      ]
+    },
+    "kdigo_2024:R3.15.1.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "age",
+              "op": "ge",
+              "value": 50,
+              "unit": "years"
+            },
+            {
+              "var": "eGFR",
+              "op": "ge",
+              "value": 60,
+              "unit": "ml/min per 1.73 m²"
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G1", "G2"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "statin",
+            "detail": ""
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:R3.15.1.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "age",
+              "op": "between",
+              "value": [18, 49],
+              "unit": "years"
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "kidney_transplant",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "ischemic_cvd",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "statin",
+            "detail": ""
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "age",
+              "op": "between",
+              "value": [18, 49],
+              "unit": "years"
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "kidney_transplant",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "has_diabetes",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "statin",
+            "detail": ""
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "age",
+              "op": "between",
+              "value": [18, 49],
+              "unit": "years"
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "kidney_transplant",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "cv_risk_10yr",
+              "op": "gt",
+              "value": 10,
+              "unit": "%"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "statin",
+            "detail": "10-year incidence of coronary death or nonfatal MI >10%"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.15.1.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "estimate 10-year cardiovascular risk using a validated risk tool"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.15.1.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "statin",
+            "detail": "choose statin-based regimens to maximize absolute reduction in LDL cholesterol"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.15.1.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "age",
+              "op": "between",
+              "value": [18, 49],
+              "unit": "years"
+            },
+            {
+              "var": "cv_risk_10yr",
+              "op": "lt",
+              "value": 10,
+              "unit": "%"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "statin",
+            "detail": "lower (<10%) estimated 10-year incidence of coronary death or nonfatal MI may be appropriate threshold"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.15.1.4": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "PCSK-9 inhibitors"
+          },
+          "unmodelled": ["indication for PCSK-9 inhibitors"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.15.1.5": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "other",
+            "detail": "plant-based Mediterranean-style diet in addition to lipid-modifying therapy"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:R3.15.2.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ischemic_cvd",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "antiplatelet",
+            "detail": "oral low-dose aspirin for secondary prevention"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.15.2.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "antiplatelet",
+            "detail": "other antiplatelet therapy (e.g., P2Y12 inhibitors)"
+          },
+          "unmodelled": ["aspirin intolerance"]
+        }
+      ]
+    },
+    "kdigo_2024:R3.15.3.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ischemic_cvd",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "initial conservative approach using intensive medical therapy as alternative to initial invasive strategy"
+          },
+          "unmodelled": ["stable stress-test confirmed ischemic heart disease"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.15.3.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ischemic_cvd",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "other",
+            "detail": "initial management with an invasive strategy"
+          },
+          "unmodelled": ["acute or unstable coronary disease, unacceptable angina, ischemic LV systolic dysfunction, or left main disease"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.16.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "other",
+            "target": "other",
+            "detail": "follow established strategies for diagnosis and management of atrial fibrillation"
+          },
+          "unmodelled": ["atrial fibrillation"]
+        }
+      ]
+    },
+    "kdigo_2024:R3.16.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G1", "G2", "G3a", "G3b", "G4"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "anticoagulant",
+            "detail": "non-vitamin K antagonist oral anticoagulants (NOACs) in preference to vitamin K antagonists"
+          },
+          "unmodelled": ["atrial fibrillation"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.16.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "anticoagulant",
+            "detail": "NOAC dose adjustment for GFR, with caution at CKD G4-G5"
+          },
+          "unmodelled": ["atrial fibrillation", "receiving NOAC"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.16.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "withhold",
+            "target": "anticoagulant",
+            "detail": "discontinue NOAC before elective procedures based on procedural bleeding risk, NOAC prescribed, and GFR"
+          },
+          "unmodelled": ["atrial fibrillation", "elective procedure", "receiving NOAC"]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.1.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "nephrotoxins",
+            "detail": "consider benefits versus potential harms when prescribing potentially nephrotoxic medications"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP4.1.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "monitor",
+            "target": "eGFR_uACR_monitoring",
+            "detail": "monitor eGFR, electrolytes, and therapeutic medication levels when indicated"
+          },
+          "unmodelled": ["receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity"]
+        }
+      ]
+    },
+    "kdigo_2024:PP4.1.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "nephrotoxins",
+            "detail": "review and limit over-the-counter medicines and dietary or herbal remedies that may be harmful"
+          },
+          "unmodelled": []
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+ "case_id": "DEV_08",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD (eGFR 30) on insulin with HbA1c 50 mmol/mol is starting an SGLT2 inhibitor. Should the insulin be reduced?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "The recommendation to reduce the insulin dose applies to this patient. According to [UKKA 2023 implementation.hypoglycaemia.1], the dose of insulin should be considered for reduction when starting an SGLT2 inhibitor. However, the guideline [UKKA 2023 implementation.hypoglycaemia.3] does not apply due to the patient's eGFR of 30 mL/min/1.73m², which is below the required threshold. Therefore, while the risk of hypoglycaemia is present, the specific reduction in insulin dose by 20% is not recommended for this patient.",
+ "insufficient_evidence": false,
+ "sources": [
+  "UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4",
+  "UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4",
+  "ADA 2025 11.5a, p.2",
+  "UKKA 2023 implementation.hypoglycaemia.3, p.4"
+ ],
+ "trace": "• reduce the dose of: insulin (consider reducing insulin dose to reduce risk of hypoglycaemia) — UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4\n    because starting_sglt2i = True ✓ AND on_insulin = True ✓\n• Does NOT apply: reduce the dose of: insulin (consider reducing insulin dose by 20%) — UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4\n    because it needs eGFR > 45.0 mL/min/1.73m², patient has eGFR = 30 mL/min/1.73m²",
+ "turns": [],
+ "facts": {
+  "age_group": "adult",
+  "eGFR": 30.0,
+  "on_insulin": true,
+  "hba1c": 50.0,
+  "starting_sglt2i": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with CKD (eGFR 30) on insulin with HbA1c 50 mmol/mol is starting an SGLT2 inhibitor. Should the insulin be reduced?",
+   "facts": {
+    "age_group": "adult",
+    "eGFR": 30.0,
+    "on_insulin": true,
+    "hba1c": 50.0,
+    "starting_sglt2i": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "insulin"
+   ],
+   "problems": [],
+   "seconds": 25.5
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "ukka_2023:implementation.hypoglycaemia.1",
+    "ukka_2023:implementation.hypoglycaemia.2",
+    "ukka_2023:implementation.hypoglycaemia.3",
+    "ukka_2023:implementation.hypoglycaemia.4",
+    "ukka_2023:use.people_with_type_2_dm.1",
+    "kdigo_2024:R3.7.2",
+    "nice_ng203:1.6.9",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:R3.7.3"
+   ],
+   "targets": [
+    "insulin"
+   ],
+   "focus_rules": 2,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "The recommendation to reduce the insulin dose applies to this patient. According to [UKKA 2023 implementation.hypoglycaemia.1], the dose of insulin should be considered for reduction when starting an SGLT2 inhibitor. However, the guideline [UKKA 2023 implementation.hypoglycaemia.3] does not apply due to the patient's eGFR of 30 mL/min/1.73m², which is below the required threshold. Therefore, while the risk of hypoglycaemia is present, the specific reduction in insulin dose by 20% is not recommended for this patient.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• reduce the dose of: insulin (consider reducing insulin dose to reduce risk of hypoglycaemia) — UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4\n    because starting_sglt2i = True ✓ AND on_insulin = True ✓\n• Does NOT apply: reduce the dose of: insulin (consider reducing insulin dose by 20%) — UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4\n    because it needs eGFR > 45.0 mL/min/1.73m², patient has eGFR = 30 mL/min/1.73m²",
+   "sources": [
+    "UKKA 2023 implementation.hypoglycaemia.1 (1C), p.4",
+    "UKKA 2023 implementation.hypoglycaemia.3 (1C), p.4",
+    "ADA 2025 11.5a, p.2",
+    "UKKA 2023 implementation.hypoglycaemia.3, p.4"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[UKKA 2023 implementation.hypoglycaemia.1] grade 1C, p.4: reduce the dose of: insulin (consider reducing insulin dose to reduce risk of hypoglycaemia)\n  met: starting_sglt2i = True ✓; on_insulin = True ✓\n  text: We recommend considering reducing the dose of insulin/sulphonylureas/meglitinides when initiating SGLT-2 inhibitors to reduce the risk of hypoglycaemia\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[UKKA 2023 implementation.hypoglycaemia.3] p.4: reduce the dose of: insulin (consider reducing insulin dose by 20%)\n  does not apply because: requires eGFR > 45.0 mL/min/1.73m², but the patient has eGFR = 30 mL/min/1.73m²\n  text: We recommend that when starting SGLT-2 inhibitors in people taking insulin when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/ min/1.73 m², consider reducing the insulin dose by 20% to avoid hypoglycaemia\n\nWHY (guideline rationale):\n[UKKA 2023 rationale, p.13] SGLT-2 inhibitors are effective drugs at reducing hyperglycaemia when they are used in people with preserved kidney function (e.g. eGFR >60 mL/min/1.73 m² ), however, their glycaemic effectiveness reduces as the eGFR declines [42, 43]. Where a treatment for DM carries a risk of hypoglycaemia (such as SUs and insulin use), the addition of an SGLT-2 inhibitor may potentiate that risk, particularly if baseline glycaemic control is reasonable at the time of initiation of treatment. There is no evidence that SGLT-2 inhibitors cause significant hypoglycaemia on their own or in addition with DM medicines that are not associated with hypoglycaemia [4, 44, 45].\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[ADA 2025 11.5a, p.2] For people with type 2 diabetes and CKD, use of a sodium–glucose cotransporter 2 (SGLT2) inhibitor with demonstrated benefit is recommended to reduce CKD progression and cardiovascular events in individuals with eGFR ≥20 mL/min/1.73 m².\n[UKKA 2023 implementation.hypoglycaemia.3, p.4] We recommend that when starting SGLT-2 inhibitors in people taking insulin when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/ min/1.73 m², consider reducing the insulin dose by 20% to avoid hypoglycaemia",
+   "seconds": 19.5
+  }
+ ],
+ "seconds": 45.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly concludes that the 20% insulin reduction is not recommended at eGFR 30, though it begins with a confusing statement that insulin reduction applies and omits the physiological rationale.",
+   "item": "J019"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly identifies the need for insulin reduction but references a more recent guideline that aligns with the reference answer."
+ }
+}

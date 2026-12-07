@@ -1,0 +1,853 @@
+{
+  "batch": "batch_04",
+  "results": {
+    "kdigo_2024:R3.6.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G1", "G2", "G3a", "G3b", "G4"],
+              "unit": ""
+            },
+            {
+              "var": "uacr_a_category",
+              "op": "in",
+              "value": ["A2", "A3"],
+              "unit": ""
+            },
+            {
+              "var": "has_diabetes",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ACEi_ARB",
+            "detail": "ACEi or ARB"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "ACEi_ARB",
+            "detail": "highest approved dose that is tolerated"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "starting_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "potassium_creatinine_monitoring",
+            "detail": "check BP, serum creatinine, and serum potassium within 2-4 weeks of initiation or dose increase"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "ACEi_ARB",
+            "detail": "manage RASi-associated hyperkalemia with potassium-lowering measures rather than decreasing dose or stopping RASi"
+          },
+          "unmodelled": ["hyperkalemia associated with use of RASi"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "creatinine_rise_pct",
+              "op": "le",
+              "value": 30,
+              "unit": "%"
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "ACEi_ARB",
+            "detail": "continue unless serum creatinine rises by more than 30% within 4 weeks following initiation or dose increase"
+          },
+          "unmodelled": ["within 4 weeks following initiation of treatment or an increase in dose"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ACEi_ARB",
+            "detail": "consider reducing dose or discontinuing"
+          },
+          "unmodelled": ["symptomatic hypotension"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "stop",
+            "target": "ACEi_ARB",
+            "detail": "consider reducing dose or discontinuing"
+          },
+          "unmodelled": ["symptomatic hypotension"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ACEi_ARB",
+            "detail": "consider reducing dose or discontinuing"
+          },
+          "unmodelled": ["uncontrolled hyperkalemia despite medical treatment"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "stop",
+            "target": "ACEi_ARB",
+            "detail": "consider reducing dose or discontinuing"
+          },
+          "unmodelled": ["uncontrolled hyperkalemia despite medical treatment"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 15,
+              "unit": "ml/min per 1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ACEi_ARB",
+            "detail": "to reduce uremic symptoms while treating kidney failure"
+          },
+          "unmodelled": ["uremic symptoms"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 15,
+              "unit": "ml/min per 1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "stop",
+            "target": "ACEi_ARB",
+            "detail": "to reduce uremic symptoms while treating kidney failure"
+          },
+          "unmodelled": ["uremic symptoms"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "uacr_a_category",
+              "op": "eq",
+              "value": "A1",
+              "unit": ""
+            },
+            {
+              "var": "hypertension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ACEi_ARB",
+            "detail": "for specific indications (e.g., hypertension)"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "uacr_a_category",
+              "op": "eq",
+              "value": "A1",
+              "unit": ""
+            },
+            {
+              "var": "heart_failure",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ACEi_ARB",
+            "detail": "for specific indications (e.g., heart failure with low ejection fraction)"
+          },
+          "unmodelled": ["low ejection fraction"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.6.7": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/min per 1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "ACEi_ARB",
+            "detail": "even when eGFR falls below 30 ml/min per 1.73 m²"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.7.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 20,
+              "unit": "ml/min per 1.73 m²"
+            },
+            {
+              "var": "sglt2i_unsuitable",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "unless not tolerated or KRT is initiated"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.7.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "intermittent_fasting",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "SGLT2i",
+            "detail": "during prolonged fasting (greater risk for ketosis)"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "SGLT2i",
+            "detail": "during surgery (greater risk for ketosis)"
+          },
+          "unmodelled": ["surgery"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "acute_illness",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "withhold",
+            "target": "SGLT2i",
+            "detail": "during critical medical illness (greater risk for ketosis)"
+          },
+          "unmodelled": ["critical medical illness"]
+        }
+      ]
+    },
+    "kdigo_2024:R3.7.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "ge",
+              "value": 20,
+              "unit": "ml/min per 1.73 m²"
+            },
+            {
+              "var": "uACR",
+              "op": "ge",
+              "value": 200,
+              "unit": "mg/g"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": ""
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "heart_failure",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": "irrespective of albuminuria"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.7.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "starting_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "do_not_modify",
+            "target": "eGFR_uACR_monitoring",
+            "detail": "does not necessitate alteration of frequency of CKD monitoring"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "continue",
+            "target": "SGLT2i",
+            "detail": "reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy"
+          },
+          "unmodelled": ["reversible decrease in eGFR on initiation"]
+        }
+      ]
+    },
+    "kdigo_2024:R3.7.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "between",
+              "value": [20, 45],
+              "unit": "ml/min per 1.73 m²"
+            },
+            {
+              "var": "uACR",
+              "op": "lt",
+              "value": 200,
+              "unit": "mg/g"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "SGLT2i",
+            "detail": ""
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T2",
+              "unit": ""
+            },
+            {
+              "var": "albuminuria_persistent",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ns_MRA",
+            "detail": "for adults at high risk of CKD progression and cardiovascular events despite other standard-of-care therapies"
+          },
+          "unmodelled": ["high risk of CKD progression and cardiovascular events", "despite other standard-of-care therapies"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T2",
+              "unit": ""
+            },
+            {
+              "var": "on_rasi",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ns_MRA",
+            "detail": "added to a RASi and an SGLT2i"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "serum_potassium",
+              "op": "le",
+              "value": 4.8,
+              "unit": "mmol/l"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ns_MRA",
+            "detail": "select people with consistently normal serum potassium concentration (K+ <= 4.8 mmol/l)"
+          },
+          "unmodelled": ["consistently normal serum potassium concentration"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_ns_mra",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "potassium_creatinine_monitoring",
+            "detail": "monitor serum potassium regularly after initiation of a nonsteroidal MRA"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.4": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "ns_MRA",
+            "detail": "prioritize agents with documented kidney or cardiovascular benefits"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.8.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "heart_failure",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "steroidal_MRA",
+            "detail": "may cause hyperkalemia or reversible decline in GFR, particularly among people with low GFR"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "steroidal_MRA",
+            "detail": "for hyperaldosteronism; may cause hyperkalemia or reversible decline in GFR"
+          },
+          "unmodelled": ["hyperaldosteronism"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "hypertension",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "steroidal_MRA",
+            "detail": "for refractory hypertension; may cause hyperkalemia or reversible decline in GFR"
+          },
+          "unmodelled": ["refractory hypertension"]
+        }
+      ]
+    },
+    "kdigo_2024:R3.9.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T2",
+              "unit": ""
+            },
+            {
+              "var": "on_metformin",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "on_sglt2i",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "GLP1_RA",
+            "detail": "long-acting GLP-1 RA"
+          },
+          "unmodelled": ["not achieved individualized glycemic targets"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "T2",
+              "unit": ""
+            },
+            {
+              "var": "sglt2i_unsuitable",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "GLP1_RA",
+            "detail": "long-acting GLP-1 RA (unable to use metformin and SGLT2 inhibitor)"
+          },
+          "unmodelled": ["unable to use metformin"]
+        }
+      ]
+    },
+    "kdigo_2024:PP3.9.1": {
+      "rules": []
+    },
+    "kdigo_2024:PP3.10.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "serum_bicarbonate",
+              "op": "lt",
+              "value": 18,
+              "unit": "mmol/l"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "bicarbonate",
+            "detail": "pharmacological treatment with or without dietary intervention to prevent acidosis with clinical implications"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "kdigo_2024:PP3.10.2": {
+      "rules": []
+    },
+    "kdigo_2024:PP3.11.1.1": {
+      "rules": []
+    },
+    "kdigo_2024:PP3.11.2.1": {
+      "rules": []
+    },
+    "kdigo_2024:PP3.11.5.1": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G3a", "G3b", "G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "dietary_potassium",
+            "detail": "individualized dietary intervention considering comorbidities and QoL"
+          },
+          "unmodelled": ["emergent hyperkalemia"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G3a", "G3b", "G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "potassium_binder",
+            "detail": "individualized pharmacologic intervention considering comorbidities and QoL"
+          },
+          "unmodelled": ["emergent hyperkalemia"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G3a", "G3b", "G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "multidisciplinary_care",
+            "detail": "assessment and education through a renal dietitian or an accredited nutrition provider"
+          },
+          "unmodelled": ["emergent hyperkalemia"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,347 @@
+[
+ {
+  "id": "nice_ng203:1.11.11",
+  "source": "nice_ng203",
+  "local_id": "1.11.11",
+  "page": 60,
+  "text": "For all children and young people who are taking more than 1 phosphate binder, titrate the dosage to achieve the best possible control of serum phosphate while keeping serum calcium levels below the upper normal limit.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF age_group = child\nTHEN TARGET: phosphate_binder (Titrate dosage to achieve best possible control of serum phosphate while keeping serum calcium below upper normal limit)\nALSO REQUIRES (not checkable): taking more than 1 phosphate binder"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.10.10",
+  "source": "nice_ng203",
+  "local_id": "1.10.10",
+  "page": 58,
+  "text": "Evaluate and discuss the risks and benefits of red cell transfusion with the person or, if appropriate, with their family or carers.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF (everyone with CKD in scope)\nTHEN COUNSEL: patient_education (evaluate and discuss the risks and benefits of red cell transfusion with the person or, if appropriate, their family or carers)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.11.1",
+  "source": "nice_ng203",
+  "local_id": "1.11.1",
+  "page": 58,
+  "text": "A specialist renal dietitian, supported by healthcare professionals with the necessary skills and competencies, should carry out a dietary assessment and give individualised information and advice on dietary phosphate management.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF (everyone with CKD in scope)\nTHEN COUNSEL: dietary_phosphate (Carry out dietary assessment and give individualised information and advice on dietary phosphate management by a specialist renal dietitian)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.10.9",
+  "source": "nice_ng203",
+  "local_id": "1.10.9",
+  "page": 57,
+  "text": "Consider referring adults, children and young people with ESA resistance to a haematology service, particularly if an underlying haematological disorder is suspected.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF esa_resistance = yes\nTHEN REFER: other (Consider referral to a haematology service, particularly if an underlying haematological disorder is suspected)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.9.5",
+  "source": "nice_ng203",
+  "local_id": "1.9.5",
+  "page": 46,
+  "text": "Ensure people with anaemia of CKD have access to a designated contact person or people who have principal responsibility for their anaemia management and who have skills in the following activities: • Monitoring and managing a caseload in line with locally agreed protocols. • Providing information, education and support to empower people and their families and carers to participate in their care. • Coordinating an anaemia service for people with CKD, working between secondary and primary care and providing a single point of contact, to ensure people receive a seamless service of the highest standard. • Prescribing medicines related to anaemia management and monitoring their effectiveness.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "(no rule extracted)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.4.6",
+  "source": "nice_ng203",
+  "local_id": "1.4.6",
+  "page": 24,
+  "text": "Encourage adults with CKD to take exercise, achieve a healthy weight and stop smoking.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF age_group = adult\nTHEN COUNSEL: physical_activity (encourage exercise)",
+   "IF age_group = adult\nTHEN COUNSEL: weight_loss (achieve a healthy weight)",
+   "IF age_group = adult\nTHEN COUNSEL: smoking_cessation (stop smoking)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.4.11",
+  "source": "nice_ng203",
+  "local_id": "1.4.11",
+  "page": 24,
+  "text": "Give adults access to their medical data (including diagnosis, comorbidities, test results, treatments and correspondence) through information systems, such as Patients Know Best, to encourage and help them to self-manage their CKD.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF age_group = adult\nTHEN COUNSEL: patient_education (access to medical data through information systems to support self-management)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.3.8",
+  "source": "nice_ng203",
+  "local_id": "1.3.8",
+  "page": 22,
+  "text": "In adults with CKD the chronic use of NSAIDs may be associated with progression and acute use is associated with a reversible decrease in GFR. Exercise caution when giving NSAIDs to people with CKD over prolonged periods of time. Monitor the effects on GFR, particularly in people with a low baseline GFR and/or in the presence of other risks for progression.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF age_group = adult AND on_nsaid = yes\nTHEN MONITOR: eGFR_creatinine (monitor effects of NSAIDs on GFR, particularly with low baseline GFR or other progression risks; exercise caution with prolonged use)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.1.6",
+  "source": "nice_ng203",
+  "local_id": "1.1.6",
+  "page": 8,
+  "text": "If eGFR is greater than 90 ml/min/1.73 m², use an increase in serum creatinine concentration of more than 20% to infer significant reduction in kidney function.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "(no rule extracted)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.1.15",
+  "source": "nice_ng203",
+  "local_id": "1.1.15",
+  "page": 11,
+  "text": "If unexplained proteinuria is an incidental finding on a reagent strip, offer testing for CKD using eGFRcreatinine and ACR.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF (everyone with CKD in scope)\nTHEN TEST: eGFR_creatinine (offer testing if unexplained proteinuria is an incidental finding on a reagent strip)\nALSO REQUIRES (not checkable): unexplained proteinuria is an incidental finding on a reagent strip",
+   "IF (everyone with CKD in scope)\nTHEN TEST: uACR_test (offer testing if unexplained proteinuria is an incidental finding on a reagent strip)\nALSO REQUIRES (not checkable): unexplained proteinuria is an incidental finding on a reagent strip"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.1.5",
+  "source": "nice_ng203",
+  "local_id": "1.1.5",
+  "page": 8,
+  "text": "Clinical laboratories should report eGFR either as a whole number if it is 90 ml/ min/1.73 m² or less, or as 'greater than 90 ml/min/1.73 m²'.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "(no rule extracted)"
+  ]
+ },
+ {
+  "id": "nice_ng203:1.9.19",
+  "source": "nice_ng203",
+  "local_id": "1.9.19",
+  "page": 53,
+  "text": "Once the percentage of hypochromic red blood cells is less than 6%, reticulocyte Hb count or equivalent tests are above 29 pg, or transferrin saturation is greater than 20% and serum ferritin level is greater than 100 micrograms/litre, offer maintenance iron to people with anaemia of CKD who are receiving ESAs. The dosing regimen will depend on modality, for example people having haemodialysis will need the equivalent of 50 to 60 mg intravenous iron per week (or an equivalent dose in children of 1 mg/kg/week).",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF anaemia = yes AND on_esa = yes AND serum_ferritin > 100.0 micrograms/L\nTHEN CONTINUE: iron (offer maintenance iron once iron replete (e.g. 50-60 mg IV iron/week in haemodialysis; 1 mg/kg/week in children))\nALSO REQUIRES (not checkable): percentage of hypochromic red blood cells <6%, reticulocyte Hb >29 pg, or transferrin saturation >20%"
+  ]
+ },
+ {
+  "id": "kdigo_2024:R3.15.1.3",
+  "source": "kdigo_2024",
+  "local_id": "R3.15.1.3",
+  "page": 47,
+  "text": "In adults aged 18–49 years with CKD but not treated with chronic dialysis or kidney transplantation, we suggest statin treatment in people with one or more of the following (2A): • known coronary disease (myocardial infarction or coronary revascularization), • diabetes mellitus, • prior ischemic stroke, or • estimated 10-year incidence of coronary death or nonfatal myocardial infarction >10%.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF age_group = adult AND age between 18.0–49.0 years AND dialysis = no AND kidney_transplant = no AND ischemic_cvd = yes\nTHEN START: statin",
+   "IF age_group = adult AND age between 18.0–49.0 years AND dialysis = no AND kidney_transplant = no AND has_diabetes = yes\nTHEN START: statin",
+   "IF age_group = adult AND age between 18.0–49.0 years AND dialysis = no AND kidney_transplant = no AND cv_risk_10yr > 10.0 %\nTHEN START: statin (10-year incidence of coronary death or nonfatal MI >10%)"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP3.4.1",
+  "source": "kdigo_2024",
+  "local_id": "PP3.4.1",
+  "page": 43,
+  "text": "Consider less intensive BP-lowering therapy in people with frailty, high risk of falls and fractures, very limited life expectancy, or symptomatic postural hypotension.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF frailty = yes\nTHEN TARGET: BP_target (consider less intensive BP-lowering therapy)",
+   "IF fall_risk = yes\nTHEN TARGET: BP_target (consider less intensive BP-lowering therapy)\nALSO REQUIRES (not checkable): high risk of fractures",
+   "IF limited_life_expectancy = yes\nTHEN TARGET: BP_target (consider less intensive BP-lowering therapy)",
+   "IF symptomatic_hypotension = yes\nTHEN TARGET: BP_target (consider less intensive BP-lowering therapy)"
+  ]
+ },
+ {
+  "id": "kdigo_2024:R3.7.1",
+  "source": "kdigo_2024",
+  "local_id": "R3.7.1",
+  "page": 44,
+  "text": "We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR ≥20 ml/min per 1.73 m² with an SGLT2i (1A).",
+  "origin": "hand_written",
+  "rules": [
+   "IF diabetes_type = T2 AND eGFR ≥ 20 mL/min/1.73m²\nTHEN START: SGLT2i"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP2.1.5",
+  "source": "kdigo_2024",
+  "local_id": "PP2.1.5",
+  "page": 40,
+  "text": "For albuminuria monitoring of people with CKD, a doubling of the ACR on a subsequent test exceeds laboratory variability and warrants evaluation.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF uacr_increasing = yes\nTHEN TEST: uACR_test (doubling of ACR on subsequent test warrants evaluation)"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP5.4.5",
+  "source": "kdigo_2024",
+  "local_id": "PP5.4.5",
+  "page": 53,
+  "text": "Pursue living or deceased donor preemptive kidney transplantation as the treatment of choice for children in whom there is evidence of progressive and irreversible CKD. The eGFR at which preemptive transplantation should be undertaken will depend on multiple factors including the age and size of the child and the rate of progression of kidney failure but will usually be between 5–15 ml/min per 1.73 m².",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF age_group = child AND egfr_rapid_decline = yes\nTHEN REFER: KRT_preparation (pursue living or deceased donor preemptive kidney transplantation as treatment of choice (usually at eGFR 5-15 ml/min/1.73m²))\nALSO REQUIRES (not checkable): evidence of progressive and irreversible CKD"
+  ]
+ },
+ {
+  "id": "kdigo_2024:R3.6.3",
+  "source": "kdigo_2024",
+  "local_id": "R3.6.3",
+  "page": 43,
+  "text": "We recommend starting RASi (ACEi or ARB) for people with CKD and moderately-to-severely increased albuminuria (G1–G4, A2 and A3) with diabetes (1B).",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF has_diabetes = yes AND ckd_g_category is one of ['G1', 'G2', 'G3a', 'G3b', 'G4'] AND uacr_a_category is one of ['A2', 'A3']\nTHEN START: ACEi_ARB"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP3.15.1.3",
+  "source": "kdigo_2024",
+  "local_id": "PP3.15.1.3",
+  "page": 47,
+  "text": "In adults with CKD aged 18–49, a lower (i.e., <10%) estimated 10-year incidence of coronary death or nonfatal myocardial infarction may also be appropriate thresholds for initiation of statin-based therapy.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF age_group = adult AND age between 18.0–49.0 years AND cv_risk_10yr < 10.0 %\nTHEN START: statin (lower (<10%) estimated 10-year incidence of coronary death or nonfatal MI may be appropriate threshold)"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP1.1.3.1",
+  "source": "kdigo_2024",
+  "local_id": "PP1.1.3.1",
+  "page": 34,
+  "text": "Proof of chronicity (duration of a minimum of 3 months) can be established by: (i) review of past measurements/estimations of GFR; (ii) review of past measurements of albuminuria or proteinuria and urine microscopic examinations; (iii) imaging findings such as reduced kidney size and reduction in cortical thickness; (iv) kidney pathological findings such as fibrosis and atrophy; (v) medical history, especially conditions known to cause or contribute to CKD; (vi) repeat measurements within and beyond the 3-month point.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF (everyone with CKD in scope)\nTHEN TEST: eGFR_creatinine (establish chronicity (minimum 3 months) via past GFR measurements or repeat measurements within and beyond 3 months)",
+   "IF (everyone with CKD in scope)\nTHEN TEST: uACR_test (establish chronicity (minimum 3 months) via past albuminuria/proteinuria measurements, urine microscopy, or repeat measurements within and beyond 3 months)",
+   "IF (everyone with CKD in scope)\nTHEN TEST: kidney_ultrasound (imaging findings such as reduced kidney size and cortical thickness)",
+   "IF (everyone with CKD in scope)\nTHEN TEST: kidney_biopsy (kidney pathological findings such as fibrosis and atrophy)"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP3.11.5.2",
+  "source": "kdigo_2024",
+  "local_id": "PP3.11.5.2",
+  "page": 46,
+  "text": "Provide advice to limit the intake of foods rich in bioavailable potassium (e.g., processed foods) for people with CKD G3–G5 who have a history of hyperkalemia or as a prevention strategy during disease periods in which hyperkalemia risk may be a concern.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF ckd_g_category is one of ['G3a', 'G3b', 'G4', 'G5']\nTHEN COUNSEL: dietary_potassium (advise limiting intake of foods rich in bioavailable potassium (e.g., processed foods))\nALSO REQUIRES (not checkable): history of hyperkalemia or during disease periods where hyperkalemia risk is a concern"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP4.1.4",
+  "source": "kdigo_2024",
+  "local_id": "PP4.1.4",
+  "page": 49,
+  "text": "When prescribing medications to people with CKD who are of child-bearing potential, always review teratogenicity potential and provide regular reproductive and contraceptive counseling in accordance with the values and preferences of the person with CKD.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF childbearing_potential = yes\nTHEN COUNSEL: patient_education (review teratogenicity potential when prescribing medications and provide regular reproductive and contraceptive counseling in accordance with patient values and preferences)\nALSO REQUIRES (not checkable): prescribing medications"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP4.3.1.2",
+  "source": "kdigo_2024",
+  "local_id": "PP4.3.1.2",
+  "page": 50,
+  "text": "Establish collaborative relationships with other healthcare providers and pharmacists and/or use tools to ensure and improve drug stewardship in people with CKD to enhance management of their complex medication regimens.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "(no rule extracted)"
+  ]
+ },
+ {
+  "id": "kdigo_2024:PP1.4.3",
+  "source": "kdigo_2024",
+  "local_id": "PP1.4.3",
+  "page": 40,
+  "text": "Where a POCT device is being used for albuminuria testing, the capability of also analyzing creatinine and producing an ACR is important. Assess the ability of the POCT ACR devices to produce a positive result in 85% of people with significant albuminuria (ACR ≥30 mg/g or ≥3 mg/ mmol), as part of the evaluation and consideration of using the device.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "(no rule extracted)"
+  ]
+ },
+ {
+  "id": "ukka_2023:implementation.diabetic_ketoacidosis.5",
+  "source": "ukka_2023",
+  "local_id": "implementation.diabetic_ketoacidosis.5",
+  "page": 4,
+  "text": "When initiating SGLT-2 inhibitors, we suggest that individuals should be advised on the signs and symptoms of DKA and be instructed to temporarily withhold SGLT-2 inhibitors and to seek immediate medical advice if symptoms develop",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF starting_sglt2i = yes\nTHEN COUNSEL: sick_day_guidance (advise on signs and symptoms of DKA and instruct to temporarily withhold SGLT-2i and seek immediate medical advice if symptoms develop)"
+  ]
+ },
+ {
+  "id": "ukka_2023:implementation.diabetic_ketoacidosis.7",
+  "source": "ukka_2023",
+  "local_id": "implementation.diabetic_ketoacidosis.7",
+  "page": 4,
+  "text": "We suggest that individuals taking SGLT-2 inhibitors should be advised against following a ketogenic diet",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF on_sglt2i = yes\nTHEN COUNSEL: patient_education (advise against a ketogenic diet)",
+   "IF starting_sglt2i = yes\nTHEN COUNSEL: patient_education (advise against a ketogenic diet)"
+  ]
+ },
+ {
+  "id": "ukka_2023:implementation.multimorbidity_and_frailty.1",
+  "source": "ukka_2023",
+  "local_id": "implementation.multimorbidity_and_frailty.1",
+  "page": 5,
+  "text": "We suggest an approach to care that takes account of frailty and multimorbidity where these apply. This can include: • Establishing the person’s goals, values and priorities • Consideration of the balance of disease and treatment burden (for example, prognostic benefits in people with limited life expectancy or frailty) • Agreeing an individualised management plan",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF frailty = yes\nTHEN COUNSEL: patient_education (establish goals, values and priorities, balance disease and treatment burden, and agree an individualised management plan)"
+  ]
+ },
+ {
+  "id": "ukka_2023:implementation.people_with_type_1_dm.2",
+  "source": "ukka_2023",
+  "local_id": "implementation.people_with_type_1_dm.2",
+  "page": 5,
+  "text": "We suggest considering referring people with type 1 DM to the specialist diabetes team, for consideration of an SGLT-2 inhibitor, if they have an eGFR ≥ 20 mL/min/1.73 m², and a uACR ≥ 25 mg/mmol despite being on maximum tolerated ACEi/ARB",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF diabetes_type = T1 AND eGFR ≥ 20.0 mL/min/1.73m² AND uACR ≥ 25.0 mg/mmol AND rasi_max_tolerated = yes\nTHEN REFER: diabetes_team (refer to specialist diabetes team for consideration of an SGLT2i)"
+  ]
+ },
+ {
+  "id": "ada_2024:11.9",
+  "source": "ada_2024",
+  "local_id": "11.9",
+  "page": 2,
+  "text": "Promptly refer to a nephrologist for uncertainty about the etiology of kidney disease, difficult management issues, and rapidly progressing kidney disease.",
+  "origin": "gemini_reviewed",
+  "rules": [
+   "IF egfr_rapid_decline = yes\nTHEN REFER: nephrology_referral (promptly refer)",
+   "IF (everyone with CKD in scope)\nTHEN REFER: nephrology_referral (promptly refer for uncertainty about etiology of kidney disease or difficult management issues)\nALSO REQUIRES (not checkable): uncertainty about the etiology of kidney disease or difficult management issues"
+  ]
+ },
+ {
+  "id": "ada_2025:11.9",
+  "source": "ada_2025",
+  "local_id": "11.9",
+  "page": 2,
+  "text": "Individuals should be referred for evaluation by a nephrologist if they have continuously increasing urinary albumin levels and/or continuously decreasing eGFR and/or if the eGFR is <30 mL/min/1.73 m².",
+  "origin": "hand_written",
+  "rules": [
+   "IF uacr_increasing = yes\nTHEN REFER: nephrology_referral",
+   "IF egfr_rapid_decline = yes\nTHEN REFER: nephrology_referral",
+   "IF eGFR < 30 mL/min/1.73m²\nTHEN REFER: nephrology_referral"
+  ]
+ }
+]

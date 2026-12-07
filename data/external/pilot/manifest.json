@@ -1,0 +1,39 @@
+{
+ "batches": {
+  "batch_01": [
+   "ada_2025:11.5a",
+   "ada_2025:11.5b",
+   "ada_2025:11.5c",
+   "ada_2025:11.4a",
+   "ada_2025:11.4b",
+   "ada_2025:11.4c",
+   "ada_2025:11.4d",
+   "ada_2025:11.6",
+   "ada_2025:11.9",
+   "ukka_2023:use.people_with_type_2_dm.1",
+   "ukka_2023:use.people_without_dm.1",
+   "ukka_2023:use.people_without_dm.2",
+   "ukka_2023:use.people_with_type_2_dm.3",
+   "ukka_2023:implementation.children_pregnancy_and_breastfeeding.2",
+   "ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.1",
+   "ukka_2023:implementation.hypoglycaemia.2",
+   "ukka_2023:implementation.diabetic_ketoacidosis.3",
+   "nice_ng203:1.6.15",
+   "nice_ng203:1.6.18",
+   "nice_ng203:1.6.19",
+   "nice_ng203:1.6.10",
+   "nice_ng203:1.4.9",
+   "nice_ng203:1.6.1",
+   "nice_ng203:1.6.2",
+   "kdigo_2024:R3.7.1"
+  ],
+  "batch_02": [
+   "kdigo_2024:R3.8.1",
+   "kdigo_2024:R3.3.1.1",
+   "kdigo_2024:R3.4.1",
+   "kdigo_2024:R3.6.4",
+   "kdigo_2024:R3.15.1.1"
+  ]
+ },
+ "created": "2026-12-07 08:56"
+}

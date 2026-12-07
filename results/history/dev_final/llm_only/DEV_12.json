@@ -1,0 +1,32 @@
+{
+ "case_id": "DEV_12",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What systolic blood pressure should we aim for in an adult with CKD, hypertension and an ACR of 10 mg/mmol?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guideline (KDIGO 2024-1.3.1), for adults with CKD and hypertension, a target systolic blood pressure of less than 130 mmHg is recommended. However, the target may be adjusted based on the individual's ACR level, with a more stringent target for higher ACR values. In this case, an ACR of 10 mg/mmol might warrant a slightly lower target, but the exact value is not specified in the guidelines.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 14.3,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific target of <120 mmHg as per KDIGO for tolerable cases, and does not fully cover the reference's key points."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Gives an incorrect KDIGO systolic blood pressure target (<130 mmHg instead of <120 mmHg) and omits the NICE target (<140 mmHg).",
+   "item": "J010"
+  }
+ }
+}

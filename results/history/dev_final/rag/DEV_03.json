@@ -1,0 +1,47 @@
+{
+ "case_id": "DEV_03",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Under NICE NG203, which adults with CKD should be offered a renal ultrasound scan?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, adults with CKD who should be offered a renal ultrasound scan include those with accelerated progression of CKD, visible or persistent invisible haematuria, symptoms of urinary tract obstruction, a family history of polycystic kidney disease and are older than 20, a GFR of less than 30 ml/min/1.73 m², or are considered by a nephrologist to need a renal biopsy.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.2.5, p.17",
+  "NICE NG203 1.2.6, p.18",
+  "NICE NG203 1.4.6, p.24",
+  "NICE NG203 1.4.3, p.23",
+  "NICE NG203 1.2.2, p.16",
+  "NICE NG203 1.4.4, p.23"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.2.5",
+  "nice_ng203:1.2.6",
+  "nice_ng203:1.4.6",
+  "nice_ng203:1.4.3",
+  "nice_ng203:1.2.2",
+  "nice_ng203:1.4.4"
+ ],
+ "seconds": 14.1,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers all key points from the reference."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately lists all six NICE NG203 indications for offering a renal ultrasound scan to adults with CKD.",
+   "item": "J032"
+  }
+ }
+}

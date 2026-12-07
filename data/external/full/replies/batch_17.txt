@@ -1,0 +1,358 @@
+{
+  "batch": "batch_17",
+  "results": {
+    "kdigo_2024:PP3.16.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "follow established strategies for diagnosis and management of atrial fibrillation"
+          },
+          "unmodelled": ["atrial fibrillation"]
+        }
+      ]
+    },
+    "nice_ng203:1.10.11": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "other",
+            "target": "other",
+            "detail": "consider symptoms, quality of life, underlying conditions, chance of future successful kidney transplant, and Hb levels when thinking about need for red cell transfusion"
+          },
+          "unmodelled": ["considering red cell transfusion"]
+        }
+      ]
+    },
+    "nice_ng203:1.10.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "consider aluminium toxicity as potential cause of reduced response to ESAs after excluding intercurrent illness and chronic blood loss"
+          },
+          "unmodelled": ["anaemia of CKD", "reduced response to ESAs", "intercurrent illness and chronic blood loss excluded"]
+        }
+      ]
+    },
+    "nice_ng203:1.11.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "dietary_phosphate",
+            "detail": "optimise diet before starting phosphate binders"
+          },
+          "unmodelled": ["considering phosphate binders"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": ["G4", "G5"],
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "other",
+            "detail": "optimise dialysis before starting phosphate binders"
+          },
+          "unmodelled": ["considering phosphate binders"]
+        }
+      ]
+    },
+    "nice_ng203:1.6.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "uACR",
+              "op": "ge",
+              "value": 70,
+              "unit": "mg/mol"
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "BP_target",
+            "detail": "clinic systolic blood pressure below 50th percentile for height"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.6.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "none",
+              "unit": ""
+            },
+            {
+              "var": "uACR",
+              "op": "ge",
+              "value": 70,
+              "unit": "mg/mol"
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ACEi_ARB",
+            "detail": "ARB or ACE inhibitor titrated to highest licensed dose tolerated"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "none",
+              "unit": ""
+            },
+            {
+              "var": "uACR",
+              "op": "gt",
+              "value": 30,
+              "unit": "mg/mmol"
+            },
+            {
+              "var": "uACR",
+              "op": "lt",
+              "value": 70,
+              "unit": "mg/mmol"
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "eGFR_uACR_monitoring",
+            "detail": "monitor in line with recommendations 1.3.1 and 1.3.2"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "none",
+              "unit": ""
+            },
+            {
+              "var": "uACR",
+              "op": "gt",
+              "value": 30,
+              "unit": "mg/mmol"
+            },
+            {
+              "var": "uACR",
+              "op": "lt",
+              "value": 70,
+              "unit": "mg/mmol"
+            },
+            {
+              "var": "egfr_rapid_decline",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "consider discussing with a nephrologist"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "diabetes_type",
+              "op": "eq",
+              "value": "none",
+              "unit": ""
+            },
+            {
+              "var": "uACR",
+              "op": "gt",
+              "value": 30,
+              "unit": "mg/mmol"
+            },
+            {
+              "var": "uACR",
+              "op": "lt",
+              "value": 70,
+              "unit": "mg/mmol"
+            },
+            {
+              "var": "uacr_increasing",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "nephrology_referral",
+            "detail": "consider discussing with a nephrologist"
+          },
+          "unmodelled": []
+        }
+      ]
+    },
+    "nice_ng203:1.9.16": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "iron_status_test",
+            "detail": "investigate cause of unexpected change in Hb level (intercurrent illness or bleeding) to enable intervention and optimise iron status"
+          },
+          "unmodelled": ["unexpected change in Hb level"]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "haemoglobin",
+              "op": "lt",
+              "value": 105,
+              "unit": "g/litre"
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "ESA",
+            "detail": "increase ESA dose and/or frequency"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "haemoglobin",
+              "op": "gt",
+              "value": 115,
+              "unit": "g/litre"
+            }
+          ],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "ESA",
+            "detail": "decrease ESA dose and/or frequency"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "ESA",
+            "detail": "increase or decrease ESA dose and/or frequency when rate of change of Hb suggests established trend (>10 g/litre/month)"
+          },
+          "unmodelled": ["rate of change of Hb >10 g/litre/month"]
+        }
+      ]
+    },
+    "nice_ng203:1.9.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "other",
+            "detail": "follow NICE's guideline on blood transfusion"
+          },
+          "unmodelled": ["anaemia of CKD", "transfusion clinically indicated"]
+        }
+      ]
+    }
+  }
+}

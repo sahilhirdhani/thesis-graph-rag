@@ -1,0 +1,87 @@
+{"batch": "batch_02", "results": {
+  "kdigo_2024:R3.8.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""},
+          {"var": "eGFR", "op": "gt", "value": 25, "unit": "ml/min per 1.73 m²"},
+          {"var": "uACR", "op": "gt", "value": 30, "unit": "mg/g"},
+          {"var": "on_rasi", "op": "eq", "value": true, "unit": ""},
+          {"var": "rasi_max_tolerated", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "start",
+          "target": "ns_MRA",
+          "detail": "nonsteroidal MRA with proven kidney or cardiovascular benefit"
+        },
+        "unmodelled": ["normal serum potassium concentration"]
+      }
+    ]
+  },
+  "kdigo_2024:R3.3.1.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "ckd_g_category", "op": "in", "value": ["G3a", "G3b", "G4", "G5"], "unit": ""}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "dietary_protein",
+          "detail": "0.8 g/kg body weight/d"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "kdigo_2024:R3.4.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "hypertension", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "BP_target",
+          "detail": "systolic BP <120 mm Hg when tolerated, using standardized office BP measurement"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "kdigo_2024:R3.6.4": {
+    "rules": [
+      {
+        "conditions": [],
+        "action": {
+          "verb": "avoid",
+          "target": "dual_RAS_blockade",
+          "detail": "any combination of ACEi, ARB, and direct renin inhibitor (DRI) therapy"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "kdigo_2024:R3.15.1.1": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "age", "op": "ge", "value": 50, "unit": "years"},
+          {"var": "eGFR", "op": "lt", "value": 60, "unit": "ml/min per 1.73 m²"},
+          {"var": "dialysis", "op": "eq", "value": false, "unit": ""},
+          {"var": "kidney_transplant", "op": "eq", "value": false, "unit": ""},
+          {"var": "ckd_g_category", "op": "in", "value": ["G3a", "G3b", "G4", "G5"], "unit": ""}
+        ],
+        "action": {
+          "verb": "start",
+          "target": "statin",
+          "detail": "statin or statin/ezetimibe combination"
+        },
+        "unmodelled": []
+      }
+    ]
+  }
+}}

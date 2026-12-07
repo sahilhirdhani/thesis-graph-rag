@@ -1,0 +1,17 @@
+[
+  {"id": "J016", "score": 2, "reason": "Correctly states that the guidelines do not provide recommendations or a dose for ginkgo biloba to slow CKD progression."},
+  {"id": "J017", "score": 2, "reason": "Correctly recommends an SBP target of <120 mmHg when tolerated using standardized office BP measurement per KDIGO."},
+  {"id": "J018", "score": 0, "reason": "Fails to answer 'No' and contradicts the reference by recommending dose reduction or discontinuation of lisinopril instead of continuing it while managing hyperkalaemia."},
+  {"id": "J019", "score": 1, "reason": "Correctly concludes that the 20% insulin reduction is not recommended at eGFR 30, though it begins with a confusing statement that insulin reduction applies and omits the physiological rationale."},
+  {"id": "J020", "score": 2, "reason": "Correctly advises reducing the insulin dose by 20% to avoid hypoglycaemia given the eGFR of 60 and HbA1c <58 mmol/mol."},
+  {"id": "J021", "score": 2, "reason": "Correctly states that oral sodium bicarbonate is not recommended because the patient's eGFR is 30 or greater."},
+  {"id": "J022", "score": 1, "reason": "Covers the diabetes and hypertension scenarios, though omits titrating to the highest tolerated dose and misses the third scenario where the patient has neither diabetes nor hypertension."},
+  {"id": "J023", "score": 0, "reason": "Wrongly states that NICE NG203 1.6.8 recommends starting an ACE inhibitor or ARB at ACR 40 mg/mmol without diabetes, missing the guideline disagreement."},
+  {"id": "J024", "score": 2, "reason": "Correctly recommends temporarily withholding dapagliflozin during acute vomiting and resuming it once the illness resolves."},
+  {"id": "J025", "score": 1, "reason": "Correctly identifies NICE 1.6.7 to offer an ARB for a patient with CKD and diabetes, though it omits titrating to the highest tolerated dose and inaccurately labels ACR 40 mg/mmol as A2."},
+  {"id": "J026", "score": 1, "reason": "Correctly recommends offering an ARB, though it overlooks that the clinician explicitly stated the patient has hypertension and omits titrating to the highest tolerated dose."},
+  {"id": "J027", "score": 0, "reason": "Fails to answer the question by claiming there is insufficient information, rather than stating that lisinopril should not be stopped at a potassium of 5.6 mmol/L."},
+  {"id": "J028", "score": 2, "reason": "Correctly states that per KDIGO 2024, uric acid-lowering drugs should not be used to slow CKD progression in asymptomatic hyperuricaemia."},
+  {"id": "J029", "score": 2, "reason": "Accurately lists all six NICE NG203 criteria for offering a renal ultrasound scan to adults with CKD."},
+  {"id": "J030", "score": 1, "reason": "Correctly advises stopping/withholding dapagliflozin, though it does not mention restarting it when eating and drinking normally."}
+]

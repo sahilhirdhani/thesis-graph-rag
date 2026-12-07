@@ -1,0 +1,784 @@
+# Conditions the model could not express with variables.py
+
+Recurring items here are candidates for new variables (driven by the guidelines, not the benchmark).
+
+- **kdigo_2024:R1.1.2.1**: at risk for CKD
+- **kdigo_2024:R1.1.2.1**: at risk for CKD
+- **kdigo_2024:R1.1.2.1**: cystatin C available
+- **kdigo_2024:PP1.1.3.3**: CKD deemed likely due to presence of other clinical indicators
+- **kdigo_2024:PP2.1.2**: higher risk of CKD progression
+- **kdigo_2024:PP2.1.4**: initiate hemodynamically active therapies
+- **kdigo_2024:PP2.2.5**: immunoglobulin A nephropathy (IgAN)
+- **kdigo_2024:PP3.2.2.4**: obesity
+- **kdigo_2024:PP3.3.1.1**: at risk of progression
+- **kdigo_2024:PP3.3.1.2**: willing and able
+- **kdigo_2024:PP3.3.1.2**: at risk of kidney failure
+- **kdigo_2024:PP3.3.1.5**: older adults
+- **kdigo_2024:PP3.3.1.5**: older adults
+- **kdigo_2024:PP3.3.1.5**: sarcopenia
+- **kdigo_2024:PP3.3.2.1**: sodium-wasting nephropathy
+- **kdigo_2024:PP3.3.2.2**: systolic and/or diastolic blood pressure >90th percentile for age, sex, and height
+- **kdigo_2024:PP3.4.1**: high risk of fractures
+- **kdigo_2024:PP3.4.1**: very limited life expectancy
+- **kdigo_2024:PP3.4.1**: symptomatic postural hypotension
+- **kdigo_2024:PP3.4.3**: ABPM not available
+- **kdigo_2024:PP3.6.3**: hyperkalemia associated with use of RASi
+- **kdigo_2024:PP3.6.4**: within 4 weeks following initiation of treatment or an increase in dose
+- **kdigo_2024:PP3.6.5**: symptomatic hypotension
+- **kdigo_2024:PP3.6.5**: symptomatic hypotension
+- **kdigo_2024:PP3.6.5**: uncontrolled hyperkalemia despite medical treatment
+- **kdigo_2024:PP3.6.5**: uncontrolled hyperkalemia despite medical treatment
+- **kdigo_2024:PP3.6.5**: uremic symptoms
+- **kdigo_2024:PP3.6.5**: uremic symptoms
+- **kdigo_2024:PP3.6.6**: low ejection fraction
+- **kdigo_2024:PP3.7.2**: surgery
+- **kdigo_2024:PP3.7.2**: critical medical illness
+- **kdigo_2024:PP3.7.3**: reversible decrease in eGFR on initiation
+- **kdigo_2024:PP3.8.1**: high risk of CKD progression and cardiovascular events
+- **kdigo_2024:PP3.8.1**: despite other standard-of-care therapies
+- **kdigo_2024:PP3.8.3**: consistently normal serum potassium concentration
+- **kdigo_2024:PP3.8.5**: hyperaldosteronism
+- **kdigo_2024:PP3.8.5**: refractory hypertension
+- **kdigo_2024:R3.9.1**: not achieved individualized glycemic targets
+- **kdigo_2024:R3.9.1**: unable to use metformin
+- **kdigo_2024:PP3.11.5.1**: emergent hyperkalemia
+- **kdigo_2024:PP3.11.5.1**: emergent hyperkalemia
+- **kdigo_2024:PP3.11.5.1**: emergent hyperkalemia
+- **kdigo_2024:PP3.11.5.2**: history of hyperkalemia or during disease periods with hyperkalemia risk
+- **kdigo_2024:R3.14.1**: symptomatic hyperuricemia
+- **kdigo_2024:PP3.14.1**: after first episode of gout (particularly where no avoidable precipitant or serum uric acid >9 mg/dl [535 mmol/l])
+- **kdigo_2024:PP3.14.2**: symptomatic hyperuricemia
+- **kdigo_2024:PP3.14.3**: acute gout
+- **kdigo_2024:PP3.14.3**: acute gout
+- **kdigo_2024:R3.14.2**: asymptomatic hyperuricemia
+- **kdigo_2024:PP3.15.1.4**: indication for PCSK-9 inhibitors
+- **kdigo_2024:PP3.15.2.1**: aspirin intolerance
+- **kdigo_2024:R3.15.3.1**: stable stress-test confirmed ischemic heart disease
+- **kdigo_2024:PP3.15.3.1**: acute or unstable coronary disease, unacceptable angina, ischemic LV systolic dysfunction, or left main disease
+- **kdigo_2024:PP3.16.1**: atrial fibrillation
+- **kdigo_2024:R3.16.1**: atrial fibrillation
+- **kdigo_2024:PP3.16.2**: atrial fibrillation
+- **kdigo_2024:PP3.16.2**: receiving NOAC
+- **kdigo_2024:PP3.16.3**: atrial fibrillation
+- **kdigo_2024:PP3.16.3**: elective procedure
+- **kdigo_2024:PP3.16.3**: receiving NOAC
+- **kdigo_2024:PP4.1.2**: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity
+- **kdigo_2024:PP4.1.4**: prescribing medications
+- **kdigo_2024:PP4.2.1**: prescribing medications cleared by the kidneys
+- **kdigo_2024:PP4.2.2**: drug dosing
+- **kdigo_2024:PP4.2.3**: drug-related decision-making (e.g., narrow therapeutic/toxic range)
+- **kdigo_2024:PP4.2.3**: drug-related decision-making (e.g., narrow therapeutic/toxic range)
+- **kdigo_2024:PP4.4.1**: indication for imaging studies
+- **kdigo_2024:PP4.4.1.1**: receiving intra-arterial contrast for cardiac procedures
+- **kdigo_2024:PP4.4.1.2**: undergoing elective investigation with intravenous radiocontrast media
+- **kdigo_2024:PP4.4.1.2**: undergoing elective investigation with intravenous radiocontrast media
+- **kdigo_2024:PP4.4.1.2**: undergoing elective investigation with intravenous radiocontrast media
+- **kdigo_2024:PP4.4.2.1**: require gadolinium-containing contrast media
+- **kdigo_2024:PP4.4.2.1**: require gadolinium-containing contrast media
+- **kdigo_2024:PP5.1.1**: circumstances listed in Figure 48
+- **kdigo_2024:PP5.1.2**: PCR >= 200 mg/g (20 mg/mmol)
+- **kdigo_2024:PP5.1.2**: kidney outflow obstruction or anomalies of the kidney and urinary tract
+- **kdigo_2024:PP5.1.2**: recurrent urinary tract infection
+- **kdigo_2024:PP5.2.2.1**: progressive CKD
+- **kdigo_2024:PP5.2.3.2**: poor growth
+- **kdigo_2024:PP5.2.3.2**: symptoms such as involuntary weight loss or poor appetite
+- **kdigo_2024:PP5.2.3.3**: signs of malnutrition
+- **kdigo_2024:PP5.3.1.1.3**: transitioning from pediatric to adult care
+- **kdigo_2024:PP5.3.1.1.3**: medical and social stability
+- **kdigo_2024:PP5.3.1.2.2**: young people transitioning from pediatric to adult care
+- **kdigo_2024:PP5.3.1.2.3**: young people
+- **kdigo_2024:PP5.3.1.2.3**: first 1-3 years following transfer from pediatric care
+- **kdigo_2024:PP5.3.1.2.3**: young people
+- **kdigo_2024:PP5.3.1.2.3**: first 1-3 years following transfer from pediatric care
+- **kdigo_2024:PP5.3.1.2.3**: agreement of young person
+- **kdigo_2024:PP5.4.2**: uremic symptoms/signs, pericarditis, anorexia, medically resistant acid-base/electrolyte abnormalities, intractable pruritus, serositis, uncontrolled volume/BP, refractory nutritional deterioration, or cognitive impairment
+- **kdigo_2024:PP5.4.4**: poor growth refractory to optimized nutrition, growth hormone, and medical management, or adult dialysis indications
+- **kdigo_2024:PP5.4.5**: progressive and irreversible CKD
+- **kdigo_2024:PP5.5.2**: chooses not to pursue KRT
+- **kdigo_2024:PP5.5.3**: recognized need for end-of-life care
+- **ada_2024:11.1a**: diabetes duration ≥5 years
+- **ada_2024:11.1a**: diabetes duration ≥5 years
+- **ada_2024:11.4c**: normal eGFR
+- **ada_2024:11.9**: difficult management issues
+- **ada_2025:11.1a**: diabetes duration ≥5 years
+- **ada_2025:11.1a**: diabetes duration ≥5 years
+- **ada_2025:11.10**: difficult management issues
+- **nice_ng203:1.1.8**: not previously tested
+- **nice_ng203:1.1.14**: strong suspicion of CKD
+- **nice_ng203:1.1.14**: creatinine above the upper limit of the age-appropriate reference range
+- **nice_ng203:1.1.15**: incidental unexplained proteinuria on reagent strip
+- **nice_ng203:1.1.15**: incidental unexplained proteinuria on reagent strip
+- **nice_ng203:1.1.16**: indication for haematuria testing per recommendation 1.1.14
+- **nice_ng203:1.1.16**: positive reagent strip result for haematuria
+- **nice_ng203:1.1.18**: persistent invisible haematuria
+- **nice_ng203:1.1.18**: appropriate age group for suspected urological cancer
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.20**: long-term chronic use
+- **nice_ng203:1.1.20**: taking nephrotoxic medicines such as calcineurin inhibitors (ciclosporin, tacrolimus) or lithium
+- **nice_ng203:1.1.21**: peripheral vascular disease, structural renal tract disease, recurrent renal calculi, prostatic hypertrophy, multisystem diseases (e.g. SLE), gout, or family history of G5/hereditary kidney disease
+- **nice_ng203:1.1.21**: peripheral vascular disease, structural renal tract disease, recurrent renal calculi, prostatic hypertrophy, multisystem diseases (e.g. SLE), gout, or family history of G5/hereditary kidney disease
+- **nice_ng203:1.1.21**: incidental detection of proteinuria
+- **nice_ng203:1.1.21**: incidental detection of proteinuria
+- **nice_ng203:1.1.22**: solitary functioning kidney
+- **nice_ng203:1.1.22**: solitary functioning kidney
+- **nice_ng203:1.1.23**: low birth weight (<=2500 g), cardiac disease, structural renal tract disease, recurrent renal calculi, multisystem diseases (e.g. SLE), or family history of G5/hereditary kidney disease
+- **nice_ng203:1.1.23**: low birth weight (<=2500 g), cardiac disease, structural renal tract disease, recurrent renal calculi, multisystem diseases (e.g. SLE), or family history of G5/hereditary kidney disease
+- **nice_ng203:1.1.23**: incidental detection of proteinuria
+- **nice_ng203:1.1.23**: incidental detection of proteinuria
+- **nice_ng203:1.1.24**: risk factor limited to age, gender, ethnicity, or isolated obesity
+- **nice_ng203:1.1.24**: risk factor limited to age, gender, ethnicity, or isolated obesity
+- **nice_ng203:1.2.5**: symptoms of urinary tract obstruction
+- **nice_ng203:1.2.5**: family history of polycystic kidney disease
+- **nice_ng203:1.2.5**: considered by a nephrologist to need a renal biopsy
+- **nice_ng203:1.2.6**: family history of hereditary kidney disease
+- **nice_ng203:1.2.6**: renal ultrasound scan being arranged
+- **nice_ng203:1.3.4**: new finding of reduced GFR
+- **nice_ng203:1.3.7**: chronic use of NSAIDs
+- **nice_ng203:1.3.7**: smoking, African/African-Caribbean/Asian family origin, or untreated urinary outflow tract obstruction
+- **nice_ng203:1.4.8**: dietary intervention agreed
+- **nice_ng203:1.5.5**: unless known to be caused by diabetes and already appropriately treated
+- **nice_ng203:1.5.5**: sustained decrease and change in eGFR category within 12 months
+- **nice_ng203:1.5.5**: poorly controlled above individual target despite at least 4 antihypertensive medicines at therapeutic doses
+- **nice_ng203:1.5.5**: known or suspected rare or genetic causes of CKD
+- **nice_ng203:1.5.5**: suspected renal artery stenosis
+- **nice_ng203:1.5.6**: any decrease in eGFR
+- **nice_ng203:1.5.6**: known or suspected rare or genetic causes of CKD
+- **nice_ng203:1.5.6**: suspected renal artery stenosis
+- **nice_ng203:1.5.6**: renal outflow obstruction
+- **nice_ng203:1.5.7**: concerns present but person does not need to see specialist
+- **nice_ng203:1.5.8**: renal outflow obstruction
+- **nice_ng203:1.5.9**: after referral
+- **nice_ng203:1.6.11**: offered medicines to lower proteinuria
+- **nice_ng203:1.6.11**: offered medicines to lower proteinuria
+- **nice_ng203:1.6.11**: comorbidities or polypharmacy
+- **nice_ng203:1.6.16**: cannot use RAS antagonists because of hyperkalaemia
+- **nice_ng203:1.6.16**: cannot use RAS antagonists because of hyperkalaemia
+- **nice_ng203:1.6.17**: co-prescribed medicines known to promote hyperkalaemia
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.22**: persistent hyperkalaemia
+- **nice_ng203:1.7.1**: symptoms attributable to anaemia (tiredness, shortness of breath, lethargy, palpitations)
+- **nice_ng203:1.7.2**: anaemia
+- **nice_ng203:1.7.2**: anaemia
+- **nice_ng203:1.7.2**: anaemia
+- **nice_ng203:1.7.3**: having haemodialysis
+- **nice_ng203:1.7.4**: anaemia of CKD
+- **nice_ng203:1.7.5**: anaemia of CKD
+- **nice_ng203:1.8.1**: absolute iron deficiency
+- **nice_ng203:1.8.2**: treated with iron
+- **nice_ng203:1.8.2**: treated with iron
+- **nice_ng203:1.8.3**: anaemia of CKD
+- **nice_ng203:1.8.4**: comorbidities or prognosis likely to negate benefits of correcting anaemia
+- **nice_ng203:1.8.5**: uncertainty over whether comorbidities or prognosis negate benefit
+- **nice_ng203:1.8.6**: trial of ESA therapy carried out
+- **nice_ng203:1.8.6**: agreed interval elapsed
+- **nice_ng203:1.8.6**: trial of ESA therapy carried out
+- **nice_ng203:1.8.6**: agreed interval elapsed
+- **nice_ng203:1.8.7**: agreed interval elapsed
+- **nice_ng203:1.8.8**: symptomatic anaemia
+- **nice_ng203:1.8.9**: symptomatic anaemia caused by CKD
+- **nice_ng203:1.8.9**: maintenance dialysis
+- **nice_ng203:1.8.10**: anaemia of CKD
+- **nice_ng203:1.8.11**: anaemia of CKD
+- **nice_ng203:1.8.12**: clinically relevant secondary hyperparathyroidism
+- **nice_ng203:1.8.12**: anaemia of CKD
+- **nice_ng203:1.8.13**: refractory secondary hyperparathyroidism
+- **nice_ng203:1.8.13**: end-stage renal disease
+- **nice_ng203:1.8.14**: on haemodialysis
+- **nice_ng203:1.8.14**: secondary hyperparathyroidism
+- **nice_ng203:1.8.14**: calcimimetic indicated
+- **nice_ng203:1.8.14**: cinacalcet not suitable
+- **nice_ng203:1.8.15**: offered ESA therapy
+- **nice_ng203:1.8.18**: prescribing ESA therapy
+- **nice_ng203:1.8.20**: diagnosed with anaemia of CKD
+- **nice_ng203:1.9.1**: anaemia of CKD
+- **nice_ng203:1.9.1**: likely to benefit in terms of quality of life and physical function
+- **nice_ng203:1.9.2**: anaemia of CKD
+- **nice_ng203:1.9.2**: kidney transplant is a treatment option
+- **nice_ng203:1.9.3**: anaemia of CKD
+- **nice_ng203:1.9.3**: blood transfusion clinically indicated
+- **nice_ng203:1.9.4**: anaemia of CKD
+- **nice_ng203:1.9.4**: starting or reviewing ESA treatment
+- **nice_ng203:1.9.6**: anaemia of CKD
+- **nice_ng203:1.9.7**: anaemia of CKD
+- **nice_ng203:1.9.9**: anaemia of CKD
+- **nice_ng203:1.9.10**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.12**: high ESA doses needed or aspirational Hb range not achieved despite escalating ESA doses
+- **nice_ng203:1.9.14**: starting or maintaining ESA treatment
+- **nice_ng203:1.9.16**: unexpected change in Hb level
+- **nice_ng203:1.9.16**: rate of change of Hb suggests an established trend (>10 g/litre/month)
+- **nice_ng203:1.9.17**: anaemia of CKD
+- **nice_ng203:1.9.17**: anaemia of CKD
+- **nice_ng203:1.9.17**: hypochromic RBC/reticulocyte Hb tests unavailable or thalassaemia/thalassaemia trait
+- **nice_ng203:1.9.18**: on in-centre (hospital or satellite unit) haemodialysis
+- **nice_ng203:1.9.18**: on in-centre (hospital or satellite unit) haemodialysis
+- **nice_ng203:1.9.18**: on in-centre (hospital or satellite unit) haemodialysis
+- **nice_ng203:1.9.19**: anaemia of CKD
+- **nice_ng203:1.9.19**: hypochromic RBC <6% or reticulocyte Hb >29 pg or transferrin saturation >20%
+- **nice_ng203:1.9.20**: receiving ESA maintenance therapy
+- **nice_ng203:1.9.20**: receiving ESA maintenance therapy
+- **nice_ng203:1.9.20**: having haemodialysis
+- **nice_ng203:1.9.20**: receiving ESA maintenance therapy
+- **nice_ng203:1.9.20**: receiving ESA maintenance therapy
+- **nice_ng203:1.9.20**: receiving peritoneal dialysis
+- **nice_ng203:1.9.21**: anaemia of CKD
+- **nice_ng203:1.9.21**: anaemia of CKD
+- **nice_ng203:1.9.21**: not having haemodialysis
+- **nice_ng203:1.9.21**: anaemia of CKD
+- **nice_ng203:1.9.21**: having haemodialysis
+- **nice_ng203:1.9.22**: post-iron therapy assessment
+- **nice_ng203:1.9.22**: if needed after iron therapy
+- **nice_ng203:1.9.23**: anaemia of CKD
+- **nice_ng203:1.9.23**: anaemia of CKD
+- **nice_ng203:1.9.23**: having haemodialysis
+- **nice_ng203:1.9.23**: anaemia of CKD
+- **nice_ng203:1.9.23**: not having haemodialysis
+- **nice_ng203:1.9.24**: IV iron contraindicated or declined after discussion
+- **nice_ng203:1.9.25**: anaemia of CKD
+- **nice_ng203:1.9.25**: not having haemodialysis
+- **nice_ng203:1.9.25**: trying to achieve iron repletion
+- **nice_ng203:1.10.1**: anaemia of CKD
+- **nice_ng203:1.10.1**: earlier than 1 week after administering intravenous iron
+- **nice_ng203:1.10.3**: anaemia of CKD
+- **nice_ng203:1.10.5**: low reticulocyte count, anaemia, and presence of neutralising antibodies
+- **nice_ng203:1.10.6**: anaemia of CKD
+- **nice_ng203:1.10.6**: reduced response to ESAs after excluding intercurrent illness and chronic blood loss
+- **nice_ng203:1.10.7**: anaemia of CKD
+- **nice_ng203:1.10.7**: having haemodialysis
+- **nice_ng203:1.10.7**: aluminium toxicity is suspected
+- **nice_ng203:1.10.8**: ESA-induced pure red cell aplasia (PRCA)
+- **nice_ng203:1.10.9**: ESA resistance
+- **nice_ng203:1.10.11**: considering need for red cell transfusion
+- **nice_ng203:1.10.12**: ESA resistance
+- **nice_ng203:1.10.12**: having frequent red cell transfusions
+- **nice_ng203:1.10.12**: reversible causes excluded, condition stable without intercurrent illness, and receiving adequate dialysis
+- **nice_ng203:1.11.1**: hyperphosphataemia in CKD
+- **nice_ng203:1.11.2**: hyperphosphataemia in CKD
+- **nice_ng203:1.11.3**: hyperphosphataemia
+- **nice_ng203:1.11.3**: hyperphosphataemia
+- **nice_ng203:1.11.4**: hyperphosphataemia
+- **nice_ng203:1.11.4**: nutritional supplement needed to maintain protein intake
+- **nice_ng203:1.11.5**: before starting phosphate binders
+- **nice_ng203:1.11.5**: before starting phosphate binders
+- **nice_ng203:1.11.6**: being offered a phosphate binder
+- **nice_ng203:1.11.8**: problems taking the first phosphate binder offered
+- **nice_ng203:1.11.9**: hyperphosphataemia
+- **nice_ng203:1.11.10**: serum calcium increases towards or above age-adjusted upper normal limit
+- **nice_ng203:1.11.10**: serum calcium increases towards or above age-adjusted upper normal limit
+- **nice_ng203:1.11.10**: serum calcium increases towards or above age-adjusted upper normal limit
+- **nice_ng203:1.11.11**: taking more than 1 phosphate binder
+- **nice_ng203:1.11.12**: hyperphosphataemia
+- **nice_ng203:1.11.13**: calcium acetate not indicated or not tolerated
+- **nice_ng203:1.11.14**: calcium acetate and sevelamer carbonate cannot be used
+- **nice_ng203:1.11.14**: calcium-based phosphate binder is not needed
+- **nice_ng203:1.11.14**: calcium acetate and sevelamer carbonate cannot be used
+- **nice_ng203:1.11.14**: calcium-based phosphate binder is needed
+- **nice_ng203:1.11.15**: other phosphate binders cannot be used
+- **nice_ng203:1.11.16**: hyperphosphataemic after taking maximum recommended or tolerated dose of calcium-based phosphate binder
+- **nice_ng203:1.11.16**: hyperphosphataemic after taking maximum recommended or tolerated dose of calcium-based phosphate binder
+- **nice_ng203:1.11.17**: taking more than 1 phosphate binder
+- **nice_ng203:1.12.2**: if doubt exists
+- **nice_ng203:1.12.3**: indicated for prevention and treatment of osteoporosis
+- **nice_ng203:1.12.5**: vitamin D deficiency
+- **nice_ng203:1.12.6**: vitamin D deficiency corrected
+- **nice_ng203:1.12.6**: symptoms of CKD-mineral and bone disorders persist
+- **nice_ng203:1.12.7**: receiving alfacalcidol or calcitriol supplements
+- **ukka_2023:use.people_with_type_2_dm.2**: eGFR > 45–60 mL/min/1.73 m²
+- **ukka_2023:implementation.diabetic_ketoacidosis.4**: clear contributing factor for DKA identified
+- **ukka_2023:implementation.diabetic_ketoacidosis.6**: at medication review
+- **ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2**: kidney function assessment within first few weeks post-initiation showing eGFR decline
+- **ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.2**: prior foot complication that occurred while taking SGLT-2 inhibitors, now treated and resolved
+- **ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4**: history of recurrent mycotic genital infections
+- **ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.5**: mycotic genital infection
+- **ukka_2023:implementation.urinary_tract_infection.1**: acute pyelonephritis or urosepsis
+- **kdigo_2024:PP3.16.1**: atrial fibrillation
+- **nice_ng203:1.10.11**: considering red cell transfusion
+- **nice_ng203:1.10.6**: anaemia of CKD
+- **nice_ng203:1.10.6**: reduced response to ESAs
+- **nice_ng203:1.10.6**: intercurrent illness and chronic blood loss excluded
+- **nice_ng203:1.11.5**: considering phosphate binders
+- **nice_ng203:1.11.5**: considering phosphate binders
+- **nice_ng203:1.9.16**: unexpected change in Hb level
+- **nice_ng203:1.9.16**: rate of change of Hb >10 g/litre/month
+- **nice_ng203:1.9.3**: anaemia of CKD
+- **nice_ng203:1.9.3**: transfusion clinically indicated
+- **kdigo_2024:R1.1.2.1**: at risk for CKD
+- **kdigo_2024:R1.1.2.1**: at risk for CKD
+- **kdigo_2024:R1.1.2.1**: if cystatin C is available
+- **kdigo_2024:PP1.1.3.3**: at first presentation of decreased GFR or elevated ACR
+- **kdigo_2024:PP1.1.3.3**: CKD deemed likely due to presence of other clinical indicators
+- **kdigo_2024:PP2.1.2**: at higher risk of CKD progression
+- **kdigo_2024:PP2.1.4**: initiate hemodynamically active therapies
+- **kdigo_2024:PP2.2.5**: immunoglobulin A nephropathy (IgAN)
+- **kdigo_2024:PP3.2.2.4**: obesity
+- **kdigo_2024:PP3.3.1.2**: willing and able
+- **kdigo_2024:PP3.3.1.2**: at risk of kidney failure
+- **kdigo_2024:PP3.3.1.5**: older adults
+- **kdigo_2024:PP3.3.1.5**: older adults
+- **kdigo_2024:PP3.3.1.5**: sarcopenia
+- **kdigo_2024:PP3.3.2.1**: sodium-wasting nephropathy
+- **kdigo_2024:PP3.3.2.2**: systolic and/or diastolic blood pressure >90th percentile for age, sex, and height
+- **kdigo_2024:PP3.4.1**: high risk of fractures
+- **kdigo_2024:PP3.4.1**: very limited life expectancy
+- **kdigo_2024:PP3.4.1**: symptomatic postural hypotension
+- **kdigo_2024:PP3.4.3**: when ABPM is not available
+- **kdigo_2024:PP3.6.4**: within 4 weeks following initiation of treatment or an increase in dose
+- **kdigo_2024:PP3.6.5**: symptomatic hypotension
+- **kdigo_2024:PP3.6.5**: symptomatic hypotension
+- **kdigo_2024:PP3.6.5**: uncontrolled hyperkalemia despite medical treatment
+- **kdigo_2024:PP3.6.5**: uncontrolled hyperkalemia despite medical treatment
+- **kdigo_2024:PP3.6.5**: uremic symptoms
+- **kdigo_2024:PP3.6.5**: uremic symptoms
+- **kdigo_2024:PP3.6.6**: low ejection fraction
+- **kdigo_2024:PP3.7.2**: surgery
+- **kdigo_2024:PP3.7.2**: critical medical illness
+- **kdigo_2024:PP3.7.3**: reversible decrease in eGFR on initiation
+- **kdigo_2024:PP3.8.1**: high risk of CKD progression and cardiovascular events
+- **kdigo_2024:PP3.8.1**: despite other standard-of-care therapies
+- **kdigo_2024:PP3.8.3**: consistently normal serum potassium concentration
+- **kdigo_2024:PP3.8.5**: hyperaldosteronism
+- **kdigo_2024:PP3.8.5**: refractory hypertension
+- **kdigo_2024:PP3.11.5.1**: emergent hyperkalemia
+- **kdigo_2024:PP3.11.5.1**: emergent hyperkalemia
+- **kdigo_2024:PP3.11.5.2**: history of hyperkalemia
+- **kdigo_2024:PP3.11.5.2**: disease periods in which hyperkalemia risk may be a concern
+- **kdigo_2024:R3.14.1**: symptomatic hyperuricemia
+- **kdigo_2024:PP3.14.1**: first episode of gout
+- **kdigo_2024:PP3.14.2**: symptomatic hyperuricemia
+- **kdigo_2024:PP3.14.3**: acute gout
+- **kdigo_2024:PP3.14.3**: acute gout
+- **kdigo_2024:PP3.15.1.4**: indication for PCSK-9 inhibitors
+- **kdigo_2024:PP3.15.2.1**: aspirin intolerance
+- **kdigo_2024:R3.15.3.1**: stable stress-test confirmed ischemic heart disease
+- **kdigo_2024:PP3.15.3.1**: acute or unstable coronary disease, unacceptable angina, ischemic LV systolic dysfunction, or left main disease
+- **kdigo_2024:PP3.16.1**: atrial fibrillation
+- **kdigo_2024:R3.16.1**: atrial fibrillation
+- **kdigo_2024:PP3.16.2**: on NOAC
+- **kdigo_2024:PP3.16.2**: on NOAC
+- **kdigo_2024:PP3.16.3**: on NOAC
+- **kdigo_2024:PP3.16.3**: elective procedure
+- **kdigo_2024:PP4.1.2**: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity
+- **kdigo_2024:PP4.1.2**: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity
+- **kdigo_2024:PP4.1.2**: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity
+- **kdigo_2024:PP4.1.4**: prescribing medications
+- **kdigo_2024:PP4.2.1**: dosing medications cleared by the kidneys
+- **kdigo_2024:PP4.2.2**: drug dosing
+- **kdigo_2024:PP4.4.1**: indication for imaging studies
+- **kdigo_2024:PP4.4.1.1**: receiving intra-arterial contrast for cardiac procedures
+- **kdigo_2024:PP4.4.1.2**: undergoing elective investigation with IV radiocontrast
+- **kdigo_2024:PP4.4.1.2**: undergoing elective investigation with IV radiocontrast
+- **kdigo_2024:PP4.4.1.2**: undergoing elective investigation with IV radiocontrast
+- **kdigo_2024:PP4.4.2.1**: requires gadolinium-containing contrast media
+- **kdigo_2024:PP4.4.2.1**: requires gadolinium-containing contrast media
+- **kdigo_2024:PP5.1.1**: circumstances listed in Figure 48
+- **kdigo_2024:PP5.1.2**: PCR >=200 mg/g (20 mg/mmol)
+- **kdigo_2024:PP5.1.2**: persistent hematuria
+- **kdigo_2024:PP5.1.2**: kidney outflow obstruction or CAKUT
+- **kdigo_2024:PP5.1.2**: recurrent urinary tract infection
+- **kdigo_2024:PP5.2.3.2**: poor growth
+- **kdigo_2024:PP5.2.3.2**: involuntary weight loss or poor appetite
+- **kdigo_2024:PP5.2.3.3**: signs of malnutrition
+- **kdigo_2024:PP5.3.1.1.3**: young people transitioning to adult care
+- **kdigo_2024:PP5.3.1.2.2**: young people transitioning to adult care
+- **kdigo_2024:PP5.3.1.2.3**: young people
+- **kdigo_2024:PP5.3.1.2.3**: recently transferred from pediatric care (first 1-3 years)
+- **kdigo_2024:PP5.3.1.2.3**: young people
+- **kdigo_2024:PP5.3.1.2.3**: first 1-3 years following transfer from pediatric care
+- **kdigo_2024:PP5.4.2**: symptoms or signs attributable to kidney failure (uremia, pericarditis, anorexia, intractable pruritus, serositis, medically resistant acid-base or electrolyte abnormalities)
+- **kdigo_2024:PP5.4.2**: inability to control volume status or blood pressure
+- **kdigo_2024:PP5.4.2**: progressive deterioration in nutritional status refractory to dietary intervention, or cognitive impairment
+- **kdigo_2024:PP5.4.4**: poor growth refractory to optimized nutrition, growth hormone, and medical management
+- **kdigo_2024:PP5.4.5**: progressive and irreversible CKD
+- **kdigo_2024:PP5.5.2**: people who choose not to pursue KRT
+- **kdigo_2024:PP5.5.3**: recognized need for end-of-life care
+- **ada_2024:11.1a**: diabetes duration ≥5 years
+- **ada_2024:11.1a**: diabetes duration ≥5 years
+- **ada_2024:11.4c**: normal eGFR
+- **ada_2024:11.9**: difficult management issues
+- **ada_2025:11.10**: difficult management issues
+- **nice_ng203:1.1.8**: not previously tested
+- **nice_ng203:1.1.14**: strong suspicion of CKD
+- **nice_ng203:1.1.14**: creatinine above upper limit of age-appropriate reference range
+- **nice_ng203:1.1.15**: unexplained proteinuria as an incidental finding on a reagent strip
+- **nice_ng203:1.1.15**: unexplained proteinuria as an incidental finding on a reagent strip
+- **nice_ng203:1.1.18**: persistent invisible haematuria
+- **nice_ng203:1.1.18**: appropriate age groups
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.20**: long-term chronic use of NSAIDs
+- **nice_ng203:1.1.20**: taking medicines that can adversely affect kidney function (e.g. calcineurin inhibitors, lithium)
+- **nice_ng203:1.1.21**: incidental detection of haematuria
+- **nice_ng203:1.1.21**: incidental detection of haematuria
+- **nice_ng203:1.1.21**: structural renal tract disease, recurrent renal calculi or prostatic hypertrophy; multisystem diseases (e.g. SLE); gout; family history of G5 or hereditary kidney disease; incidental proteinuria
+- **nice_ng203:1.1.21**: structural renal tract disease, recurrent renal calculi or prostatic hypertrophy; multisystem diseases (e.g. SLE); gout; family history of G5 or hereditary kidney disease; incidental proteinuria
+- **nice_ng203:1.1.22**: solitary functioning kidney
+- **nice_ng203:1.1.22**: solitary functioning kidney
+- **nice_ng203:1.1.23**: incidental detection of haematuria
+- **nice_ng203:1.1.23**: incidental detection of haematuria
+- **nice_ng203:1.1.23**: low birth weight (≤2,500 g); cardiac disease; structural renal tract disease or recurrent renal calculi; multisystem diseases (e.g. SLE); family history of G5 or hereditary kidney disease; incidental proteinuria
+- **nice_ng203:1.1.23**: low birth weight (≤2,500 g); cardiac disease; structural renal tract disease or recurrent renal calculi; multisystem diseases (e.g. SLE); family history of G5 or hereditary kidney disease; incidental proteinuria
+- **nice_ng203:1.1.24**: absence of metabolic syndrome
+- **nice_ng203:1.2.6**: family history of hereditary kidney disease
+- **nice_ng203:1.3.4**: new finding of reduced GFR
+- **nice_ng203:1.3.7**: chronic use of NSAIDs
+- **nice_ng203:1.3.7**: proteinuria; smoking; African, African-Caribbean or Asian family origin; untreated urinary outflow tract obstruction
+- **nice_ng203:1.4.8**: dietary intervention is agreed
+- **nice_ng203:1.5.5**: unless known to be caused by diabetes and already appropriately treated
+- **nice_ng203:1.5.5**: sustained decrease and change in eGFR category within 12 months
+- **nice_ng203:1.5.5**: sustained decrease in eGFR of 15 ml/min/1.73 m² or more per year
+- **nice_ng203:1.5.5**: poorly controlled hypertension despite at least 4 antihypertensive medicines at therapeutic doses
+- **nice_ng203:1.5.5**: known or suspected rare or genetic causes of CKD
+- **nice_ng203:1.5.5**: suspected renal artery stenosis
+- **nice_ng203:1.5.6**: confirmed on repeat early morning urine sample
+- **nice_ng203:1.5.6**: any decrease in eGFR
+- **nice_ng203:1.5.6**: known or suspected rare or genetic causes of CKD
+- **nice_ng203:1.5.6**: suspected renal artery stenosis
+- **nice_ng203:1.5.6**: renal outflow obstruction
+- **nice_ng203:1.5.7**: concerns present but person does not need to see specialist
+- **nice_ng203:1.5.8**: renal outflow obstruction
+- **nice_ng203:1.5.8**: unless urgent treatment needed (e.g. hyperkalaemia, severe uraemia, acidosis, fluid overload)
+- **nice_ng203:1.5.9**: after specialist referral
+- **nice_ng203:1.5.9**: after specialist referral
+- **nice_ng203:1.6.11**: offering medicines to lower proteinuria
+- **nice_ng203:1.6.11**: comorbidities or polypharmacy
+- **nice_ng203:1.6.11**: offering medicines to lower proteinuria
+- **nice_ng203:1.6.16**: cannot use RAS antagonists due to hyperkalaemia
+- **nice_ng203:1.6.16**: cannot use RAS antagonists due to hyperkalaemia
+- **nice_ng203:1.6.17**: prescribed medicines known to promote hyperkalaemia alongside RAS antagonists
+- **nice_ng203:1.6.21**: no other cause found for deterioration in kidney function
+- **nice_ng203:1.6.21**: no other cause found for deterioration in kidney function
+- **nice_ng203:1.6.21**: no other cause found for deterioration in kidney function
+- **nice_ng203:1.6.21**: no other cause found for deterioration in kidney function
+- **nice_ng203:1.6.22**: persistent hyperkalaemia
+- **nice_ng203:1.7.2**: anaemia
+- **nice_ng203:1.7.2**: anaemia
+- **nice_ng203:1.7.2**: anaemia
+- **nice_ng203:1.7.5**: anaemia of CKD
+- **nice_ng203:1.8.1**: absolute iron deficiency
+- **nice_ng203:1.8.3**: anaemia of CKD
+- **nice_ng203:1.8.4**: comorbidities or prognosis likely to negate benefits of correcting anaemia
+- **nice_ng203:1.8.5**: uncertainty over whether comorbidities or prognosis negate benefit from ESAs
+- **nice_ng203:1.8.6**: trial of ESA therapy
+- **nice_ng203:1.8.8**: symptomatic anaemia
+- **nice_ng203:1.8.9**: symptomatic anaemia caused by CKD
+- **nice_ng203:1.8.10**: anaemia of CKD
+- **nice_ng203:1.8.11**: anaemia of CKD
+- **nice_ng203:1.8.12**: clinically relevant secondary hyperparathyroidism
+- **nice_ng203:1.8.13**: refractory secondary hyperparathyroidism
+- **nice_ng203:1.8.14**: on haemodialysis
+- **nice_ng203:1.8.14**: secondary hyperparathyroidism
+- **nice_ng203:1.8.14**: calcimimetic indicated
+- **nice_ng203:1.8.14**: cinacalcet not suitable
+- **nice_ng203:1.8.15**: offered ESA therapy
+- **nice_ng203:1.8.18**: prescribing ESA therapy
+- **nice_ng203:1.8.20**: diagnosed with anaemia of CKD
+- **nice_ng203:1.9.1**: anaemia of CKD
+- **nice_ng203:1.9.1**: likely to benefit in quality of life and physical function
+- **nice_ng203:1.9.2**: anaemia of CKD
+- **nice_ng203:1.9.2**: kidney transplant is a treatment option
+- **nice_ng203:1.9.3**: anaemia of CKD
+- **nice_ng203:1.9.3**: transfusion clinically indicated
+- **nice_ng203:1.9.4**: anaemia of CKD
+- **nice_ng203:1.9.6**: anaemia of CKD
+- **nice_ng203:1.9.7**: anaemia of CKD
+- **nice_ng203:1.9.9**: anaemia of CKD
+- **nice_ng203:1.9.10**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.11**: anaemia of CKD
+- **nice_ng203:1.9.12**: high ESA doses (>175 IU/kg/week for HD or >125 IU/kg/week for PD) needed or aspirational range not achieved despite escalating ESA doses
+- **nice_ng203:1.9.12**: high ESA doses (>100 IU/kg/week) needed or aspirational range not achieved despite escalating ESA doses
+- **nice_ng203:1.9.14**: starting or on maintenance ESA therapy
+- **nice_ng203:1.9.16**: unexpected change in Hb level
+- **nice_ng203:1.9.17**: anaemia of CKD
+- **nice_ng203:1.9.18**: in-centre (hospital or satellite unit) haemodialysis
+- **nice_ng203:1.9.18**: in-centre (hospital or satellite unit) haemodialysis
+- **nice_ng203:1.9.18**: in-centre (hospital or satellite unit) haemodialysis
+- **nice_ng203:1.9.19**: anaemia of CKD
+- **nice_ng203:1.9.19**: hypochromic RBCs <6% or reticulocyte Hb >29 pg or transferrin saturation >20%
+- **nice_ng203:1.9.21**: anaemia of CKD
+- **nice_ng203:1.9.21**: anaemia of CKD
+- **nice_ng203:1.9.21**: not having haemodialysis
+- **nice_ng203:1.9.21**: anaemia of CKD
+- **nice_ng203:1.9.21**: having haemodialysis
+- **nice_ng203:1.9.22**: completed iron therapy
+- **nice_ng203:1.9.22**: ESA therapy needed after iron therapy
+- **nice_ng203:1.9.23**: anaemia of CKD
+- **nice_ng203:1.9.23**: anaemia of CKD
+- **nice_ng203:1.9.23**: having haemodialysis
+- **nice_ng203:1.9.23**: anaemia of CKD
+- **nice_ng203:1.9.23**: not having haemodialysis
+- **nice_ng203:1.9.24**: IV iron contraindicated or patient declines IV iron
+- **nice_ng203:1.9.25**: not having haemodialysis
+- **nice_ng203:1.9.25**: iron repletion needed
+- **nice_ng203:1.10.1**: anaemia of CKD
+- **nice_ng203:1.10.1**: after administering intravenous iron
+- **nice_ng203:1.10.3**: anaemia of CKD
+- **nice_ng203:1.10.5**: suspected PRCA (low reticulocyte count, anaemia, neutralising antibodies)
+- **nice_ng203:1.10.6**: anaemia of CKD
+- **nice_ng203:1.10.6**: reduced response to ESAs after excluding intercurrent illness and chronic blood loss
+- **nice_ng203:1.10.7**: anaemia of CKD
+- **nice_ng203:1.10.7**: haemodialysis
+- **nice_ng203:1.10.7**: suspected aluminium toxicity
+- **nice_ng203:1.10.8**: ESA-induced PRCA
+- **nice_ng203:1.10.9**: ESA resistance
+- **nice_ng203:1.10.12**: ESA resistance
+- **nice_ng203:1.10.12**: frequent red cell transfusions
+- **nice_ng203:1.10.12**: reversible causes excluded
+- **nice_ng203:1.10.12**: receiving adequate dialysis
+- **nice_ng203:1.10.12**: rate of red cell transfusion increased after trial of stopping ESA
+- **nice_ng203:1.11.1**: hyperphosphataemia
+- **nice_ng203:1.11.2**: hyperphosphataemia
+- **nice_ng203:1.11.3**: hyperphosphataemia
+- **nice_ng203:1.11.4**: hyperphosphataemia
+- **nice_ng203:1.11.4**: nutritional supplement needed to maintain protein intake
+- **nice_ng203:1.11.5**: before starting phosphate binders
+- **nice_ng203:1.11.5**: before starting phosphate binders
+- **nice_ng203:1.11.6**: being offered a phosphate binder
+- **nice_ng203:1.11.8**: problems taking first phosphate binder offered
+- **nice_ng203:1.11.9**: hyperphosphataemia
+- **nice_ng203:1.11.10**: serum calcium increases towards or above age-adjusted upper normal limit
+- **nice_ng203:1.11.10**: serum calcium increases towards or above age-adjusted upper normal limit
+- **nice_ng203:1.11.10**: taking calcium-based phosphate binder
+- **nice_ng203:1.11.11**: taking more than 1 phosphate binder
+- **nice_ng203:1.11.12**: hyperphosphataemia
+- **nice_ng203:1.11.13**: calcium acetate not indicated (e.g. hypercalcaemia or low serum PTH) or not tolerated
+- **nice_ng203:1.11.14**: calcium acetate and sevelamer carbonate cannot be used
+- **nice_ng203:1.11.14**: calcium-based phosphate binder not needed
+- **nice_ng203:1.11.14**: calcium acetate and sevelamer carbonate cannot be used
+- **nice_ng203:1.11.14**: calcium-based phosphate binder needed
+- **nice_ng203:1.11.15**: other phosphate binders cannot be used
+- **nice_ng203:1.11.16**: hyperphosphataemic despite maximum recommended or tolerated dose of calcium-based phosphate binder
+- **nice_ng203:1.11.16**: hyperphosphataemic despite maximum recommended or tolerated dose of calcium-based phosphate binder
+- **nice_ng203:1.11.17**: taking more than 1 phosphate binder
+- **nice_ng203:1.12.3**: indicated for prevention and treatment of osteoporosis
+- **nice_ng203:1.12.5**: vitamin D deficiency
+- **nice_ng203:1.12.6**: vitamin D deficiency corrected and symptoms of CKD-mineral and bone disorders persist
+- **nice_ng203:1.12.7**: receiving alfacalcidol or calcitriol supplements
+- **ukka_2023:use.people_with_type_2_dm.2**: eGFR > 45-60 mL/min/1.73 m²
+- **ukka_2023:implementation.diabetic_ketoacidosis.4**: clear contributing factor for DKA identified
+- **ukka_2023:implementation.diabetic_ketoacidosis.6**: at medication review
+- **ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2**: kidney function assessment within first few weeks post SGLT2i initiation showing eGFR decline
+- **ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.2**: re-initiation of SGLT2i after treatment and satisfactory resolution of a foot complication that occurred while taking SGLT2i
+- **ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4**: history of recurrent mycotic genital infections
+- **ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.5**: during treatment of mycotic genital infections
+- **kdigo_2024:R1.1.2.1**: at risk for CKD
+- **kdigo_2024:R1.1.2.1**: at risk for CKD
+- **kdigo_2024:R1.1.2.1**: cystatin C available
+- **kdigo_2024:PP1.1.3.3**: first presentation of decreased GFR or elevated ACR
+- **kdigo_2024:PP1.1.3.3**: CKD deemed likely due to presence of other clinical indicators
+- **kdigo_2024:PP2.1.2**: individuals at higher risk of CKD progression
+- **kdigo_2024:PP2.1.4**: initiating hemodynamically active therapies
+- **kdigo_2024:PP2.2.5**: immunoglobulin A nephropathy (IgAN)
+- **kdigo_2024:PP3.2.2.4**: obesity
+- **kdigo_2024:PP3.3.1.2**: willing and able
+- **kdigo_2024:PP3.3.1.2**: at risk of kidney failure
+- **kdigo_2024:PP3.3.1.5**: older adults
+- **kdigo_2024:PP3.3.1.5**: sarcopenia
+- **kdigo_2024:PP3.3.2.2**: systolic and/or diastolic blood pressure >90th percentile for age, sex, and height
+- **kdigo_2024:PP3.4.1**: high risk of fractures
+- **kdigo_2024:PP3.4.3**: ABPM not available
+- **kdigo_2024:PP3.6.4**: within 4 weeks following initiation of treatment or an increase in dose
+- **kdigo_2024:PP3.6.5**: uremic symptoms
+- **kdigo_2024:PP3.6.5**: uremic symptoms
+- **kdigo_2024:PP3.6.6**: low ejection fraction
+- **kdigo_2024:PP3.7.2**: critical medical illness
+- **kdigo_2024:PP3.7.3**: reversible decrease in eGFR on initiation
+- **kdigo_2024:PP3.8.1**: high risk of CKD progression and cardiovascular events
+- **kdigo_2024:PP3.8.1**: despite other standard-of-care therapies
+- **kdigo_2024:PP3.8.3**: consistently normal serum potassium concentration
+- **kdigo_2024:PP3.8.5**: hyperaldosteronism
+- **kdigo_2024:PP3.11.5.1**: emergent hyperkalemia
+- **kdigo_2024:PP3.11.5.1**: emergent hyperkalemia
+- **kdigo_2024:PP3.11.5.2**: history of hyperkalemia or during disease periods where hyperkalemia risk is a concern
+- **kdigo_2024:PP3.14.1**: first episode of gout
+- **kdigo_2024:PP3.14.1**: no avoidable precipitant
+- **kdigo_2024:PP3.14.1**: serum uric acid >9 mg/dl
+- **kdigo_2024:PP3.14.3**: acute gout flare
+- **kdigo_2024:PP3.14.3**: acute gout flare
+- **kdigo_2024:PP3.15.1.4**: indication for PCSK-9 inhibitors
+- **kdigo_2024:PP3.15.2.1**: aspirin intolerance
+- **kdigo_2024:R3.15.3.1**: stable stress-test confirmed ischemic heart disease
+- **kdigo_2024:PP3.15.3.1**: acute or unstable coronary disease
+- **kdigo_2024:PP3.15.3.1**: unacceptable levels of angina
+- **kdigo_2024:PP3.15.3.1**: left ventricular systolic dysfunction attributable to ischemia
+- **kdigo_2024:PP3.15.3.1**: left main disease
+- **kdigo_2024:PP3.16.2**: taking NOAC
+- **kdigo_2024:PP3.16.3**: taking NOAC
+- **kdigo_2024:PP4.1.2**: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity
+- **kdigo_2024:PP4.1.2**: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity
+- **kdigo_2024:PP4.1.2**: receiving medications with narrow therapeutic windows, potential adverse effects, or nephrotoxicity
+- **kdigo_2024:PP4.1.4**: prescribing medications
+- **kdigo_2024:PP4.2.1**: prescribing medications cleared by the kidneys
+- **kdigo_2024:PP4.2.3**: drug toxicity
+- **kdigo_2024:PP4.2.3**: eGFRcr estimates unreliable
+- **kdigo_2024:PP4.2.3**: drug toxicity
+- **kdigo_2024:PP4.2.3**: eGFRcr estimates unreliable
+- **kdigo_2024:PP4.4.1**: indication for imaging studies
+- **kdigo_2024:PP4.4.1.1**: receiving intra-arterial contrast for cardiac procedures
+- **kdigo_2024:PP4.4.1.2**: active AKI
+- **kdigo_2024:PP4.4.1.2**: intravenous radiocontrast media
+- **kdigo_2024:PP4.4.1.2**: intravenous radiocontrast media
+- **kdigo_2024:PP4.4.2.1**: requires gadolinium-containing contrast media
+- **kdigo_2024:PP5.1.1**: circumstances listed in Figure 48
+- **kdigo_2024:PP5.1.2**: confirmed on repeat first morning void sample when well and not during menstruation
+- **kdigo_2024:PP5.1.2**: PCR ≥200 mg/g confirmed on repeat first morning void sample when well and not during menstruation
+- **kdigo_2024:PP5.1.2**: persistent hematuria
+- **kdigo_2024:PP5.1.2**: anomalies of the kidney and urinary tract
+- **kdigo_2024:PP5.1.2**: recurrent urinary tract infection
+- **kdigo_2024:PP5.2.2.1**: progressive CKD
+- **kdigo_2024:PP5.2.3.2**: poor growth
+- **kdigo_2024:PP5.2.3.2**: involuntary weight loss
+- **kdigo_2024:PP5.2.3.2**: poor appetite
+- **kdigo_2024:PP5.2.3.3**: signs of malnutrition
+- **kdigo_2024:PP5.3.1.1.3**: young people transitioning to adult care
+- **kdigo_2024:PP5.3.1.1.3**: medical and social stability
+- **kdigo_2024:PP5.3.1.2.2**: young people transferring to adult care
+- **kdigo_2024:PP5.3.1.2.3**: young people transitioning from pediatric to adult care
+- **kdigo_2024:PP5.3.1.2.3**: young people transitioning from pediatric to adult care
+- **kdigo_2024:PP5.4.2**: symptoms or signs attributable to kidney failure
+- **kdigo_2024:PP5.4.2**: inability to control volume status or blood pressure
+- **kdigo_2024:PP5.4.2**: progressive deterioration in nutritional status refractory to dietary intervention or cognitive impairment
+- **kdigo_2024:PP5.4.4**: poor growth refractory to optimized nutrition, growth hormone, and medical management
+- **kdigo_2024:PP5.4.5**: evidence of progressive and irreversible CKD
+- **kdigo_2024:PP5.5.2**: chooses not to pursue KRT
+- **kdigo_2024:PP5.5.3**: recognized need for end-of-life care
+- **ada_2024:11.4c**: normal eGFR
+- **ada_2024:11.9**: uncertainty about the etiology of kidney disease or difficult management issues
+- **ada_2025:11.10**: uncertainty about the etiology of kidney disease or difficult management issues
+- **nice_ng203:1.1.8**: not previously tested
+- **nice_ng203:1.1.14**: strong suspicion of CKD
+- **nice_ng203:1.1.14**: creatinine above upper limit of age-appropriate reference range
+- **nice_ng203:1.1.15**: unexplained proteinuria is an incidental finding on a reagent strip
+- **nice_ng203:1.1.15**: unexplained proteinuria is an incidental finding on a reagent strip
+- **nice_ng203:1.1.18**: persistent invisible haematuria
+- **nice_ng203:1.1.18**: appropriate age groups
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.19**: persistent invisible haematuria
+- **nice_ng203:1.1.19**: absence of proteinuria
+- **nice_ng203:1.1.21**: multisystem diseases with potential kidney involvement or incidental proteinuria
+- **nice_ng203:1.1.21**: multisystem diseases with potential kidney involvement or incidental proteinuria
+- **nice_ng203:1.1.23**: low birth weight <=2,500 g, multisystem diseases with potential kidney involvement, or incidental proteinuria
+- **nice_ng203:1.1.23**: low birth weight <=2,500 g, multisystem diseases with potential kidney involvement, or incidental proteinuria
+- **nice_ng203:1.2.6**: renal ultrasound scan being arranged
+- **nice_ng203:1.3.4**: new finding of reduced GFR
+- **nice_ng203:1.3.7**: proteinuria or African, African-Caribbean or Asian family origin
+- **nice_ng203:1.4.8**: dietary intervention is agreed
+- **nice_ng203:1.5.5**: unless known to be caused by diabetes and already appropriately treated
+- **nice_ng203:1.5.5**: sustained decrease and change in eGFR category within 12 months
+- **nice_ng203:1.5.5**: sustained decrease in eGFR of 15 ml/min/1.73 m2 or more per year
+- **nice_ng203:1.5.5**: using at least 4 antihypertensive medicines at therapeutic doses
+- **nice_ng203:1.5.6**: confirmed on a repeat early morning urine sample
+- **nice_ng203:1.5.6**: any decrease in eGFR
+- **nice_ng203:1.5.7**: clinical concerns present without meeting criteria for in-person specialist review
+- **nice_ng203:1.5.8**: unless urgent treatment is needed (hyperkalaemia, severe uraemia, acidosis, or fluid overload)
+- **nice_ng203:1.5.9**: after specialist referral
+- **nice_ng203:1.5.9**: after specialist referral
+- **nice_ng203:1.6.11**: offered medicines to lower proteinuria
+- **nice_ng203:1.6.11**: offered medicines to lower proteinuria
+- **nice_ng203:1.6.11**: comorbidities or taking many other prescribed medicines
+- **nice_ng203:1.6.16**: cannot use renin-angiotensin system antagonists because of hyperkalaemia
+- **nice_ng203:1.6.16**: cannot use renin-angiotensin system antagonists because of hyperkalaemia
+- **nice_ng203:1.6.17**: prescribed medicines known to promote hyperkalaemia
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: alternative antihypertensive needed
+- **nice_ng203:1.6.21**: no other cause for deterioration in kidney function found
+- **nice_ng203:1.6.21**: alternative antihypertensive needed
+- **nice_ng203:1.8.1**: absolute iron deficiency without concurrent iron management
+- **nice_ng203:1.8.4**: comorbidities or prognosis likely to negate benefits of correcting anaemia
+- **nice_ng203:1.8.5**: uncertainty over whether comorbidities or prognosis would negate benefit
+- **nice_ng203:1.8.6**: trial of ESA therapy carried out
+- **nice_ng203:1.8.6**: after an agreed interval
+- **nice_ng203:1.8.6**: trial of ESA therapy carried out
+- **nice_ng203:1.8.6**: after an agreed interval
+- **nice_ng203:1.8.7**: after an agreed interval
+- **nice_ng203:1.8.8**: symptomatic anaemia
+- **nice_ng203:1.8.9**: symptomatic anaemia
+- **nice_ng203:1.8.9**: maintenance dialysis
+- **nice_ng203:1.8.12**: clinically relevant secondary hyperparathyroidism
+- **nice_ng203:1.8.13**: refractory secondary hyperparathyroidism
+- **nice_ng203:1.8.13**: maintenance dialysis
+- **nice_ng203:1.8.14**: calcimimetic indicated
+- **nice_ng203:1.8.14**: cinacalcet not suitable
+- **nice_ng203:1.8.15**: offered ESA therapy
+- **nice_ng203:1.8.18**: prescribing ESA therapy
+- **nice_ng203:1.9.1**: likely to benefit in terms of quality of life and physical function
+- **nice_ng203:1.9.2**: kidney transplant is a treatment option
+- **nice_ng203:1.9.3**: transfusion is clinically indicated
+- **nice_ng203:1.9.12**: ESA dose >175 IU/kg per week or aspirational Hb range not achieved despite escalating ESA doses
+- **nice_ng203:1.9.12**: ESA dose >125 IU/kg per week or aspirational Hb range not achieved despite escalating ESA doses
+- **nice_ng203:1.9.12**: ESA dose >100 IU/kg per week or aspirational Hb range not achieved despite escalating ESA doses
+- **nice_ng203:1.9.14**: starting or maintaining ESA treatment
+- **nice_ng203:1.9.16**: unexpected change in Hb level
+- **nice_ng203:1.9.16**: rate of change of Hb suggests an established trend (>10 g/litre/month)
+- **nice_ng203:1.9.18**: in-centre (hospital or satellite unit) haemodialysis
+- **nice_ng203:1.9.18**: children and young people
+- **nice_ng203:1.9.19**: percentage of hypochromic red blood cells <6%, reticulocyte Hb >29 pg, or transferrin saturation >20%
+- **nice_ng203:1.9.22**: completed iron therapy
+- **nice_ng203:1.9.22**: ESA therapy needed after iron therapy
+- **nice_ng203:1.9.24**: IV iron contraindicated or patient declines IV iron
+- **nice_ng203:1.9.25**: offering intravenous iron therapy for iron repletion
+- **nice_ng203:1.10.1**: within 1 week of intravenous iron administration
+- **nice_ng203:1.10.5**: low reticulocyte count and neutralising antibodies indicating suspected PRCA
+- **nice_ng203:1.10.6**: other causes such as intercurrent illness and chronic blood loss excluded
+- **nice_ng203:1.10.7**: suspected aluminium toxicity
+- **nice_ng203:1.10.8**: ESA-induced pure red cell aplasia (PRCA)
+- **nice_ng203:1.10.12**: having frequent red cell transfusions
+- **nice_ng203:1.10.12**: all reversible causes of ESA resistance excluded
+- **nice_ng203:1.10.12**: receiving adequate dialysis
+- **nice_ng203:1.10.12**: red cell transfusion rate increased after stopping ESA therapy
+- **nice_ng203:1.11.4**: nutritional supplement needed to maintain protein intake
+- **nice_ng203:1.11.5**: before starting phosphate binders
+- **nice_ng203:1.11.5**: before starting phosphate binders
+- **nice_ng203:1.11.6**: being offered a phosphate binder
+- **nice_ng203:1.11.8**: problems taking the first phosphate binder offered
+- **nice_ng203:1.11.10**: serum calcium increasing towards or above age-adjusted upper normal limit
+- **nice_ng203:1.11.10**: serum calcium increasing towards or above age-adjusted upper normal limit
+- **nice_ng203:1.11.10**: on calcium-based phosphate binder
+- **nice_ng203:1.11.11**: taking more than 1 phosphate binder
+- **nice_ng203:1.11.13**: calcium acetate not indicated or not tolerated
+- **nice_ng203:1.11.14**: calcium acetate and sevelamer carbonate cannot be used
+- **nice_ng203:1.11.14**: calcium-based phosphate binder not needed
+- **nice_ng203:1.11.14**: calcium acetate and sevelamer carbonate cannot be used
+- **nice_ng203:1.11.14**: calcium-based phosphate binder needed
+- **nice_ng203:1.11.15**: other phosphate binders cannot be used
+- **nice_ng203:1.11.16**: taking maximum BNF or tolerated dose of calcium-based phosphate binder
+- **nice_ng203:1.11.16**: taking maximum BNF or tolerated dose of calcium-based phosphate binder
+- **nice_ng203:1.11.17**: taking more than 1 phosphate binder
+- **nice_ng203:1.12.3**: indicated for prevention and treatment of osteoporosis
+- **nice_ng203:1.12.6**: vitamin D deficiency corrected
+- **nice_ng203:1.12.6**: persistent symptoms of CKD-mineral and bone disorders
+- **nice_ng203:1.12.7**: receiving alfacalcidol or calcitriol supplements
+- **ukka_2023:implementation.diabetic_ketoacidosis.4**: clear contributing factor for DKA identified
+- **ukka_2023:implementation.diabetic_ketoacidosis.6**: at medication review
+- **ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2**: kidney function assessment within first few weeks post initiation
+- **ukka_2023:implementation.acute_kidney_injury_hypovolaemia_and_potassium.2**: decline in eGFR
+- **ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.2**: considering re-initiation of SGLT2i after satisfactory resolution of foot complication during SGLT2i therapy
+- **ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4**: history of recurrent mycotic genital infections

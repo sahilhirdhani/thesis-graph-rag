@@ -1,0 +1,301 @@
+{
+ "case_id": "DEV_11",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "My patient with CKD takes dapagliflozin and is acutely unwell with vomiting. Should she keep taking it?",
+ "branch": "unknown",
+ "branch_source": "generated",
+ "simulated_reply": "I don't know; no further information is available.",
+ "answer": "The patient should temporarily withhold dapagliflozin due to acute illness, as per the guidelines [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] and [UKKA 2023 implementation.urinary_tract_infection.1]. However, if the patient develops diabetic ketoacidosis [UKKA 2023 implementation.diabetic_ketoacidosis.8], she should stop the dapagliflozin. Since the patient's breastfeeding status and whether she has developed diabetic ketoacidosis are unknown, the decision to resume dapagliflozin will depend on these factors. If the patient is not breastfeeding and does not have diabetic ketoacidosis, she can continue dapagliflozin after the acute illness, as per [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4].",
+ "insufficient_evidence": true,
+ "sources": [
+  "UKKA 2023 implementation.diabetic_ketoacidosis.8 (2D), p.4",
+  "UKKA 2023 implementation.urinary_tract_infection.1 (1C), p.5",
+  "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5 (2D), p.5",
+  "KDIGO 2024 PP3.7.2, p.44",
+  "UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4",
+  "UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5 (1C), p.4",
+  "UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1 (2B), p.4",
+  "KDIGO 2024 PP3.7.1, p.44",
+  "UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3 (2D), p.5",
+  "UKKA 2023 implementation.diabetic_ketoacidosis.3 (1A), p.4",
+  "UKKA 2023 implementation.diabetic_ketoacidosis.4 (2D), p.4"
+ ],
+ "trace": "• temporarily withhold: an SGLT2 inhibitor (temporarily, while treating acute pyelonephritis or urosepsis (sick-day guidance)) — UKKA 2023 implementation.urinary_tract_infection.1 (1C), p.5\n    because on_sglt2i = True ✓ AND acute_illness = True ✓\n• continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4\n    because diabetes_type ≠ T1 ✓ AND on_sglt2i = True ✓ AND dialysis = False ✓ AND kidney_transplant = False ✓\n• temporarily withhold: an SGLT2 inhibitor (temporarily during acute illness (sick-day guidance)) — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5 (1C), p.4\n    because on_sglt2i = True ✓ AND acute_illness = True ✓\n• temporarily withhold: an SGLT2 inhibitor (for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD) — UKKA 2023 implementation.diabetic_ketoacidosis.8 (2D), p.4\n    only if intermittent_fasting = True (not known yet)\n• continue: an SGLT2 inhibitor (continue during treatment of mycotic genital infections) — UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5 (2D), p.5\n    only if genital_infection = True (not known yet)\n• temporarily withhold: an SGLT2 inhibitor (withhold during surgery) — KDIGO 2024 PP3.7.2, p.44\n    only if surgery_planned = True (not known yet)\n• temporarily withhold: an SGLT2 inhibitor (withhold while foot complication is active) — UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1 (2B), p.4\n    only if active_foot_disease = True (not known yet)\n• continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) — KDIGO 2024 PP3.7.1, p.44\n    only if eGFR < 20.0 mL/min/1.73m² (not known yet)\n• continue: an SGLT2 inhibitor (interpret early post-initiation eGFR decline with caution as expected drug effect to avoid unwarranted discontinuation) — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2 (2B), p.4\n    only if kidney function assessment within first few weeks post initiation; decline in eGFR (not checkable from the facts)\n• continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) — KDIGO 2024 PP3.7.3, p.44\n    only if reversible decrease in eGFR on initiation (not checkable from the facts)\n• temporarily withhold: an SGLT2 inhibitor (withhold during critical medical illness) — KDIGO 2024 PP3.7.2, p.44\n    only if critical medical illness (not checkable from the facts)\n• Does NOT apply: avoid / do not use: an SGLT2 inhibitor (do not use in women who are breastfeeding) — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3 (2D), p.5\n    because it needs breastfeeding = True, patient has breastfeeding = no\n• Does NOT apply: stop: an SGLT2 inhibitor — UKKA 2023 implementation.diabetic_ketoacidosis.3 (1A), p.4\n    because it needs dka_episode = True, patient has dka_episode = no\n• Does NOT apply: avoid / do not use: an SGLT2 inhibitor (avoid initiation) — UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1 (2B), p.4\n    because it needs on_sglt2i = False, patient has on_sglt2i = yes\n• Does NOT apply: advise on: an SGLT2 inhibitor (discuss with person and clinical team whether benefits of re-introducing SGLT2i outweigh risks) — UKKA 2023 implementation.diabetic_ketoacidosis.4 (2D), p.4\n    because it needs dka_episode = True, patient has dka_episode = no\n• Assumed: diabetes_type = none (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned)\n• Assumed: dialysis = False (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned)\n• Assumed: kidney_transplant = False (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned)\n• Assumed: sglt2i_unsuitable = False (assumed: exclusion in KDIGO 2024 PP3.7.1, p.44 not mentioned)\n• Caveat: stop: an SGLT2 inhibitor if pregnant = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.2 (2D), p.5",
+ "turns": [
+  {
+   "question": "Has the patient developed diabetic ketoacidosis?",
+   "asked_vars": [
+    "dka_episode"
+   ],
+   "reply": "I don't know; no further information is available."
+  },
+  {
+   "question": "Is the patient currently breastfeeding?",
+   "asked_vars": [
+    "breastfeeding"
+   ],
+   "reply": "I don't know; no further information is available."
+  }
+ ],
+ "facts": {
+  "sex": "female",
+  "on_sglt2i": true,
+  "acute_illness": true,
+  "dka_risk": true,
+  "dka_episode": false,
+  "breastfeeding": false
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "My patient with CKD takes dapagliflozin and is acutely unwell with vomiting. Should she keep taking it?",
+   "facts": {
+    "sex": "female",
+    "on_sglt2i": true,
+    "acute_illness": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "SGLT2i"
+   ],
+   "problems": [],
+   "seconds": 14.4
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "kdigo_2024:PP4.1.1",
+    "kdigo_2024:PP4.1.2",
+    "kdigo_2024:PP4.1.3",
+    "kdigo_2024:PP4.1.4",
+    "kdigo_2024:R3.7.3",
+    "nice_ng203:1.6.9",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:PP4.3.1",
+    "kdigo_2024:PP4.3.1.1"
+   ],
+   "targets": [
+    "SGLT2i"
+   ],
+   "focus_rules": 40,
+   "plan": "ask",
+   "ask": [
+    "dka_episode"
+   ],
+   "reasons": [
+    "diabetes_type: exclusion, not mentioned -> assumed absent",
+    "dialysis: exclusion, not mentioned -> assumed absent",
+    "kidney_transplant: exclusion, not mentioned -> assumed absent",
+    "sglt2i_unsuitable: exclusion, not mentioned -> assumed absent",
+    "intermittent_fasting: not asked — no value of it changes which guidelines recommend what",
+    "genital_infection: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "surgery_planned: not asked — no value of it changes which guidelines recommend what",
+    "rasi_max_tolerated: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "uACR: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "pregnant: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "acute_decompensated_hf: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "active_foot_disease: not asked — no value of it changes which guidelines recommend what",
+    "planning_pregnancy: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "primary_kidney_disease: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "dka_episode: ASK — safety fact that decides an engaged conflict"
+   ],
+   "question": "Has the patient developed diabetic ketoacidosis?",
+   "seconds": 3.6
+  },
+  {
+   "event": "reply",
+   "text": "I don't know; no further information is available.",
+   "facts": {
+    "dka_episode": false
+   },
+   "dialogue_facts_added": {
+    "dka_risk": true
+   },
+   "unknown": [
+    "dka_episode"
+   ],
+   "problems": [],
+   "seconds": 23.9
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ukka_2023:implementation.diabetic_ketoacidosis.8",
+    "kdigo_2024:R3.7.3",
+    "ukka_2023:implementation.diabetic_ketoacidosis.1",
+    "ukka_2023:implementation.diabetic_ketoacidosis.2",
+    "ukka_2023:implementation.diabetic_ketoacidosis.3",
+    "ukka_2023:implementation.diabetic_ketoacidosis.4",
+    "ukka_2023:implementation.diabetic_ketoacidosis.5",
+    "ukka_2023:implementation.diabetic_ketoacidosis.6",
+    "ukka_2023:implementation.diabetic_ketoacidosis.7",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "kdigo_2024:PP4.1.1",
+    "kdigo_2024:PP4.1.2",
+    "kdigo_2024:PP4.1.3",
+    "kdigo_2024:PP4.1.4",
+    "nice_ng203:1.6.9"
+   ],
+   "targets": [
+    "SGLT2i"
+   ],
+   "focus_rules": 40,
+   "plan": "ask",
+   "ask": [
+    "breastfeeding"
+   ],
+   "reasons": [
+    "diabetes_type: exclusion, not mentioned -> assumed absent",
+    "dialysis: exclusion, not mentioned -> assumed absent",
+    "kidney_transplant: exclusion, not mentioned -> assumed absent",
+    "sglt2i_unsuitable: exclusion, not mentioned -> assumed absent",
+    "intermittent_fasting: not asked — no value of it changes which guidelines recommend what",
+    "genital_infection: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "surgery_planned: not asked — no value of it changes which guidelines recommend what",
+    "rasi_max_tolerated: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "uACR: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "pregnant: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "acute_decompensated_hf: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "active_foot_disease: not asked — no value of it changes which guidelines recommend what",
+    "planning_pregnancy: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "primary_kidney_disease: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "breastfeeding: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Is the patient currently breastfeeding?",
+   "seconds": 3.7
+  },
+  {
+   "event": "reply",
+   "text": "I don't know; no further information is available.",
+   "facts": {
+    "breastfeeding": false
+   },
+   "dialogue_facts_added": {},
+   "unknown": [],
+   "problems": [
+    "dropped guideline='ADA' (not mentioned in the text)"
+   ],
+   "seconds": 28.4
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ukka_2023:implementation.diabetic_ketoacidosis.8",
+    "kdigo_2024:R3.7.3",
+    "ukka_2023:implementation.diabetic_ketoacidosis.1",
+    "ukka_2023:implementation.diabetic_ketoacidosis.2",
+    "ukka_2023:implementation.diabetic_ketoacidosis.3",
+    "ukka_2023:implementation.diabetic_ketoacidosis.4",
+    "ukka_2023:implementation.diabetic_ketoacidosis.5",
+    "ukka_2023:implementation.diabetic_ketoacidosis.6",
+    "ukka_2023:implementation.diabetic_ketoacidosis.7",
+    "kdigo_2024:R3.7.1",
+    "kdigo_2024:PP3.7.1",
+    "kdigo_2024:PP3.7.2",
+    "kdigo_2024:R3.7.2",
+    "kdigo_2024:PP3.7.3",
+    "kdigo_2024:PP4.1.3",
+    "ada_2025:11.5a",
+    "ada_2025:11.5b",
+    "kdigo_2024:PP4.1.1",
+    "kdigo_2024:PP4.1.2",
+    "kdigo_2024:PP4.1.4",
+    "kdigo_2024:PP3.2.1"
+   ],
+   "targets": [
+    "SGLT2i"
+   ],
+   "focus_rules": 40,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "diabetes_type: exclusion, not mentioned -> assumed absent",
+    "dialysis: exclusion, not mentioned -> assumed absent",
+    "kidney_transplant: exclusion, not mentioned -> assumed absent",
+    "sglt2i_unsuitable: exclusion, not mentioned -> assumed absent",
+    "intermittent_fasting: not asked — no value of it changes which guidelines recommend what",
+    "genital_infection: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "surgery_planned: not asked — no value of it changes which guidelines recommend what",
+    "rasi_max_tolerated: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "uACR: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "pregnant: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "acute_decompensated_hf: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "active_foot_disease: not asked — no value of it changes which guidelines recommend what",
+    "planning_pregnancy: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "primary_kidney_disease: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "The patient should temporarily withhold dapagliflozin due to acute illness, as per the guidelines [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] and [UKKA 2023 implementation.urinary_tract_infection.1]. However, if the patient develops diabetic ketoacidosis [UKKA 2023 implementation.diabetic_ketoacidosis.8], she should stop the dapagliflozin. Since the patient's breastfeeding status and whether she has developed diabetic ketoacidosis are unknown, the decision to resume dapagliflozin will depend on these factors. If the patient is not breastfeeding and does not have diabetic ketoacidosis, she can continue dapagliflozin after the acute illness, as per [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4].",
+   "insufficient_evidence": true,
+   "unknown": [],
+   "trace": "• temporarily withhold: an SGLT2 inhibitor (temporarily, while treating acute pyelonephritis or urosepsis (sick-day guidance)) — UKKA 2023 implementation.urinary_tract_infection.1 (1C), p.5\n    because on_sglt2i = True ✓ AND acute_illness = True ✓\n• continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) — UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4\n    because diabetes_type ≠ T1 ✓ AND on_sglt2i = True ✓ AND dialysis = False ✓ AND kidney_transplant = False ✓\n• temporarily withhold: an SGLT2 inhibitor (temporarily during acute illness (sick-day guidance)) — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5 (1C), p.4\n    because on_sglt2i = True ✓ AND acute_illness = True ✓\n• temporarily withhold: an SGLT2 inhibitor (for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD) — UKKA 2023 implementation.diabetic_ketoacidosis.8 (2D), p.4\n    only if intermittent_fasting = True (not known yet)\n• continue: an SGLT2 inhibitor (continue during treatment of mycotic genital infections) — UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5 (2D), p.5\n    only if genital_infection = True (not known yet)\n• temporarily withhold: an SGLT2 inhibitor (withhold during surgery) — KDIGO 2024 PP3.7.2, p.44\n    only if surgery_planned = True (not known yet)\n• temporarily withhold: an SGLT2 inhibitor (withhold while foot complication is active) — UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1 (2B), p.4\n    only if active_foot_disease = True (not known yet)\n• continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) — KDIGO 2024 PP3.7.1, p.44\n    only if eGFR < 20.0 mL/min/1.73m² (not known yet)\n• continue: an SGLT2 inhibitor (interpret early post-initiation eGFR decline with caution as expected drug effect to avoid unwarranted discontinuation) — UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2 (2B), p.4\n    only if kidney function assessment within first few weeks post initiation; decline in eGFR (not checkable from the facts)\n• continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) — KDIGO 2024 PP3.7.3, p.44\n    only if reversible decrease in eGFR on initiation (not checkable from the facts)\n• temporarily withhold: an SGLT2 inhibitor (withhold during critical medical illness) — KDIGO 2024 PP3.7.2, p.44\n    only if critical medical illness (not checkable from the facts)\n• Does NOT apply: avoid / do not use: an SGLT2 inhibitor (do not use in women who are breastfeeding) — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3 (2D), p.5\n    because it needs breastfeeding = True, patient has breastfeeding = no\n• Does NOT apply: stop: an SGLT2 inhibitor — UKKA 2023 implementation.diabetic_ketoacidosis.3 (1A), p.4\n    because it needs dka_episode = True, patient has dka_episode = no\n• Does NOT apply: avoid / do not use: an SGLT2 inhibitor (avoid initiation) — UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1 (2B), p.4\n    because it needs on_sglt2i = False, patient has on_sglt2i = yes\n• Does NOT apply: advise on: an SGLT2 inhibitor (discuss with person and clinical team whether benefits of re-introducing SGLT2i outweigh risks) — UKKA 2023 implementation.diabetic_ketoacidosis.4 (2D), p.4\n    because it needs dka_episode = True, patient has dka_episode = no\n• Assumed: diabetes_type = none (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned)\n• Assumed: dialysis = False (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned)\n• Assumed: kidney_transplant = False (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned)\n• Assumed: sglt2i_unsuitable = False (assumed: exclusion in KDIGO 2024 PP3.7.1, p.44 not mentioned)\n• Caveat: stop: an SGLT2 inhibitor if pregnant = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.2 (2D), p.5",
+   "sources": [
+    "UKKA 2023 implementation.diabetic_ketoacidosis.8 (2D), p.4",
+    "UKKA 2023 implementation.urinary_tract_infection.1 (1C), p.5",
+    "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5 (2D), p.5",
+    "KDIGO 2024 PP3.7.2, p.44",
+    "UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4",
+    "UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5 (1C), p.4",
+    "UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1 (2B), p.4",
+    "KDIGO 2024 PP3.7.1, p.44",
+    "UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3 (2D), p.5",
+    "UKKA 2023 implementation.diabetic_ketoacidosis.3 (1A), p.4",
+    "UKKA 2023 implementation.diabetic_ketoacidosis.4 (2D), p.4"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[UKKA 2023 implementation.urinary_tract_infection.1] grade 1C, p.5: temporarily withhold: an SGLT2 inhibitor (temporarily, while treating acute pyelonephritis or urosepsis (sick-day guidance))\n  met: on_sglt2i = True ✓; acute_illness = True ✓\n  text: We recommend temporary discontinuation of SGLT-2 inhibitors when treating acute pyelonephritis or urosepsis (see sick-day guidance in Section 5a.1.2 of the supplementary appendix)\n[UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4] grade 1A, p.4: continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises)\n  met: diabetes_type ≠ T1 ✓; on_sglt2i = True ✓; dialysis = False ✓; kidney_transplant = False ✓\n  text: We recommend that SGLT-2 inhibition can be continued until the need for dialysis or kidney transplantation arises\n[UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] grade 1C, p.4: temporarily withhold: an SGLT2 inhibitor (temporarily during acute illness (sick-day guidance))\n  met: on_sglt2i = True ✓; acute_illness = True ✓\n  text: We recommend that SGLT-2 inhibitors are temporarily withheld during acute illness (see sick-day guidance in section 5a.1.2 of the supplementary appendix)\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[UKKA 2023 implementation.diabetic_ketoacidosis.8] grade 2D, p.4: temporarily withhold: an SGLT2 inhibitor (for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD)\n  met: on_sglt2i = True ✓\n  text: We suggest that for people who choose to intermittently fast (e.g. for Ramadan), and particularly for those who are elderly, on diuretics or have CKD, consider withholding SGLT-2 inhibitors for the duration of the fasting period and for those people with diabetes ketone testing should be undertaken if unwell\n  applies only if: intermittent_fasting = True (not known for this patient)\n[UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5] grade 2D, p.5: continue: an SGLT2 inhibitor (continue during treatment of mycotic genital infections)\n  met: on_sglt2i = True ✓\n  text: We suggest that SGLT-2 inhibitor therapy can be continued during the treatment of mycotic genital infections\n  applies only if: genital_infection = True (not known for this patient)\n[KDIGO 2024 PP3.7.2] grade n/a, p.44: temporarily withhold: an SGLT2 inhibitor (withhold during surgery)\n  met: on_sglt2i = True ✓\n  text: It is reasonable to withhold SGLT2i during times of prolonged fasting, surgery, or critical medical illness (when people may be at greater risk for ketosis).\n  applies only if: surgery_planned = True (not known for this patient)\n[UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1] grade 2B, p.4: temporarily withhold: an SGLT2 inhibitor (withhold while foot complication is active)\n  met: on_sglt2i = True ✓\n  text: We suggest avoiding initiation of SGLT-2 inhibitors in the presence of active foot disease (infection, ulceration and ischaemia) and withholding treatment in those who develop foot complications whilst taking an SGLT-2 inhibitor\n  applies only if: active_foot_disease = True (not known for this patient)\n[KDIGO 2024 PP3.7.1] grade n/a, p.44: continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated)\n  met: on_sglt2i = True ✓; sglt2i_unsuitable = False ✓; dialysis = False ✓\n  text: Once an SGLT2i is initiated, it is reasonable to continue an SGLT2i even if the eGFR falls below 20 ml/min per 1.73 m², unless it is not tolerated or KRT is initiated.\n  applies only if: eGFR < 20.0 mL/min/1.73m² (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[UKKA 2023 implementation.children_pregnancy_and_breastfeeding.3] p.5: avoid / do not use: an SGLT2 inhibitor (do not use in women who are breastfeeding)\n  does not apply because: requires breastfeeding = True, but the patient has breastfeeding = no\n  text: We suggest SGLT-2 inhibitors are not used in women who are breastfeeding\n[UKKA 2023 implementation.diabetic_ketoacidosis.3] p.4: stop: an SGLT2 inhibitor\n  does not apply because: requires dka_episode = True, but the patient has dka_episode = no\n  text: We recommend SGLT-2 inhibitors are discontinued when an individual develops DKA\n[UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1] p.4: avoid / do not use: an SGLT2 inhibitor (avoid initiation)\n  does not apply because: requires on_sglt2i = False, but the patient has on_sglt2i = yes\n  text: We suggest avoiding initiation of SGLT-2 inhibitors in the presence of active foot disease (infection, ulceration and ischaemia) and withholding treatment in those who develop foot complications whilst taking an SGLT-2 inhibitor\n[UKKA 2023 implementation.diabetic_ketoacidosis.4] p.4: advise on: an SGLT2 inhibitor (discuss with person and clinical team whether benefits of re-introducing SGLT2i outweigh risks)\n  does not apply because: requires dka_episode = True, but the patient has dka_episode = no\n  text: We suggest that after an episode of DKA and where a clear contributing factor has been identified, there should be discussion with the person and clinical team to establish whether the benefits of re-introducing an SGLT-2 inhibitor outweigh the risks\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2] grade 2B, p.4: continue: an SGLT2 inhibitor (interpret early post-initiation eGFR decline with caution as expected drug effect to avoid unwarranted discontinuation)\n  met: on_sglt2i = True ✓\n  text: We suggest that if an individual has a kidney function assessment within the first few weeks post initiation of an SGLT-2 inhibitor, a decline in eGFR needs to be interpreted with caution and in the context of an expected drug effect to avoid unwarranted discontinuation of treatment\n  only if: kidney function assessment within first few weeks post initiation; decline in eGFR\n[KDIGO 2024 PP3.7.3] grade n/a, p.44: continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy)\n  met: on_sglt2i = True ✓\n  text: SGLT2i initiation or use does not necessitate alteration of frequency of CKD monitoring and the reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy.\n  only if: reversible decrease in eGFR on initiation\n[KDIGO 2024 PP3.7.2] grade n/a, p.44: temporarily withhold: an SGLT2 inhibitor (withhold during critical medical illness)\n  met: on_sglt2i = True ✓; acute_illness = True ✓\n  text: It is reasonable to withhold SGLT2i during times of prolonged fasting, surgery, or critical medical illness (when people may be at greater risk for ketosis).\n  only if: critical medical illness\n\nEXCEPTION (when its conditions hold): temporarily withhold: an SGLT2 inhibitor (withhold during prolonged fasting) [KDIGO 2024 PP3.7.2] overrides continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) [KDIGO 2024 PP3.7.1]; continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) [KDIGO 2024 PP3.7.3]; continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4] and 2 more\n\nEXCEPTION (when its conditions hold): temporarily withhold: an SGLT2 inhibitor (for the duration of the fasting period, particularly for those who are elderly, on diuretics or have CKD) [UKKA 2023 implementation.diabetic_ketoacidosis.8] overrides continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) [KDIGO 2024 PP3.7.1]; continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) [KDIGO 2024 PP3.7.3]; continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4] and 2 more\n\nEXCEPTION (applies now): temporarily withhold: an SGLT2 inhibitor (temporarily during acute illness (sick-day guidance)) [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] overrides continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) [KDIGO 2024 PP3.7.1]; continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) [KDIGO 2024 PP3.7.3]; continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4] and 2 more\n\nEXCEPTION (applies now): temporarily withhold: an SGLT2 inhibitor (temporarily, while treating acute pyelonephritis or urosepsis (sick-day guidance)) [UKKA 2023 implementation.urinary_tract_infection.1] overrides continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) [KDIGO 2024 PP3.7.1]; continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) [KDIGO 2024 PP3.7.3]; continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4] and 2 more\n\nEXCEPTION (when its conditions hold): temporarily withhold: an SGLT2 inhibitor (withhold while foot complication is active) [UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1] overrides continue: an SGLT2 inhibitor (unless not tolerated or KRT is initiated) [KDIGO 2024 PP3.7.1]; continue: an SGLT2 inhibitor (reversible decrease in eGFR on initiation is generally not an indication to discontinue therapy) [KDIGO 2024 PP3.7.3]; continue: an SGLT2 inhibitor (until the need for dialysis or kidney transplantation arises) [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4] and 2 more\n\nCOVERAGE DIFFERENCE on an SGLT2 inhibitor: recommended by KDIGO 2024, NICE NG203, UKKA 2023; no applicable recommendation in ADA 2025\n\nASSUMPTIONS: diabetes_type = none (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned); dialysis = False (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned); kidney_transplant = False (assumed: exclusion in UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A), p.4 not mentioned); sglt2i_unsuitable = False (assumed: exclusion in KDIGO 2024 PP3.7.1, p.44 not mentioned)\n\nCAVEATS: stop: an SGLT2 inhibitor if pregnant = True — UKKA 2023 implementation.children_pregnancy_and_breastfeeding.2 (2D), p.5\n\nWHY (guideline rationale):\n[UKKA 2023 rationale, p.13] The evidence from the studies reviewed indicates that diabetic ketoacidosis (DKA) is a recognised complication in people treated with SGLT-2 inhibitors and that it is more commonly found in conjunction with dehydration or infection [1–4]. DKA is also likely to occur more frequently in people who are insulin deficient which would include people with type 1 DM, people with type 2 DM with a relative insulin deficient phenotype, and situations where people on insulin have their insulin dose reduced substantially [41]. These Recommendations will allow clinicians to use SGLT-2 inhibitors in those who are likely to benefit from this treatment and yet also minimise the risk of the complication of DK\n[KDIGO 2024 rationale, p.100] Data for kidney failure not available for Effect of Sotagliflozin on Cardiovascular and Renal Events in Patients with Type 2 Diabetes and Moderate Renal Impairment Who Are at Cardiovascular Risk (SCORED).518 CI, confidence interval; CREDENCE, Canagliflozin and Renal Endpoints in Diabetes with Established Nephropathy Clinical Evaluation; DAPA-CKD, Dapagliflozin and Prevention of Adverse Outcomes in Chronic Kidney Disease; NA, not applicable. appears to be irrespective of the level of GFR, with no evidence of a threshold level of eGFR below which benefits start to attenuate. For the 1A recommendation (3.7.1), also see the 2022 update to the KDIGO Clinical Practice Guideline in Diabetes Managem\n[KDIGO 2024 rationale, p.99] Impact of diabetes on the effects of sodium glucose co-transporter-2 inhibitors on kidney outcomes: collaborative meta-analysis of large placebo-controlled trials. Lancet. 2022;400:1788–1801.511 ª 2022 The Author(s). Published by Elsevier Ltd. This is an Open Access article under the CC BY 4.0 license. without diabetes who are at very low risk of ketoacidosis). SGLT2i also favorably reduce BP, uric acid levels, measures of fluid overload, the risk of serious hyperkalemia, and do not increase risk of hypoglycemia. The recommendation is consistent with but expands on Recommendation 1.3.1 from the KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease to includ\n[UKKA 2023 rationale, p.14] SGLT-2 inhibitors have proven benefit in relation to reducing the rate of long-term decline in kidney function in certain groups of people with CKD. The means by which they provide this benefit may involve changes to intraglomerular pressure and reduction in hyperfiltration at an individual glomerulus level. This can result in a reduction in eGFR over the initial few weeks following initiation of SGLT-2 inhibitors, which is relatively small, largely reversible and should not usually be seen as an adverse effect of the drug [46]. None of the major studies have demonstrated an increased risk of acute kidney injury (AKI) in people treated with SGLT-2 inhibitors, and it seems likely they have re",
+   "seconds": 36.0
+  }
+ ],
+ "seconds": 92.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Correctly advises temporarily withholding dapagliflozin during acute illness, though it misses the specific criterion of restarting once eating and drinking normally while adding irrelevant caveats about breastfeeding.",
+   "item": "J031"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of temporarily withholding dapagliflozin during acute illness and is overly complex with unnecessary details."
+ }
+}

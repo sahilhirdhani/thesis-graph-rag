@@ -1,0 +1,670 @@
+{
+  "batch": "batch_23",
+  "results": {
+    "nice_ng203:1.10.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "avoid",
+            "target": "iron_status_test",
+            "detail": "do not check earlier than 1 week after intravenous iron administration"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "after administering intravenous iron"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.10.3": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "monitor",
+            "target": "haemoglobin_monitoring",
+            "detail": "every 2 to 4 weeks in induction phase; every 1 to 3 months in maintenance phase; more frequently after dose adjustment"
+          },
+          "unmodelled": [
+            "anaemia of CKD"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.10.5": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "confirm pure red cell aplasia (PRCA) with anti-erythropoietin antibodies and bone marrow examination"
+          },
+          "unmodelled": [
+            "suspected PRCA (low reticulocyte count, anaemia, neutralising antibodies)"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.10.6": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "consider aluminium toxicity as potential cause of reduced response to ESAs after excluding other causes"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "reduced response to ESAs after excluding intercurrent illness and chronic blood loss"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.10.7": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "other",
+            "detail": "perform desferrioxamine test and review management"
+          },
+          "unmodelled": [
+            "anaemia of CKD",
+            "haemodialysis",
+            "suspected aluminium toxicity"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.10.8": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "refer",
+            "target": "other",
+            "detail": "specialist referral for ESA-induced pure red cell aplasia (PRCA)"
+          },
+          "unmodelled": [
+            "ESA-induced PRCA"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.10.9": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "refer",
+            "target": "other",
+            "detail": "refer to haematology service, particularly if underlying haematological disorder is suspected"
+          },
+          "unmodelled": [
+            "ESA resistance"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.10.12": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            },
+            {
+              "var": "acute_illness",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "stop",
+            "target": "ESA",
+            "detail": "consider trial period of stopping ESA; review red cell transfusion rate between 1 and 3 months after stopping"
+          },
+          "unmodelled": [
+            "ESA resistance",
+            "frequent red cell transfusions",
+            "reversible causes excluded",
+            "receiving adequate dialysis"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "on_esa",
+              "op": "eq",
+              "value": false,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "ESA",
+            "detail": "consider restarting ESA therapy if transfusion rate increased 1 to 3 months after stopping"
+          },
+          "unmodelled": [
+            "rate of red cell transfusion increased after trial of stopping ESA"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.1": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_phosphate",
+            "detail": "specialist renal dietitian dietary assessment and individualised dietary phosphate management advice"
+          },
+          "unmodelled": [
+            "hyperphosphataemia"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.2": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_phosphate",
+            "detail": "tailor advice on dietary phosphate management to learning needs and preferences"
+          },
+          "unmodelled": [
+            "hyperphosphataemia"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.3": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_phosphate",
+            "detail": "control intake of phosphate-rich foods and phosphate additives while maintaining protein intake at or above minimum recommended level"
+          },
+          "unmodelled": [
+            "hyperphosphataemia"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.4": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "dietary_protein",
+            "detail": "offer nutritional supplement with lower phosphate content if needed to maintain protein intake"
+          },
+          "unmodelled": [
+            "hyperphosphataemia",
+            "nutritional supplement needed to maintain protein intake"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.5": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "dietary_phosphate",
+            "detail": "optimise diet before starting phosphate binders"
+          },
+          "unmodelled": [
+            "before starting phosphate binders"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "other",
+            "target": "other",
+            "detail": "optimise dialysis before starting phosphate binders"
+          },
+          "unmodelled": [
+            "before starting phosphate binders"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.6": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "explain reason, risks of non-adherence, side effects, and exact timing with phosphate-containing food when offering a phosphate binder"
+          },
+          "unmodelled": [
+            "being offered a phosphate binder"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.8": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "consider switching to the next recommended phosphate binder if problems taking the first one"
+          },
+          "unmodelled": [
+            "problems taking first phosphate binder offered"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.9": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "offer calcium-based phosphate binder to control serum phosphate levels"
+          },
+          "unmodelled": [
+            "hyperphosphataemia"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.10": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "test",
+            "target": "bone_mineral_test",
+            "detail": "investigate possible causes of elevated serum calcium other than the phosphate binder"
+          },
+          "unmodelled": [
+            "serum calcium increases towards or above age-adjusted upper normal limit"
+          ]
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "reduce_dose",
+            "target": "phosphate_binder",
+            "detail": "consider reducing dose of calcium-based phosphate binder and adding sevelamer carbonate, or switching to sevelamer carbonate alone"
+          },
+          "unmodelled": [
+            "serum calcium increases towards or above age-adjusted upper normal limit",
+            "taking calcium-based phosphate binder"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.11": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "child",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "phosphate_binder",
+            "detail": "titrate dosage to achieve best control of serum phosphate while keeping serum calcium below upper normal limit"
+          },
+          "unmodelled": [
+            "taking more than 1 phosphate binder"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.12": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "offer calcium acetate to control serum phosphate levels"
+          },
+          "unmodelled": [
+            "hyperphosphataemia"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.13": {
+      "rules": [
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "offer sevelamer carbonate if calcium acetate is not indicated or not tolerated"
+          },
+          "unmodelled": [
+            "calcium acetate not indicated (e.g. hypercalcaemia or low serum PTH) or not tolerated"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.14": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "dialysis",
+              "op": "eq",
+              "value": true,
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "consider sucroferric oxyhydroxide if calcium acetate and sevelamer carbonate cannot be used and calcium-based binder is not needed"
+          },
+          "unmodelled": [
+            "calcium acetate and sevelamer carbonate cannot be used",
+            "calcium-based phosphate binder not needed"
+          ]
+        },
+        {
+          "conditions": [],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "consider calcium carbonate if calcium acetate and sevelamer carbonate cannot be used and calcium-based binder is needed"
+          },
+          "unmodelled": [
+            "calcium acetate and sevelamer carbonate cannot be used",
+            "calcium-based phosphate binder needed"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.15": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "only consider lanthanum carbonate if other phosphate binders cannot be used"
+          },
+          "unmodelled": [
+            "other phosphate binders cannot be used"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.16": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "counsel",
+            "target": "patient_education",
+            "detail": "check adherence to calcium-based phosphate binder"
+          },
+          "unmodelled": [
+            "hyperphosphataemic despite maximum recommended or tolerated dose of calcium-based phosphate binder"
+          ]
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "start",
+            "target": "phosphate_binder",
+            "detail": "consider combining calcium-based phosphate binder with a non-calcium-based phosphate binder"
+          },
+          "unmodelled": [
+            "hyperphosphataemic despite maximum recommended or tolerated dose of calcium-based phosphate binder"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.11.17": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "target",
+            "target": "phosphate_binder",
+            "detail": "titrate dosage to achieve best control of serum phosphate while keeping serum calcium below upper normal limit"
+          },
+          "unmodelled": [
+            "taking more than 1 phosphate binder"
+          ]
+        }
+      ]
+    },
+    "nice_ng203:1.12.2": {
+      "rules": [
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "eGFR",
+              "op": "lt",
+              "value": 30,
+              "unit": "ml/min/1.73 m²"
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "bone_mineral_test",
+            "detail": "measure serum calcium, phosphate and parathyroid hormone concentrations"
+          },
+          "unmodelled": []
+        },
+        {
+          "conditions": [
+            {
+              "var": "age_group",
+              "op": "eq",
+              "value": "adult",
+              "unit": ""
+            },
+            {
+              "var": "ckd_g_category",
+              "op": "in",
+              "value": [
+                "G4",
+                "G5"
+              ],
+              "unit": ""
+            }
+          ],
+          "action": {
+            "verb": "test",
+            "target": "bone_mineral_test",
+            "detail": "measure serum calcium, phosphate and parathyroid hormone concentrations"
+          },
+          "unmodelled": []
+        }
+      ]
+    }
+  }
+}

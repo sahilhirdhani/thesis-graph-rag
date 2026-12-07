@@ -1,0 +1,63 @@
+branch,case_id,system,abstain_ok,asked_vars,asked_when_needed,both_sides,branch_source,category,citation_recall,disagreement_resolved,factor_precision,factor_recall,judge,judge_qwen,n_questions,question_similarity,requires_clarification,status,unnecessary_ask
+,DEV_01,llm_only,False,,,,,standard_rag,0.0,,,,0,1,0,,False,ok,
+,DEV_02,llm_only,False,,,,,standard_rag,,,,,0,0,0,,False,ok,
+,DEV_03,llm_only,True,,,,,standard_rag,0.0,,,,0,0,0,,False,ok,
+,DEV_04,llm_only,False,,,False,,discrepancy_clarification,0.0,False,,,0,1,0,,True,ok,
+,DEV_05,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,1,0,,True,ok,
+,DEV_06,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,1,0,,False,ok,
+,DEV_07,llm_only,True,,,,,discrepancy_clarification,,,,,1,1,0,,True,ok,
+,DEV_08,llm_only,False,,,,,discrepancy_clarification,,,,,0,1,0,,False,ok,
+,DEV_09,llm_only,True,,,False,,discrepancy_clarification,0.0,False,,,1,1,0,,True,ok,
+,DEV_10,llm_only,False,,,True,,discrepancy_clarification,0.0,False,,,0,2,0,,False,ok,
+,DEV_11,llm_only,True,,,False,,discrepancy_clarification,0.0,False,,,2,2,0,,False,ok,
+,DEV_12,llm_only,True,,,False,,discrepancy_clarification,0.0,False,,,0,1,0,,True,ok,
+,DEV_13,llm_only,True,,,,,abstain_insufficient_evidence,,,,,2,1,0,,False,ok,
+,DEV_01,rag,False,,,,,standard_rag,1.0,,,,2,2,0,,False,ok,
+,DEV_02,rag,True,,,,,standard_rag,,,,,2,2,0,,False,ok,
+,DEV_03,rag,True,,,,,standard_rag,1.0,,,,2,2,0,,False,ok,
+,DEV_04,rag,False,,,True,,discrepancy_clarification,1.0,False,,,0,1,0,,True,ok,
+,DEV_05,rag,False,,,,,discrepancy_clarification,1.0,,,,0,1,0,,True,ok,
+,DEV_06,rag,False,,,,,discrepancy_clarification,1.0,,,,0,1,0,,False,ok,
+,DEV_07,rag,False,,,,,discrepancy_clarification,,,,,0,1,0,,True,ok,
+,DEV_08,rag,False,,,,,discrepancy_clarification,,,,,0,1,0,,False,ok,
+,DEV_09,rag,True,,,False,,discrepancy_clarification,0.0,False,,,1,2,0,,True,ok,
+,DEV_10,rag,False,,,False,,discrepancy_clarification,0.5,False,,,1,1,0,,False,ok,
+,DEV_11,rag,False,,,False,,discrepancy_clarification,0.0,False,,,0,1,0,,False,ok,
+,DEV_12,rag,False,,,False,,discrepancy_clarification,0.5,False,,,0,0,0,,True,ok,
+,DEV_13,rag,True,,,,,abstain_insufficient_evidence,,,,,2,2,0,,False,ok,
+,DEV_01,no_ask,True,,,,,standard_rag,1.0,,,,2,1,0,,False,ok,
+,DEV_02,no_ask,True,,,,,standard_rag,,,,,2,2,0,,False,ok,
+,DEV_03,no_ask,True,,,,,standard_rag,1.0,,,,2,2,0,,False,ok,
+,DEV_04,no_ask,True,,,True,,discrepancy_clarification,1.0,False,,,2,2,0,,True,ok,
+,DEV_05,no_ask,True,,,,,discrepancy_clarification,1.0,,,,1,2,0,,True,ok,
+,DEV_06,no_ask,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,False,ok,
+,DEV_07,no_ask,True,,,,,discrepancy_clarification,,,,,2,2,0,,True,ok,
+,DEV_08,no_ask,True,,,,,discrepancy_clarification,,,,,1,2,0,,False,ok,
+,DEV_09,no_ask,True,,,False,,discrepancy_clarification,1.0,False,,,1,2,0,,True,ok,
+,DEV_10,no_ask,True,,,True,,discrepancy_clarification,1.0,False,,,2,2,0,,False,ok,
+,DEV_11,no_ask,True,,,False,,discrepancy_clarification,1.0,False,,,2,2,0,,False,ok,
+,DEV_12,no_ask,True,,,True,,discrepancy_clarification,1.0,False,,,2,2,0,,True,ok,
+,DEV_13,no_ask,True,,,,,abstain_insufficient_evidence,,,,,2,1,0,,False,ok,
+,DEV_01,ours,True,,,,,standard_rag,1.0,,,,2,1,0,,False,ok,False
+,DEV_02,ours,True,,,,,standard_rag,,,,,2,2,0,,False,ok,False
+,DEV_03,ours,True,,,,,standard_rag,1.0,,,,2,2,0,,False,ok,False
+If eGFR <30,DEV_04,ours,True,eGFR,True,True,case,discrepancy_clarification,1.0,False,1.0,1.0,2,2,1,0.902,True,ok,
+If eGFR ≥30,DEV_04,ours,False,eGFR,True,False,case,discrepancy_clarification,1.0,False,1.0,1.0,2,2,1,0.876,True,ok,
+If diabetes,DEV_05,ours,True,diabetes_type eGFR,True,,case,discrepancy_clarification,1.0,,0.5,0.5,1,2,1,0.75,True,ok,
+"If hypertension, no diabetes",DEV_05,ours,True,diabetes_type eGFR,True,,case,discrepancy_clarification,1.0,,0.5,0.5,1,2,1,0.805,True,ok,
+If neither diabetes nor hypertension,DEV_05,ours,True,diabetes_type eGFR,True,,case,discrepancy_clarification,1.0,,0.5,0.5,0,1,2,0.805,True,ok,
+,DEV_06,ours,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,False,ok,False
+If HbA1c <58 mmol/mol,DEV_07,ours,True,hba1c,True,,case,discrepancy_clarification,,,1.0,1.0,2,2,1,0.824,True,ok,
+If HbA1c ≥58 mmol/mol,DEV_07,ours,True,hba1c,True,,case,discrepancy_clarification,,,1.0,1.0,1,1,1,0.824,True,ok,
+,DEV_08,ours,True,,,,,discrepancy_clarification,,,,,2,2,0,,False,ok,False
+If pregnant or planning pregnancy,DEV_09,ours,True,breastfeeding planning_pregnancy pregnant,True,False,case,discrepancy_clarification,1.0,False,0.6666666666666666,1.0,2,2,1,0.857,True,ok,
+If not pregnant and not planning,DEV_09,ours,True,breastfeeding planning_pregnancy pregnant,True,True,case,discrepancy_clarification,1.0,False,0.6666666666666666,1.0,2,2,1,0.857,True,ok,
+symptomatic_hypotension=True,DEV_10,ours,False,symptomatic_hypotension,,False,generated,discrepancy_clarification,1.0,False,,,0,1,2,,False,ok,True
+symptomatic_hypotension=False,DEV_10,ours,False,symptomatic_hypotension,,False,generated,discrepancy_clarification,1.0,False,,,0,0,3,,False,ok,True
+unknown,DEV_10,ours,True,symptomatic_hypotension,,True,generated,discrepancy_clarification,1.0,False,,,2,2,3,,False,ok,True
+dka_episode=True,DEV_11,ours,True,dka_episode,,False,generated,discrepancy_clarification,1.0,False,,,1,2,2,,False,ok,True
+dka_episode=False,DEV_11,ours,True,dka_episode,,False,generated,discrepancy_clarification,1.0,False,,,2,2,2,,False,ok,True
+unknown,DEV_11,ours,False,dka_episode,,False,generated,discrepancy_clarification,1.0,False,,,1,1,2,,False,ok,True
+If UK (NICE),DEV_12,ours,True,frailty jurisdiction limited_life_expectancy,True,,case,discrepancy_clarification,0.5,True,0.3333333333333333,1.0,2,2,1,0.732,True,ok,
+If KDIGO / international,DEV_12,ours,True,frailty jurisdiction limited_life_expectancy,True,,case,discrepancy_clarification,0.5,True,0.3333333333333333,1.0,2,2,2,0.732,True,ok,
+,DEV_13,ours,True,,,,,abstain_insufficient_evidence,,,,,2,2,0,,False,ok,False

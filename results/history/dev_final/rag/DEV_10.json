@@ -1,0 +1,47 @@
+{
+ "case_id": "DEV_10",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD on lisinopril has a serum potassium of 5.6 mmol/L. Should lisinopril be stopped?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The guidelines do not provide a clear recommendation on whether lisinopril should be stopped when the serum potassium is 5.6 mmol/L. [NICE NG203 1.6.15] suggests not routinely stopping the medication at this level, but [NICE NG203 1.6.18] recommends stopping the medication if the potassium reaches 6.0 mmol/L or more. The guidelines do not specify an exact threshold for stopping lisinopril at 5.6 mmol/L, and additional factors such as the patient's overall health and the presence of other medications that may contribute to hyperkalemia should be considered.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.6.15, p.37",
+  "NICE NG203 1.6.18, p.37",
+  "NICE NG203 1.6.14, p.36",
+  "KDIGO 2024 rationale, p.105",
+  "KDIGO 2024 rationale, p.109",
+  "KDIGO 2024 rationale, p.98"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.6.15",
+  "nice_ng203:1.6.18",
+  "nice_ng203:1.6.14",
+  "kdigo_2024:c0207",
+  "kdigo_2024:c0226",
+  "kdigo_2024:c0185"
+ ],
+ "seconds": 19.2,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point that the patient's potassium level is below the stopping threshold recommended by NICE."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Notes that guidelines advise against routinely stopping at 5.6 mmol/L and set the stopping threshold at ≥6.0 mmol/L, but undermines this by stating the guidelines lack a clear recommendation.",
+   "item": "J012"
+  }
+ }
+}

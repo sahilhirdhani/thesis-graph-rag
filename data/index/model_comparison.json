@@ -1,0 +1,73 @@
+{
+ "date": "2026-12-07 10:13",
+ "n_items": 934,
+ "n_queries": 12,
+ "selection_set": "data/dev/dev_cases.json (development set; the benchmark is not used for selection)",
+ "selection_rule": "highest recall@10, ties broken by MRR@10",
+ "selected": "bge-small",
+ "results": {
+  "bge-small": {
+   "recall@5": 0.625,
+   "recall@10": 0.833,
+   "mrr@10": 0.588,
+   "cases": 12,
+   "first_hit_rank": {
+    "DEV_01": 1,
+    "DEV_02": 1,
+    "DEV_03": 1,
+    "DEV_04": 1,
+    "DEV_05": 2,
+    "DEV_06": 1,
+    "DEV_07": null,
+    "DEV_08": 6,
+    "DEV_09": 7,
+    "DEV_10": 2,
+    "DEV_11": 4,
+    "DEV_12": 2
+   },
+   "seconds": 22.1
+  },
+  "pubmedbert": {
+   "recall@5": 0.667,
+   "recall@10": 0.792,
+   "mrr@10": 0.593,
+   "cases": 12,
+   "first_hit_rank": {
+    "DEV_01": 1,
+    "DEV_02": 1,
+    "DEV_03": 1,
+    "DEV_04": 1,
+    "DEV_05": 3,
+    "DEV_06": 3,
+    "DEV_07": 1,
+    "DEV_08": 5,
+    "DEV_09": null,
+    "DEV_10": 7,
+    "DEV_11": 9,
+    "DEV_12": 1
+   },
+   "seconds": 34.6
+  },
+  "medcpt": {
+   "recall@5": 0.583,
+   "recall@10": 0.667,
+   "mrr@10": 0.651,
+   "cases": 12,
+   "first_hit_rank": {
+    "DEV_01": 1,
+    "DEV_02": 1,
+    "DEV_03": 1,
+    "DEV_04": 1,
+    "DEV_05": 1,
+    "DEV_06": 1,
+    "DEV_07": null,
+    "DEV_08": null,
+    "DEV_09": 7,
+    "DEV_10": 1,
+    "DEV_11": 3,
+    "DEV_12": 3
+   },
+   "seconds": 37.6
+  }
+ }
+}

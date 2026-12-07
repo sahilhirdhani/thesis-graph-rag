@@ -1,0 +1,250 @@
+You will convert clinical guideline recommendations about chronic kidney disease (CKD) into IF-THEN rules.
+Follow the rules below exactly — the output is parsed by a program.
+
+You convert clinical guideline recommendations about chronic kidney disease (CKD) into IF-THEN rules.
+
+
+CONDITIONS — who the rule applies to. Each condition is {"var": <variable>, "op": <operator>, "value": <value>, "unit": <unit>}.
+- Use ONLY variables from the list below, with their exact names.
+- Operators: bool variables use "eq" (value true/false). Category variables use "eq", "ne" or "in" (value is a list).
+  Number variables use "lt", "le", "gt", "ge", "eq", or "between" (value [low, high], inclusive).
+- Every patient already has CKD: never add a condition for having CKD.
+- Only add conditions the text actually states. Do not invent thresholds.
+- Copy numbers EXACTLY as written, with the unit as written ("unit": "mg/g", "mg/mmol", "mmol/L", "%", ...).
+  Do not convert units yourself; use "unit": "" for non-numbers or when the text gives no unit.
+  If the text gives the same threshold in two units ("≥200 mg/g (≥20 mg/mmol)"), use the first one.
+- Albuminuria categories ("A2", "A3", "moderately increased") -> uacr_a_category, not uACR.
+- Diabetes: "with type 2 diabetes" -> diabetes_type eq "T2"; "with diabetes" -> has_diabetes eq true;
+  "without diabetes" -> diabetes_type eq "none". Use false/"none" ONLY when the text says without/not/no.
+- "adults" -> age_group eq "adult". "nonpregnant" -> pregnant eq false.
+- Never add conditions with value false (e.g. "on_X eq false") unless the text states that exclusion.
+- Each condition in a rule must be possible at the same time (never "eq G1" AND "eq G2"; use "in" for a list).
+- Exclusions ("excludes X", "not on dialysis") become negative conditions on EVERY rule (e.g. dialysis eq false).
+- The section heading can carry the population (e.g. "People with type 2 dm").
+
+RULES — how many.
+- Conditions inside one rule are combined with AND.
+- Alternative scenarios ("a) ... or b) ...", "and/or", "if X or if Y") become SEPARATE rules, each repeating the shared conditions.
+- If one recommendation asks for several different actions, make one rule per action.
+- Never output the same rule twice.
+- If the text gives no action for patients (background, definitions, advice to laboratories or health systems), return {"rules": []}.
+- A recommendation that applies to everyone with CKD has "conditions": [].
+
+ACTION — {"verb": <verb>, "target": <target>, "detail": <short text: dose, numbers, timing>}.
+- Verbs: start, continue, avoid, stop, withhold, reduce_dose, do_not_modify, monitor, test, refer, target, counsel.
+  start = initiate/use/offer/recommend/consider using; avoid = do not start/not recommended; stop = discontinue;
+  withhold = pause temporarily; target = aim for a value (BP, protein intake); do_not_modify = keep the dose unchanged.
+- Targets: SGLT2i, ACEi_ARB, dual_RAS_blockade, ns_MRA, steroidal_MRA, GLP1_RA, metformin, insulin, sulfonylurea, meglitinide, statin, antiplatelet, anticoagulant, antihypertensive, diuretic, potassium_binder, bicarbonate, iron, ESA, HIF_PHI, phosphate_binder, vitamin_D, NSAIDs, nephrotoxins, contrast_media, dietary_protein, dietary_sodium, dietary_potassium, dietary_phosphate, physical_activity, weight_loss, smoking_cessation, BP_target, glycemic_target, albuminuria_reduction, haemoglobin_target, eGFR_uACR_monitoring, potassium_creatinine_monitoring, ketone_monitoring, haemoglobin_monitoring, iron_status_test, bone_mineral_test, uACR_test, eGFR_creatinine, eGFR_cystatin, measured_GFR, reagent_strip, kidney_ultrasound, kidney_biopsy, KFRE, nephrology_referral, diabetes_team, urology_referral, multidisciplinary_care, KRT_preparation, sick_day_guidance, patient_education, other.
+- The strength of the recommendation ("we suggest", "consider") is stored separately: do not change the verb because of it.
+
+VARIABLES
+- guideline (one of KDIGO_2024|NICE_NG203|ADA_2025|ADA_2024|ADA|UKKA_2023|any): Which guideline should the answer follow?
+- guideline_version (one of latest|ADA_2024|ADA_2025): Which edition of the guideline do you mean — the current one or an earlier edition?
+- jurisdiction (one of UK|US|international): Is the patient managed under UK (NICE/UKKA), US (ADA) or international (KDIGO) practice?
+- care_setting (one of primary_care|specialist): Is the patient being managed in primary care or by a kidney specialist?
+- treatment_goal (one of glycemic|cardio_renal_protection): Is the treatment mainly for blood glucose control or for cardiovascular and kidney protection?
+- age (number, years): How old is the patient?
+- age_group (one of adult|child): Is the patient an adult or a child?
+- sex (one of female|male): What is the patient's sex?
+- childbearing_potential (true|false): Is the patient of childbearing potential?
+- pregnant (true|false): Is the patient pregnant?
+- planning_pregnancy (true|false): Is the patient planning a pregnancy?
+- reliable_contraception (true|false): Is the patient using reliable contraception?
+- breastfeeding (true|false): Is the patient breastfeeding?
+- eGFR (number, mL/min/1.73m²): What is the patient's current eGFR?
+- ckd_g_category (one of G1|G2|G3a|G3b|G4|G5): What is the patient's CKD GFR category (G1–G5)?
+- uACR (number, mg/mmol): What is the patient's urine albumin-to-creatinine ratio (ACR)?
+- uacr_a_category (one of A1|A2|A3): What is the patient's albuminuria category (A1–A3)?
+- uacr_increasing (true|false): Has the patient's ACR been rising over time?
+- albuminuria_persistent (true|false): Is the albuminuria persistent despite current treatment?
+- egfr_rapid_decline (true|false): Has the patient had a rapid or sustained decline in eGFR?
+- aki_history (true|false): Has the patient had an episode of acute kidney injury?
+- kfre_5yr (number, %): What is the patient's 5-year kidney failure risk (KFRE)?
+- kfre_2yr (number, %): What is the patient's 2-year kidney failure risk (KFRE)?
+- egfr_method (one of creatinine|creatinine_cystatin|measured): Was the eGFR estimated from creatinine alone, or with cystatin C?
+- muscle_mass_extreme (true|false): Does the patient have very high or very low muscle mass (e.g. amputation, bodybuilding, wasting)?
+- gfr_decision_critical (true|false): Would a more accurate GFR change a decision such as drug dosing or referral?
+- primary_kidney_disease (one of diabetic|hypertensive|glomerular|ADPKD|other|unknown): What is the cause of the patient's kidney disease?
+- dialysis (true|false): Is the patient on dialysis?
+- kidney_transplant (true|false): Does the patient have a functioning kidney transplant?
+- haematuria (true|false): Does the patient have haematuria?
+- diabetes_type (one of none|T1|T2): Does the patient have diabetes, and if so which type?
+- has_diabetes (true|false): Does the patient have diabetes?
+- hypertension (true|false): Does the patient have hypertension?
+- heart_failure (true|false): Does the patient have symptomatic heart failure?
+- acute_decompensated_hf (true|false): Is the patient admitted with acute decompensated heart failure?
+- ischemic_cvd (true|false): Does the patient have established ischaemic cardiovascular disease (e.g. MI, coronary disease, ischaemic stroke)?
+- cv_risk_10yr (number, %): What is the patient's estimated 10-year cardiovascular risk?
+- frailty (true|false): Is the patient frail?
+- fall_risk (true|false): Is the patient at high risk of falls?
+- metabolically_unstable (true|false): Is the patient metabolically unstable (e.g. acutely unwell, catabolic)?
+- active_foot_disease (true|false): Does the patient have active foot disease (ulceration, infection or ischaemia)?
+- amputation_risk (true|false): Is the patient at high risk of amputation (previous amputation, peripheral vascular disease, neuropathy)?
+- volume_depletion (true|false): Does the patient have signs of extracellular fluid volume depletion?
+- hypovolemia_risk (true|false): Is the patient at high risk of hypovolaemia (e.g. on loop diuretics, elderly)?
+- acute_illness (true|false): Is the patient acutely unwell at the moment?
+- dka_risk (true|false): Is the patient at increased risk of diabetic ketoacidosis?
+- dka_episode (true|false): Has the patient developed diabetic ketoacidosis?
+- bleeding_risk_high (true|false): Is the patient at high risk of bleeding?
+- iron_deficiency (true|false): Does the patient have iron deficiency?
+- serum_potassium (number, mmol/L): What is the patient's serum potassium?
+- hyperkalemia_reversible_cause (true|false): Is there a reversible cause of the high potassium (e.g. NSAIDs, potassium supplements, diet)?
+- hba1c (number, mmol/mol): What is the patient's HbA1c?
+- creatinine_rise_pct (number, %): By how much has serum creatinine risen from baseline (%)?
+- egfr_drop_pct (number, %): By how much has eGFR fallen from baseline (%)?
+- haemoglobin (number, g/L): What is the patient's haemoglobin?
+- serum_bicarbonate (number, mmol/L): What is the patient's serum bicarbonate?
+- serum_ferritin (number, micrograms/L): What is the patient's serum ferritin?
+- on_rasi (true|false): Is the patient taking an ACE inhibitor or ARB?
+- rasi_max_tolerated (true|false): Is the ACE inhibitor/ARB at the maximum tolerated dose?
+- starting_rasi (true|false): Is an ACE inhibitor/ARB being started or its dose increased now?
+- on_sglt2i (true|false): Is the patient already taking an SGLT2 inhibitor?
+- starting_sglt2i (true|false): Is an SGLT2 inhibitor being started now?
+- sglt2i_unsuitable (true|false): Is an SGLT2 inhibitor unsuitable or not tolerated for this patient?
+- on_ns_mra (true|false): Is the patient taking finerenone (a nonsteroidal MRA)?
+- on_glp1ra (true|false): Is the patient taking a GLP-1 receptor agonist?
+- on_metformin (true|false): Is the patient taking metformin?
+- on_insulin (true|false): Is the patient taking insulin?
+- on_sulfonylurea (true|false): Is the patient taking a sulfonylurea?
+- on_meglitinide (true|false): Is the patient taking a meglitinide?
+- on_diuretic (true|false): Is the patient taking a diuretic?
+- on_nsaid (true|false): Is the patient taking NSAIDs?
+- on_multiple_antiplatelets (true|false): Is the patient taking more than one antiplatelet drug?
+- on_esa (true|false): Is the patient receiving an erythropoiesis-stimulating agent (ESA)?
+- intermittent_fasting (true|false): Is the patient planning prolonged or intermittent fasting (e.g. Ramadan)?
+- ketogenic_diet (true|false): Is the patient following a ketogenic or very low-carbohydrate diet?
+- dipstick_type (one of standard|albumin_acr_strip): Is the test a standard urine dipstick or an albumin-specific strip that reports an ACR?
+
+UNMODELLED CONDITIONS
+- If the text has a condition that none of the variables can express (e.g. "diabetes duration ≥5 years",
+  "on lithium"), do NOT invent a variable. Put it in the rule's "unmodelled" list as short text, and keep the
+  rule with the conditions that can be expressed.
+
+EXAMPLES (input -> rules)
+Source: NICE NG203 | Section: 1.6 Pharmacotherapy
+Recommendation: Measure serum potassium concentrations and estimate the GFR before starting renin–angiotensin system antagonists in adults with CKD. Repeat these measurements between 1 and 2 weeks after starting renin–angiotensin system antagonists and after each dose increase.
+-> {"rules": [{"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "starting_rasi", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "monitor", "target": "potassium_creatinine_monitoring", "detail": "before starting, then 1-2 weeks after starting and after each dose increase"}}]}
+
+Source: KDIGO 2024 | Section: 3.7 Sodium-glucose cotransporter-2 inhibitors (SGLT2i)
+Recommendation: We recommend treating adults with CKD with an SGLT2i for the following (1A): • eGFR ≥20 ml/min per 1.73 m² with urine ACR ≥200 mg/g (≥20 mg/mmol), or • heart failure, irrespective of level of albuminuria.
+-> {"rules": [{"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "eGFR", "op": "ge", "value": 20, "unit": "ml/min per 1.73 m²"}, {"var": "uACR", "op": "ge", "value": 200, "unit": "mg/g"}], "action": {"verb": "start", "target": "SGLT2i", "detail": ""}}, {"conditions": [{"var": "age_group", "op": "eq", "value": "adult", "unit": ""}, {"var": "heart_failure", "op": "eq", "value": true, "unit": ""}], "action": {"verb": "start", "target": "SGLT2i", "detail": "irrespective of albuminuria"}}]}
+
+Source: KDIGO 2024 | Section: 1.1.1 Detection of CKD
+Recommendation: Test people at risk for and with chronic kidney disease (CKD) using both urine albumin measurement and assessment of glomerular filtration rate (GFR).
+-> {"rules": [{"conditions": [], "action": {"verb": "test", "target": "uACR_test", "detail": "urine albumin measurement"}}, {"conditions": [], "action": {"verb": "test", "target": "eGFR_creatinine", "detail": "assessment of GFR"}}]}
+
+Source: NICE NG203 | Section: 1.4 Information and education for people with CKD
+Recommendation: Ensure healthcare professionals providing information and education programmes have specialist knowledge about CKD and the necessary skills to facilitate learning.
+-> {"rules": []}
+
+OUTPUT FORMAT
+Return ONE JSON object in a single ```json code block, nothing else, with an entry for EVERY recommendation id
+below (use {"rules": []} when there is no patient action):
+```json
+{"batch": "batch_23", "results": {
+  "<recommendation id>": {"rules": [{"conditions": [{"var": "...", "op": "...", "value": ..., "unit": "..."}],
+                                     "action": {"verb": "...", "target": "...", "detail": "..."},
+                                     "unmodelled": []}]}
+}}
+```
+
+RECOMMENDATIONS (25)
+### id: nice_ng203:1.10.1
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: Do not check iron levels earlier than 1 week after administering intravenous iron in adults, children and young people with anaemia of CKD. The length of time to monitoring of iron status is dependent on the product used and the amount of iron given.
+
+### id: nice_ng203:1.10.3
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: In adults, children and young people with anaemia of CKD, monitor Hb: • every 2 to 4 weeks in the induction phase of ESA therapy • every 1 to 3 months in the maintenance phase of ESA therapy • more frequently after an ESA dose adjustment • in a clinical setting chosen in discussion with the person, taking into account their convenience and local healthcare systems.
+
+### id: nice_ng203:1.10.5
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: In people with CKD, pure red cell aplasia (PRCA) is indicated by a low reticulocyte count, together with anaemia and the presence of neutralising antibodies. Confirm PRCA by the presence of anti-erythropoietin antibodies together with a lack of pro-erythroid progenitor cells in the bone marrow.
+
+### id: nice_ng203:1.10.6
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: In people with anaemia of CKD, aluminium toxicity should be considered as a potential cause of a reduced response to ESAs after other causes, such as intercurrent illness and chronic blood loss, have been excluded.
+
+### id: nice_ng203:1.10.7
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: If aluminium toxicity is suspected in an adult, child or young person with anaemia of CKD having haemodialysis, perform a desferrioxamine test and review the management of their condition accordingly.
+
+### id: nice_ng203:1.10.8
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: Consider specialist referral for people with ESA-induced PRCA.
+
+### id: nice_ng203:1.10.9
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: Consider referring adults, children and young people with ESA resistance to a haematology service, particularly if an underlying haematological disorder is suspected.
+
+### id: nice_ng203:1.10.12
+Source: NICE NG203 | Section: 1.10 Monitoring anaemia treatment
+Recommendation: Review the rate of red cell transfusion and consider a trial period of stopping ESA in people who have ESA resistance (typically on haemodialysis and on high-dose ESA) and are having frequent transfusions when: • all reversible causes of ESA resistance have been taken into account and excluded and • the person's condition is otherwise stable (without intercurrent illness such as infection) and • the person is receiving adequate dialysis. Review the rate of red cell transfusion between 1 and 3 months after stopping ESA therapy. If the rate of transfusion has increased, consider restarting ESA therapy.
+
+### id: nice_ng203:1.11.1
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: A specialist renal dietitian, supported by healthcare professionals with the necessary skills and competencies, should carry out a dietary assessment and give individualised information and advice on dietary phosphate management.
+
+### id: nice_ng203:1.11.2
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: Tailor advice on dietary phosphate management to the person's learning needs and preferences, rather than using a generalised or complex multicomponent programme of delivery.
+
+### id: nice_ng203:1.11.3
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: Give information about controlling intake of phosphate-rich foods (in particular, foods with a high phosphate content per gram of protein, as well as food and drinks with high levels of phosphate additives) to control serum phosphate, while avoiding malnutrition by maintaining a protein intake at or above the minimum recommended level. For people on dialysis, take into account possible dialysate protein losses.
+
+### id: nice_ng203:1.11.4
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: If a nutritional supplement is needed to maintain protein intake in children and young people with hyperphosphataemia, offer a supplement with a lower phosphate content, taking into account the person's preference and other nutritional requirements.
+
+### id: nice_ng203:1.11.5
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: Before starting phosphate binders for adults, children and young people with CKD stage 4 or 5, optimise: • diet (see recommendations 1.4.7 to 1.4.9 for adults) • dialysis, for people who are having this.
+
+### id: nice_ng203:1.11.6
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: When offering a phosphate binder, explain to them and their family members or carers (as appropriate): • the reason for offering phosphate binders • the risks if they are not taken • the side effects linked to phosphate binders • when and how they have to be taken (depending on the type of binder), including the exact timing (before, with or after food) and the need to take them with food containing phosphate (including, for example, high-protein snacks).
+
+### id: nice_ng203:1.11.8
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: If the person has problems taking the first phosphate binder offered, consider switching to the next recommended one (see recommendations 1.11.9 to 1.11.15).
+
+### id: nice_ng203:1.11.9
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: Offer children and young people with CKD stage 4 or 5 and hyperphosphataemia a calcium-based phosphate binder to control serum phosphate levels.
+
+### id: nice_ng203:1.11.10
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: If serum calcium increases towards, or above, the age-adjusted upper normal limit: • investigate possible causes other than the phosphate binder • consider reducing the dose of the calcium-based phosphate binder and adding sevelamer carbonate or switching to sevelamer carbonate alone.
+
+### id: nice_ng203:1.11.11
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: For all children and young people who are taking more than 1 phosphate binder, titrate the dosage to achieve the best possible control of serum phosphate while keeping serum calcium levels below the upper normal limit.
+
+### id: nice_ng203:1.11.12
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: Offer adults with CKD stage 4 or 5 and hyperphosphataemia calcium acetate to control serum phosphate levels.
+
+### id: nice_ng203:1.11.13
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: Offer sevelamer carbonate if calcium acetate is not indicated (for example, because of hypercalcaemia or low serum parathyroid hormone levels) or not tolerated.
+
+### id: nice_ng203:1.11.14
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: If calcium acetate and sevelamer carbonate cannot be used, consider: • sucroferric oxyhydroxide, for adults on dialysis if a calcium-based phosphate binder is not needed or • calcium carbonate, if a calcium-based phosphate binder is needed. In August 2021, this was an off-label use of these phosphate binders in people not on dialysis. See NICE's information on prescribing medicines.
+
+### id: nice_ng203:1.11.15
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: Only consider lanthanum carbonate for adults with CKD stage 4 or 5 if other phosphate binders cannot be used. In August 2021, this was an off-label use of lanthanum carbonate phosphate binders in people not on dialysis and with serum phosphate levels less than 1.78 mmol/l. See NICE's information on prescribing medicines.
+
+### id: nice_ng203:1.11.16
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: If adults with CKD stage 4 or 5 remain hyperphosphataemic after taking the maximum dose recommended in the BNF (or the maximum dose they can tolerate if that is lower), of a calcium-based phosphate binder: • check they are taking it as prescribed • consider combining a calcium-based phosphate binder with a non-calciumbased phosphate binder.
+
+### id: nice_ng203:1.11.17
+Source: NICE NG203 | Section: 1.11 Hyperphosphataemia in people with CKD stage
+Recommendation: For all adults who are taking more than 1 phosphate binder, titrate the dosage to achieve the best possible control of serum phosphate while keeping serum calcium levels below the upper normal limit.
+
+### id: nice_ng203:1.12.2
+Source: NICE NG203 | Section: 1.12 Other complications in adults
+Recommendation: Measure serum calcium, phosphate and parathyroid hormone concentrations in adults with a GFR of less than 30 ml/min/1.73 m² (GFR category G4 or G5). Determine the subsequent frequency of testing by the measured values and the clinical circumstances. If doubt exists, seek specialist opinion.

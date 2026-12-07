@@ -1,0 +1,92 @@
+{
+ "case_id": "DEV_04",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD has a serum bicarbonate of 19 mmol/L. Should oral sodium bicarbonate be started?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "The recommendation from NICE NG203 [2014] suggests starting oral sodium bicarbonate if the patient has an eGFR < 30.0 mL/min/1.73m², but this value is not known for this patient. The KDIGO 2024 guideline [PP3.10.1] does not apply because the patient's serum bicarbonate level is 19 mmol/L, which is above the threshold of 18 mmol/L for considering oral sodium bicarbonate. If the patient's eGFR is <30.0 mL/min/1.73m², then oral sodium bicarbonate may be considered [NICE NG203 1.12.8]. Otherwise, no recommendation for oral sodium bicarbonate is applicable based on the provided evidence.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.12.8 ([2014]), p.66",
+  "KDIGO 2024 PP3.10.1, p.45",
+  "KDIGO 2024 R3.3.2.1, p.42"
+ ],
+ "trace": "• start / offer: oral sodium bicarbonate (consider oral sodium bicarbonate) — NICE NG203 1.12.8 ([2014]), p.66\n    only if eGFR < 30.0 mL/min/1.73m² (not known yet)\n• Does NOT apply: start / offer: oral sodium bicarbonate (consider pharmacological treatment ± dietary intervention) — KDIGO 2024 PP3.10.1, p.45\n    because it needs serum_bicarbonate < 18.0 mmol/L, patient has serum_bicarbonate = 19 mmol/L",
+ "turns": [],
+ "facts": {
+  "age_group": "adult",
+  "serum_bicarbonate": 19.0
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD has a serum bicarbonate of 19 mmol/L. Should oral sodium bicarbonate be started?",
+   "facts": {
+    "age_group": "adult",
+    "serum_bicarbonate": 19.0
+   },
+   "question_type": "case",
+   "interventions": [
+    "bicarbonate"
+   ],
+   "problems": [],
+   "seconds": 12.8
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.12.8",
+    "kdigo_2024:PP3.10.1",
+    "kdigo_2024:R3.9.1",
+    "kdigo_2024:R3.3.2.1",
+    "nice_ng203:1.6.2"
+   ],
+   "targets": [
+    "bicarbonate"
+   ],
+   "focus_rules": 2,
+   "plan": "ask",
+   "ask": [
+    "eGFR"
+   ],
+   "reasons": [
+    "eGFR: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "The recommendation from NICE NG203 [2014] suggests starting oral sodium bicarbonate if the patient has an eGFR < 30.0 mL/min/1.73m², but this value is not known for this patient. The KDIGO 2024 guideline [PP3.10.1] does not apply because the patient's serum bicarbonate level is 19 mmol/L, which is above the threshold of 18 mmol/L for considering oral sodium bicarbonate. If the patient's eGFR is <30.0 mL/min/1.73m², then oral sodium bicarbonate may be considered [NICE NG203 1.12.8]. Otherwise, no recommendation for oral sodium bicarbonate is applicable based on the provided evidence.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• start / offer: oral sodium bicarbonate (consider oral sodium bicarbonate) — NICE NG203 1.12.8 ([2014]), p.66\n    only if eGFR < 30.0 mL/min/1.73m² (not known yet)\n• Does NOT apply: start / offer: oral sodium bicarbonate (consider pharmacological treatment ± dietary intervention) — KDIGO 2024 PP3.10.1, p.45\n    because it needs serum_bicarbonate < 18.0 mmol/L, patient has serum_bicarbonate = 19 mmol/L",
+   "sources": [
+    "NICE NG203 1.12.8 ([2014]), p.66",
+    "KDIGO 2024 PP3.10.1, p.45",
+    "KDIGO 2024 R3.3.2.1, p.42"
+   ],
+   "evidence": "\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.12.8] grade [2014], p.66: start / offer: oral sodium bicarbonate (consider oral sodium bicarbonate)\n  met: age_group = adult ✓; serum_bicarbonate < 20.0 mmol/L ✓\n  text: Consider oral sodium bicarbonate supplementation for adults with both: • a GFR less than 30 ml/min/1.73 m² (GFR category G4 or G5) and • a serum bicarbonate concentration of less than 20 mmol/litre.\n  applies only if: eGFR < 30.0 mL/min/1.73m² (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.10.1] p.45: start / offer: oral sodium bicarbonate (consider pharmacological treatment ± dietary intervention)\n  does not apply because: requires serum_bicarbonate < 18.0 mmol/L, but the patient has serum_bicarbonate = 19 mmol/L\n  text: In people with CKD, consider use of pharmacological treatment with or without dietary intervention to prevent development of acidosis with potential clinical implications (e.g., serum bicarbonate <18 mmol/l in adults).\n\nCOVERAGE DIFFERENCE on oral sodium bicarbonate: recommended by NICE NG203; no applicable recommendation in KDIGO 2024\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP3.10.1, p.45] In people with CKD, consider use of pharmacological treatment with or without dietary intervention to prevent development of acidosis with potential clinical implications (e.g., serum bicarbonate <18 mmol/l in adults).\n[KDIGO 2024 R3.3.2.1, p.42] We suggest that sodium intake be <2 g of sodium per day (or <90 mmol of sodium per day, or <5 g of sodium chloride per day) in people with CKD (2C).",
+   "seconds": 21.8
+  }
+ ],
+ "seconds": 34.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately addresses both eGFR <30 (NICE considers oral sodium bicarbonate) and eGFR >=30 (neither recommends), while noting the KDIGO <18 mmol/L threshold.",
+   "item": "J013"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly covers the key points from both NICE and KDIGO guidelines, and addresses the patient's bicarbonate level."
+ }
+}

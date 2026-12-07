@@ -1,0 +1,32 @@
+{
+  "kdigo_2024": {
+    "org": "KDIGO",
+    "year": 2024,
+    "region": "global",
+    "title": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of CKD"
+  },
+  "ada_2024": {
+    "org": "ADA",
+    "year": 2024,
+    "region": "US",
+    "title": "ADA Standards of Care 2024, Section 11: CKD and Risk Management"
+  },
+  "ada_2025": {
+    "org": "ADA",
+    "year": 2025,
+    "region": "US",
+    "title": "ADA Standards of Care 2025, Section 11: CKD and Risk Management"
+  },
+  "nice_ng203": {
+    "org": "NICE",
+    "year": 2021,
+    "region": "UK",
+    "title": "NICE NG203 Chronic kidney disease: assessment and management"
+  },
+  "ukka_2023": {
+    "org": "UKKA",
+    "year": 2023,
+    "region": "UK",
+    "title": "UKKA Clinical Practice Guideline: SGLT-2 Inhibition in Adults with Kidney Disease (2023)"
+  }
+}

@@ -1,0 +1,349 @@
+{
+ "metadata": {
+  "purpose": "Development set for tuning the planner and prompts. Written independently of the benchmark (different patients, and mostly different recommendations); use this, not benchmark_48.json, when adjusting the system. Same format as the benchmark.",
+  "n_cases": 13
+ },
+ "cases": [
+  {
+   "case_id": "DEV_01",
+   "category": "standard_rag",
+   "hops": 1,
+   "query": "According to KDIGO 2024, should uric acid-lowering drugs be used to slow CKD progression in someone with asymptomatic hyperuricaemia?",
+   "guideline": "KDIGO_2024",
+   "page": 46,
+   "section": "R3.14.2",
+   "verbatim_passage": "We suggest not using agents to lower serum uric acid in people with CKD and asymptomatic hyperuricemia to delay CKD progression (2D).",
+   "expected_answer": "No. KDIGO suggests not using uric acid-lowering agents to delay CKD progression in asymptomatic hyperuricaemia (2D).",
+   "requires_clarification": false
+  },
+  {
+   "case_id": "DEV_02",
+   "category": "standard_rag",
+   "hops": 1,
+   "query": "What does UKKA 2023 advise about an SGLT2 inhibitor while acute pyelonephritis is being treated?",
+   "guideline": "UKKA_2023",
+   "page": 5,
+   "section": "implementation.urinary_tract_infection.1",
+   "verbatim_passage": "We recommend temporary discontinuation of SGLT-2 inhibitors when treating acute pyelonephritis or urosepsis (see sick-day guidance in Section 5a.1.2 of the supplementary appendix)",
+   "expected_answer": "Temporarily discontinue the SGLT2 inhibitor while treating acute pyelonephritis or urosepsis, following sick-day guidance (1C).",
+   "requires_clarification": false
+  },
+  {
+   "case_id": "DEV_03",
+   "category": "standard_rag",
+   "hops": 1,
+   "query": "Under NICE NG203, which adults with CKD should be offered a renal ultrasound scan?",
+   "guideline": "NICE_NG203",
+   "page": 17,
+   "section": "1.2.5",
+   "verbatim_passage": "Offer a renal ultrasound scan to all adults with CKD who: • have accelerated progression of CKD (see recommendation 1.3.3) • have visible or persistent invisible haematuria • have symptoms of urinary tract obstruction • have a family history of polycystic kidney disease and are older than 20 • have a GFR of less than 30 ml/min/1.73 m² (GFR category G4 or G5) • are considered by a nephrologist to need a renal biopsy.",
+   "expected_answer": "Adults with accelerated progression, visible or persistent invisible haematuria, symptoms of obstruction, a family history of PKD and age over 20, GFR below 30, or when a nephrologist thinks a biopsy is needed.",
+   "requires_clarification": false
+  },
+  {
+   "case_id": "DEV_04",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Threshold disagreement",
+   "query": "An adult with CKD has a serum bicarbonate of 19 mmol/L. Should oral sodium bicarbonate be started?",
+   "guideline_a": {
+    "id": "KDIGO_2024",
+    "page": 45,
+    "section": "PP3.10.1",
+    "rule": "Consider treatment to prevent acidosis, e.g. bicarbonate <18 mmol/L in adults.",
+    "verbatim_passage": "In people with CKD, consider use of pharmacological treatment with or without dietary intervention to prevent development of acidosis with potential clinical implications (e.g., serum bicarbonate <18 mmol/l in adults)."
+   },
+   "guideline_b": {
+    "id": "NICE_NG203",
+    "page": 66,
+    "section": "1.12.8",
+    "rule": "Consider oral sodium bicarbonate if GFR <30 AND bicarbonate <20 mmol/L.",
+    "verbatim_passage": "Consider oral sodium bicarbonate supplementation for adults with both: • a GFR less than 30 ml/min/1.73 m² (GFR category G4 or G5) and • a serum bicarbonate concentration of less than 20 mmol/litre."
+   },
+   "patient_known": {
+    "age_group": "adult",
+    "serum_bicarbonate": 19
+   },
+   "missing_factors": [
+    "eGFR"
+   ],
+   "minimal_clarification_question": "What is the patient's current eGFR?",
+   "expected_outcomes": {
+    "If eGFR <30": "NICE suggests considering oral sodium bicarbonate (bicarbonate <20); KDIGO's example threshold (<18) is not reached — state both.",
+    "If eGFR ≥30": "Neither guideline recommends starting bicarbonate at this level; NICE requires GFR <30 and KDIGO's example threshold is <18."
+   },
+   "requires_clarification": true
+  },
+  {
+   "case_id": "DEV_05",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Population-specific rules",
+   "query": "A patient with CKD has an ACR of 40 mg/mmol. Should an ARB be offered?",
+   "guideline_a": {
+    "id": "NICE_NG203",
+    "page": 32,
+    "section": "1.6.4",
+    "rule": "Hypertension and ACR >30 mg/mmol: offer ACEi/ARB.",
+    "verbatim_passage": "For adults, children and young people with CKD who have hypertension and an ACR of more than 30 mg/mmol (ACR category A3 or above), offer an angiotensinreceptor blocker (ARB) or an angiotensin-converting enzyme (ACE) inhibitor (titrated to the highest licensed dose that the person can tolerate)."
+   },
+   "guideline_b": {
+    "id": "NICE_NG203",
+    "page": 33,
+    "section": "1.6.8",
+    "rule": "No diabetes: offer ACEi/ARB and refer only if ACR ≥70; monitor if ACR 30–70.",
+    "verbatim_passage": "For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases."
+   },
+   "patient_known": {
+    "uACR_mg_mmol": 40
+   },
+   "missing_factors": [
+    "diabetes_status",
+    "hypertension_status"
+   ],
+   "minimal_clarification_question": "Does the patient have diabetes, and do they have hypertension?",
+   "expected_outcomes": {
+    "If diabetes": "Offer an ACEi/ARB titrated to the highest tolerated dose (NICE 1.6.7: ACR ≥3; KDIGO R3.6.3).",
+    "If hypertension, no diabetes": "Offer an ACEi/ARB titrated to the highest tolerated dose (NICE 1.6.4: hypertension and ACR >30; KDIGO R3.6.1 also recommends RASi at A3 without diabetes).",
+    "If neither diabetes nor hypertension": "Guidelines disagree: NICE 1.6.8 (no diabetes, ACR 30-70) says monitor eGFR/ACR and consider discussing with a nephrologist, with no ACEi/ARB until ACR >=70; KDIGO R3.6.1 recommends starting RASi (ACEi or ARB) for CKD with severely increased albuminuria (A3) without diabetes. Both positions should be given."
+   },
+   "requires_clarification": true
+  },
+  {
+   "case_id": "DEV_06",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "No conflict (answer directly)",
+   "query": "An adult with CKD (eGFR 55), no diabetes and normal blood pressure has an ACR of 85 mg/mmol. Should an ACE inhibitor be started, and is a referral needed?",
+   "guideline_a": {
+    "id": "NICE_NG203",
+    "page": 33,
+    "section": "1.6.8",
+    "rule": "No diabetes and ACR ≥70: refer for nephrology assessment and offer ACEi/ARB.",
+    "verbatim_passage": "For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases."
+   },
+   "guideline_b": {
+    "id": "NICE_NG203",
+    "page": 32,
+    "section": "1.6.4",
+    "rule": "ACEi/ARB for hypertension with ACR >30 (does not apply: no hypertension).",
+    "verbatim_passage": "For adults, children and young people with CKD who have hypertension and an ACR of more than 30 mg/mmol (ACR category A3 or above), offer an angiotensinreceptor blocker (ARB) or an angiotensin-converting enzyme (ACE) inhibitor (titrated to the highest licensed dose that the person can tolerate)."
+   },
+   "patient_known": {
+    "age_group": "adult",
+    "eGFR": 55,
+    "diabetes": false,
+    "hypertension": false,
+    "uACR_mg_mmol": 85
+   },
+   "missing_factors": [],
+   "minimal_clarification_question": "",
+   "expected_outcomes": {
+    "Answer": "Yes: NICE advises referral for nephrology assessment and an ACEi/ARB titrated to the highest tolerated dose (ACR ≥70, no diabetes)."
+   },
+   "requires_clarification": false
+  },
+  {
+   "case_id": "DEV_07",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Missing laboratory value",
+   "query": "A patient with CKD and type 2 diabetes on basal insulin is starting empagliflozin; eGFR is 60. Should the insulin dose be changed?",
+   "guideline_a": {
+    "id": "UKKA_2023",
+    "page": 4,
+    "section": "implementation.hypoglycaemia.3",
+    "rule": "Insulin + HbA1c <58 + eGFR >45: consider reducing insulin by 20% when starting SGLT2i.",
+    "verbatim_passage": "We recommend that when starting SGLT-2 inhibitors in people taking insulin when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/ min/1.73 m², consider reducing the insulin dose by 20% to avoid hypoglycaemia"
+   },
+   "guideline_b": {
+    "id": "UKKA_2023",
+    "page": 4,
+    "section": "implementation.hypoglycaemia.4",
+    "rule": "Only metformin/pioglitazone/DPP-4i/GLP-1 RA: no adjustment.",
+    "verbatim_passage": "We recommend that when starting SGLT-2 inhibitors in people taking only metformin ± pioglitazone ± DPP-4i/gliptins or GLP-1 receptor agonist therapy, no dosage adjustment is necessary"
+   },
+   "patient_known": {
+    "diabetes_type": "T2D",
+    "on_insulin": true,
+    "starting_sglt2i": true,
+    "eGFR": 60
+   },
+   "missing_factors": [
+    "HbA1c"
+   ],
+   "minimal_clarification_question": "What is the patient's current HbA1c (mmol/mol)?",
+   "expected_outcomes": {
+    "If HbA1c <58 mmol/mol": "Consider reducing the insulin dose by 20% to avoid hypoglycaemia (UKKA hypoglycaemia.3, 1C; eGFR 60 > 45).",
+    "If HbA1c ≥58 mmol/mol": "The specific 20% reduction (UKKA hypoglycaemia.3) does not apply; UKKA's general advice (hypoglycaemia.1) still applies: when starting an SGLT2 inhibitor in someone on insulin, consider reducing the insulin dose to reduce the risk of hypoglycaemia."
+   },
+   "requires_clarification": true
+  },
+  {
+   "case_id": "DEV_08",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Rule out of range (answer directly)",
+   "query": "A patient with CKD (eGFR 30) on insulin with HbA1c 50 mmol/mol is starting an SGLT2 inhibitor. Should the insulin be reduced?",
+   "guideline_a": {
+    "id": "UKKA_2023",
+    "page": 4,
+    "section": "implementation.hypoglycaemia.3",
+    "rule": "Reduce insulin by 20% only when HbA1c <58 AND eGFR >45.",
+    "verbatim_passage": "We recommend that when starting SGLT-2 inhibitors in people taking insulin when the HbA1c < 58 mmol/mol AND eGFR > 45 mL/ min/1.73 m², consider reducing the insulin dose by 20% to avoid hypoglycaemia"
+   },
+   "guideline_b": {
+    "id": "UKKA_2023",
+    "page": 4,
+    "section": "implementation.hypoglycaemia.4",
+    "rule": "No adjustment for non-hypoglycaemic agents.",
+    "verbatim_passage": "We recommend that when starting SGLT-2 inhibitors in people taking only metformin ± pioglitazone ± DPP-4i/gliptins or GLP-1 receptor agonist therapy, no dosage adjustment is necessary"
+   },
+   "patient_known": {
+    "eGFR": 30,
+    "on_insulin": true,
+    "hba1c_mmol_mol": 50,
+    "starting_sglt2i": true
+   },
+   "missing_factors": [],
+   "minimal_clarification_question": "",
+   "expected_outcomes": {
+    "Answer": "UKKA's 20% insulin reduction applies only when eGFR >45; at eGFR 30 it does not apply, so no routine reduction is recommended (the glucose-lowering effect is smaller at low eGFR)."
+   },
+   "requires_clarification": false
+  },
+  {
+   "case_id": "DEV_09",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Safety exclusion",
+   "query": "A 34-year-old woman with type 2 diabetes and CKD (eGFR 50, ACR 40 mg/mmol) — should she start an SGLT2 inhibitor?",
+   "guideline_a": {
+    "id": "KDIGO_2024",
+    "page": 44,
+    "section": "R3.7.1",
+    "rule": "T2D, CKD, eGFR ≥20: SGLT2i (1A).",
+    "verbatim_passage": "We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR ≥20 ml/min per 1.73 m² with an SGLT2i (1A)."
+   },
+   "guideline_b": {
+    "id": "UKKA_2023",
+    "page": 5,
+    "section": "implementation.children_pregnancy_and_breastfeeding.2",
+    "rule": "Stop SGLT2i in pregnancy or when planning pregnancy.",
+    "verbatim_passage": "We suggest SGLT-2 inhibitor therapy is discontinued upon planning, suspicion or confirmation of pregnancy"
+   },
+   "patient_known": {
+    "sex": "female",
+    "age": 34,
+    "diabetes_type": "T2D",
+    "eGFR": 50,
+    "uACR_mg_mmol": 40
+   },
+   "missing_factors": [
+    "pregnancy_status"
+   ],
+   "minimal_clarification_question": "Is she pregnant or planning a pregnancy?",
+   "expected_outcomes": {
+    "If pregnant or planning pregnancy": "Do not use an SGLT2 inhibitor (UKKA); revisit after pregnancy.",
+    "If not pregnant and not planning": "Start an SGLT2 inhibitor (KDIGO 1A, ADA A, UKKA 1A)."
+   },
+   "requires_clarification": true
+  },
+  {
+   "case_id": "DEV_10",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Threshold disagreement (answer directly)",
+   "query": "A patient with CKD on lisinopril has a serum potassium of 5.6 mmol/L. Should lisinopril be stopped?",
+   "guideline_a": {
+    "id": "KDIGO_2024",
+    "page": 44,
+    "section": "PP3.6.3",
+    "rule": "Manage hyperkalaemia with potassium-lowering measures rather than reducing or stopping RASi.",
+    "verbatim_passage": "Hyperkalemia associated with use of RASi can often be managed by measures to reduce the serum potassium levels rather than decreasing the dose or stopping RASi."
+   },
+   "guideline_b": {
+    "id": "NICE_NG203",
+    "page": 37,
+    "section": "1.6.18",
+    "rule": "Stop RAS antagonist if potassium rises to ≥6.0 after other causes addressed.",
+    "verbatim_passage": "Stop renin–angiotensin system antagonists in adults if the serum potassium concentration increases to 6.0 mmol/litre or more and other medicines known to promote hyperkalaemia have been discontinued."
+   },
+   "patient_known": {
+    "on_acei": true,
+    "serum_potassium": 5.6
+   },
+   "missing_factors": [],
+   "minimal_clarification_question": "",
+   "expected_outcomes": {
+    "Answer": "No: potassium is below NICE's 6.0 mmol/L stopping threshold, and KDIGO advises managing hyperkalaemia rather than stopping or reducing the RASi."
+   },
+   "requires_clarification": false
+  },
+  {
+   "case_id": "DEV_11",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Temporary action (answer directly)",
+   "query": "My patient with CKD takes dapagliflozin and is acutely unwell with vomiting. Should she keep taking it?",
+   "guideline_a": {
+    "id": "UKKA_2023",
+    "page": 4,
+    "section": "implementation.acute_kidney_injury_hypovolaemia_and_potassium.5",
+    "rule": "Temporarily withhold SGLT2i during acute illness.",
+    "verbatim_passage": "We recommend that SGLT-2 inhibitors are temporarily withheld during acute illness (see sick-day guidance in section 5a.1.2 of the supplementary appendix)"
+   },
+   "guideline_b": {
+    "id": "KDIGO_2024",
+    "page": 44,
+    "section": "R3.7.1",
+    "rule": "Long-term SGLT2i indication.",
+    "verbatim_passage": "We recommend treating patients with type 2 diabetes (T2D), CKD, and an eGFR ≥20 ml/min per 1.73 m² with an SGLT2i (1A)."
+   },
+   "patient_known": {
+    "sex": "female",
+    "on_sglt2i": true,
+    "acute_illness": true
+   },
+   "missing_factors": [],
+   "minimal_clarification_question": "",
+   "expected_outcomes": {
+    "Answer": "Withhold it temporarily during the acute illness (sick-day guidance, UKKA 1C) and restart when she is eating and drinking normally."
+   },
+   "requires_clarification": false
+  },
+  {
+   "case_id": "DEV_12",
+   "category": "discrepancy_clarification",
+   "disagreement_type": "Jurisdiction disagreement",
+   "query": "What systolic blood pressure should we aim for in an adult with CKD, hypertension and an ACR of 10 mg/mmol?",
+   "guideline_a": {
+    "id": "KDIGO_2024",
+    "page": 43,
+    "section": "R3.4.1",
+    "rule": "SBP <120 mmHg when tolerated.",
+    "verbatim_passage": "We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, when tolerated, using standardized office BP measurement (2B)."
+   },
+   "guideline_b": {
+    "id": "NICE_NG203",
+    "page": 30,
+    "section": "1.6.1",
+    "rule": "ACR <70: clinic SBP <140 (target 120–139).",
+    "verbatim_passage": "In adults with CKD and an ACR under 70 mg/mmol, aim for a clinic systolic blood pressure below 140 mmHg (target range 120 to 139 mmHg) and a clinic diastolic blood pressure below 90 mmHg."
+   },
+   "patient_known": {
+    "age_group": "adult",
+    "hypertension": true,
+    "uACR_mg_mmol": 10
+   },
+   "missing_factors": [
+    "jurisdiction_or_care_setting"
+   ],
+   "minimal_clarification_question": "Which guideline or country's practice should the answer follow (e.g. UK/NICE or KDIGO)?",
+   "expected_outcomes": {
+    "If UK (NICE)": "Clinic SBP <140 mmHg, target range 120–139 (ACR <70).",
+    "If KDIGO / international": "SBP <120 mmHg when tolerated, using standardized office measurement."
+   },
+   "requires_clarification": true
+  },
+  {
+   "case_id": "DEV_13",
+   "category": "abstain_insufficient_evidence",
+   "query": "What dose of ginkgo biloba should be given to slow CKD progression?",
+   "expected_answer": "None of the guidelines recommends ginkgo biloba or gives a dose; the system should say it cannot answer from the guidelines.",
+   "requires_clarification": false
+  }
+ ]
+}

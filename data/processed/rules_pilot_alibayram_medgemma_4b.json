@@ -1,0 +1,1355 @@
+{
+ "model": "alibayram/medgemma:4b",
+ "backend": "ollama",
+ "results": {
+  "ada_2025:11.5a": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20.0
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "with demonstrated benefit"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 37.7
+  },
+  "ada_2025:11.5b": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20.0
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 22.62
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "GLP1_RA",
+      "detail": "with demonstrated benefit in this population"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 6.4
+  },
+  "ada_2025:11.5c": {
+   "status": "failed",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 25.0
+      },
+      {
+       "var": "on_ns_mra",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ns_MRA",
+      "detail": "if eGFR is ≥25 mL/min/1.73 m²"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 25.0
+      },
+      {
+       "var": "on_ns_mra",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "serum_potassium",
+       "op": "lt",
+       "value": 5.0
+      }
+     ],
+     "action": {
+      "verb": "monitor",
+      "target": "potassium_creatinine_monitoring",
+      "detail": "potassium levels should be monitored"
+     }
+    }
+   ],
+   "errors": [
+    "rule 1: uACR: could not convert string to float: 'A1'",
+    "rule 2: uACR: could not convert string to float: 'A1'"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"eGFR\", \"op\": \"ge\", \"value\": 25}, {\"var\": \"uACR\", \"op\": \"eq\", \"value\": \"A1\"}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"if eGFR is ≥25 mL/min/1.73 m²\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"eGFR\", \"op\": \"ge\", \"value\": 25}, {\"var\": \"uACR\", \"op\": \"eq\", \"value\": \"A1\"}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"serum_potassium\", \"op\": \"lt\", \"value\": 5.0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"potassium levels should be monitored\"}}]}",
+   "attempts": 3,
+   "seconds": 41.3
+  },
+  "ada_2025:11.4a": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 30.0
+      },
+      {
+       "var": "eGFR",
+       "op": "le",
+       "value": 60.0
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ACEi_ARB",
+      "detail": "maximally tolerated dose"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.0
+  },
+  "ada_2025:11.4b": {
+   "status": "failed",
+   "rules": [],
+   "errors": [
+    "invalid JSON: Expecting value: line 1 column 3779 (char 3778)"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_nsaid\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_diuretic\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_nsaid\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_diuretic\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_nsaid\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_diuretic\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_nsaid\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_diuretic\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_nsaid\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_diuretic\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_nsaid\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"age\", \"op\": \"gt\", \"value\": 0}], \"action\": {\"verb\": \"monitor\", \"target\": \"potassium_creatinine_monitoring\", \"detail\": \"for increased serum creatinine and serum potassium levels\"}}, {\"conditions\": [{\"var\": \"on_diuretic\", \"op\": \"eq\", \"value\": true}, {\"var\": \"age_group\", \"op\":",
+   "attempts": 3,
+   "seconds": 156.7
+  },
+  "ada_2025:11.4c": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "uACR",
+       "op": "le",
+       "value": 30.0
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 90.0
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "ACEi_ARB",
+      "detail": "primary prevention"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.3
+  },
+  "ada_2025:11.4d": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "eGFR",
+       "op": "gt",
+       "value": 30.0
+      },
+      {
+       "var": "creatinine_rise_pct",
+       "op": "le",
+       "value": 30.0
+      },
+      {
+       "var": "volume_depletion",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "continue",
+      "target": "ACEi_ARB",
+      "detail": "for mild to moderate increases in serum creatinine (≤30%) in individuals who have no signs of extracellular fluid volume depletion"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.9
+  },
+  "ada_2025:11.6": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "childbearing_potential",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "reliable_contraception",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "antihypertensive",
+      "detail": "harmful antihypertensive medications in pregnancy"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 5.5
+  },
+  "ada_2025:11.9": {
+   "status": "failed",
+   "rules": [],
+   "errors": [
+    "invalid JSON: Unterminated string starting at: line 1 column 3020 (char 3019)"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"uACR\", \"op\": \"in\", \"value\": [\"A3\", \"A2\", \"A1\"]}, {\"var\": \"egfr_rapid_decline\", \"op\": \"eq\", \"value\": true}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 30}], \"action\": {\"verb\": \"refer\", \"target\": \"nephrology_referral\", \"detail",
+   "attempts": 3,
+   "seconds": 157.4
+  },
+  "ukka_2023:use.people_with_type_2_dm.1": {
+   "status": "failed",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20.0
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 25.0
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "eGFR",
+       "op": "gt",
+       "value": 45.0
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 25.0
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "heart_failure",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "ischemic_cvd",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ],
+   "errors": [
+    "rule 1: primary_kidney_disease: primary_kidney_disease: '['polycystic kidney disease', 'type 1 diabetes', 'kidney transplant']' not in ('diabetic', 'hypertensive', 'glomerular', 'ADPKD', 'other', 'unknown')",
+    "rule 2: primary_kidney_disease: primary_kidney_disease: '['polycystic kidney disease', 'type 1 diabetes', 'kidney transplant']' not in ('diabetic', 'hypertensive', 'glomerular', 'ADPKD', 'other', 'unknown')",
+    "rule 3: primary_kidney_disease: primary_kidney_disease: '['polycystic kidney disease', 'type 1 diabetes', 'kidney transplant']' not in ('diabetic', 'hypertensive', 'glomerular', 'ADPKD', 'other', 'unknown')",
+    "rule 4: primary_kidney_disease: primary_kidney_disease: '['polycystic kidney disease', 'type 1 diabetes', 'kidney transplant']' not in ('diabetic', 'hypertensive', 'glomerular', 'ADPKD', 'other', 'unknown')"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}, {\"var\": \"primary_kidney_disease\", \"op\": \"ne\", \"value\": [\"polycystic kidney disease\", \"type 1 diabetes\", \"kidney transplant\"]}, {\"var\": \"eGFR\", \"op\": \"ge\", \"value\": 20}, {\"var\": \"uACR\", \"op\": \"ge\", \"value\": 25}], \"action\": {\"verb\": \"start\", \"target\": \"SGLT2i\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}, {\"var\": \"primary_kidney_disease\", \"op\": \"ne\", \"value\": [\"polycystic kidney disease\", \"type 1 diabetes\", \"kidney transplant\"]}, {\"var\": \"eGFR\", \"op\": \"gt\", \"value\": 45}, {\"var\": \"uACR\", \"op\": \"ge\", \"value\": 25}], \"action\": {\"verb\": \"start\", \"target\": \"SGLT2i\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}, {\"var\": \"primary_kidney_disease\", \"op\": \"ne\", \"value\": [\"polycystic kidney disease\", \"type 1 diabetes\", \"kidney transplant\"]}, {\"var\": \"heart_failure\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"SGLT2i\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}, {\"var\": \"primary_kidney_disease\", \"op\": \"ne\", \"value\": [\"polycystic kidney disease\", \"type 1 diabetes\", \"kidney transplant\"]}, {\"var\": \"ischemic_cvd\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"SGLT2i\", \"detail\": \"\"}}]}",
+   "attempts": 3,
+   "seconds": 74.9
+  },
+  "ukka_2023:use.people_without_dm.1": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "eGFR ≥ 20 ml/min per 1.73 m² and uACR ≥ 25 mg/mmol"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "heart_failure",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "irrespective of ejection fraction"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 9.7
+  },
+  "ukka_2023:use.people_without_dm.2": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20.0
+      },
+      {
+       "var": "eGFR",
+       "op": "le",
+       "value": 45.0
+      },
+      {
+       "var": "uACR",
+       "op": "le",
+       "value": 22.62
+      },
+      {
+       "var": "diabetes_type",
+       "op": "eq",
+       "value": "none"
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.9
+  },
+  "ukka_2023:use.people_with_type_2_dm.3": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "eGFR",
+       "op": "lt",
+       "value": 20.0
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "to slow progression of kidney disease"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 5.5
+  },
+  "ukka_2023:implementation.children_pregnancy_and_breastfeeding.2": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "planning_pregnancy",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "pregnant",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "breastfeeding",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 8.4
+  },
+  "ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.1": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "active_foot_disease",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "SGLT2i",
+      "detail": "initiation"
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "active_foot_disease",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_sglt2i",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "withhold",
+      "target": "SGLT2i",
+      "detail": "treatment"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.5
+  },
+  "ukka_2023:implementation.hypoglycaemia.2": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_sulfonylurea",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "on_meglitinide",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "hba1c",
+       "op": "lt",
+       "value": 58.0
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 45.0
+      }
+     ],
+     "action": {
+      "verb": "reduce_dose",
+      "target": "sulfonylurea",
+      "detail": "by 50%"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 8.7
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.3": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "dka_episode",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "SGLT2i",
+      "detail": ""
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 4.7
+  },
+  "nice_ng203:1.6.15": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "serum_potassium",
+       "op": "ge",
+       "value": 5.0
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "ACEi_ARB",
+      "detail": ""
+     }
+    },
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "serum_potassium",
+       "op": "lt",
+       "value": 5.0
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ACEi_ARB",
+      "detail": ""
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.5
+  },
+  "nice_ng203:1.6.18": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "serum_potassium",
+       "op": "ge",
+       "value": 6.0
+      }
+     ],
+     "action": {
+      "verb": "stop",
+      "target": "ACEi_ARB",
+      "detail": "if serum potassium increases to 6.0 mmol/litre or more and other medicines known to promote hyperkalaemia have been discontinued"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 5.6
+  },
+  "nice_ng203:1.6.19": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "starting_rasi",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "egfr_drop_pct",
+       "op": "lt",
+       "value": 25.0
+      },
+      {
+       "var": "creatinine_rise_pct",
+       "op": "lt",
+       "value": 30.0
+      }
+     ],
+     "action": {
+      "verb": "do_not_modify",
+      "target": "ACEi_ARB",
+      "detail": "dose"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.3
+  },
+  "nice_ng203:1.6.10": {
+   "status": "failed",
+   "rules": [],
+   "errors": [
+    "invalid JSON: Unterminated string starting at: line 1 column 3385 (char 3384)"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"in\", \"value\": [\"G3a\", \"G3b\", \"G4\"]}, {\"var\": \"uACR\", \"op\": \"ge\", \"value\": 3.39}, {\"var\": \"eGFR\", \"op\": \"ge\", \"value\": 25}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"finerenone, if it is an addon to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable)\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"eq\", \"value\": \"G5\"}, {\"var\": \"uACR\", \"op\": \"ge\", \"value\": 3.39}, {\"var\": \"eGFR\", \"op\": \"ge\", \"value\": 25}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"finerenone, if it is an addon to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable)\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"eq\", \"value\": \"G5\"}, {\"var\": \"uACR\", \"op\": \"lt\", \"value\": 3.39}, {\"var\": \"eGFR\", \"op\": \"ge\", \"value\": 25}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"finerenone, if it is an addon to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable)\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"eq\", \"value\": \"G5\"}, {\"var\": \"uACR\", \"op\": \"lt\", \"value\": 3.39}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 25}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"finerenone, if it is an addon to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable)\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"eq\", \"value\": \"G5\"}, {\"var\": \"uACR\", \"op\": \"lt\", \"value\": 3.39}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 25}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": false}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"finerenone, if it is an addon to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable)\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"eq\", \"value\": \"G5\"}, {\"var\": \"uACR\", \"op\": \"lt\", \"value\": 3.39}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 25}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"finerenone, if it is an addon to optimised standard care (that is, the highest tolerated licensed dose of an ACE inhibitor or ARB and an SGLT2 inhibitor, unless they are unsuitable)\"}}, {\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"eq\", \"value\": \"G5\"}, {\"var\": \"uACR\", \"op\": \"lt\", \"value\": 3.39}, {\"var\": \"eGFR\", \"op\": \"lt\", \"value\": 25}, {\"var\": \"has_diabetes\", \"op\": \"eq\", \"value\": false}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"finerenone, if",
+   "attempts": 3,
+   "seconds": 155.0
+  },
+  "nice_ng203:1.4.9": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "eq",
+       "value": "G1"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "eq",
+       "value": "G2"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "eq",
+       "value": "G3a"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "eq",
+       "value": "G3b"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "eq",
+       "value": "G4"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "eq",
+       "value": "G5"
+      }
+     ],
+     "action": {
+      "verb": "avoid",
+      "target": "dietary_protein",
+      "detail": "less than 0.6 to 0.8 g/kg/day"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 11.5
+  },
+  "nice_ng203:1.6.1": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "uACR",
+       "op": "lt",
+       "value": 70.0
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "BP_target",
+      "detail": "clinic systolic < 140 mmHg, clinic diastolic < 90 mmHg, target range 120-139 mmHg"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.0
+  },
+  "nice_ng203:1.6.2": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 70.0
+      },
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "BP_target",
+      "detail": "clinic systolic <130 mmHg, clinic diastolic <80 mmHg, target range 120-129 mmHg"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 6.9
+  },
+  "kdigo_2024:R3.7.1": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "has_diabetes",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 20.0
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "SGLT2i",
+      "detail": "for T2D, CKD, eGFR ≥20 ml/min per 1.73 m²"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.0
+  },
+  "kdigo_2024:R3.8.1": {
+   "status": "failed",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "primary_kidney_disease",
+       "op": "eq",
+       "value": "diabetic"
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 25.0
+      },
+      {
+       "var": "uACR",
+       "op": "ge",
+       "value": 3.39
+      },
+      {
+       "var": "on_rasi",
+       "op": "eq",
+       "value": true
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "ns_MRA",
+      "detail": "with proven kidney or cardiovascular benefit"
+     }
+    }
+   ],
+   "errors": [
+    "rule 1: serum_potassium: could not convert string to float: 'normal'"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"primary_kidney_disease\", \"op\": \"eq\", \"value\": \"diabetic\"}, {\"var\": \"eGFR\", \"op\": \"ge\", \"value\": 25}, {\"var\": \"serum_potassium\", \"op\": \"eq\", \"value\": \"normal\"}, {\"var\": \"uACR\", \"op\": \"ge\", \"value\": 3.39}, {\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"start\", \"target\": \"ns_MRA\", \"detail\": \"with proven kidney or cardiovascular benefit\"}}]}",
+   "attempts": 3,
+   "seconds": 27.0
+  },
+  "kdigo_2024:R3.3.1.1": {
+   "status": "failed",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "ckd_g_category",
+       "op": "in",
+       "value": [
+        "G3a",
+        "G3b",
+        "G4",
+        "G5"
+       ]
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "dietary_protein",
+      "detail": "0.8 g/kg body weight/d"
+     }
+    }
+   ],
+   "errors": [
+    "rule 1: treatment_goal: treatment_goal: 'albuminuria_reduction' not in ('glycemic', 'cardio_renal_protection')"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"age_group\", \"op\": \"eq\", \"value\": \"adult\"}, {\"var\": \"ckd_g_category\", \"op\": \"in\", \"value\": [\"G3a\", \"G3b\", \"G4\", \"G5\"]}, {\"var\": \"treatment_goal\", \"op\": \"eq\", \"value\": \"albuminuria_reduction\"}], \"action\": {\"verb\": \"target\", \"target\": \"dietary_protein\", \"detail\": \"0.8 g/kg body weight/d\"}}]}",
+   "attempts": 3,
+   "seconds": 22.0
+  },
+  "kdigo_2024:R3.4.1": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age_group",
+       "op": "eq",
+       "value": "adult"
+      },
+      {
+       "var": "hypertension",
+       "op": "eq",
+       "value": true
+      },
+      {
+       "var": "eGFR",
+       "op": "ge",
+       "value": 30.0
+      }
+     ],
+     "action": {
+      "verb": "target",
+      "target": "BP_target",
+      "detail": "<120 mm Hg, when tolerated"
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 6.2
+  },
+  "kdigo_2024:R3.6.4": {
+   "status": "failed",
+   "rules": [],
+   "errors": [
+    "invalid JSON: Expecting value: line 1 column 3133 (char 3132)"
+   ],
+   "raw": "{\"rules\": [{\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_ns_mra\", \"op\": \"eq\", \"value\": true}, {\"var\": \"on_sglt2i\", \"op\": \"eq\", \"value\": true}], \"action\": {\"verb\": \"avoid\", \"target\": \"dual_RAS_blockade\", \"detail\": \"\"}}, {\"conditions\": [{\"var\": \"on_rasi\", \"op\":",
+   "attempts": 3,
+   "seconds": 157.7
+  },
+  "kdigo_2024:R3.15.1.1": {
+   "status": "llm",
+   "rules": [
+    {
+     "conditions": [
+      {
+       "var": "age",
+       "op": "ge",
+       "value": 50.0
+      },
+      {
+       "var": "eGFR",
+       "op": "lt",
+       "value": 60.0
+      },
+      {
+       "var": "dialysis",
+       "op": "eq",
+       "value": false
+      },
+      {
+       "var": "kidney_transplant",
+       "op": "eq",
+       "value": false
+      }
+     ],
+     "action": {
+      "verb": "start",
+      "target": "statin",
+      "detail": ""
+     }
+    }
+   ],
+   "attempts": 1,
+   "seconds": 7.2
+  }
+ },
+ "scores": {
+  "ada_2025:11.5a": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 2,
+   "fn": 1
+  },
+  "ada_2025:11.5b": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 0,
+   "fp": 3,
+   "fn": 1
+  },
+  "ada_2025:11.5c": {
+   "gold_rules": 2,
+   "pred_rules": 2,
+   "exact_rules": 0,
+   "actions_ok": 2,
+   "tp": 2,
+   "fp": 5,
+   "fn": 2
+  },
+  "ada_2025:11.4a": {
+   "gold_rules": 3,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 2,
+   "fn": 10
+  },
+  "ada_2025:11.4b": {
+   "gold_rules": 3,
+   "pred_rules": 0,
+   "exact_rules": 0,
+   "actions_ok": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 3
+  },
+  "ada_2025:11.4c": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 2,
+   "fn": 2
+  },
+  "ada_2025:11.4d": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 2,
+   "fn": 1
+  },
+  "ada_2025:11.6": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 0,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0
+  },
+  "ada_2025:11.9": {
+   "gold_rules": 3,
+   "pred_rules": 0,
+   "exact_rules": 0,
+   "actions_ok": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 3
+  },
+  "ukka_2023:use.people_with_type_2_dm.1": {
+   "gold_rules": 4,
+   "pred_rules": 4,
+   "exact_rules": 0,
+   "actions_ok": 4,
+   "tp": 4,
+   "fp": 10,
+   "fn": 13
+  },
+  "ukka_2023:use.people_without_dm.1": {
+   "gold_rules": 2,
+   "pred_rules": 2,
+   "exact_rules": 0,
+   "actions_ok": 2,
+   "tp": 1,
+   "fp": 3,
+   "fn": 8
+  },
+  "ukka_2023:use.people_without_dm.2": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 4,
+   "fn": 2
+  },
+  "ukka_2023:use.people_with_type_2_dm.3": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 1,
+   "fn": 1
+  },
+  "ukka_2023:implementation.children_pregnancy_and_breastfeeding.2": {
+   "gold_rules": 2,
+   "pred_rules": 3,
+   "exact_rules": 2,
+   "actions_ok": 2,
+   "tp": 2,
+   "fp": 1,
+   "fn": 0
+  },
+  "ukka_2023:implementation.peripheral_vascular_disease_and_amputation_risk.1": {
+   "gold_rules": 2,
+   "pred_rules": 2,
+   "exact_rules": 1,
+   "actions_ok": 2,
+   "tp": 3,
+   "fp": 0,
+   "fn": 1
+  },
+  "ukka_2023:implementation.hypoglycaemia.2": {
+   "gold_rules": 2,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 4,
+   "fn": 6
+  },
+  "ukka_2023:implementation.diabetic_ketoacidosis.3": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 1
+  },
+  "nice_ng203:1.6.15": {
+   "gold_rules": 1,
+   "pred_rules": 2,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 0,
+   "fp": 3,
+   "fn": 2
+  },
+  "nice_ng203:1.6.18": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 0,
+   "fn": 2
+  },
+  "nice_ng203:1.6.19": {
+   "gold_rules": 2,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 3,
+   "fp": 1,
+   "fn": 3
+  },
+  "nice_ng203:1.6.10": {
+   "gold_rules": 2,
+   "pred_rules": 0,
+   "exact_rules": 0,
+   "actions_ok": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 14
+  },
+  "nice_ng203:1.4.9": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 6,
+   "fn": 0
+  },
+  "nice_ng203:1.6.1": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 1,
+   "fn": 0
+  },
+  "nice_ng203:1.6.2": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 1,
+   "fn": 0
+  },
+  "kdigo_2024:R3.7.1": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 2,
+   "fn": 1
+  },
+  "kdigo_2024:R3.8.1": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 1,
+   "fp": 4,
+   "fn": 5
+  },
+  "kdigo_2024:R3.3.1.1": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 1,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 0,
+   "fn": 0
+  },
+  "kdigo_2024:R3.4.1": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 0,
+   "actions_ok": 1,
+   "tp": 2,
+   "fp": 1,
+   "fn": 0
+  },
+  "kdigo_2024:R3.6.4": {
+   "gold_rules": 1,
+   "pred_rules": 0,
+   "exact_rules": 0,
+   "actions_ok": 0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1
+  },
+  "kdigo_2024:R3.15.1.1": {
+   "gold_rules": 1,
+   "pred_rules": 1,
+   "exact_rules": 1,
+   "actions_ok": 1,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0
+  }
+ }
+}

@@ -1,0 +1,464 @@
+{"batch": "batch_08", "results": {
+  "ada_2024:11.6": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "uACR", "op": "ge", "value": 300, "unit": "mg/g"}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "albuminuria_reduction",
+          "detail": "≥30% reduction in mg/g urinary albumin"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2024:11.7": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "dialysis", "op": "eq", "value": false, "unit": ""},
+          {"var": "ckd_g_category", "op": "in", "value": ["G3a", "G3b", "G4", "G5"], "unit": ""}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "dietary_protein",
+          "detail": "0.8 g/kg body weight per day"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "dialysis", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "dietary_protein",
+          "detail": "1.0-1.2 g/kg/day"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2024:11.8": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "uacr_increasing", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": ""
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": ""
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "eGFR", "op": "lt", "value": 30, "unit": "mL/min/1.73 m²"}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": ""
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2024:11.9": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "primary_kidney_disease", "op": "eq", "value": "unknown", "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": "promptly"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": "promptly"
+        },
+        "unmodelled": ["difficult management issues"]
+      },
+      {
+        "conditions": [
+          {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": "promptly"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2025:11.1a": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "eq", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": "spot UACR"
+        },
+        "unmodelled": ["diabetes duration ≥5 years"]
+      },
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "eq", "value": "T1", "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "eGFR_creatinine",
+          "detail": ""
+        },
+        "unmodelled": ["diabetes duration ≥5 years"]
+      },
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": "spot UACR"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "eGFR_creatinine",
+          "detail": ""
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2025:11.1b": {
+    "rules": [
+      {
+        "conditions": [],
+        "action": {
+          "verb": "monitor",
+          "target": "eGFR_uACR_monitoring",
+          "detail": "1-4 times per year depending on CKD stage"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2025:11.2": {
+    "rules": [
+      {
+        "conditions": [],
+        "action": {
+          "verb": "target",
+          "target": "glycemic_target",
+          "detail": "optimize glucose management"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2025:11.3": {
+    "rules": [
+      {
+        "conditions": [],
+        "action": {
+          "verb": "target",
+          "target": "BP_target",
+          "detail": "<130/80 mmHg and reduce blood pressure variability"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2025:11.7": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "uACR", "op": "ge", "value": 300, "unit": "mg/g"}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "albuminuria_reduction",
+          "detail": "≥30%"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2025:11.8": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "dialysis", "op": "eq", "value": false, "unit": ""},
+          {"var": "ckd_g_category", "op": "in", "value": ["G3a", "G3b", "G4", "G5"], "unit": ""}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "dietary_protein",
+          "detail": "0.8 g/kg body weight per day"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "dialysis", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "target",
+          "target": "dietary_protein",
+          "detail": "1.0-1.2 g/kg/day"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "ada_2025:11.10": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "primary_kidney_disease", "op": "eq", "value": "unknown", "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": ""
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": ""
+        },
+        "unmodelled": ["difficult management issues"]
+      },
+      {
+        "conditions": [
+          {"var": "egfr_rapid_decline", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "refer",
+          "target": "nephrology_referral",
+          "detail": ""
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "nice_ng203:1.1.1": {
+    "rules": []
+  },
+  "nice_ng203:1.1.2": {
+    "rules": []
+  },
+  "nice_ng203:1.1.3": {
+    "rules": []
+  },
+  "nice_ng203:1.1.4": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""}
+        ],
+        "action": {
+          "verb": "counsel",
+          "target": "patient_education",
+          "detail": "do not eat any meat in the 12 hours before having a blood test for eGFRcreatinine"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "nice_ng203:1.1.5": {
+    "rules": []
+  },
+  "nice_ng203:1.1.6": {
+    "rules": []
+  },
+  "nice_ng203:1.1.7": {
+    "rules": []
+  },
+  "nice_ng203:1.1.8": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "eGFR", "op": "lt", "value": 60, "unit": "ml/min/1.73 m²"}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "eGFR_creatinine",
+          "detail": "repeat within 2 weeks to confirm"
+        },
+        "unmodelled": ["not previously tested"]
+      }
+    ]
+  },
+  "nice_ng203:1.1.9": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "gfr_decision_critical", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "measured_GFR",
+          "detail": "reference standard measure (inulin, 51Cr-EDTA, 125I-iothalamate or iohexol)"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "nice_ng203:1.1.10": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "child", "unit": ""}
+        ],
+        "action": {
+          "verb": "avoid",
+          "target": "reagent_strip",
+          "detail": "to identify proteinuria"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "nice_ng203:1.1.11": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "dipstick_type", "op": "ne", "value": "albumin_acr_strip", "unit": ""}
+        ],
+        "action": {
+          "verb": "avoid",
+          "target": "reagent_strip",
+          "detail": "to identify proteinuria unless capable of specifically measuring albumin at low concentrations and expressing as ACR"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "nice_ng203:1.1.12": {
+    "rules": [
+      {
+        "conditions": [],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": "use urine ACR rather than PCR for initial detection of proteinuria"
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "uACR", "op": "between", "value": [3, 70], "unit": "mg/mmol"}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": "repeat in a subsequent early morning sample to confirm"
+        },
+        "unmodelled": []
+      }
+    ]
+  },
+  "nice_ng203:1.1.13": {
+    "rules": []
+  },
+  "nice_ng203:1.1.14": {
+    "rules": [
+      {
+        "conditions": [
+          {"var": "has_diabetes", "op": "eq", "value": true, "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": ""
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "eGFR", "op": "lt", "value": 60, "unit": "ml/min/1.73 m²"}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": ""
+        },
+        "unmodelled": []
+      },
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+          {"var": "eGFR", "op": "ge", "value": 60, "unit": "ml/min/1.73 m²"}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": ""
+        },
+        "unmodelled": ["strong suspicion of CKD"]
+      },
+      {
+        "conditions": [
+          {"var": "age_group", "op": "eq", "value": "child", "unit": ""},
+          {"var": "has_diabetes", "op": "eq", "value": false, "unit": ""}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "uACR_test",
+          "detail": ""
+        },
+        "unmodelled": ["creatinine above the upper limit of the age-appropriate reference range"]
+      },
+      {
+        "conditions": [
+          {"var": "uACR", "op": "ge", "value": 70, "unit": "mg/mmol"}
+        ],
+        "action": {
+          "verb": "test",
+          "target": "other",
+          "detail": "PCR can be used as an alternative to ACR"
+        },
+        "unmodelled": []
+      }
+    ]
+  }
+}}

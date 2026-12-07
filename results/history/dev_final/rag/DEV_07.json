@@ -1,0 +1,47 @@
+{
+ "case_id": "DEV_07",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and type 2 diabetes on basal insulin is starting empagliflozin; eGFR is 60. Should the insulin dose be changed?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "There is no specific guidance in the provided passages regarding whether the insulin dose should be changed when starting empagliflozin in a patient with an eGFR of 60. The passages discuss the use of SGLT2 inhibitors like empagliflozin in patients with CKD, but do not provide detailed instructions on insulin dose adjustments. However, given the patient's eGFR is above 60, which is within the normal range, no dose adjustment is typically required for basal insulin.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2024 rationale, p.6",
+  "NICE NG203 1.6.9, p.33",
+  "ADA 2025 rationale, p.7",
+  "ADA 2024 rationale, p.6",
+  "ADA 2024 rationale, p.6",
+  "ADA 2025 rationale, p.7"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:c0018",
+  "nice_ng203:1.6.9",
+  "ada_2025:c0019",
+  "ada_2024:c0020",
+  "ada_2024:c0023",
+  "ada_2025:c0021"
+ ],
+ "seconds": 16.6,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about considering a 20% reduction in insulin dose if HbA1c is <58 mmol/mol."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer claims there is no specific guidance and wrongly states that no dose adjustment is typically required for basal insulin.",
+   "item": "J053"
+  }
+ }
+}
