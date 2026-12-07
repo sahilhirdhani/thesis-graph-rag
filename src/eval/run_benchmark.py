@@ -50,7 +50,7 @@ sys.path[:0] = [str(ROOT / "src" / d) for d in ("eval", "engine", "baselines", "
 
 CASE_FILES = {"benchmark": ROOT / "data" / "benchmark_48.json", "dev": ROOT / "data" / "dev" / "dev_cases.json"}
 SYSTEMS = ["llm_only", "rag", "no_ask", "ours"]
-import simulated_user as SU  # type:ignore
+import simulated_user as SU  # noqa: E402
 
 NO_INFO = SU.NO_INFO
 
@@ -59,10 +59,13 @@ NO_INFO = SU.NO_INFO
 # Simulated user
 # --------------------------------------------------------------------------- #
 def branches(case: dict) -> list[str]:
-    """The case's "If ..." outcome keys — one run per branch; [] if the case has no branches."""
+    """The situations of a case that needs clarification — one B4 run per situation, in which the
+    simulated clinician states that situation. They are the keys of expected_outcomes, whether written
+    as "If eGFR <30" (dev cases) or as a plain condition like "T2D present" (benchmark cases).
+    [] for cases that do not need clarification or have no outcomes."""
     outs = case.get("expected_outcomes") or {}
-    keys = [k for k in outs if re.match(r"^\s*if\b", k, re.I)]
-    return keys if case.get("requires_clarification") and len(keys) >= 2 else []
+    keys = [k for k in outs if str(k).strip()]
+    return keys if case.get("requires_clarification") and keys else []
 
 
 # --------------------------------------------------------------------------- #
