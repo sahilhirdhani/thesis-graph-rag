@@ -1,17 +1,24 @@
 {
  "case_id": "DEV_03",
- "branch": null,
- "simulated_reply": null,
  "system": "llm_only",
  "model": "qwen2.5:7b",
  "status": "ok",
  "query": "Under NICE NG203, which adults with CKD should be offered a renal ultrasound scan?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
  "answer": "According to NICE NG203, a renal ultrasound scan should be offered to all adults with CKD to assess the size, structure, and position of the kidneys, and to identify any structural abnormalities or complications. This recommendation is based on the need for accurate diagnosis and management of CKD.",
  "insufficient_evidence": false,
  "sources": [],
  "trace": "",
- "turns": [],
- "facts": {},
- "log": [],
- "seconds": 9.9
+ "seconds": 10.0,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer does not cover the specific conditions outlined in the reference and instead provides a general statement about the purpose of the ultrasound."
+ }
 }

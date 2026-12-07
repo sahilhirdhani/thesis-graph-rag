@@ -78,8 +78,13 @@ def cited(guideline: str, section: str, text: str) -> bool | None:
         r"(?<![\d.])" + re.escape(core) + r"(?![\d])", text) is not None
 
 
-def reference(case: dict, branch: str | None) -> str:
-    if branch:
+def reference(case: dict, run: dict | str | None) -> str:
+    """B4 on one of the case's own branches: that branch's outcome (B4's answer after its last
+    question is judged against what it was told). Everything else — B1-B3, which never ask, and
+    B4's simulated answers / "I don't know" runs — the case's full expected answer."""
+    branch = run.get("branch") if isinstance(run, dict) else run
+    source = run.get("branch_source", "case") if isinstance(run, dict) else ("case" if run else None)
+    if branch and source == "case":
         return case["expected_outcomes"][branch]
     if case.get("expected_answer"):
         return case["expected_answer"]
@@ -92,13 +97,15 @@ written by an expert from the guidelines.
 Score 2 = correct and covers the reference's key points (including any conditions or disagreements it mentions);
 1 = partly correct (misses a key point or condition, or is vague) but nothing wrong or unsafe;
 0 = wrong, contradicts the reference, gives an unsafe recommendation, or does not answer.
+If the reference covers several situations ("If X: ...; If Y: ..."), judge the answer against the situation that
+matches what the clinician added; if the clinician added nothing that decides it, the answer must cover each situation.
 Judge content, not style or length. Return JSON {"score": 0|1|2, "reason": "<one sentence>"}."""
 
 
 def judge(llm, case: dict, run: dict) -> dict:
     ctx = f"\nThe clinician later added: {run['simulated_reply']}" if run.get("simulated_reply") else ""
     msgs = [{"role": "system", "content": JUDGE_SYSTEM},
-            {"role": "user", "content": f"Question: {case['query']}{ctx}\n\nReference answer: {reference(case, run['branch'])}"
+            {"role": "user", "content": f"Question: {case['query']}{ctx}\n\nReference answer: {reference(case, run)}"
                                         f"\n\nAnswer to grade: {run['answer']}"}]
     schema = {"type": "object", "properties": {"score": {"type": "integer", "enum": [0, 1, 2]}, "reason": {"type": "string"}},
               "required": ["score", "reason"]}
@@ -130,7 +137,8 @@ def score_run(case: dict, run: dict, emb: Embedder | None) -> dict:
     turns = run.get("turns", [])
     first_vars = set(turns[0]["asked_vars"]) if turns else set()
     row = {"system": run["system"], "case_id": case["case_id"], "category": case["category"],
-           "branch": run.get("branch") or "", "status": run.get("status"),
+           "branch": run.get("branch") or "", "branch_source": run.get("branch_source") or "",
+           "status": run.get("status"),
            "requires_clarification": bool(case.get("requires_clarification")),
            "n_questions": len(turns), "asked_vars": " ".join(sorted(first_vars))}
     if run["system"] == "ours":
@@ -171,7 +179,10 @@ def aggregate(rows: list[dict]) -> dict:
              "judge_correct(2)": mean([None if r["judge"] is None else r["judge"] == 2 for r in rs]),
              "by_category": {}}
         if system == "ours":
-            s.update(asked_when_needed=mean([r["asked_when_needed"] for r in f]),
+            s.update(judge_case_branches=mean([r["judge"] for r in rs if r["branch_source"] == "case"]),
+                     judge_simulated_answers=mean([r["judge"] for r in rs if r["branch_source"] == "generated"]),
+                     runs_simulated_answers=sum(r["branch_source"] == "generated" for r in rs),
+                     asked_when_needed=mean([r["asked_when_needed"] for r in f]),
                      unnecessary_ask=mean([r["unnecessary_ask"] for r in f]),
                      factor_recall=mean([r["factor_recall"] for r in f]),
                      factor_precision=mean([r["factor_precision"] for r in f if r["asked_when_needed"]]),
@@ -198,7 +209,10 @@ def report(summary: dict, rows: list[dict], cases_name: str, runs: dict) -> str:
         L += ["\n## Clarification (B4)\n", "| Asked when needed | Unnecessary asks | Factor recall | Factor precision | "
               "Question similarity | Questions per run |", "|---|---|---|---|---|---|",
               f"| {fmt(v['asked_when_needed'])} | {fmt(v['unnecessary_ask'])} | {fmt(v['factor_recall'])} | "
-              f"{fmt(v['factor_precision'])} | {fmt(v['question_similarity'])} | {fmt(v['mean_questions'])} |"]
+              f"{fmt(v['factor_precision'])} | {fmt(v['question_similarity'])} | {fmt(v['mean_questions'])} |",
+              "", f"B4 judge on the case's own branches: {fmt(v['judge_case_branches'])}; on simulated answers to its "
+                  f"first question incl. 'I don't know' ({v['runs_simulated_answers']} runs): "
+                  f"{fmt(v['judge_simulated_answers'])}."]
     cats = sorted({c for v in summary.values() for c in v["by_category"]})
     L += ["\n## By category (judge mean / citation recall)\n", "| System | " + " | ".join(cats) + " |",
           "|---|" + "---|" * len(cats)]
@@ -270,7 +284,7 @@ def main() -> None:
             for system, rs in runs.items():
                 for r in rnd.sample(rs, min(args.sample, len(rs))):
                     w.writerow([system, r["case_id"], r.get("branch") or "", r["query"], r.get("simulated_reply") or "",
-                                reference(cases[r["case_id"]], r.get("branch")), r.get("answer", ""), "", ""])
+                                reference(cases[r["case_id"]], r), r.get("answer", ""), "", ""])
     for s, v in summary.items():
         print(f"{SYSTEM_LABEL[s]:26s} runs {v['runs']:3d}  citation {v['citation_recall']}  judge {v['judge_mean']}"
               + (f"  asked-when-needed {v['asked_when_needed']}  unnecessary {v['unnecessary_ask']}  "

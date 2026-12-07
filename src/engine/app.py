@@ -33,6 +33,8 @@ Location: <project>/src/engine/app.py
 from __future__ import annotations
 
 import argparse
+import copy
+import itertools
 import json
 import sys
 import time
@@ -40,10 +42,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingest"))
-import answer as A  # type:ignore
-import evaluator as E  # type:ignore
-import planner as P  # type:ignore
-from llm import Ollama  # type:ignore
+import answer as A  # noqa: E402
+import evaluator as E  # noqa: E402
+import planner as P  # noqa: E402
+from llm import Ollama  # noqa: E402
 
 MAX_TURNS = 3          # clarifying questions per session
 K_SEEDS = 10           # retrieved items used as entry points into the graph
@@ -54,7 +56,7 @@ MAX_RETRIEVED = 2      # extra retrieved recommendations shown to the LLM (marke
 
 def load_retriever():
     try:
-        from build_index import Retriever # type:ignore
+        from build_index import Retriever
         return Retriever()
     except (FileNotFoundError, ImportError) as e:
         print(f"[warning] no retrieval index ({e}); continuing with the graph only", file=sys.stderr)
@@ -75,7 +77,103 @@ class Session:
         self.pending: list[str] = []          # variables of the question waiting for a reply
         self.pending_question = ""
         self.n_questions = 0
+        self.unknown: set[str] = set()        # asked, but the user could not say
+        self.turns: list[tuple[str, str]] = []  # (clarifying question, reply)
+        self.reply_facts: dict = {}           # facts from the replies themselves (they win over everything)
+        self.lookup = False                   # a "what does guideline X say" question: nothing to ask
+        self._last = None                     # (evaluation, focus, targets) of the last step
         self.log: list[dict] = []
+
+    def fork(self) -> "Session":
+        """A copy of the dialogue state (to try different replies to the same question)."""
+        s = copy.copy(self)
+        s.facts, s.interventions, s.asked_before = dict(self.facts), set(self.interventions), set(self.asked_before)
+        s.pending, s.unknown, s.log = list(self.pending), set(self.unknown), copy.deepcopy(self.log)
+        s.turns, s.reply_facts = list(self.turns), dict(self.reply_facts)
+        return s
+
+    # ------------------------------------------------------------- possible answers
+    def options(self, var: str, limit: int = 4) -> list[tuple[str, object]]:
+        """The answers to a question about `var` that lead to different outcomes, as (label, value).
+        Used to show the outcome for each possible answer, and by the evaluation's simulated user."""
+        v = E.VARIABLES[var]
+        base_conflicts = set(E.derive(dict(self.facts))[1])
+
+        def consistent(val) -> bool:
+            """False if this answer contradicts what is already known (diabetes 'none' when the user said
+            the patient has diabetes; an eGFR outside a stated range)."""
+            if isinstance(self.facts.get(var), dict) and isinstance(val, (int, float)):
+                lo, hi = E.bounds(self.facts[var])
+                return lo <= val <= hi
+            return not (set(E.derive({**self.facts, var: val})[1]) - base_conflicts)
+
+        if v.type == "bool":
+            return [(f"{var} = {lab}", val) for lab, val in (("yes", True), ("no", False)) if consistent(val)]
+        if v.type == "category":
+            vals = [x for x in v.values if x != "any" and consistent(x)]
+            return [(f"{var} = {x}", x) for x in vals][:max(limit, len(vals))]
+        ev, focus, targets = self._last
+        cuts = set()
+        for rid in focus:
+            for c in self.graph.rules[rid].conditions:
+                cv, op, val = E.kg._canonical(c)
+                if cv == var:
+                    con = E.kg._constraint(cv, op, val)
+                    cuts |= {x for x in (con[1], con[3]) if abs(x) != E.INF}
+        cuts = sorted(cuts)
+        if not cuts:
+            return []
+        lo_r, hi_r = v.range or (-E.INF, E.INF)
+        step0 = min(max(1.0, abs(cuts[0]) * 0.2), abs(cuts[0]) / 2) if cuts[0] else 1.0
+        reps = [max(lo_r, cuts[0] - step0)]
+        reps += [(a + b) / 2 for a, b in zip(cuts, cuts[1:])]
+        reps += [min(hi_r, cuts[-1] + max(1.0, abs(cuts[-1]) * 0.2))]
+        out, seen = [], set()
+        for x in reps:
+            x = round(x, 1)
+            if not consistent(x):
+                continue
+            e2 = E.evaluate(self.graph, {**self.facts, var: x}, focus, targets=targets)
+            sig = frozenset((r.rule.id, r.status) for r in e2.results.values())
+            if sig not in seen:
+                seen.add(sig)
+                out.append((f"{var} = {x:g}{(' ' + v.unit) if v.unit else ''}", x))
+        return out[:limit]
+
+    def branch_outcomes(self, ev: E.Evaluation, focus: set[str], max_vars: int = 2, max_branches: int = 6) -> list[dict]:
+        """For facts the user could not give: what applies under each possible answer."""
+        targets = ev.targets or None
+        sib = E.sibling_rules(self.graph, focus)
+        wide = focus | sib
+
+        def outcome(facts):
+            e2 = E.evaluate(self.graph, facts, wide, targets=targets)
+            return frozenset(f"{E.action_label(r.rule)} [{E.SOURCE_LABEL[r.rule.source]} {r.rule.rec['local_id']}]"
+                             for r in e2.by_status(E.APPLIES)
+                             if not targets or r.rule.target in targets or r.rule.id in sib)
+        # only the unknown facts whose answer actually changes what applies
+        vars_ = []
+        for v in sorted(self.unknown):
+            if v in self.facts or v not in E.VARIABLES:
+                continue
+            opts_v = self.options(v)
+            if len({outcome({**self.facts, v: val}) for _, val in opts_v}) > 1:
+                vars_.append(v)
+        vars_ = vars_[:max_vars]
+        if not vars_:
+            return []
+        opts = [self.options(v) for v in vars_]
+        branches: dict[frozenset, dict] = {}
+        for combo in itertools.islice(itertools.product(*opts), max_branches):
+            facts = {**self.facts, **{v: val for (lab, val), v in zip(combo, vars_)}}
+            lines = sorted(outcome(facts))
+            key = frozenset(lines)
+            label = " and ".join(lab for lab, _ in combo)
+            if key in branches:
+                branches[key]["labels"].append(label)
+            else:
+                branches[key] = {"labels": [label], "applies": lines or ["no recommendation applies"]}
+        return list(branches.values())
 
     # ------------------------------------------------------------------ public
     def start(self, query: str) -> dict:
@@ -83,7 +181,11 @@ class Session:
         t0 = time.time()
         ex = A.extract_query(self.llm, self.query)
         self.facts, self.interventions = dict(ex["facts"]), set(ex["interventions"])
+        # "What does NICE say about ...?" asks for the guideline's content, not about a patient: answer it
+        # (with every condition the recommendation has) instead of asking about a patient nobody described
+        self.lookup = ex.get("question_type") == "lookup"
         self.log.append({"event": "query", "text": self.query, "facts": dict(self.facts),
+                         "question_type": ex.get("question_type"),
                          "interventions": sorted(self.interventions), "problems": ex["problems"],
                          "seconds": round(time.time() - t0, 1)})
         return self._step()
@@ -93,9 +195,21 @@ class Session:
             raise RuntimeError("no question is waiting for a reply")
         t0 = time.time()
         ex = A.extract_reply(self.llm, text, self.pending, self.pending_question)
-        self.facts.update(ex["facts"])                         # a reply overrides what was said before
-        self.log.append({"event": "reply", "text": text, "facts": ex["facts"], "unknown": sorted(ex["unknown"]),
-                         "problems": ex["problems"], "seconds": round(time.time() - t0, 1)})
+        self.turns.append((self.pending_question, text))
+        # Re-read the WHOLE dialogue: a reply often carries more than what was asked ("no diabetes, but he
+        # is hypertensive"). New facts from it are added; what the replies state directly wins over both
+        # the dialogue reading and the first reading of the question.
+        dlg = A.extract_dialogue(self.llm, self.query, self.turns)
+        self.reply_facts.update(ex["facts"])
+        added = {k: v for k, v in dlg["facts"].items() if k not in self.facts and k not in self.reply_facts}
+        self.facts.update(added)
+        self.facts.update(self.reply_facts)
+        self.facts, _, _ = A.tidy_extraction(self.facts, set(), "")
+        self.unknown |= (set(self.pending) - set(self.facts)) | set(ex["unknown"])
+        self.unknown -= set(self.facts)
+        self.log.append({"event": "reply", "text": text, "facts": ex["facts"], "dialogue_facts_added": added,
+                         "unknown": sorted(ex["unknown"]), "problems": ex["problems"] + dlg["problems"],
+                         "seconds": round(time.time() - t0, 1)})
         self.pending, self.pending_question = [], ""
         return self._step()
 
@@ -103,7 +217,10 @@ class Session:
     def _retrieve(self, scope: set[str]) -> list[dict]:
         if self.retriever is None:
             return []
-        return self.retriever.search(self.query, k=len(self.retriever.items), sources=sorted(scope))
+        return self.retriever.search(self.dialogue(), k=len(self.retriever.items), sources=sorted(scope))
+
+    def dialogue(self) -> str:
+        return A.dialogue_text(self.query, self.turns)
 
     def _seeds(self, hits: list[dict]) -> list[str]:
         seeds = []
@@ -130,10 +247,17 @@ class Session:
         asked_targets = self.interventions - {"other"}     # only what the QUESTION asks about engages rules
         ev = E.evaluate(self.graph, self.facts, focus, targets=asked_targets or None)
         plan, ev = P.plan(self.graph, ev, self.query, self.asked_before)
+        if self.lookup:
+            # a guideline lookup has no patient to check against: every rule on the asked topic is part of
+            # the answer, stated with its conditions ("if eGFR < 30: ...")
+            for r in ev.results.values():
+                if r.status == E.POSSIBLE and r.rule.target in asked_targets:
+                    r.on_topic = True
+        self._last = (ev, focus, asked_targets or None)
         step = {"event": "step", "scope": sorted(scope), "seeds": seeds, "targets": sorted(targets),
                 "focus_rules": len(focus), "plan": plan.action, "ask": plan.ask, "reasons": plan.reasons}
 
-        if self.ask and plan.action == "ask" and self.n_questions < self.max_turns:
+        if self.ask and not self.lookup and plan.action == "ask" and self.n_questions < self.max_turns:
             question = A.phrase_question(self.llm, plan.ask, self.query, plan.reasons)
             self.pending, self.pending_question = list(plan.ask), question
             self.asked_before |= set(plan.ask)
@@ -144,7 +268,7 @@ class Session:
                     "turn": self.n_questions}
 
         res = self._answer(ev, plan, ranked, focus)
-        step.update(answer=res["answer"], insufficient_evidence=res["insufficient_evidence"],
+        step.update(answer=res["answer"], insufficient_evidence=res["insufficient_evidence"], unknown=sorted(self.unknown),
                     trace=res["trace"], sources=res["sources"], evidence=res.get("evidence", ""),
                     seconds=round(time.time() - t0, 1))
         self.log.append(step)
@@ -161,7 +285,12 @@ class Session:
         rationale = self._rationale([r.rule.rec_id for r in relevant], score)
         in_pack = {r.rule.rec_id for r in relevant}
         extra = [h for h in ranked[:self.k] if h["kind"] == "rec" and h["id"] not in in_pack][:MAX_RETRIEVED]
-        return A.compose_answer(self.llm, self.query, ev, plan, rationale, extra)
+        sib = E.add_applying_siblings(self.graph, ev, focus)       # e.g. "monitor instead" in the same rec
+        if sib:
+            relevant_ids = {r.rule.rec_id for r in relevant} | {ev.results[r].rule.rec_id for r in sib}
+            rationale = self._rationale(list(dict.fromkeys(relevant_ids)), score)
+        branches = self.branch_outcomes(ev, focus)
+        return A.compose_answer(self.llm, self.dialogue(), ev, plan, rationale, extra, branches=branches)
 
     def _rationale(self, rec_ids: list[str], score: dict) -> list[dict]:
         """Best-matching rationale chunk for each relevant recommendation, MAX_RATIONALE in total."""

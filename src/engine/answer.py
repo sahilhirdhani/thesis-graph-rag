@@ -23,10 +23,10 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kg"))
-import evaluator as E  # type:ignore
-from extract_rules import TARGETS  # type:ignore
-from llm import LLMError  # type:ignore
-from variables import VARIABLES, normalize  # type:ignore
+import evaluator as E  # noqa: E402
+from extract_rules import TARGETS  # noqa: E402
+from llm import LLMError  # noqa: E402
+from variables import VARIABLES, normalize  # noqa: E402
 
 ASKABLE_TARGETS = [t for t in TARGETS if t != "other"]
 
@@ -46,8 +46,10 @@ def _catalogue() -> str:
 
 
 _VALUE = {"anyOf": [{"type": "number"}, {"type": "string"}, {"type": "boolean"}]}
-_FACT = {"type": "object", "properties": {"var": {"type": "string", "enum": list(VARIABLES)}, "value": _VALUE,
-                                           "unit": {"type": "string"}}, "required": ["var", "value", "unit"]}
+_FACT = {"type": "object", "properties": {"var": {"type": "string", "enum": list(VARIABLES)},
+                                           "op": {"type": "string", "enum": ["eq", "lt", "le", "gt", "ge"]},
+                                           "value": _VALUE, "unit": {"type": "string"}},
+         "required": ["var", "op", "value", "unit"]}
 
 
 def _clean_facts(items: list[dict]) -> tuple[dict, list[str]]:
@@ -55,11 +57,15 @@ def _clean_facts(items: list[dict]) -> tuple[dict, list[str]]:
     facts, problems = {}, []
     for f in items or []:
         name, val, unit = f.get("var"), f.get("value"), (f.get("unit") or None)
+        op = f.get("op") or "eq"
         if name not in VARIABLES:
             problems.append(f"unknown variable {name!r}")
             continue
         try:
-            facts[name] = normalize(name, val, unit)
+            if op != "eq" and VARIABLES[name].type == "number":      # a range ("eGFR below 30")
+                facts[name] = {"op": op, "value": normalize(name, val, unit)}
+            else:
+                facts[name] = normalize(name, val, unit)
         except (ValueError, TypeError) as e:
             problems.append(str(e))
     return facts, problems
@@ -75,13 +81,21 @@ EXTRACT_SYSTEM = """You read a clinical question about chronic kidney disease (C
 Rules for facts
 - Only facts that are explicitly stated. Never guess or fill in typical values.
 - Give numbers with the unit written in the question (e.g. 310 with unit "mg/g"); use "" when there is no unit.
+- "op" is "eq" for an exact value; for a range use lt/le/gt/ge ("eGFR below 30" -> op "lt", value 30).
+- "question_type": "case" when the question is about a particular patient (even a sketchy one);
+  "lookup" when it only asks what a guideline says ("What does NICE recommend for ...?") with no patient.
 - The treatment being ASKED ABOUT is not a fact. "Should an SGLT2 inhibitor be started?" -> intervention SGLT2i,
   no starting_sglt2i fact. Only use starting_*/on_* when the text says it is already happening
   ("is taking", "already on" -> on_*; "starts", "has just started", "is being started on" -> starting_*).
 - A named guideline sets "guideline": KDIGO_2024, NICE_NG203, UKKA_2023, ADA_2025, ADA_2024;
   "ADA" or "ADA Standards of Care" without a year -> "ADA".
 - "adult" -> age_group adult; "child", "young person" -> age_group child.
-- "diabetes" without a type -> has_diabetes true; "type 2 diabetes", "T2D" -> diabetes_type T2.
+- "diabetes" without a type -> has_diabetes true; "type 2 diabetes", "T2D" -> diabetes_type T2 (then no has_diabetes).
+- A number already gives its category: with an eGFR value do not add ckd_g_category; with an ACR value do not add
+  uacr_a_category; with an age do not add age_group. Only give a category when the text names it ("CKD G3b").
+- Leave "guideline" out unless a guideline is named.
+- Interventions: list only what the question asks about. dual_RAS_blockade only if the question is about
+  COMBINING an ACE inhibitor with an ARB; a question about one ACE inhibitor or ARB is ACEi_ARB.
 
 Interventions: {targets}
 
@@ -92,30 +106,35 @@ Variables:
 EXTRACT_EXAMPLES = [
     ("A 62-year-old man with type 2 diabetes, eGFR 41 and urine ACR 310 mg/g is on maximum-dose losartan. "
      "Should we add finerenone?",
-     {"facts": [{"var": "age", "value": 62, "unit": "years"}, {"var": "sex", "value": "male", "unit": ""},
-                {"var": "diabetes_type", "value": "T2", "unit": ""}, {"var": "eGFR", "value": 41, "unit": ""},
-                {"var": "uACR", "value": 310, "unit": "mg/g"}, {"var": "on_rasi", "value": True, "unit": ""},
-                {"var": "rasi_max_tolerated", "value": True, "unit": ""}],
+     {"question_type": "case", "facts": [{"var": "age", "op": "eq", "value": 62, "unit": "years"}, {"var": "sex", "op": "eq", "value": "male", "unit": ""},
+                {"var": "diabetes_type", "op": "eq", "value": "T2", "unit": ""}, {"var": "eGFR", "op": "eq", "value": 41, "unit": ""},
+                {"var": "uACR", "op": "eq", "value": 310, "unit": "mg/g"}, {"var": "on_rasi", "op": "eq", "value": True, "unit": ""},
+                {"var": "rasi_max_tolerated", "op": "eq", "value": True, "unit": ""}],
       "interventions": ["ns_MRA"]}),
     ("Per NICE, what blood pressure should we aim for in an adult with CKD and an ACR of 85 mg/mmol?",
-     {"facts": [{"var": "guideline", "value": "NICE_NG203", "unit": ""}, {"var": "age_group", "value": "adult", "unit": ""},
-                {"var": "uACR", "value": 85, "unit": "mg/mmol"}],
+     {"question_type": "case", "facts": [{"var": "guideline", "op": "eq", "value": "NICE_NG203", "unit": ""}, {"var": "age_group", "op": "eq", "value": "adult", "unit": ""},
+                {"var": "uACR", "op": "eq", "value": 85, "unit": "mg/mmol"}],
       "interventions": ["BP_target"]}),
     ("My patient already takes dapagliflozin and plans to fast for Ramadan. Can she continue it?",
-     {"facts": [{"var": "sex", "value": "female", "unit": ""}, {"var": "on_sglt2i", "value": True, "unit": ""},
-                {"var": "intermittent_fasting", "value": True, "unit": ""}],
+     {"question_type": "case", "facts": [{"var": "sex", "op": "eq", "value": "female", "unit": ""}, {"var": "on_sglt2i", "op": "eq", "value": True, "unit": ""},
+                {"var": "intermittent_fasting", "op": "eq", "value": True, "unit": ""}],
       "interventions": ["SGLT2i"]}),
-    ("What do the ADA Standards say about metformin when eGFR is 28?",
-     {"facts": [{"var": "guideline", "value": "ADA", "unit": ""}, {"var": "eGFR", "value": 28, "unit": ""}],
+    ("A man with CKD and an eGFR of 35 is being started on ramipril today. When should his potassium be rechecked?",
+     {"question_type": "case", "facts": [{"var": "sex", "op": "eq", "value": "male", "unit": ""}, {"var": "eGFR", "op": "eq", "value": 35, "unit": ""},
+                {"var": "starting_rasi", "op": "eq", "value": True, "unit": ""}],
+      "interventions": ["potassium_creatinine_monitoring"]}),
+    ("What do the ADA Standards say about metformin when eGFR is below 30?",
+     {"question_type": "lookup", "facts": [{"var": "guideline", "op": "eq", "value": "ADA", "unit": ""}, {"var": "eGFR", "op": "lt", "value": 30, "unit": ""}],
       "interventions": ["metformin"]}),
 ]
 
 
 def _extract_schema() -> dict:
     return {"type": "object", "properties": {
+        "question_type": {"type": "string", "enum": ["case", "lookup"]},
         "facts": {"type": "array", "items": _FACT},
         "interventions": {"type": "array", "items": {"type": "string", "enum": list(TARGETS)}}},
-        "required": ["facts", "interventions"]}
+        "required": ["question_type", "facts", "interventions"]}
 
 
 def extract_query(llm, query: str) -> dict:
@@ -131,7 +150,47 @@ def extract_query(llm, query: str) -> dict:
                  {"role": "user", "content": "Fix these problems and return the full JSON again:\n- " + "\n- ".join(problems)}]
         data = llm.chat_json(msgs, _extract_schema(), num_predict=600)
         facts, problems = _clean_facts(data.get("facts"))
-    return {"facts": facts, "interventions": set(data.get("interventions") or []), "problems": problems}
+    interventions = set(data.get("interventions") or []) & set(TARGETS)
+    facts, interventions, notes = tidy_extraction(facts, interventions, query)
+    return {"facts": facts, "interventions": interventions, "problems": problems + notes,
+            "question_type": data.get("question_type", "case")}
+
+
+_COMBINE_WORDS = ("dual", "combin", "together", "both", " plus ", "double")
+
+
+def tidy_extraction(facts: dict, interventions: set[str], text: str) -> tuple[dict, set[str], list[str]]:
+    """Remove what a small model tends to add on top of the text:
+    - a category next to the number it comes from (eGFR 60 + 'G3a' -> keep the number; the code derives the category),
+    - has_diabetes next to diabetes_type, guideline 'any' (= no guideline named),
+    - dual_RAS_blockade when the text says nothing about combining two RAS blockers."""
+    facts, notes = dict(facts), []
+    for base, derived in (("eGFR", "ckd_g_category"), ("uACR", "uacr_a_category"), ("age", "age_group"),
+                          ("diabetes_type", "has_diabetes"), ("dialysis_modality", "dialysis")):
+        if base in facts and derived in facts and not isinstance(facts[base], dict):
+            notes.append(f"dropped {derived}={facts[derived]!r} (derived from {base})")
+            del facts[derived]
+    if facts.get("guideline") == "any":
+        del facts["guideline"]
+    low = f" {text.lower()} "
+    if "dual_RAS_blockade" in interventions and not any(w in low for w in _COMBINE_WORDS):
+        interventions = (interventions - {"dual_RAS_blockade"}) | {"ACEi_ARB"}
+        notes.append("dual_RAS_blockade -> ACEi_ARB (no combination mentioned)")
+    return facts, interventions, notes
+
+
+def dialogue_text(query: str, turns: list[tuple[str, str]]) -> str:
+    """The question plus every clarifying exchange so far, as one text."""
+    out = [query.strip()]
+    for q, a in turns:
+        out.append(f"Clarifying question: {q}\nClinician's answer: {a}")
+    return "\n".join(out)
+
+
+def extract_dialogue(llm, query: str, turns: list[tuple[str, str]]) -> dict:
+    """Facts from the WHOLE dialogue (question + replies), so information the clinician volunteers in a
+    reply ("no, and she also has hypertension") is used even when it was not asked for."""
+    return extract_query(llm, dialogue_text(query, turns))
 
 
 # --------------------------------------------------------------------------- #
@@ -140,7 +199,8 @@ def extract_query(llm, query: str) -> dict:
 REPLY_SYSTEM = """A clinician was asked a clarifying question about a patient with CKD and replied.
 Extract the facts the reply gives for the variables that were asked about (and any other variable it clearly states).
 Put asked variables the reply says are unknown ("not sure", "don't know", "not measured") in "unknown".
-Give numbers with the unit written in the reply ("" if none). Use only the variables listed.
+Give numbers with the unit written in the reply ("" if none); "op" is "eq" for an exact value and lt/le/gt/ge
+for a range ("eGFR under 30" -> op "lt", value 30). Use only the variables listed.
 
 Variables:
 {catalogue}
@@ -149,11 +209,15 @@ Variables:
 REPLY_EXAMPLES = [
     ("Asked about: pregnant, reliable_contraception\nQuestion: Is she pregnant, and is she using reliable contraception?\n"
      "Reply: No, she isn't pregnant and she's on the combined pill.",
-     {"facts": [{"var": "pregnant", "value": False, "unit": ""}, {"var": "reliable_contraception", "value": True, "unit": ""}],
+     {"facts": [{"var": "pregnant", "op": "eq", "value": False, "unit": ""}, {"var": "reliable_contraception", "op": "eq", "value": True, "unit": ""}],
       "unknown": []}),
     ("Asked about: serum_potassium, on_sglt2i\nQuestion: What is the serum potassium, and is the patient already on an SGLT2 inhibitor?\n"
      "Reply: Not measured recently. He has been on empagliflozin for a year.",
-     {"facts": [{"var": "on_sglt2i", "value": True, "unit": ""}], "unknown": ["serum_potassium"]}),
+     {"facts": [{"var": "on_sglt2i", "op": "eq", "value": True, "unit": ""}], "unknown": ["serum_potassium"]}),
+    ("Asked about: eGFR, hba1c\nQuestion: What is the eGFR, and the latest HbA1c?\n"
+     "Reply: eGFR is under 30; HbA1c 61 mmol/mol.",
+     {"facts": [{"var": "eGFR", "op": "lt", "value": 30, "unit": ""}, {"var": "hba1c", "op": "eq", "value": 61, "unit": "mmol/mol"}],
+      "unknown": []}),
 ]
 
 
@@ -217,8 +281,17 @@ Rules
 - If guidelines disagree (DISAGREEMENT), say so and give each guideline's position; do not pick a winner.
 - An EXCEPTION is not a disagreement: state the main recommendation and when the exception overrides it.
 - For "APPLIES ONLY IF" items, state the condition ("if the patient has ..., then ...").
-- If something depends on an unknown fact, say "if ..., then ...".
+- If "OUTCOME FOR EACH POSSIBLE ANSWER" is given, the clinician could not supply those facts: answer
+  for EVERY listed case separately ("If ...: ...; if ...: ..."), citing the recommendations listed for it.
+- If something depends on a fact that is still unknown (the clinician could not say), do not pick one: give the
+  answer for EACH possibility listed under "WOULD APPLY DEPENDING ON UNKNOWN FACTS", one "If ..., then ..." each,
+  and say which fact would decide it.
 - State the assumptions in one sentence if there are any.
+- "DOES NOT APPLY TO THIS PATIENT" items answer the question too: say plainly that the recommendation does not
+  apply to this patient and why (the condition it needs and the patient's value), and what applies instead if listed.
+  This is an answer, NOT insufficient evidence.
+- Keep the interventions exactly as labelled (e.g. "combining an ACE inhibitor with an ARB" is not "an ARB").
+- Use everything the clinician said in the dialogue (question and answers to clarifying questions).
 - If the evidence does not address the question, set "insufficient_evidence" to true and explain briefly what is missing.
 - Write 3-8 sentences for the clinician. No headings.
 Return JSON {"insufficient_evidence": true|false, "answer": "..."}."""
@@ -229,8 +302,8 @@ def _rec_block(r: E.RuleResult) -> str:
     label = f"{E.SOURCE_LABEL[r.rule.source]} {rec['local_id']}"
     grade = rec.get("grade_raw") or rec.get("year_tag") or ""
     met = "; ".join(f"{E._fmt_cond(c)} ✓" for c, ok in r.checks if ok is True) or "applies to everyone with CKD"
-    return (f"[{label}] grade {grade or 'n/a'}, p.{rec['page']}: {r.rule.verb} {r.rule.target}"
-            f"{(' (' + r.rule.detail + ')') if r.rule.detail else ''}\n  met: {met}\n  text: {rec['text'][:500]}")
+    return (f"[{label}] grade {grade or 'n/a'}, p.{rec['page']}: {E.action_label(r.rule)}"
+            f"\n  met: {met}\n  text: {rec['text'][:500]}")
 
 
 def evidence_pack(ev: E.Evaluation, plan, rationale: list[dict], retrieved: list[dict], max_recs: int = 8) -> str:
@@ -249,7 +322,16 @@ def evidence_pack(ev: E.Evaluation, plan, rationale: list[dict], retrieved: list
     if possible:
         out.append("\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:")
         for r in list(possible.values())[:max_recs]:
-            out.append(_rec_block(r) + f"\n  depends on: {', '.join(r.missing)}")
+            open_ = " AND ".join(E._fmt_cond(c) for c, ok in r.checks if ok is None)
+            out.append(_rec_block(r) + f"\n  applies only if: {open_ or ', '.join(r.missing)} (not known for this patient)")
+    excl = E.not_applying(ev)
+    if excl:
+        out.append("\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):")
+        for r, fails in excl:
+            rec = r.rule.rec
+            why = "; ".join(f"requires {E._fmt_cond(c)}, but the patient has {val}" for c, val in fails)
+            out.append(f"[{E.SOURCE_LABEL[r.rule.source]} {rec['local_id']}] p.{rec['page']}: {E.action_label(r.rule)}"
+                       f"\n  does not apply because: {why}\n  text: {rec['text'][:400]}")
     cond = conditional_rules(ev)
     if cond:
         out.append("\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):")
@@ -258,15 +340,15 @@ def evidence_pack(ev: E.Evaluation, plan, rationale: list[dict], retrieved: list
         ra, rb = ev.results[c["a"]].rule, ev.results[c["b"]].rule
         if ev.results[c["a"]].engaged and ev.results[c["b"]].engaged:
             state = "applies now" if c["active"] else f"depends on {', '.join(c['missing']) or 'a condition above'}"
-            la = f"{ra.verb} {ra.target} [{E.SOURCE_LABEL[ra.source]} {ra.rec['local_id']}]"
-            lb = f"{rb.verb} {rb.target} [{E.SOURCE_LABEL[rb.source]} {rb.rec['local_id']}]"
+            la = f"{E.action_label(ra)} [{E.SOURCE_LABEL[ra.source]} {ra.rec['local_id']}]"
+            lb = f"{E.action_label(rb)} [{E.SOURCE_LABEL[rb.source]} {rb.rec['local_id']}]"
             if c.get("kind", "disagreement") == "disagreement":
                 out.append(f"\nDISAGREEMENT between guidelines ({c['type']}, {state}): {la} vs {lb}")
             else:
                 neg, pos = (la, lb) if ra.verb in E.NEGATIVE_VERBS else (lb, la)
                 out.append(f"\nEXCEPTION ({state}): {neg} overrides {pos} when its conditions hold")
     for g in ev.gaps:
-        out.append(f"\nCOVERAGE DIFFERENCE on {g['target']}: recommended by "
+        out.append(f"\nCOVERAGE DIFFERENCE on {E.TARGET_LABEL.get(g['target'], g['target'])}: recommended by "
                    f"{', '.join(E.SOURCE_LABEL[s] for s in g['covered_by'])}; no applicable recommendation in "
                    f"{', '.join(E.SOURCE_LABEL[s] for s in g['not_covered_by'])}")
     for v in ev.version_diffs:
@@ -310,14 +392,18 @@ def decision_trace(ev: E.Evaluation, plan) -> str:
             continue
         seen.add(r.rule.rec_id)
         met = " AND ".join(f"{E._fmt_cond(c)} ✓" for c, _ in r.checks) or "(applies to everyone)"
-        lines.append(f"• {r.rule.verb} {r.rule.target} — {E.cite(r.rule)}\n    because {met}")
+        lines.append(f"• {E.action_label(r.rule)} — {E.cite(r.rule)}\n    because {met}")
     for r in ev.by_status(E.POSSIBLE):
         if r.engaged and r.rule.rec_id not in seen:
             seen.add(r.rule.rec_id)
-            lines.append(f"• {r.rule.verb} {r.rule.target} — {E.cite(r.rule)}\n    only if {', '.join(r.missing)} (unknown)")
+            open_ = " AND ".join(E._fmt_cond(c) for c, ok in r.checks if ok is None) or ", ".join(r.missing)
+            lines.append(f"• {E.action_label(r.rule)} — {E.cite(r.rule)}\n    only if {open_} (not known yet)")
     for r in conditional_rules(ev):
-        lines.append(f"• {r.rule.verb} {r.rule.target} — {E.cite(r.rule)}\n    only if {'; '.join(r.rule.unmodelled)} "
+        lines.append(f"• {E.action_label(r.rule)} — {E.cite(r.rule)}\n    only if {'; '.join(r.rule.unmodelled)} "
                      f"(not checkable from the facts)")
+    for r, fails in E.not_applying(ev):
+        why = "; ".join(f"needs {E._fmt_cond(c)}, patient has {val}" for c, val in fails)
+        lines.append(f"• Does NOT apply: {E.action_label(r.rule)} — {E.cite(r.rule)}\n    because it {why}")
     for a in plan.assumptions:
         lines.append(f"• Assumed: {a}")
     for c in plan.caveats[:5]:
@@ -332,6 +418,10 @@ def sources(ev: E.Evaluation, rationale: list[dict], retrieved: list[dict]) -> l
             s = E.cite(r.rule)
             if s not in out:
                 out.append(s)
+    for r, _ in E.not_applying(ev):
+        s = E.cite(r.rule)
+        if s not in out:
+            out.append(s)
     for h in retrieved:
         s = f"{E.SOURCE_LABEL[h['source']]} {h['id'].split(':', 1)[1]}, p.{h['page']}"
         if h["kind"] == "rec" and s not in out:
@@ -343,13 +433,24 @@ ABSTAIN_TEXT = ("I can't answer this from the guidelines available to me (KDIGO 
                 "UKKA 2023): none of them contains a recommendation that addresses this question.")
 
 
-def compose_answer(llm, query: str, ev: E.Evaluation, plan, rationale: list[dict], retrieved: list[dict]) -> dict:
-    has_rules = any(r.status == E.APPLIES or (r.status == E.POSSIBLE and r.engaged) for r in ev.results.values())
+def branch_block(branches: list[dict]) -> str:
+    if not branches:
+        return ""
+    out = ["\nOUTCOME FOR EACH POSSIBLE ANSWER (the clinician could not say):"]
+    for b in branches:
+        out.append(f"- If {' or '.join(b['labels'])}: " + "; ".join(b["applies"]))
+    return "\n".join(out)
+
+
+def compose_answer(llm, query: str, ev: E.Evaluation, plan, rationale: list[dict], retrieved: list[dict],
+                   branches: list[dict] | None = None) -> dict:
+    has_rules = any(r.status == E.APPLIES or (r.status == E.POSSIBLE and r.engaged) for r in ev.results.values()) \
+        or bool(E.not_applying(ev)) or bool(conditional_rules(ev))
     if not has_rules and not retrieved:
         return {"insufficient_evidence": True, "answer": ABSTAIN_TEXT, "trace": "", "sources": []}
-    pack = evidence_pack(ev, plan, rationale, retrieved)
+    pack = evidence_pack(ev, plan, rationale, retrieved) + branch_block(branches or [])
     msgs = [{"role": "system", "content": ANSWER_SYSTEM},
-            {"role": "user", "content": f"Question: {query}\n\nEVIDENCE\n{pack}"}]
+            {"role": "user", "content": f"Question (with any clarifying dialogue):\n{query}\n\nEVIDENCE\n{pack}"}]
     schema = {"type": "object", "properties": {"insufficient_evidence": {"type": "boolean"}, "answer": {"type": "string"}},
               "required": ["insufficient_evidence", "answer"]}
     try:
@@ -358,8 +459,13 @@ def compose_answer(llm, query: str, ev: E.Evaluation, plan, rationale: list[dict
         data = {"insufficient_evidence": False, "answer": f"(answer generation failed: {e})"}
     if data.get("insufficient_evidence") and not has_rules:
         data["answer"] = ABSTAIN_TEXT + " " + data.get("answer", "")
+    trace = decision_trace(ev, plan)
+    if branches:
+        trace += "\n• Not known, so each possibility is shown:" + "".join(
+            f"\n    if {' or '.join(b['labels'])}: {'; '.join(b['applies'])}" for b in branches)
     return {"insufficient_evidence": bool(data.get("insufficient_evidence")), "answer": data.get("answer", "").strip(),
-            "trace": decision_trace(ev, plan), "sources": sources(ev, rationale, retrieved), "evidence": pack}
+            "trace": trace, "sources": sources(ev, rationale, retrieved), "evidence": pack,
+            "branches": branches or []}
 
 
 def format_answer(res: dict) -> str:

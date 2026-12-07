@@ -1,17 +1,24 @@
 {
  "case_id": "DEV_08",
- "branch": null,
- "simulated_reply": null,
  "system": "llm_only",
  "model": "qwen2.5:7b",
  "status": "ok",
  "query": "A patient with CKD (eGFR 30) on insulin with HbA1c 50 mmol/mol is starting an SGLT2 inhibitor. Should the insulin be reduced?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
  "answer": "Insufficient evidence from the provided guidelines suggests whether insulin should be reduced when starting an SGLT2 inhibitor in a patient with CKD and elevated HbA1c. The guidelines do not provide specific recommendations on adjusting insulin doses in this context.",
  "insufficient_evidence": true,
  "sources": [],
  "trace": "",
- "turns": [],
- "facts": {},
- "log": [],
- "seconds": 7.7
+ "seconds": 7.5,
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it acknowledges the lack of specific guidelines but does not accurately reflect the UKKA's recommendation for eGFR 30."
+ }
 }

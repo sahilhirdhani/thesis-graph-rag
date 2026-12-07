@@ -26,8 +26,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "kg"))
-import graph as kg  # type:ignore
-from variables import VARIABLES, derive  # type:ignore
+import graph as kg  # noqa: E402
+from variables import VARIABLES, derive  # noqa: E402
 
 SOURCE_LABEL = {"kdigo_2024": "KDIGO 2024", "ada_2024": "ADA 2024", "ada_2025": "ADA 2025",
                 "nice_ng203": "NICE NG203", "ukka_2023": "UKKA 2023"}
@@ -66,18 +66,29 @@ class Graph:
         self.rules: dict[str, RuleView] = {}
         self.by_target: dict[str, list[str]] = {}
         self.by_rec: dict[str, list[str]] = {}
+        stale: dict[str, int] = {}
         for n, d in self.G.nodes(data=True):
             if d.get("label") != "Rule":
                 continue
             succ = [self.G.nodes[t] for t in self.G.successors(n)]
             act = next(s for s in succ if s["label"] == "Action")
             conds = [{"var": s["var"], "op": s["op"], "value": s["value"]} for s in succ if s["label"] == "Condition"]
+            unknown = [c["var"] for c in conds if c["var"] not in VARIABLES]
+            if unknown:                       # kg.json built with an older variable list
+                for v in unknown:
+                    stale[v] = stale.get(v, 0) + 1
+                continue
             rv = RuleView(n, d["rec_id"], d["source"], conds, act["verb"], act["target"], act["detail"],
                           self.G.nodes[f"rec:{d['rec_id']}"], list(d.get("unmodelled") or []))
             self.rules[n] = rv
             self.by_target.setdefault(rv.target, []).append(n)
             self.by_rec.setdefault(rv.rec_id, []).append(n)
-        self.conflicts = [(u, v, d) for u, v, d in self.G.edges(data=True) if d.get("type") == "CONFLICTS_WITH"]
+        if stale:
+            print(f"[warning] kg.json is out of date: skipped rules that use variables no longer defined "
+                  f"({', '.join(f'{v} x{k}' for v, k in sorted(stale.items()))}). Rebuild it: "
+                  f"python src/kg/apply_reviews.py --force && python src/kg/graph.py", file=sys.stderr)
+        self.conflicts = [(u, v, d) for u, v, d in self.G.edges(data=True) if d.get("type") == "CONFLICTS_WITH"
+                          and u in self.rules and v in self.rules]
         self.supersedes = [(u[4:], v[4:], d) for u, v, d in self.G.edges(data=True) if d.get("type") == "SUPERSEDES"]
 
     def chunks_for(self, rec_id: str) -> list[dict]:
@@ -101,6 +112,8 @@ def _fact_constraint(var: str, facts: dict):
     v = VARIABLES[var]
     if var in facts:
         x = facts[var]
+        if isinstance(x, dict):                     # a range answer, e.g. "eGFR below 30" -> {"op": "lt", "value": 30}
+            return kg._constraint(var, x["op"], x["value"])
         return ("interval", x, True, x, True) if v.type == "number" else ("set", {x})
     if var == "eGFR" and "ckd_g_category" in facts:
         i = _G_ORDER.index(facts["ckd_g_category"])
@@ -114,6 +127,20 @@ def _fact_constraint(var: str, facts: dict):
     if var == "diabetes_type" and "has_diabetes" in facts:
         return ("set", {"T1", "T2"} if facts["has_diabetes"] else {"none"})
     return None
+
+
+def bounds(x) -> tuple[float, float]:
+    """(lowest, highest) possible value of a numeric fact that may be a range."""
+    if isinstance(x, dict):
+        op, v = x["op"], x["value"]
+        if op in ("lt", "le"):
+            return -INF, v
+        if op in ("gt", "ge"):
+            return v, INF
+        if op == "between":
+            return v[0], v[1]
+        return v, v
+    return x, x
 
 
 def eval_condition(cond: dict, facts: dict) -> tuple[bool | None, str]:
@@ -363,6 +390,29 @@ def select_focus(graph: Graph, seed_recs: list[str], targets: set[str] | None = 
     return focus
 
 
+def sibling_rules(graph: Graph, focus: set[str]) -> set[str]:
+    """The other rules of the recommendations in focus. One recommendation often says "do X; but if Y,
+    do Z / monitor W instead" — when such a rule applies to the patient it belongs in the answer, even
+    though its action is not the one asked about. Siblings are only reported when they APPLY; they never
+    drive clarifying questions (their missing facts are about a different action)."""
+    out = set()
+    for rec in {graph.rules[r].rec_id for r in focus}:
+        out |= set(graph.by_rec.get(rec, []))
+    return out - focus
+
+
+def add_applying_siblings(graph: Graph, ev: Evaluation, focus: set[str]) -> set[str]:
+    """Add the sibling rules that apply to `ev` (in place); returns their ids."""
+    sib = sibling_rules(graph, focus)
+    if not sib:
+        return set()
+    e2 = evaluate(graph, ev.user_facts, sib)
+    added = {rid for rid, r in e2.results.items() if r.status == APPLIES}
+    for rid in added:
+        ev.results[rid] = e2.results[rid]
+    return added
+
+
 # --------------------------------------------------------------------------- #
 # Decision trace (used for the explanation)
 # --------------------------------------------------------------------------- #
@@ -373,6 +423,95 @@ def _fmt_cond(c: dict) -> str:
     if c["op"] == "between":
         val = f"{val[0]}–{val[1]}"
     return f"{c['var']} {sym} {val}{(' ' + unit) if unit and c['op'] != 'eq' else ''}".strip()
+
+
+TARGET_LABEL = {
+    "SGLT2i": "an SGLT2 inhibitor", "ACEi_ARB": "an ACE inhibitor or ARB",
+    "dual_RAS_blockade": "combining an ACE inhibitor with an ARB (dual RAS blockade)",
+    "ns_MRA": "finerenone (a nonsteroidal MRA)", "steroidal_MRA": "a steroidal MRA (spironolactone/eplerenone)",
+    "GLP1_RA": "a GLP-1 receptor agonist", "metformin": "metformin", "insulin": "insulin",
+    "sulfonylurea": "a sulfonylurea", "meglitinide": "a meglitinide", "statin": "a statin",
+    "antiplatelet": "antiplatelet therapy", "anticoagulant": "an anticoagulant",
+    "antihypertensive": "antihypertensive treatment", "diuretic": "a diuretic",
+    "potassium_binder": "a potassium binder", "bicarbonate": "oral sodium bicarbonate", "iron": "iron therapy",
+    "ESA": "an erythropoiesis-stimulating agent (ESA)", "HIF_PHI": "a HIF prolyl-hydroxylase inhibitor",
+    "phosphate_binder": "a phosphate binder", "vitamin_D": "vitamin D supplements", "NSAIDs": "NSAIDs",
+    "nephrotoxins": "nephrotoxic drugs", "contrast_media": "contrast media",
+    "dietary_protein": "dietary protein intake", "dietary_sodium": "dietary sodium (salt) intake",
+    "dietary_potassium": "dietary potassium intake", "dietary_phosphate": "dietary phosphate intake",
+    "physical_activity": "physical activity", "weight_loss": "weight loss", "smoking_cessation": "stopping smoking",
+    "BP_target": "the blood pressure target", "glycemic_target": "the glycaemic (HbA1c) target",
+    "albuminuria_reduction": "reducing albuminuria", "haemoglobin_target": "the haemoglobin target",
+    "eGFR_uACR_monitoring": "monitoring eGFR and ACR", "potassium_creatinine_monitoring":
+    "checking potassium and creatinine", "ketone_monitoring": "ketone monitoring",
+    "haemoglobin_monitoring": "haemoglobin monitoring", "iron_status_test": "iron status tests",
+    "bone_mineral_test": "bone-mineral tests (calcium, phosphate, PTH, vitamin D)", "uACR_test": "a urine ACR test",
+    "eGFR_creatinine": "creatinine-based eGFR", "eGFR_cystatin": "cystatin C-based eGFR",
+    "measured_GFR": "measured GFR", "reagent_strip": "reagent strips (dipsticks)",
+    "kidney_ultrasound": "a kidney ultrasound", "kidney_biopsy": "a kidney biopsy", "KFRE": "the KFRE risk equation",
+    "nephrology_referral": "referral to nephrology", "diabetes_team": "referral to the diabetes team",
+    "urology_referral": "referral to urology", "multidisciplinary_care": "multidisciplinary care",
+    "KRT_preparation": "preparation for kidney replacement therapy", "sick_day_guidance": "sick-day guidance",
+    "patient_education": "patient education", "other": "another action",
+}
+VERB_LABEL = {"start": "start / offer", "continue": "continue", "avoid": "avoid / do not use", "stop": "stop",
+              "withhold": "temporarily withhold", "reduce_dose": "reduce the dose of", "do_not_modify": "do not change",
+              "target": "aim for", "monitor": "monitor", "refer": "refer for", "test": "test with", "counsel": "advise on"}
+
+
+def action_label(rv: RuleView) -> str:
+    """'avoid dual_RAS_blockade' -> 'avoid / do not use: combining an ACE inhibitor with an ARB (dual RAS blockade)'.
+    The plain-language target keeps the answer from confusing related interventions."""
+    verb = VERB_LABEL.get(rv.verb, rv.verb.replace("_", " "))
+    out = f"{verb}: {TARGET_LABEL.get(rv.target, rv.target.replace('_', ' '))}"
+    return out + (f" ({rv.detail})" if rv.detail else "")
+
+
+def fact_text(var: str, facts: dict) -> str:
+    """The patient's value of `var` as text ('eGFR = 15 mL/min/1.73m²', 'pregnant = no')."""
+    if var not in facts:
+        return f"{var} not stated"
+    v, unit = facts[var], (VARIABLES[var].unit or "")
+    if isinstance(v, dict):
+        sym = {"lt": "<", "le": "≤", "gt": ">", "ge": "≥", "eq": "="}[v["op"]]
+        return f"{var} {sym} {v['value']:g} {unit}".strip()
+    if isinstance(v, bool):
+        return f"{var} = {'yes' if v else 'no'}"
+    if isinstance(v, (int, float)):
+        return f"{var} = {v:g} {unit}".strip()
+    return f"{var} = {v}"
+
+
+def not_applying(ev: Evaluation, limit: int = 6) -> list[tuple[RuleResult, list[tuple[dict, str]]]]:
+    """Rules on the asked-about interventions that the patient's STATED facts rule out, with the failing
+    condition(s) and the patient's value: [(result, [(condition, 'eGFR = 15 ...'), ...])].
+    Rules ruled out only by an assumed default (e.g. child-only rules for an assumed adult) are left out:
+    they say nothing about this patient."""
+    if not ev.targets:
+        return []
+    out, seen = [], set()
+    # a recommendation with several rules ("start if a) ... or b) ...") is not 'not applying' while
+    # another of its rules for the same action still applies or may apply
+    alive = {(r.rule.rec_id, r.rule.verb, r.rule.target) for r in ev.results.values() if r.status != EXCLUDED}
+    for r in ev.by_status(EXCLUDED):
+        key = (r.rule.rec_id, r.rule.verb, r.rule.target)
+        if r.rule.target not in ev.targets or key in seen or key in alive:
+            continue
+        fails = []
+        for c, ok in r.checks:
+            if ok is not False:
+                continue
+            var = kg._canonical(c)[0]
+            if var in ev.assumed_vars and c["var"] not in ev.user_facts and var not in ev.user_facts:
+                continue
+            fails.append((c, fact_text(var, ev.facts)))
+        if not fails or len(fails) < sum(1 for _, ok in r.checks if ok is False):
+            continue                                   # (also) ruled out by an assumption only
+        seen.add(key)
+        out.append((r, fails))
+    # a rule whose other conditions hold is the most informative ("would apply, but eGFR is too low")
+    out.sort(key=lambda x: -sum(1 for _, ok in x[0].checks if ok is True))
+    return out[:limit]
 
 
 def cite(rv: RuleView) -> str:

@@ -335,14 +335,23 @@ def derive(facts: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
         else:
             out[name] = value
 
-    if "eGFR" in facts:
+    num = lambda k: k in facts and not isinstance(facts[k], dict)     # ranges ({"op","value"}) derive nothing
+    if num("eGFR"):
         put("ckd_g_category", g_category(facts["eGFR"]))
-    if "uACR" in facts:
+    if num("uACR"):
         put("uacr_a_category", a_category(facts["uACR"]))
-    if "age" in facts:
+    if num("age"):
         put("age_group", "child" if facts["age"] < 18 else "adult")
+    elif "age" in facts:                                               # e.g. "over 65" still says adult
+        r = facts["age"]
+        if r["op"] in ("gt", "ge") and r["value"] >= 18:
+            put("age_group", "adult")
+        elif r["op"] in ("lt", "le") and r["value"] <= 18:
+            put("age_group", "child")
     if "diabetes_type" in facts:
         put("has_diabetes", facts["diabetes_type"] != "none")
+    elif facts.get("has_diabetes") is False:                           # "no diabetes" also settles the type
+        out["diabetes_type"] = "none"
     if "dialysis_modality" in facts:
         on = facts["dialysis_modality"] != "none"
         if "dialysis" in facts and facts["dialysis"] != on:
@@ -352,7 +361,7 @@ def derive(facts: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     # logical consistency between independent facts
     if facts.get("pregnant") and facts.get("sex") == "male":
         conflicts.append("pregnant: true but sex is male")
-    if facts.get("dialysis") and facts.get("eGFR", 0) >= 30:
+    if facts.get("dialysis") and num("eGFR") and facts["eGFR"] >= 30:
         conflicts.append(f"dialysis: true but eGFR is {facts['eGFR']}")
     if facts.get("on_sglt2i") and facts.get("starting_sglt2i"):
         conflicts.append("on_sglt2i and starting_sglt2i are both true")

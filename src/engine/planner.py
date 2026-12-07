@@ -35,8 +35,8 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import evaluator as E  # type:ignore
-from evaluator import EXCLUDED, POSSIBLE  # type:ignore
+import evaluator as E  # noqa: E402
+from evaluator import EXCLUDED, POSSIBLE  # noqa: E402
 
 VARIABLES = E.VARIABLES
 MAX_ASK = 3
@@ -203,7 +203,7 @@ def hinted(var: str, ev: E.Evaluation, query: str) -> bool:
     if any(re.search(r"\b" + re.escape(w) + r"\b", q) for w in words if len(w) > 2):
         return True
     if var in ("dialysis", "kidney_transplant"):
-        e = ev.facts.get("eGFR")
+        e = E.bounds(ev.facts["eGFR"])[1] if "eGFR" in ev.facts else None
         return (e is not None and e < 20) or ev.facts.get("ckd_g_category") == "G5"
     return False
 
@@ -217,7 +217,12 @@ def plausible(var: str, ev: E.Evaluation) -> bool:
     if var in PREGNANCY_VARS:
         if f.get("sex") != "female" or f.get("childbearing_potential") is False:
             return False
-        return f.get("childbearing_potential") is True or (f.get("age") is not None and 15 <= f["age"] <= 50)
+        if f.get("childbearing_potential") is True:
+            return True
+        if f.get("age") is None:
+            return False
+        lo, hi = E.bounds(f["age"])
+        return lo <= 50 and hi >= 15
     return False
 
 
@@ -236,7 +241,7 @@ def _conflict_triggers(ev: E.Evaluation) -> set[str]:
 
 
 def _dialysis_implausible(ev: E.Evaluation) -> bool:
-    e = ev.facts.get("eGFR")
+    e = E.bounds(ev.facts["eGFR"])[0] if "eGFR" in ev.facts else None
     return (e is not None and e >= 20) or ev.facts.get("ckd_g_category") in ("G1", "G2", "G3a", "G3b", "G4")
 
 
@@ -366,7 +371,7 @@ def plan(graph: E.Graph, ev: E.Evaluation, query: str = "", asked_before: set[st
             continue
         seen.add((r.rule.rec_id, r.rule.verb))
         conds = " and ".join(E._fmt_cond(c) for c, ok in r.checks if ok is not True)
-        p.caveats.append(f"{r.rule.verb} {r.rule.target} if {conds} — {_cite(r)}")
+        p.caveats.append(f"{E.action_label(r.rule)} if {conds} — {_cite(r)}")
 
     candidates.sort()
     if any(pr <= 1 for pr, *_ in candidates):                 # safety / contradictions first, on their own:
