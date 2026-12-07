@@ -14,9 +14,14 @@ Per run (results/<cases>/<system>/*.json):
     citation_recall     share of the case's gold passages cited (guideline name + section number
                         found in the answer or its source list; passages without a section number
                         such as "Table 2 footnote a" are not scored)
-    both_sides          discrepancy cases: both guidelines named in the answer
+    both_sides          discrepancy cases: both guidelines named in the answer. Not scored for a run
+                        whose clarifying dialogue settled the disagreement (the user's reply limited
+                        the guidelines to one side, e.g. "UK" -> NICE only): then one side is the
+                        correct answer. Decided on the dev set, before the benchmark was run.
     abstain_ok          abstain case: the system declined; other cases: it did not decline
-    judge               0/1/2 from an LLM judge against the expected answer (or the branch's
+    judge               main measure reported PER CASE (case_scores): each benchmark question counts once.
+                        Decided on the dev set before the benchmark was run.
+    judge (per run)     0/1/2 from an LLM judge against the expected answer (or the branch's
                         expected outcome); only with --judge. Cached in the run file.
 
 Outputs: results/<cases>/scores.csv, summary.json, report.md (tables for the thesis).
@@ -58,6 +63,23 @@ ABSTAIN_RE = re.compile(r"can(?:no|')t answer|cannot be answered|not (?:addresse
 # --------------------------------------------------------------------------- #
 # Helpers
 # --------------------------------------------------------------------------- #
+def disagreement_resolved(case: dict, run: dict) -> bool:
+    """True if the clarifying dialogue itself settled which guideline applies: the user's replies
+    narrowed the guidelines in play (e.g. "UK" -> NICE/UKKA) so that only one side of the case's
+    disagreement is left. Then naming both sides is no longer expected, and both_sides is not scored
+    for the run. Runs without a dialogue (B1-B3, or B4 when it did not ask) are never 'resolved'."""
+    if not run.get("turns"):
+        return False
+    facts = run.get("facts") or {}
+    if not (facts.get("guideline") or facts.get("jurisdiction")):
+        return False
+    import evaluator as E # type:ignore
+    try:
+        scope = E.scope_for(facts)
+    except KeyError:
+        return False
+    sides = [E.GUIDELINE_TO_SOURCES.get(case[k]["id"], set()) for k in ("guideline_a", "guideline_b")]
+    return sum(1 for src in sides if src & scope) < 2
 def gold_passages(case: dict) -> list[tuple[str, str]]:
     if case.get("verbatim_passage"):
         return [(case["guideline"], case.get("section", ""))]
@@ -153,12 +175,58 @@ def score_run(case: dict, run: dict, emb: Embedder | None) -> dict:
     row["citation_recall"] = round(sum(flags) / len(flags), 3) if flags else None
     if case["category"] == "discrepancy_clarification" and case.get("guideline_a") and case.get("guideline_b") \
             and case["guideline_a"]["id"] != case["guideline_b"]["id"]:
-        row["both_sides"] = all(any(n.lower() in run.get("answer", "").lower() for n in NAMES[case[k]["id"]])
-                                for k in ("guideline_a", "guideline_b"))
+        resolved = disagreement_resolved(case, run)
+        row["disagreement_resolved"] = resolved
+        if not resolved:           # only scored while the disagreement is still open (see the docstring)
+            row["both_sides"] = all(any(n.lower() in run.get("answer", "").lower() for n in NAMES[case[k]["id"]])
+                                    for k in ("guideline_a", "guideline_b"))
     declined = bool(run.get("insufficient_evidence")) or bool(ABSTAIN_RE.search(run.get("answer", "")[:300]))
     row["abstain_ok"] = declined if case["category"] == "abstain_insufficient_evidence" else not declined
-    row["judge"] = (run.get("judge") or {}).get("score")
+    row["judge_qwen"] = (run.get("judge") or {}).get("score")
+    if JUDGE_SOURCE == "qwen":
+        row["judge"] = row["judge_qwen"]
+    else:                                          # an external judge (external_judge.py)
+        row["judge"] = ((run.get("judge_external") or {}).get(JUDGE_SOURCE) or {}).get("score")
     return row
+
+
+JUDGE_SOURCE = "qwen"      # set by --judge-source
+
+
+def judge_agreement(rows: list[dict]) -> dict | None:
+    """Agreement between the Qwen judge and the external judge on the runs both graded."""
+    pairs = [(r["judge_qwen"], r["judge"]) for r in rows if r.get("judge_qwen") is not None and r.get("judge") is not None]
+    if JUDGE_SOURCE == "qwen" or not pairs:
+        return None
+    n = len(pairs)
+    po = sum(a == b for a, b in pairs) / n
+    pe = sum((sum(a == k for a, _ in pairs) / n) * (sum(b == k for _, b in pairs) / n) for k in (0, 1, 2))
+    kappa = (po - pe) / (1 - pe) if pe < 1 else 1.0
+    qwen_higher = sum(a > b for a, b in pairs) / n
+    return {"runs": n, "exact_agreement": round(po, 3), "cohen_kappa": round(kappa, 3),
+            "qwen_scores_higher": round(qwen_higher, 3)}
+
+
+def case_scores(rs: list[dict]) -> dict[str, float]:
+    """One judge score per case (the main measure: every benchmark question counts once).
+    - B4 run on the case's own branches: mean over those branches;
+    - B4 that asked on a case without branches: its "I don't know" run. The runs with simulated
+      answers are left out here, because the reference answer only covers the facts in the case: an
+      added fact ("she has symptomatic hypotension") can make a different answer correct that the
+      reference cannot judge. They are reported separately (judge_simulated_answers);
+    - everything else (B1-B3, B4 when it did not ask): its single run."""
+    by_case: dict[str, list[dict]] = {}
+    for r in rs:
+        by_case.setdefault(r["case_id"], []).append(r)
+    out = {}
+    for cid, rc in by_case.items():
+        branch = [r for r in rc if r.get("branch_source") == "case"]
+        gen = [r for r in rc if r.get("branch_source") == "generated"]
+        use = branch or [r for r in gen if r.get("branch") == "unknown"] or [r for r in rc if r.get("branch_source") != "generated"] or rc
+        v = mean([r["judge"] for r in use])
+        if v is not None:
+            out[cid] = v
+    return out
 
 
 def aggregate(rows: list[dict]) -> dict:
@@ -178,6 +246,13 @@ def aggregate(rows: list[dict]) -> dict:
              "judge_mean": mean([r["judge"] for r in rs]),
              "judge_correct(2)": mean([None if r["judge"] is None else r["judge"] == 2 for r in rs]),
              "by_category": {}}
+        cs = case_scores(rs)
+        needs = {r["case_id"]: r["requires_clarification"] for r in rs}
+        s.update(judge_per_case=mean(list(cs.values())),
+                 judge_per_case_correct=mean([v == 2 for v in cs.values()]) if cs else None,
+                 judge_per_case_needs_clarification=mean([v for c, v in cs.items() if needs[c]]),
+                 judge_per_case_no_clarification=mean([v for c, v in cs.items() if not needs[c]]),
+                 case_scores=cs)
         if system == "ours":
             s.update(judge_case_branches=mean([r["judge"] for r in rs if r["branch_source"] == "case"]),
                      judge_simulated_answers=mean([r["judge"] for r in rs if r["branch_source"] == "generated"]),
@@ -191,7 +266,8 @@ def aggregate(rows: list[dict]) -> dict:
         for cat in sorted({r["category"] for r in rs}):
             rc = [r for r in rs if r["category"] == cat]
             s["by_category"][cat] = {"runs": len(rc), "citation_recall": mean([r["citation_recall"] for r in rc]),
-                                     "judge_mean": mean([r["judge"] for r in rc])}
+                                     "judge_mean": mean([r["judge"] for r in rc]),
+                                     "judge_per_case": mean(list(case_scores(rc).values()))}
         out[system] = s
     return out
 
@@ -199,11 +275,17 @@ def aggregate(rows: list[dict]) -> dict:
 def report(summary: dict, rows: list[dict], cases_name: str, runs: dict) -> str:
     fmt = lambda v: "–" if v is None else (f"{v:.2f}" if isinstance(v, float) else str(v))
     L = [f"# Results on `{cases_name}`\n"]
-    L += ["## Answers (all systems)\n", "| System | Runs | Citation recall | Both sides named | Abstain correct | Judge (0–2) | Judge = 2 |",
-          "|---|---|---|---|---|---|---|"]
+    L += ["## Answers (all systems)\n",
+          "Judge per case = main measure: one score per benchmark question (B4: mean over the case's own branches, or "
+          "its 'I don't know' run; simulated-answer runs are reported separately). Judge per run = mean over all runs.\n",
+          "| System | Cases | Judge per case (0–2) | Per case = 2 | Needs clarification | No clarification | "
+          "Runs | Judge per run | Citation recall | Both sides named | Abstain correct |",
+          "|---|---|---|---|---|---|---|---|---|---|---|"]
     for s, v in summary.items():
-        L.append(f"| {SYSTEM_LABEL[s]} | {v['runs']} | {fmt(v['citation_recall'])} | {fmt(v['both_sides'])} | "
-                 f"{fmt(v['abstain_ok'])} | {fmt(v['judge_mean'])} | {fmt(v['judge_correct(2)'])} |")
+        L.append(f"| {SYSTEM_LABEL[s]} | {v['cases']} | **{fmt(v['judge_per_case'])}** | {fmt(v['judge_per_case_correct'])} | "
+                 f"{fmt(v['judge_per_case_needs_clarification'])} | {fmt(v['judge_per_case_no_clarification'])} | "
+                 f"{v['runs']} | {fmt(v['judge_mean'])} | {fmt(v['citation_recall'])} | {fmt(v['both_sides'])} | "
+                 f"{fmt(v['abstain_ok'])} |")
     if "ours" in summary:
         v = summary["ours"]
         L += ["\n## Clarification (B4)\n", "| Asked when needed | Unnecessary asks | Factor recall | Factor precision | "
@@ -214,11 +296,11 @@ def report(summary: dict, rows: list[dict], cases_name: str, runs: dict) -> str:
                   f"first question incl. 'I don't know' ({v['runs_simulated_answers']} runs): "
                   f"{fmt(v['judge_simulated_answers'])}."]
     cats = sorted({c for v in summary.values() for c in v["by_category"]})
-    L += ["\n## By category (judge mean / citation recall)\n", "| System | " + " | ".join(cats) + " |",
+    L += ["\n## By category (judge per case / citation recall)\n", "| System | " + " | ".join(cats) + " |",
           "|---|" + "---|" * len(cats)]
     for s, v in summary.items():
         L.append(f"| {SYSTEM_LABEL[s]} | " + " | ".join(
-            f"{fmt(v['by_category'].get(c, {}).get('judge_mean'))} / {fmt(v['by_category'].get(c, {}).get('citation_recall'))}"
+            f"{fmt(v['by_category'].get(c, {}).get('judge_per_case'))} / {fmt(v['by_category'].get(c, {}).get('citation_recall'))}"
             for c in cats) + " |")
     examples = [r for r in runs.get("ours", []) if r.get("turns")][:3]
     if examples:
@@ -239,10 +321,15 @@ def main() -> None:
     ap.add_argument("--judge", action="store_true", help="grade answers with an LLM judge (cached per run)")
     ap.add_argument("--judge-model", help="Ollama model for the judge (default: LLM_MODEL)")
     ap.add_argument("--rejudge", action="store_true", help="ignore cached judgements")
+    ap.add_argument("--judge-source", default="qwen",
+                    help="whose scores fill the judge columns: 'qwen' (built-in) or a name imported with "
+                         "external_judge.py, e.g. gemini-2.5-pro")
     ap.add_argument("--no-similarity", action="store_true", help="skip question similarity (no embedding model load)")
     ap.add_argument("--sample", type=int, help="write a hand-rating sheet with this many random runs per system")
     args = ap.parse_args()
 
+    global JUDGE_SOURCE
+    JUDGE_SOURCE = args.judge_source
     cases = {c["case_id"]: c for c in json.loads(CASE_FILES[args.cases].read_text(encoding="utf-8"))["cases"]}
     root = ROOT / "results" / args.cases
     runs, paths = {}, {}
@@ -274,8 +361,17 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     summary = aggregate(rows)
-    (root / "summary.json").write_text(json.dumps(summary, indent=1), encoding="utf-8")
-    (root / "report.md").write_text(report(summary, rows, args.cases, runs), encoding="utf-8")
+    agree = judge_agreement(rows)
+    (root / "summary.json").write_text(json.dumps({**summary, **({"_judge": {"source": JUDGE_SOURCE, "agreement_with_qwen": agree}}
+                                                               if agree else {})}, indent=1), encoding="utf-8")
+    text = report(summary, rows, args.cases, runs)
+    if JUDGE_SOURCE != "qwen":
+        text = text.replace("# Results on", f"Judge: **{JUDGE_SOURCE}** (external, blind to the system).\n\n# Results on", 1)
+        if agree:
+            text += (f"\n## Judge agreement\n\nQwen judge vs {JUDGE_SOURCE} on {agree['runs']} runs: exact agreement "
+                     f"{agree['exact_agreement']:.2f}, Cohen's kappa {agree['cohen_kappa']:.2f}; Qwen scored higher on "
+                     f"{agree['qwen_scores_higher']:.0%} of runs.\n")
+    (root / "report.md").write_text(text, encoding="utf-8")
     if args.sample:
         rnd = random.Random(42)
         with (root / "hand_rating.csv").open("w", newline="", encoding="utf-8") as f:
@@ -286,9 +382,12 @@ def main() -> None:
                     w.writerow([system, r["case_id"], r.get("branch") or "", r["query"], r.get("simulated_reply") or "",
                                 reference(cases[r["case_id"]], r), r.get("answer", ""), "", ""])
     for s, v in summary.items():
-        print(f"{SYSTEM_LABEL[s]:26s} runs {v['runs']:3d}  citation {v['citation_recall']}  judge {v['judge_mean']}"
+        print(f"{SYSTEM_LABEL[s]:26s} cases {v['cases']:3d}  judge/case {v['judge_per_case']}  runs {v['runs']:3d}  "
+              f"judge/run {v['judge_mean']}  citation {v['citation_recall']}"
               + (f"  asked-when-needed {v['asked_when_needed']}  unnecessary {v['unnecessary_ask']}  "
                  f"factor R/P {v['factor_recall']}/{v['factor_precision']}" if s == "ours" else ""))
+    if agree:
+        print(f"judge = {JUDGE_SOURCE}; agreement with Qwen judge: {agree}")
     print(f"Saved {root.relative_to(ROOT)}/scores.csv, summary.json, report.md")
 
 

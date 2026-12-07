@@ -35,5 +35,13 @@
   "model": "qwen2.5:7b",
   "score": 2,
   "reason": "The answer correctly covers all key points from the reference."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately lists all six NICE NG203 indications for offering a renal ultrasound scan to adults with CKD.",
+   "item": "J032"
+  }
  }
 }

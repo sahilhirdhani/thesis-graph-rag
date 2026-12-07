@@ -45,7 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingest"))
 import answer as A  # type:ignore
 import evaluator as E  # type:ignore
 import planner as P  # type:ignore
-from llm import Ollama  # type:ignore
+from llm import LLMError, Ollama  # type:ignore
 
 MAX_TURNS = 3          # clarifying questions per session
 K_SEEDS = 10           # retrieved items used as entry points into the graph
@@ -56,7 +56,7 @@ MAX_RETRIEVED = 2      # extra retrieved recommendations shown to the LLM (marke
 
 def load_retriever():
     try:
-        from build_index import Retriever
+        from build_index import Retriever # type:ignore
         return Retriever()
     except (FileNotFoundError, ImportError) as e:
         print(f"[warning] no retrieval index ({e}); continuing with the graph only", file=sys.stderr)
@@ -128,16 +128,34 @@ class Session:
         reps = [max(lo_r, cuts[0] - step0)]
         reps += [(a + b) / 2 for a, b in zip(cuts, cuts[1:])]
         reps += [min(hi_r, cuts[-1] + max(1.0, abs(cuts[-1]) * 0.2))]
-        out, seen = [], set()
-        for x in reps:
+        # one representative value per interval between cut points; the LABEL is the interval
+        # ("eGFR 15–20"), not the representative ("eGFR = 17.5"), so an answer built on it reads as a
+        # threshold. Neighbouring intervals with the same outcome are merged into one.
+        bounds = [-E.INF] + cuts + [E.INF]
+        unit = f" {v.unit}" if v.unit else ""
+        rows = []                                   # [lo, hi, value, signature]
+        for (lo, hi), x in zip(zip(bounds, bounds[1:]), reps):
             x = round(x, 1)
             if not consistent(x):
                 continue
             e2 = E.evaluate(self.graph, {**self.facts, var: x}, focus, targets=targets)
             sig = frozenset((r.rule.id, r.status) for r in e2.results.values())
-            if sig not in seen:
-                seen.add(sig)
-                out.append((f"{var} = {x:g}{(' ' + v.unit) if v.unit else ''}", x))
+            if rows and rows[-1][3] == sig and rows[-1][1] == lo:
+                rows[-1][1] = hi
+            else:
+                rows.append([lo, hi, x, sig])
+        out, seen = [], set()
+        for lo, hi, x, sig in rows:
+            if sig in seen:
+                continue
+            seen.add(sig)
+            if lo == -E.INF:
+                lab = f"{var} < {hi:g}{unit}"
+            elif hi == E.INF:
+                lab = f"{var} ≥ {lo:g}{unit}"
+            else:
+                lab = f"{var} {lo:g}–{hi:g}{unit}"
+            out.append((lab, x))
         return out[:limit]
 
     def branch_outcomes(self, ev: E.Evaluation, focus: set[str], max_vars: int = 2, max_branches: int = 6) -> list[dict]:
@@ -194,19 +212,26 @@ class Session:
         if not self.pending:
             raise RuntimeError("no question is waiting for a reply")
         t0 = time.time()
-        ex = A.extract_reply(self.llm, text, self.pending, self.pending_question)
+        try:
+            ex = A.extract_reply(self.llm, text, self.pending, self.pending_question)
+        except LLMError as e:                                   # unreadable: treat as "could not say"
+            ex = {"facts": {}, "unknown": set(self.pending), "problems": [f"reply extraction failed: {e}"]}
         self.turns.append((self.pending_question, text))
         # Re-read the WHOLE dialogue: a reply often carries more than what was asked ("no diabetes, but he
         # is hypertensive"). New facts from it are added; what the replies state directly wins over both
         # the dialogue reading and the first reading of the question.
-        dlg = A.extract_dialogue(self.llm, self.query, self.turns)
+        try:
+            dlg = A.extract_dialogue(self.llm, self.query, self.turns)
+        except LLMError as e:                                   # the reply facts alone still count
+            dlg = {"facts": {}, "problems": [f"dialogue extraction failed: {e}"]}
         self.reply_facts.update(ex["facts"])
         added = {k: v for k, v in dlg["facts"].items() if k not in self.facts and k not in self.reply_facts}
         self.facts.update(added)
         self.facts.update(self.reply_facts)
-        self.facts, _, _ = A.tidy_extraction(self.facts, set(), "")
-        self.unknown |= (set(self.pending) - set(self.facts)) | set(ex["unknown"])
-        self.unknown -= set(self.facts)
+        self.facts, _, _ = A.tidy_extraction(self.facts, set(), self.dialogue())
+        known = set(E.derive(dict(self.facts))[0])            # "no diabetes" also answers diabetes_type
+        self.unknown |= (set(self.pending) - known) | set(ex["unknown"])
+        self.unknown -= known
         self.log.append({"event": "reply", "text": text, "facts": ex["facts"], "dialogue_facts_added": added,
                          "unknown": sorted(ex["unknown"]), "problems": ex["problems"] + dlg["problems"],
                          "seconds": round(time.time() - t0, 1)})

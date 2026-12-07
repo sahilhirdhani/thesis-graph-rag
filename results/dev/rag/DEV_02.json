@@ -35,5 +35,13 @@
   "model": "qwen2.5:7b",
   "score": 2,
   "reason": "The answer correctly covers the key point of temporarily discontinuing SGLT2 inhibitors during acute pyelonephritis treatment as advised by the reference."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Correctly states that UKKA 2023 advises temporarily discontinuing SGLT2 inhibitors during treatment for acute pyelonephritis or urosepsis.",
+   "item": "J040"
+  }
  }
 }

@@ -12,3 +12,5 @@
 --pycache__/
 *.py[cod]
 *$py.class
+
+/extraction_check

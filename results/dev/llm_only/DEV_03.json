@@ -15,10 +15,18 @@
  "insufficient_evidence": false,
  "sources": [],
  "trace": "",
- "seconds": 10.0,
+ "seconds": 9.7,
  "judge": {
   "model": "qwen2.5:7b",
   "score": 0,
   "reason": "The answer does not cover the specific conditions outlined in the reference and instead provides a general statement about the purpose of the ultrasound."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly states that a renal ultrasound should be offered to all adults with CKD rather than listing the specific clinical indications required by NICE NG203.",
+   "item": "J009"
+  }
  }
 }

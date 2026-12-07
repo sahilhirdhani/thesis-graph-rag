@@ -35,5 +35,13 @@
   "model": "qwen2.5:7b",
   "score": 1,
   "reason": "Misses the key point of the NICE recommendation to refer and start an ACEi/ARB if ACR ≥70."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly claims the guidelines do not provide a clear recommendation on starting an ACE inhibitor or referral, directly contradicting the reference's clear yes for both.",
+   "item": "J017"
+  }
  }
 }

@@ -35,5 +35,13 @@
   "model": "qwen2.5:7b",
   "score": 1,
   "reason": "Misses the key point that the patient's potassium level is below the stopping threshold recommended by NICE."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "Notes that guidelines advise against routinely stopping at 5.6 mmol/L and set the stopping threshold at ≥6.0 mmol/L, but undermines this by stating the guidelines lack a clear recommendation.",
+   "item": "J012"
+  }
  }
 }

@@ -35,5 +35,13 @@
   "model": "qwen2.5:7b",
   "score": 1,
   "reason": "Partly correct as it acknowledges the need to withhold dapagliflozin during acute illness but lacks a clear recommendation based on the specific situation."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Fails to give a direct recommendation by claiming insufficient evidence to determine whether to stop dapagliflozin during vomiting.",
+   "item": "J008"
+  }
  }
 }

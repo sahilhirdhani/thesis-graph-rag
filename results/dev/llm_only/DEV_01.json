@@ -15,10 +15,18 @@
  "insufficient_evidence": true,
  "sources": [],
  "trace": "",
- "seconds": 7.9,
+ "seconds": 8.0,
  "judge": {
   "model": "qwen2.5:7b",
   "score": 1,
   "reason": "Partly correct as it acknowledges the lack of specific recommendations but does not directly state the KDIGO position."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Incorrectly claims that KDIGO 2024 provides no specific recommendation on this topic, whereas KDIGO 2024 explicitly suggests not using uric acid-lowering agents (2D).",
+   "item": "J039"
+  }
  }
 }

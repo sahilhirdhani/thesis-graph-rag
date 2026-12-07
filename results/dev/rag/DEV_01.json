@@ -35,5 +35,13 @@
   "model": "qwen2.5:7b",
   "score": 2,
   "reason": "The answer correctly states that uric acid-lowering drugs should not be used based on KDIGO guidelines and covers the key point about the lack of evidence and statistical issues."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Accurately states that KDIGO 2024 suggests not using uric acid-lowering drugs to slow CKD progression in asymptomatic hyperuricaemia.",
+   "item": "J034"
+  }
  }
 }

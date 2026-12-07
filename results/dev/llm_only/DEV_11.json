@@ -20,5 +20,13 @@
   "model": "qwen2.5:7b",
   "score": 2,
   "reason": "The answer covers the key points from the reference, including the temporary withholding of dapagliflozin during acute illness and the need to restart it when symptoms resolve."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "reason": "Correctly advises temporarily withholding dapagliflozin during acute vomiting and restarting it once symptoms resolve.",
+   "item": "J015"
+  }
  }
 }

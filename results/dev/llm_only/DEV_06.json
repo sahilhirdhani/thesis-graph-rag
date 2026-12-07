@@ -20,5 +20,13 @@
   "model": "qwen2.5:7b",
   "score": 1,
   "reason": "Misses the key point of NICE's specific recommendation to start an ACEi/ARB and does not fully cover the referral recommendation."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "reason": "The answer correctly recommends nephrology referral and mentions potential benefit from an ACE inhibitor, but wrongly claims the guidelines do not specifically recommend starting one.",
+   "item": "J051"
+  }
  }
 }

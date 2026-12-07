@@ -71,8 +71,60 @@ class Ollama:
             sys.exit(f"Cannot reach Ollama at {self.host} ({e}). Is Ollama running?")
 
     def chat_json(self, messages: list[dict], schema: dict, num_predict: int | None = None) -> dict:
-        raw = self.chat(messages, schema, num_predict)
+        """JSON reply. A small model sometimes runs out of tokens or starts repeating itself mid-JSON:
+        then ask once more with twice the token budget, and if that is also broken keep the complete
+        part (every finished list item) rather than failing the whole run."""
+        budget = num_predict or self.num_predict
+        raw = self.chat(messages, schema, budget)
         try:
             return json.loads(raw)
-        except json.JSONDecodeError as e:
-            raise LLMError(f"invalid JSON from model: {e}") from e
+        except json.JSONDecodeError:
+            pass
+        raw2 = self.chat(messages, schema, budget * 2)
+        for text in (raw2, raw):
+            try:
+                return json.loads(text)
+            except json.JSONDecodeError:
+                pass
+        for text in (raw2, raw):
+            fixed = repair_truncated_json(text)
+            if fixed is not None:
+                return fixed
+        raise LLMError(f"invalid JSON from model (twice): {raw2[:200]!r}")
+
+
+def repair_truncated_json(text: str):
+    """Cut a truncated JSON object back to its last complete value and close the open brackets.
+    '{"facts": [{"a": 1}, {"b": 2}, {"c"' -> {"facts": [{"a": 1}, {"b": 2}]}. None if nothing usable."""
+    stack, in_str, esc, last_ok = [], False, False, None
+    for i, ch in enumerate(text):
+        if in_str:
+            if esc:
+                esc = False
+            elif ch == "\\":
+                esc = True
+            elif ch == '"':
+                in_str = False
+            continue
+        if ch == '"':
+            in_str = True
+        elif ch in "[{":
+            stack.append(ch)
+        elif ch in "]}":
+            if not stack:
+                break
+            stack.pop()
+            if stack:
+                last_ok = (i, list(stack))
+            else:
+                last_ok = (i, [])
+                break
+    if last_ok is None:
+        return None
+    i, open_ = last_ok
+    candidate = text[:i + 1] + "".join("]" if b == "[" else "}" for b in reversed(open_))
+    try:
+        out = json.loads(candidate)
+    except json.JSONDecodeError:
+        return None
+    return out if isinstance(out, dict) else None

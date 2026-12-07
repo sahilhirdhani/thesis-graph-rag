@@ -20,5 +20,13 @@
   "model": "qwen2.5:7b",
   "score": 2,
   "reason": "Correctly addresses the key points from the reference, including the NICE guideline threshold and the need for monitoring, without contradicting the reference."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer gives the right final conclusion ('should not be stopped') and mentions managing potassium, but it omits NICE's specific 6.0 mmol/L stopping threshold, falsely claims KDIGO 2024 lacks specific recommendations (when KDIGO explicitly advises managing hyperkalaemia rather than stopping/reducing RASi), and inaccurately suggests considering potassium-sparing diuretics (which worsen hyperkalaemia).",
+   "item": "J061"
+  }
  }
 }

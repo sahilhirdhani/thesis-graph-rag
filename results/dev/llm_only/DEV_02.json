@@ -20,5 +20,13 @@
   "model": "qwen2.5:7b",
   "score": 0,
   "reason": "The answer contradicts the reference by stating there is no specific advice when the guidelines actually provide a recommendation."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer wrongly states that UKKA 2023 provides no specific advice on SGLT2 inhibitors during acute pyelonephritis.",
+   "item": "J050"
+  }
  }
 }

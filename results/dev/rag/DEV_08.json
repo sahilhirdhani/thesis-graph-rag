@@ -35,5 +35,13 @@
   "model": "qwen2.5:7b",
   "score": 1,
   "reason": "Misses the key point about the specific eGFR threshold for insulin reduction."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "The answer fails to answer the question by claiming the guidelines do not address insulin reduction at eGFR 30.",
+   "item": "J046"
+  }
  }
 }

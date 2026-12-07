@@ -20,5 +20,13 @@
   "model": "qwen2.5:7b",
   "score": 1,
   "reason": "Partly correct as it acknowledges the lack of specific guidelines but does not accurately reflect the UKKA's recommendation for eGFR 30."
+ },
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "reason": "Fails to answer the question by claiming insufficient evidence instead of explaining that the 20% reduction rule only applies when eGFR is >45.",
+   "item": "J006"
+  }
  }
 }

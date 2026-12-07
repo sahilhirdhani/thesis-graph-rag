@@ -17,6 +17,7 @@ Location: <project>/src/engine/answer.py
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 from typing import Any
@@ -172,11 +173,43 @@ def tidy_extraction(facts: dict, interventions: set[str], text: str) -> tuple[di
             del facts[derived]
     if facts.get("guideline") == "any":
         del facts["guideline"]
+    if not text:
+        return facts, interventions, notes
     low = f" {text.lower()} "
+    # context facts must be written in the text: a small model likes to add "ADA" or "UK" on its own,
+    # which silently narrows the answer to one guideline
+    for var, pats in _MENTION.items():
+        val = facts.get(var)
+        if val is None:
+            continue
+        pat = pats.get(val, pats.get("*"))
+        if pat and not re.search(pat, text, flags=re.I if var != "jurisdiction" or val != "US" else 0):
+            notes.append(f"dropped {var}={val!r} (not mentioned in the text)")
+            del facts[var]
+    # "is starting empagliflozin" is starting_sglt2i, not on_sglt2i (same for ACE inhibitors/ARBs)
+    for on, starting, drug in (("on_sglt2i", "starting_sglt2i", r"(\w*gliflozin|sglt-?2\w*)"),
+                               ("on_rasi", "starting_rasi", r"(\w*pril|\w*sartan|ace[- ]inhibitor|arb|rasi)")):
+        if facts.get(on) is True and starting not in facts and re.search(
+                r"\b(is|are|being|just|now|will be)?\s*(start(s|ed|ing)?|initiat\w*|commenc\w*)\s+(on\s+)?(an?\s+)?" + drug,
+                low) and not re.search(r"\b(already|takes|taking|has been on|is on)\b[^.]{0,40}" + drug, low):
+            del facts[on]
+            facts[starting] = True
+            notes.append(f"{on} -> {starting} (the text says the drug is being started)")
     if "dual_RAS_blockade" in interventions and not any(w in low for w in _COMBINE_WORDS):
         interventions = (interventions - {"dual_RAS_blockade"}) | {"ACEi_ARB"}
         notes.append("dual_RAS_blockade -> ACEi_ARB (no combination mentioned)")
     return facts, interventions, notes
+
+
+_ADA = r"\bADA\b|american diabetes|standards of (medical )?care"
+_MENTION = {
+    "guideline": {"KDIGO_2024": r"\bKDIGO\b", "NICE_NG203": r"\bNICE\b|NG203", "UKKA_2023": r"\bUKKA\b|UK kidney association",
+                  "ADA": _ADA, "ADA_2024": _ADA, "ADA_2025": _ADA},
+    "guideline_version": {"*": r"20\d\d|latest|current|newest|most recent|previous|earlier|older|last year"},
+    "jurisdiction": {"UK": r"\bUK\b|united kingdom|brit|england|scotland|wales|\bNHS\b",
+                     "US": r"\bUS\b|\bUSA\b|united states|america",
+                     "international": r"international|global|worldwide"},
+}
 
 
 def dialogue_text(query: str, turns: list[tuple[str, str]]) -> str:
@@ -197,7 +230,8 @@ def extract_dialogue(llm, query: str, turns: list[tuple[str, str]]) -> dict:
 # 2. The user's reply -> facts / unknowns
 # --------------------------------------------------------------------------- #
 REPLY_SYSTEM = """A clinician was asked a clarifying question about a patient with CKD and replied.
-Extract the facts the reply gives for the variables that were asked about (and any other variable it clearly states).
+Extract the facts the reply gives for the variables that were asked about, AND every other variable the reply
+states, including negatives ("no X or Y" -> X false, Y false).
 Put asked variables the reply says are unknown ("not sure", "don't know", "not measured") in "unknown".
 Give numbers with the unit written in the reply ("" if none); "op" is "eq" for an exact value and lt/le/gt/ge
 for a range ("eGFR under 30" -> op "lt", value 30). Use only the variables listed.
@@ -214,6 +248,11 @@ REPLY_EXAMPLES = [
     ("Asked about: serum_potassium, on_sglt2i\nQuestion: What is the serum potassium, and is the patient already on an SGLT2 inhibitor?\n"
      "Reply: Not measured recently. He has been on empagliflozin for a year.",
      {"facts": [{"var": "on_sglt2i", "op": "eq", "value": True, "unit": ""}], "unknown": ["serum_potassium"]}),
+    ("Asked about: diabetes_type\nQuestion: Does the patient have diabetes, and if so which type?\n"
+     "Reply: No diabetes, and no heart failure or atrial fibrillation either.",
+     {"facts": [{"var": "diabetes_type", "op": "eq", "value": "none", "unit": ""},
+                {"var": "heart_failure", "op": "eq", "value": False, "unit": ""},
+                {"var": "atrial_fibrillation", "op": "eq", "value": False, "unit": ""}], "unknown": []}),
     ("Asked about: eGFR, hba1c\nQuestion: What is the eGFR, and the latest HbA1c?\n"
      "Reply: eGFR is under 30; HbA1c 61 mmol/mol.",
      {"facts": [{"var": "eGFR", "op": "lt", "value": 30, "unit": ""}, {"var": "hba1c", "op": "eq", "value": 61, "unit": "mmol/mol"}],
@@ -286,6 +325,9 @@ Rules
 - If something depends on a fact that is still unknown (the clinician could not say), do not pick one: give the
   answer for EACH possibility listed under "WOULD APPLY DEPENDING ON UNKNOWN FACTS", one "If ..., then ..." each,
   and say which fact would decide it.
+- If the question asks what a guideline says (no particular patient), answer with the recommendations whose
+  conditions match the situation in the question first (their "met" conditions ✓), then the others briefly,
+  each with its condition ("if the person is already taking it: ...").
 - State the assumptions in one sentence if there are any.
 - "DOES NOT APPLY TO THIS PATIENT" items answer the question too: say plainly that the recommendation does not
   apply to this patient and why (the condition it needs and the patient's value), and what applies instead if listed.
@@ -306,6 +348,12 @@ def _rec_block(r: E.RuleResult) -> str:
             f"\n  met: {met}\n  text: {rec['text'][:500]}")
 
 
+def _n_met(r: E.RuleResult) -> int:
+    """Conditions met by what the user said (not by defaults or assumptions): the closer a rule
+    matches the situation described, the earlier it is listed."""
+    return sum(1 for c, ok in r.checks if ok is True and c["var"] not in r.assumed and not E._is_default(c))
+
+
 def evidence_pack(ev: E.Evaluation, plan, rationale: list[dict], retrieved: list[dict], max_recs: int = 8) -> str:
     """The text the LLM is allowed to use."""
     out = []
@@ -313,7 +361,7 @@ def evidence_pack(ev: E.Evaluation, plan, rationale: list[dict], retrieved: list
     for r in ev.by_status(E.APPLIES):
         applies.setdefault(r.rule.rec_id, r)
     possible = {}
-    for r in ev.by_status(E.POSSIBLE):
+    for r in sorted(ev.by_status(E.POSSIBLE), key=lambda r: -_n_met(r)):
         if r.engaged and r.rule.rec_id not in applies:
             possible.setdefault(r.rule.rec_id, r)
     if applies:
@@ -336,17 +384,31 @@ def evidence_pack(ev: E.Evaluation, plan, rationale: list[dict], retrieved: list
     if cond:
         out.append("\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):")
         out += [_rec_block(r) + f"\n  only if: {'; '.join(r.rule.unmodelled)}" for r in cond]
+    # conflicts: one line per disagreement; exceptions grouped by the overriding (negative) rule, so a
+    # "withhold in acute illness" rule is listed once with everything it overrides, not once per pair
+    disagreements, exceptions = [], {}
     for c in ev.conflicts:
         ra, rb = ev.results[c["a"]].rule, ev.results[c["b"]].rule
-        if ev.results[c["a"]].engaged and ev.results[c["b"]].engaged:
+        if not (ev.results[c["a"]].engaged and ev.results[c["b"]].engaged):
+            continue
+        la = f"{E.action_label(ra)} [{E.SOURCE_LABEL[ra.source]} {ra.rec['local_id']}]"
+        lb = f"{E.action_label(rb)} [{E.SOURCE_LABEL[rb.source]} {rb.rec['local_id']}]"
+        if c.get("kind", "disagreement") == "disagreement":
             state = "applies now" if c["active"] else f"depends on {', '.join(c['missing']) or 'a condition above'}"
-            la = f"{E.action_label(ra)} [{E.SOURCE_LABEL[ra.source]} {ra.rec['local_id']}]"
-            lb = f"{E.action_label(rb)} [{E.SOURCE_LABEL[rb.source]} {rb.rec['local_id']}]"
-            if c.get("kind", "disagreement") == "disagreement":
-                out.append(f"\nDISAGREEMENT between guidelines ({c['type']}, {state}): {la} vs {lb}")
-            else:
-                neg, pos = (la, lb) if ra.verb in E.NEGATIVE_VERBS else (lb, la)
-                out.append(f"\nEXCEPTION ({state}): {neg} overrides {pos} when its conditions hold")
+            line = f"\nDISAGREEMENT between guidelines ({c['type']}, {state}): {la} vs {lb}"
+            if line not in disagreements:
+                disagreements.append(line)
+        else:
+            neg, pos = (la, lb) if ra.verb in E.NEGATIVE_VERBS else (lb, la)
+            g = exceptions.setdefault(neg, {"pos": [], "active": False})
+            if pos not in g["pos"]:
+                g["pos"].append(pos)
+            g["active"] |= bool(c["active"])
+    out += disagreements[:max_recs]
+    for neg, g in list(exceptions.items())[:max_recs]:
+        more = f" and {len(g['pos']) - 3} more" if len(g["pos"]) > 3 else ""
+        out.append(f"\nEXCEPTION ({'applies now' if g['active'] else 'when its conditions hold'}): {neg} "
+                   f"overrides {'; '.join(g['pos'][:3])}{more}")
     for g in ev.gaps:
         out.append(f"\nCOVERAGE DIFFERENCE on {E.TARGET_LABEL.get(g['target'], g['target'])}: recommended by "
                    f"{', '.join(E.SOURCE_LABEL[s] for s in g['covered_by'])}; no applicable recommendation in "
@@ -393,7 +455,7 @@ def decision_trace(ev: E.Evaluation, plan) -> str:
         seen.add(r.rule.rec_id)
         met = " AND ".join(f"{E._fmt_cond(c)} ✓" for c, _ in r.checks) or "(applies to everyone)"
         lines.append(f"• {E.action_label(r.rule)} — {E.cite(r.rule)}\n    because {met}")
-    for r in ev.by_status(E.POSSIBLE):
+    for r in sorted(ev.by_status(E.POSSIBLE), key=lambda r: -_n_met(r)):
         if r.engaged and r.rule.rec_id not in seen:
             seen.add(r.rule.rec_id)
             open_ = " AND ".join(E._fmt_cond(c) for c, ok in r.checks if ok is None) or ", ".join(r.missing)
