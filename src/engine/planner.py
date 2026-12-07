@@ -35,8 +35,8 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import evaluator as E  # noqa: E402
-from evaluator import EXCLUDED, POSSIBLE  # noqa: E402
+import engine.evaluator as E  # type:ignore
+from engine.evaluator import EXCLUDED, POSSIBLE  # type:ignore
 
 VARIABLES = E.VARIABLES
 MAX_ASK = 3

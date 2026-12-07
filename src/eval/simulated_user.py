@@ -30,7 +30,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src" / d) for d in ("engine", "kg")]
-from variables import VARIABLES  # noqa: E402
+from variables import VARIABLES  # type:ignore
 
 CACHE = ROOT / "data" / "eval" / "simulated_replies.json"
 NO_INFO = "I don't know; no further information is available."

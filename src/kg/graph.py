@@ -291,7 +291,7 @@ NEGATIVE = {"avoid", "stop", "withhold", "reduce_dose"}
 
 def _vars(rule: dict) -> set[str]:
     """Canonical variables a rule tests, ignoring conditions on a default value (age_group = adult)."""
-    from variables import VARIABLES
+    from variables import VARIABLES # type:ignore
     out = set()
     for c in rule["conditions"]:
         d = VARIABLES[c["var"]].default

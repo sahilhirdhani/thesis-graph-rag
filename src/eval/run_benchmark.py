@@ -50,7 +50,7 @@ sys.path[:0] = [str(ROOT / "src" / d) for d in ("eval", "engine", "baselines", "
 
 CASE_FILES = {"benchmark": ROOT / "data" / "benchmark_48.json", "dev": ROOT / "data" / "dev" / "dev_cases.json"}
 SYSTEMS = ["llm_only", "rag", "no_ask", "ours"]
-import simulated_user as SU  # noqa: E402
+import simulated_user as SU  # type:ignore
 
 NO_INFO = SU.NO_INFO
 
