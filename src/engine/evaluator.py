@@ -26,8 +26,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "kg"))
-import graph as kg  # type:ignore
-from variables import VARIABLES, derive  # type:ignore
+import graph as kg  # noqa: E402
+from variables import VARIABLES, derive  # noqa: E402
 
 SOURCE_LABEL = {"kdigo_2024": "KDIGO 2024", "ada_2024": "ADA 2024", "ada_2025": "ADA 2025",
                 "nice_ng203": "NICE NG203", "ukka_2023": "UKKA 2023"}
@@ -313,6 +313,9 @@ ON_VAR = {"SGLT2i": "on_sglt2i", "ACEi_ARB": "on_rasi", "ns_MRA": "on_ns_mra", "
           "meglitinide": "on_meglitinide", "diuretic": "on_diuretic", "ESA": "on_esa"}
 
 
+STARTING_VAR = {"SGLT2i": "starting_sglt2i", "ACEi_ARB": "starting_rasi"}
+
+
 def _on_topic(rv: RuleView, checks: list, facts: dict, targets: set[str] | None) -> bool:
     """A positive rule on an intervention the question asks about counts as engaged, except
     - rules about a treatment situation nobody mentioned (needs on_X / starting_X = true, still unknown):
@@ -322,7 +325,8 @@ def _on_topic(rv: RuleView, checks: list, facts: dict, targets: set[str] | None)
         return False
     if any(ok is None and VARIABLES[c["var"]].group == "medication" and c["value"] is True for c, ok in checks):
         return False
-    return not (rv.verb == "start" and facts.get(ON_VAR.get(rv.target, "")) is True)
+    already = facts.get(ON_VAR.get(rv.target, "")) is True or facts.get(STARTING_VAR.get(rv.target, "")) is True
+    return not (rv.verb == "start" and already)       # whether to start is settled once it is being taken/started
 
 
 def _conflicts(graph: Graph, ev: Evaluation) -> None:

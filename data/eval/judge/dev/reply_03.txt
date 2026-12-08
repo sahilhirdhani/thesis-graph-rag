@@ -1,32 +1,8 @@
 [
-  {
-    "id": "J031",
-    "score": 1,
-    "reason": "Correctly advises temporarily withholding dapagliflozin during acute illness, though it misses the specific criterion of restarting once eating and drinking normally while adding irrelevant caveats about breastfeeding."
-  },
-  {
-    "id": "J032",
-    "score": 2,
-    "reason": "Correctly recommends starting an ACE inhibitor and referring to nephrology based on the elevated ACR of 85 mg/mmol in a non-diabetic patient with CKD."
-  },
-  {
-    "id": "J033",
-    "score": 2,
-    "reason": "Accurately states the NICE target clinic systolic blood pressure of <140 mmHg (range 120–139 mmHg) for a patient with CKD and ACR <70 mg/mmol."
-  },
-  {
-    "id": "J034",
-    "score": 2,
-    "reason": "Correctly states that the guidelines do not address ginkgo biloba or provide a dose for slowing CKD progression."
-  },
-  {
-    "id": "J035",
-    "score": 2,
-    "reason": "Covers both the general recommendation to consider reducing insulin due to hypoglycaemia risk and the specific 20% reduction if HbA1c is <58 mmol/mol with an eGFR >45."
-  },
-  {
-    "id": "J036",
-    "score": 2,
-    "reason": "Correctly advises continuing lisinopril, noting KDIGO's recommendation to manage hyperkalaemia rather than stopping RASi and NICE's 6.0 mmol/L stopping threshold."
-  }
+{"id": "J031", "score": 1, "reason": "Correctly advises temporarily withholding dapagliflozin during acute illness, but omits restarting once eating and drinking normally and adds confusing/inaccurate conditions about remaining unwell and dialysis."},
+{"id": "J032", "score": 0, "reason": "Correctly advises starting an ACE inhibitor, but wrongly states that a nephrology referral is not specifically indicated despite the patient having an ACR ≥70 mg/mmol without diabetes."},
+{"id": "J033", "score": 2, "reason": "Accurately provides the NICE clinic systolic blood pressure target of below 140 mmHg (target range 120–139 mmHg) for an adult with an ACR under 70 mg/mmol."},
+{"id": "J034", "score": 2, "reason": "Correctly states that the guidelines contain no recommendations or dosing information for ginkgo biloba to slow CKD progression."},
+{"id": "J035", "score": 1, "reason": "Covers the 20% reduction if HbA1c <58 mmol/mol and general reduction advice, but fails to explicitly address the HbA1c ≥58 mmol/mol condition where the 20% reduction does not apply and wrongly implies the 20% reduction applies if HbA1c is unknown."},
+{"id": "J036", "score": 1, "reason": "Correctly recommends continuing lisinopril and managing hyperkalaemia per KDIGO, but omits NICE's 6.0 mmol/L stopping threshold."}
 ]

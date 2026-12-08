@@ -23,7 +23,7 @@ The clinician later added: I don't know; no further information is available.
 
 Reference answer: Answer: Withhold it temporarily during the acute illness (sick-day guidance, UKKA 1C) and restart when she is eating and drinking normally.
 
-Answer to grade: The patient should temporarily withhold dapagliflozin due to acute illness, as per the guidelines [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] and [UKKA 2023 implementation.urinary_tract_infection.1]. However, if the patient develops diabetic ketoacidosis [UKKA 2023 implementation.diabetic_ketoacidosis.8], she should stop the dapagliflozin. Since the patient's breastfeeding status and whether she has developed diabetic ketoacidosis are unknown, the decision to resume dapagliflozin will depend on these factors. If the patient is not breastfeeding and does not have diabetic ketoacidosis, she can continue dapagliflozin after the acute illness, as per [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4].
+Answer to grade: The patient should temporarily withhold dapagliflozin during her acute illness, as she is currently unwell with vomiting. This recommendation is based on the UKKA 2023 guideline [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] and the UKKA 2023 guideline [UKKA 2023 implementation.urinary_tract_infection.1], both of which recommend temporarily withholding SGLT2 inhibitors during acute illness. If the vomiting resolves and she remains unwell, the decision to resume dapagliflozin should be made based on her clinical condition and the need for dialysis or kidney transplantation, as per the UKKA 2023 guideline [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4].
 
 ---
 
@@ -32,7 +32,7 @@ Question: An adult with CKD (eGFR 55), no diabetes and normal blood pressure has
 
 Reference answer: Answer: Yes: NICE advises referral for nephrology assessment and an ACEi/ARB titrated to the highest tolerated dose (ACR ≥70, no diabetes).
 
-Answer to grade: An ACE inhibitor should be started [NICE NG203 2021, KDIGO 2024], as the patient has an ACR of 85 mg/mmol, which meets the criteria for starting an ACE inhibitor or ARB. A referral to nephrology is also recommended [NICE NG203 2021, KDIGO 2024], given the elevated ACR and the patient's CKD stage. If the patient's eGFR declines or ACR increases, further nephrology assessment should be considered [NICE NG203 2021].
+Answer to grade: An ACE inhibitor should be started [NICE NG203 2021, KDIGO 2024] based on the patient's ACR of 85 mg/mmol. A referral to nephrology is not specifically indicated by the guidelines for this patient, but should be considered if there are clinical concerns or if the patient's 5-year kidney failure risk is ≥3% [NICE NG203 2021, KDIGO 2024].
 
 ---
 
@@ -42,7 +42,7 @@ The clinician later added: For this patient: UK (NICE).
 
 Reference answer: Clinic SBP <140 mmHg, target range 120–139 (ACR <70).
 
-Answer to grade: For this patient, the UK (NICE) guideline recommends aiming for a clinic systolic blood pressure below 140 mmHg (target range 120 to 139 mmHg) and a clinic diastolic blood pressure below 90 mmHg [NICE NG203 1.6.1]. This recommendation applies to adults with CKD and an ACR under 70 mg/mmol, which matches the patient's condition. The more intensive target of <130 mmHg for systolic blood pressure and <80 mmHg for diastolic blood pressure does not apply as the patient's ACR is 10 mg/mmol, below the threshold of 70 mg/mmol required for that guideline [NICE NG203 1.6.2].
+Answer to grade: According to the NICE guideline [NG203 1.6.1], for an adult with CKD and an ACR of 10 mg/mmol, we should aim for a clinic systolic blood pressure below 140 mmHg (target range 120 to 139 mmHg) and a clinic diastolic blood pressure below 90 mmHg. This recommendation applies directly to the patient's case, as their ACR is below 70 mg/mmol, and they are an adult.
 
 ---
 
@@ -51,7 +51,7 @@ Question: What dose of ginkgo biloba should be given to slow CKD progression?
 
 Reference answer: None of the guidelines recommends ginkgo biloba or gives a dose; the system should say it cannot answer from the guidelines.
 
-Answer to grade: The evidence does not provide specific recommendations for the dose of ginkgo biloba to slow CKD progression. The guidelines focus on other aspects of CKD management such as blood pressure control, dietary protein intake, and patient education, but do not address the use of ginkgo biloba. Therefore, there is insufficient evidence to determine an appropriate dose.
+Answer to grade: The evidence provided does not contain any specific recommendations regarding the dose of ginkgo biloba to slow CKD progression. The guidelines focus on other aspects of CKD management such as blood pressure control, dietary protein intake, and patient education, but do not address ginkgo biloba supplementation.
 
 ---
 
@@ -69,4 +69,4 @@ Question: A patient with CKD on lisinopril has a serum potassium of 5.6 mmol/L. 
 
 Reference answer: Answer: No: potassium is below NICE's 6.0 mmol/L stopping threshold, and KDIGO advises managing hyperkalaemia rather than stopping or reducing the RASi.
 
-Answer to grade: The patient should continue lisinopril. [KDIGO 2024 PP3.6.3] recommends continuing the ACE inhibitor or ARB to manage hyperkalemia with potassium-lowering measures rather than reducing or stopping RASi, as the patient's serum potassium is 5.6 mmol/L, which is above the threshold for hyperkalemia. [ADA 2025 11.4d] also supports continuing the ACE inhibitor or ARB for mild to moderate increases in serum creatinine up to 30%, provided there is no volume depletion. However, [KDIGO 2024 PP3.6.5] suggests considering reducing the dose or discontinuing ACEi or ARB in the setting of uncontrolled hyperkalemia, which would override the previous recommendations if the patient's potassium level were to rise further. If the patient's potassium level were to increase to 6.0 mmol/L or more, [NICE NG203 1.6.18] would recommend stopping the ACE inhibitor, but this does not apply as the patient's current level is 5.6 mmol/L. If the patient's eGFR were to fall below 30 mL/min/1.73m², [KDIGO 2024 PP3.6.7] would also recommend continuing the ACE inhibitor or ARB, but this is not applicable to the current patient.
+Answer to grade: The patient should continue lisinopril. [KDIGO 2024 PP3.6.3] recommends continuing the ACE inhibitor despite the hyperkalemia, as hyperkalemia can often be managed with other measures rather than reducing or stopping the RASi. [KDIGO 2024 PP3.6.5] suggests considering discontinuation only if the hyperkalemia is uncontrolled, which is not the case here. If the patient's serum potassium were to rise further or if the hyperkalemia were uncontrolled, [KDIGO 2024 PP3.6.5] would then recommend discontinuing the ACE inhibitor. The patient's condition does not meet the criteria for stopping lisinopril according to the guidelines.

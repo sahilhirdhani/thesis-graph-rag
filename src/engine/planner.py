@@ -14,6 +14,9 @@ Policy (in priority order)
   4. Exclusions ("not a transplant", "not ADPKD") in engaged rules -> do NOT ask; assume
      absent and state it — unless the query hints at them (mentions them, or eGFR < 20
      makes dialysis/transplant plausible), then treat as 3.
+  3b. If the asked treatment has only one or two "exceptions" left open (a rule on it whose only
+     unknown condition is that fact: "avoid low-protein diets if metabolically unstable"), they are
+     asked instead of assumed absent; with more, they stay assumptions/caveats (see exception_facts).
   5. Facts that only appear in DORMANT rules (nothing about them stated) -> not asked;
      their negative actions become caveats ("stop SGLT2i if DKA develops").
   6. Jurisdiction (UK / US / international): asked only on the first turn, when no patient
@@ -35,8 +38,8 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import evaluator as E  # type:ignore
-from evaluator import EXCLUDED, POSSIBLE  # type:ignore
+import evaluator as E  # noqa: E402
+from evaluator import EXCLUDED, POSSIBLE  # noqa: E402
 
 VARIABLES = E.VARIABLES
 MAX_ASK = 3
@@ -261,12 +264,53 @@ def _assume_value(var: str, cond_value: Any, op: str) -> Any:
     return "other" if "other" in others else others[0]
 
 
-def _exclusions(ev: E.Evaluation, query: str, asked_before: set[str]) -> tuple[dict, list[str]]:
+MAX_EXCEPTIONS_TO_ASK = 2
+
+
+def exception_facts(ev: E.Evaluation) -> dict[str, list[E.RuleResult]]:
+    """Facts that are the ONE thing standing between the patient and an exception on the asked
+    treatment: a rule on an asked intervention that says not to give it / to stop / to change it
+    (negative verb), or a positive rule on it, whose only unknown condition is this fact.
+    ("Avoid low-protein diets if metabolically unstable", "continue the ACE inhibitor unless volume
+    depleted".) Rules that need a treatment situation nobody mentioned (on_X unknown) are left out."""
+    out: dict[str, list[E.RuleResult]] = {}
+    if not ev.targets:
+        return out
+    for r in ev.by_status(POSSIBLE):
+        if r.rule.target not in ev.targets:
+            continue
+        unknown = {E.kg._canonical(c)[0] for c, ok in r.checks if ok is None}
+        if len(unknown) != 1:
+            continue
+        var = next(iter(unknown))
+        if var not in VARIABLES or VARIABLES[var].group in ("medication", "context"):
+            continue
+        if var in ("dialysis", "kidney_transplant") and _dialysis_implausible(ev):
+            continue                                   # eGFR 20+: not a dialysis question
+        if r.rule.verb not in NEGATIVE_VERBS and not r.engaged:
+            continue
+        out.setdefault(var, []).append(r)
+    return out
+
+
+def _few_exceptions(ev: E.Evaluation) -> set[str]:
+    """When an asked treatment has only one or two such exceptions, asking about them is a short,
+    specific question and settles the answer; with more, asking would turn into a questionnaire, so
+    they stay assumptions / caveats as before."""
+    ex = exception_facts(ev)
+    return set(ex) if 0 < len(ex) <= MAX_EXCEPTIONS_TO_ASK else set()
+
+
+def _exclusions(ev: E.Evaluation, query: str, asked_before: set[str], use_few: bool = True) -> tuple[dict, list[str]]:
     """Pass 1: exclusions in engaged rules that nobody mentioned -> assume absent
-    (unless safety-critical in an engaged conflict, or hinted in the query)."""
+    (unless safety-critical in an engaged conflict, hinted in the query, or one of the few
+    exceptions on the asked treatment)."""
     conflict_vars = _conflict_triggers(ev)
+    few = _few_exceptions(ev) if use_few else set()
     assume, notes = {}, []
     for var, uses in ev.missing_detail().items():
+        if var in few and var not in asked_before:
+            continue
         engaged = [u for u in uses if u["engaged"]]
         if var == "dialysis" and var not in asked_before and not hinted(var, ev, query) and _dialysis_implausible(ev):
             assume[var] = False                   # an eGFR of 20+ (or G1-G4) is not a dialysis patient
@@ -285,10 +329,13 @@ def _exclusions(ev: E.Evaluation, query: str, asked_before: set[str]) -> tuple[d
 
 
 def plan(graph: E.Graph, ev: E.Evaluation, query: str = "", asked_before: set[str] | None = None,
-         max_ask: int = MAX_ASK) -> tuple[Plan, E.Evaluation]:
-    """Return (plan, evaluation with the plan's assumptions applied)."""
+         max_ask: int = MAX_ASK, can_ask: bool = True) -> tuple[Plan, E.Evaluation]:
+    """Return (plan, evaluation with the plan's assumptions applied).
+    can_ask=False (no-ask system, lookups, or no more questions allowed): the few-exceptions rule
+    (3b) is off, so what is assumed and stated is exactly as if asking did not exist — the asking
+    policy only changes what is ASKED, never the answer given without asking."""
     asked_before = asked_before or set()
-    assume, notes = _exclusions(ev, query, asked_before)
+    assume, notes = _exclusions(ev, query, asked_before, use_few=can_ask)
     if assume:                                               # pass 2: judge with exclusions assumed
         ev = E.evaluate(graph, ev.user_facts, ev.focus, assume=assume, assume_notes=notes, targets=set(ev.targets))
     p = Plan("answer", assume=assume)
@@ -304,9 +351,13 @@ def plan(graph: E.Graph, ev: E.Evaluation, query: str = "", asked_before: set[st
 
     conflict_vars = _conflict_triggers(ev)
     groups = or_groups(ev)
+    few = (_few_exceptions(ev) - set(asked_before) - set(ev.facts)) if can_ask else set()
     for var, uses in ev.missing_detail().items():
         if var in asked_before:
             p.reasons.append(f"{var}: already asked, user could not say -> left unknown")
+            continue
+        if var in few:
+            candidates.append((3, -len(uses) - 1, var, "the only open exception on the asked treatment"))
             continue
         engaged = [u for u in uses if u["engaged"]]
         if not engaged and VARIABLES[var].safety and plausible(var, ev):

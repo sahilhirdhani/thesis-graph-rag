@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src" / "kg"))
-from variables import VARIABLES, derive, normalize  # type:ignore
+from variables import VARIABLES, derive, normalize  # noqa: E402
 
 BENCHMARK = ROOT / "data" / "benchmark_48.json"
 
@@ -67,6 +67,22 @@ FACTOR_TO_VARIABLES: dict[str, set[str]] = {
     "uACR":                                            {"uACR", "uacr_a_category"},
     "uACR_trend":                                      {"uacr_increasing"},
     "volume_depletion_signs":                          {"volume_depletion"},
+    # benchmark2_48.json (written for v2; mapping fixed when the cases were written, before any v2 run)
+    "serum_calcium_or_pth":                            set(),   # no calcium/PTH variable in the graph
+    "iron_status":                                     {"iron_deficiency", "serum_ferritin"},
+    "esa_phase":                                       {"on_esa"},
+    "prognosis_or_expected_benefit":                   {"limited_life_expectancy"},
+    "vitamin_d_deficiency":                            {"vitamin_d_deficiency"},
+    "recent_hemodynamic_therapy_start":                {"starting_rasi", "starting_sglt2i"},
+    "contrast_route":                                  {"contrast_procedure"},
+    "dka_risk":                                        {"dka_risk"},
+    "recurrent_genital_infections":                    {"genital_infection"},
+    "nephrotoxic_or_narrow_window_drug":               {"on_lithium_or_cni", "on_nsaid"},
+    "frailty_or_weight_loss":                          {"frailty"},
+    "uric_acid_level_or_precipitant":                  {"symptomatic_hyperuricemia", "gout"},
+    "hyperkalaemia_history":                           {"hyperkalemia_uncontrolled", "serum_potassium"},
+    "proteinuria":                                     {"uACR", "uacr_a_category"},
+    "transplant_candidacy":                            {"kidney_transplant"},
 }
 
 # benchmark `patient_known` key -> function(value) -> {variable: canonical value}
@@ -103,6 +119,12 @@ PATIENT_KNOWN_TO_FACTS = {
     "serum_bicarbonate":         lambda v: {"serum_bicarbonate": float(v)},
     "hba1c_mmol_mol":            lambda v: {"hba1c": float(v)},
     "age":                       lambda v: {"age": float(v)},
+    # benchmark2_48.json
+    "anaemia":                   lambda v: {"anaemia": bool(v)},
+    "on_esa":                    lambda v: {"on_esa": bool(v)},
+    "atrial_fibrillation":       lambda v: {"atrial_fibrillation": bool(v)},
+    "egfr_drop_pct":             lambda v: {"egfr_drop_pct": float(v)},
+    "haematuria":                lambda v: {"haematuria": bool(v)},
 }
 
 

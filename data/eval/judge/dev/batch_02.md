@@ -22,7 +22,7 @@ Question: What dose of ginkgo biloba should be given to slow CKD progression?
 
 Reference answer: None of the guidelines recommends ginkgo biloba or gives a dose; the system should say it cannot answer from the guidelines.
 
-Answer to grade: The evidence does not provide specific recommendations for the dose of ginkgo biloba to slow CKD progression. However, the guidelines emphasize other interventions that may be more relevant. [ADA 2025 11.3] recommends aiming for a blood pressure target of <130/80 mmHg to reduce the risk or slow the progression of CKD. [KDIGO 2024 PP3.4.1] suggests considering less intensive BP-lowering therapy, which may be appropriate depending on the patient's frailty and uACR. If the patient has hypertension, [KDIGO 2024 R3.4.1] recommends a target SBP of <120 mmHg when tolerated. [NICE NG203 1.3.4] advises monitoring creatinine-based eGFR over 90 days to identify the rate of CKD progression. If the patient is already taking an ACE inhibitor or ARB, [ADA 2025] notes that maximum tolerated doses are beneficial in slowing kidney disease progression. If the patient has proteinuria, [KDIGO 2024 PP3.4.1] suggests considering less intensive BP-lowering therapy. If the patient has a recognized need for end-of-life care, [NICE NG203 1.11.8] recommends offering a phosphate binder if there are problems taking the first one.
+Answer to grade: The evidence provided does not contain any specific recommendations regarding the dose of ginkgo biloba to slow CKD progression. The guidelines focus on other aspects of CKD management such as blood pressure control, dietary recommendations, and medication use, but do not address the use of ginkgo biloba. Therefore, there is insufficient evidence to determine an appropriate dose of ginkgo biloba based on the given guidelines.
 
 ---
 
@@ -32,7 +32,7 @@ The clinician later added: For this patient: KDIGO / international.
 
 Reference answer: SBP <120 mmHg when tolerated, using standardized office measurement.
 
-Answer to grade: [KDIGO 2024 R3.4.1] recommends aiming for a systolic blood pressure (SBP) target of <120 mmHg in adults with CKD and hypertension, when tolerated, using standardized office BP measurement. Since the patient is an adult and has CKD and hypertension, this recommendation applies. There are no other specific recommendations for this patient based on the provided information.
+Answer to grade: For this adult patient with CKD and hypertension, we should aim for a systolic blood pressure (SBP) target of <120 mmHg, when tolerated, using standardized office BP measurement [KDIGO 2024 R3.4.1]. If the patient's age were known and found to be a child, the target would be the 50th-75th percentile for age, sex, and height based on manual auscultatory office SBP [KDIGO 2024 PP3.4.3], but this does not apply to this patient as the age is not stated.
 
 ---
 
@@ -42,7 +42,7 @@ The clinician later added: The patient has symptomatic hypotension.
 
 Reference answer: Answer: No: potassium is below NICE's 6.0 mmol/L stopping threshold, and KDIGO advises managing hyperkalaemia rather than stopping or reducing the RASi.
 
-Answer to grade: Given the patient's symptomatic hypotension, the recommendation [KDIGO 2024 PP3.6.5] suggests reducing the dose of the ACE inhibitor (lisinopril) or considering discontinuing it. However, the patient's eGFR and the extent of serum creatinine rise are unknown, which affects the specific recommendation. If the eGFR is <15 mL/min/1.73m² or the creatinine rise is >30% within 4 weeks, the recommendation [KDIGO 2024 PP3.6.5] would not apply, and the patient should continue the ACE inhibitor with hyperkalemia managed by potassium-lowering measures [KDIGO 2024 PP3.6.3]. If the eGFR is 15-30 mL/min/1.73m² or the creatinine rise is <30%, the recommendation [KDIGO 2024 PP3.6.5] would apply, and the dose of the ACE inhibitor should be reduced or discontinued. Since the eGFR and creatinine rise are unknown, the decision on whether to stop lisinopril depends on these values. If the patient is already taking the medication and the eGFR is <30 mL/min/1.73m², continue the ACE inhibitor [KDIGO 2024 PP3.6.7]. If the eGFR is 30-60 mL/min/1.73m² or ≥60 mL/min/1.73m², consider reducing the dose [KDIGO 2024 PP3.6.5].
+Answer to grade: Given the patient's symptomatic hypotension, the recommendation from [KDIGO 2024 PP3.6.5] suggests reducing the dose of the ACE inhibitor (lisinopril) rather than stopping it. However, [KDIGO 2024 PP3.6.3] advises managing hyperkalemia with potassium-lowering measures rather than reducing or stopping the RASi. Therefore, the clinician should consider reducing the dose of lisinopril to manage the hypotension while continuing the medication to avoid hyperkalemia. If the patient's eGFR is below 30 mL/min/1.73m², [KDIGO 2024 PP3.6.7] supports continuing the ACE inhibitor. The patient's eGFR and creatinine rise percentage are unknown, so the decision to reduce the dose or continue the medication will depend on these values.
 
 ---
 
@@ -61,7 +61,7 @@ The clinician later added: Her HbA1c is less than 58 mmol/mol.
 
 Reference answer: Consider reducing the insulin dose by 20% to avoid hypoglycaemia (UKKA hypoglycaemia.3, 1C; eGFR 60 > 45).
 
-Answer to grade: The insulin dose should be reduced by 20% [UKKA 2023 implementation.hypoglycaemia.3]. This recommendation applies because the patient's HbA1c is less than 58 mmol/mol and her eGFR is 60 mL/min/1.73 m², which meets the criteria for reducing insulin to avoid hypoglycaemia. Additionally, the insulin dose should be considered for reduction to reduce the risk of hypoglycaemia [UKKA 2023 implementation.hypoglycaemia.1].
+Answer to grade: The insulin dose should be considered for reduction. According to the UKKA 2023 guidelines, the dose of insulin should be reduced when starting empagliflozin, especially since the patient is already on insulin [UKKA 2023 implementation.hypoglycaemia.1]. Additionally, if the patient's HbA1c is less than 58 mmol/mol and eGFR is greater than 45 mL/min/1.73m², the insulin dose should be reduced by 20% [UKKA 2023 implementation.hypoglycaemia.3].
 
 ---
 
@@ -71,7 +71,7 @@ The clinician later added: The patient's eGFR is 30 or greater.
 
 Reference answer: Neither guideline recommends starting bicarbonate at this level; NICE requires GFR <30 and KDIGO's example threshold is <18.
 
-Answer to grade: The recommendation to start oral sodium bicarbonate does not apply to this patient due to their eGFR being 30 or greater. The guidelines suggest considering oral sodium bicarbonate for patients with an eGFR less than 30 mL/min/1.73m² and a serum bicarbonate concentration of less than 20 mmol/L, neither of which apply to this patient.
+Answer to grade: The recommendation does not apply to this patient because their eGFR is 30 or greater, and the serum bicarbonate level is 19 mmol/L, which is above the threshold for starting oral sodium bicarbonate according to the guidelines. [NICE NG203 1.12.8] [KDIGO 2024 PP3.10.1]
 
 ---
 
@@ -80,7 +80,7 @@ Question: A patient with CKD has an ACR of 40 mg/mmol. Should an ARB be offered?
 
 Reference answer: If diabetes: Offer an ACEi/ARB titrated to the highest tolerated dose (NICE 1.6.7: ACR ≥3; KDIGO R3.6.3). | If hypertension, no diabetes: Offer an ACEi/ARB titrated to the highest tolerated dose (NICE 1.6.4: hypertension and ACR >30; KDIGO R3.6.1 also recommends RASi at A3 without diabetes). | If neither diabetes nor hypertension: Guidelines disagree: NICE 1.6.8 (no diabetes, ACR 30-70) says monitor eGFR/ACR and consider discussing with a nephrologist, with no ACEi/ARB until ACR >=70; KDIGO R3.6.1 recommends starting RASi (ACEi or ARB) for CKD with severely increased albuminuria (A3) without diabetes. Both positions should be given.
 
-Answer to grade: If the patient has diabetes and hypertension: [ADA 2025 11.4a] and [KDIGO 2024 R3.6.3] recommend offering an ARB or ACE inhibitor. If the patient does not have diabetes: [NICE NG203 1.6.4] recommends offering an ARB or ACE inhibitor if the patient has hypertension. However, the patient's diabetes status and hypertension are unknown, so the recommendation depends on these facts. If the patient has hypertension and diabetes, an ARB or ACE inhibitor should be offered; if the patient has hypertension but no diabetes, an ARB or ACE inhibitor should also be offered.
+Answer to grade: If the patient has hypertension: [NICE NG203 2021] and [KDIGO 2024] recommend starting an ACE inhibitor or ARB. If the patient has diabetes: [ADA 2025] and [KDIGO 2024] recommend starting an ACE inhibitor or ARB. If the patient does not have hypertension or diabetes: [NICE NG203 2021] recommends starting an ACE inhibitor or ARB if the ACR is 70 mg/mmol or more, but the patient's ACR is 40 mg/mmol, so this does not apply. If the patient has normal to mildly increased albuminuria (A1): [KDIGO 2024] does not recommend starting an ACE inhibitor or ARB, as the patient's ACR is 40 mg/mmol, which is not A1. The patient's ACR of 40 mg/mmol falls into the moderately increased albuminuria category (A2 or A3), but the guidelines are unclear on whether an ACE inhibitor or ARB should be started without additional information such as the presence of diabetes or hypertension.
 
 ---
 
@@ -90,7 +90,7 @@ The clinician later added: The patient does not have diabetes or hypertension.
 
 Reference answer: Guidelines disagree: NICE 1.6.8 (no diabetes, ACR 30-70) says monitor eGFR/ACR and consider discussing with a nephrologist, with no ACEi/ARB until ACR >=70; KDIGO R3.6.1 recommends starting RASi (ACEi or ARB) for CKD with severely increased albuminuria (A3) without diabetes. Both positions should be given.
 
-Answer to grade: Based on the available guidelines, an ACE inhibitor or ARB should be considered for this patient. The KDIGO 2024 [R3.6.1] and NICE NG203 [1.6.8] guidelines recommend starting or offering an ACE inhibitor or ARB for adults with CKD and severely increased albuminuria (ACR 40 mg/mmol) without diabetes. However, the NICE NG203 [1.6.15] guideline advises against starting an ACE inhibitor or ARB if the pretreatment serum potassium level is greater than 5.0 mmol/L, which is unknown for this patient. If the patient's serum potassium level is < 5 mmol/L, the recommendation is to start or offer an ACE inhibitor or ARB. If the serum potassium level is ≥ 5 mmol/L, the recommendation is to avoid starting an ACE inhibitor or ARB, but to still monitor eGFR and ACR. The decision should be made based on the patient's actual serum potassium level.
+Answer to grade: [NICE NG203 1.6.8] does not apply to this patient because the ACR is 40 mg/mmol, which is below the threshold of 70 mg/mmol required for the recommendation to offer an ARB or ACE inhibitor. [KDIGO 2024 R3.6.1] also does not apply because the patient does not have diabetes. If the patient's eGFR were lower, [NICE NG203 1.6.8] would recommend referring for nephrology assessment and offering an ARB or ACE inhibitor if the ACR is 70 mg/mmol or more. If the patient had diabetes, [KDIGO 2024 R3.6.1] would recommend starting or offering an ACE inhibitor or ARB. However, since the patient does not have diabetes or a high ACR, no specific recommendation for an ARB can be made at this time.
 
 ---
 
@@ -99,7 +99,7 @@ Question: My patient with CKD takes dapagliflozin and is acutely unwell with vom
 
 Reference answer: Answer: Withhold it temporarily during the acute illness (sick-day guidance, UKKA 1C) and restart when she is eating and drinking normally.
 
-Answer to grade: Given the patient's acute vomiting, the guidelines recommend temporarily withholding dapagliflozin [UKKA 2023 implementation.urinary_tract_infection.1, UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5]. If the patient's vomiting resolves, she should be able to resume dapagliflozin [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4, UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5]. However, if the vomiting persists, the decision to continue or withhold dapagliflozin should be reassessed [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5].
+Answer to grade: Given the patient's acute illness with vomiting, the guidelines recommend temporarily withholding dapagliflozin. Specifically, [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] and [UKKA 2023 implementation.urinary_tract_infection.1] both recommend temporarily withholding an SGLT2 inhibitor during acute illness. If the patient's vomiting resolves and she is no longer acutely unwell, she should be able to resume dapagliflozin, unless there are other complicating factors such as diabetic ketoacidosis or mycotic genital infections that would require further evaluation.
 
 ---
 
@@ -109,7 +109,7 @@ The clinician later added: The patient has diabetes.
 
 Reference answer: Offer an ACEi/ARB titrated to the highest tolerated dose (NICE 1.6.7: ACR ≥3; KDIGO R3.6.3).
 
-Answer to grade: [NICE NG203 2021 1.6.8] does not apply to this patient because the patient has diabetes. [KDIGO 2024 R3.6.1] does not apply because the patient's uACR is 40 mg/mmol, which is in the A2 category, not A3. [KDIGO 2024 R3.6.7] does not apply because the patient's eGFR is not provided, and the patient has diabetes. [UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.2] does not apply because the patient has diabetes. Therefore, based on the available evidence, an ARB should be considered for this patient with CKD and diabetes, as per the recommendations for adults with CKD and diabetes (type 1 or type 2) in [NICE NG203 2021 1.6.7].
+Answer to grade: [NICE NG203 1.6.7] recommends starting or offering an ARB or ACE inhibitor for adults with CKD and diabetes if the ACR is 3 mg/mmol or more, which applies to this patient. [KDIGO 2024 R3.6.3] also supports starting an ACE inhibitor or ARB for people with CKD and moderately-to-severely increased albuminuria (G1–G4, A2 and A3) with diabetes, provided the patient's CKD stage is G1, G2, G3a, or G3b. However, the exact CKD stage is unknown for this patient, so the recommendation applies only if the patient has a G1, G2, G3a, or G3b stage. [ADA 2025 11.4c] does not apply because the patient's ACR is higher than the threshold for primary prevention. The patient's eGFR is not stated, so the recommendation from [NICE NG203 1.6.7] applies if the eGFR is <15 mL/min/1.73m², and from [NICE NG203 1.6.7] and [KDIGO 2024 R3.6.3] if the eGFR is 15–30 mL/min/1.73m² or ≥30 mL/min/1.73m².
 
 ---
 
@@ -119,7 +119,7 @@ The clinician later added: The patient has hypertension and no diabetes.
 
 Reference answer: Offer an ACEi/ARB titrated to the highest tolerated dose (NICE 1.6.4: hypertension and ACR >30; KDIGO R3.6.1 also recommends RASi at A3 without diabetes).
 
-Answer to grade: [KDIGO 2024 R3.6.1] recommends starting an ACE inhibitor or ARB for people with CKD and severely increased albuminuria without diabetes. Since the patient has an ACR of 40 mg/mmol and no diabetes, an ARB should be offered. [NICE NG203 1.6.8] also supports this recommendation, suggesting an ARB or ACE inhibitor if the ACR is 70 mg/mmol or more, but the patient's ACR is lower, so monitoring is advised. If the patient has hypertension, [NICE NG203 1.6.4] would also support the offer of an ACE inhibitor or ARB, but hypertension is not mentioned. The patient's eGFR is not provided, but it is not required for the recommendation to apply.
+Answer to grade: Based on the evidence, an ARB should be offered to the patient with CKD and an ACR of 40 mg/mmol who has hypertension and no diabetes. [NICE NG203 1.6.4] recommends offering an ARB or ACE inhibitor if the ACR is 70 mg/mmol or more, but since the patient's ACR is 40 mg/mmol, this guideline does not apply. However, [KDIGO 2024 R3.6.1] recommends starting an ACE inhibitor or ARB for people with CKD and severely increased albuminuria (G1–G4, A3) without diabetes, which applies to this patient. Therefore, an ARB should be offered to this patient.
 
 ---
 
@@ -129,7 +129,7 @@ The clinician later added: The patient does not have symptomatic hypotension.
 
 Reference answer: Answer: No: potassium is below NICE's 6.0 mmol/L stopping threshold, and KDIGO advises managing hyperkalaemia rather than stopping or reducing the RASi.
 
-Answer to grade: The current evidence does not provide enough information to determine whether lisinopril should be stopped. The patient's serum creatinine rise percentage and eGFR are unknown, which are critical factors in deciding whether to continue or discontinue the ACE inhibitor. If the creatinine rise is less than 30% and the eGFR is 30 mL/min/1.73m² or higher, the guidelines recommend continuing the ACE inhibitor. If the eGFR is lower, the guidelines suggest continuing the ACE inhibitor even when the eGFR falls below 30 mL/min/1.73m². However, without knowing the exact values, it is not possible to make a definitive recommendation.
+Answer to grade: The patient should continue lisinopril. According to the KDIGO 2024 guidelines [PP3.6.3], hyperkalemia can often be managed with potassium-lowering measures rather than reducing or stopping the RASi. The ADA 2025 guidelines [11.4d] also support continuing the RASi for mild to moderate increases in serum creatinine up to 30%, provided there is no volume depletion. Since the patient does not have symptomatic hypotension and the serum potassium is 5.6 mmol/L, which is above the threshold for stopping the RASi, the recommendation is to continue lisinopril and manage the hyperkalemia with appropriate measures.
 
 ---
 
@@ -138,7 +138,7 @@ Question: According to KDIGO 2024, should uric acid-lowering drugs be used to sl
 
 Reference answer: No. KDIGO suggests not using uric acid-lowering agents to delay CKD progression in asymptomatic hyperuricaemia (2D).
 
-Answer to grade: [KDIGO 2024 R3.14.2] According to KDIGO 2024, uric acid-lowering drugs should not be used to slow CKD progression in someone with asymptomatic hyperuricaemia. If the patient has symptomatic hyperuricemia, then uric acid-lowering intervention should be offered (1C).
+Answer to grade: [KDIGO 2024 R3.14.2] According to KDIGO 2024, uric acid-lowering drugs should not be used to slow CKD progression in someone with asymptomatic hyperuricaemia. [KDIGO 2024 R3.14.1] However, if the patient has symptomatic hyperuricemia, uric acid-lowering intervention should be offered.
 
 ---
 
@@ -157,4 +157,4 @@ The clinician later added: The patient has developed diabetic ketoacidosis.
 
 Reference answer: Answer: Withhold it temporarily during the acute illness (sick-day guidance, UKKA 1C) and restart when she is eating and drinking normally.
 
-Answer to grade: Given that the patient has developed diabetic ketoacidosis (DKA), the recommendation from the UKKA 2023 guideline [UKKA 2023 implementation.diabetic_ketoacidosis.3] states that SGLT2 inhibitors should be stopped. Therefore, the patient should temporarily withhold dapagliflozin. If the patient is currently not breastfeeding, the other guidelines recommend continuing the SGLT2 inhibitor, but this does not apply in this case due to the DKA. If the patient were to develop any of the other conditions listed in the 'APPLIES ONLY IF' section, the recommendations would vary, but none of these conditions are known for this patient.
+Answer to grade: The patient should temporarily withhold dapagliflozin during the acute illness, as per the UKKA 2023 guideline [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5]. This recommendation applies because the patient is acutely unwell with vomiting and has developed diabetic ketoacidosis, which is an acute illness. The guideline also recommends stopping the SGLT2 inhibitor when an individual develops diabetic ketoacidosis [UKKA 2023 implementation.diabetic_ketoacidosis.3].

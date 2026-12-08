@@ -1,15 +1,77 @@
-[{"id": "J001", "score": 2, "reason": "Correctly advises not starting the SGLT2 inhibitor due to pregnancy, citing UKKA guidance on pregnancy."},
-{"id": "J002", "score": 2, "reason": "Accurately advises temporarily withholding dapagliflozin during acute illness and resuming once recovered, correctly addressing the absence of DKA."},
-{"id": "J003", "score": 2, "reason": "Covers both starting an ACE inhibitor and referring to nephrology based on ACR >= 70 mg/mmol per NICE guidelines."},
-{"id": "J004", "score": 2, "reason": "Correctly recommends continuing lisinopril and managing hyperkalaemia rather than stopping it, aligning with both KDIGO and NICE."},
-{"id": "J005", "score": 2, "reason": "Accurately states that UKKA 2023 advises temporarily withholding the SGLT2 inhibitor during treatment for acute pyelonephritis."},
-{"id": "J006", "score": 1, "reason": "Correctly notes that the specific 20% reduction does not apply due to HbA1c >=58 and mentions the general UKKA guidance, but contradicts itself at the end by stating insulin dose reduction is not recommended."},
-{"id": "J007", "score": 2, "reason": "Accurately states KDIGO 2024 advises against using uric acid-lowering drugs to slow CKD progression in asymptomatic hyperuricaemia."},
-{"id": "J008", "score": 1, "reason": "Correctly recommends starting an SGLT2 inhibitor for a non-pregnant patient, but fails to mention the pregnancy/planning pregnancy exception for a 34-year-old woman when pregnancy status is unspecified."},
-{"id": "J009", "score": 2, "reason": "Accurately explains that the specific 20% insulin reduction does not apply at eGFR 30 while referencing the general UKKA guidance."},
-{"id": "J010", "score": 2, "reason": "Accurately states that UKKA 2023 advises temporarily withholding the SGLT2 inhibitor while treating acute pyelonephritis."},
-{"id": "J011", "score": 2, "reason": "Covers both the NICE target (clinic SBP <140 mmHg, range 120-139) and KDIGO target (<120 mmHg when tolerated)."},
-{"id": "J012", "score": 2, "reason": "Lists all six NICE NG203 indications for offering a renal ultrasound scan accurately."},
-{"id": "J013", "score": 2, "reason": "Accurately addresses both eGFR <30 (NICE considers oral sodium bicarbonate) and eGFR >=30 (neither recommends), while noting the KDIGO <18 mmol/L threshold."},
-{"id": "J014", "score": 2, "reason": "Correctly recommends starting an SGLT2 inhibitor and cites KDIGO, UKKA, and ADA guidelines."},
-{"id": "J015", "score": 2, "reason": "Accurately addresses both NICE (considering oral sodium bicarbonate for eGFR <30 and bicarbonate <20) and KDIGO (threshold <18 not met)."}]
+[
+  {
+    "id": "J001",
+    "score": 1,
+    "reason": "The answer correctly states not to start an SGLT2 inhibitor due to pregnancy/planning pregnancy per UKKA, though it omits revisiting after pregnancy and adds an inaccurate explanation about NICE eGFR thresholds."
+  },
+  {
+    "id": "J002",
+    "score": 1,
+    "reason": "The answer correctly advises temporarily withholding dapagliflozin during acute illness per UKKA sick-day guidance, but omits restarting once eating and drinking normally and adds a contradictory clause about remaining unwell."
+  },
+  {
+    "id": "J003",
+    "score": 2,
+    "reason": "The answer accurately recommends both starting an ACE inhibitor and referring to nephrology based on NICE and KDIGO guidance for non-diabetic CKD with ACR ≥70 mg/mmol."
+  },
+  {
+    "id": "J004",
+    "score": 1,
+    "reason": "The answer correctly advises continuing lisinopril and managing hyperkalaemia per KDIGO, though it omits NICE's specific 6.0 mmol/L stopping threshold."
+  },
+  {
+    "id": "J005",
+    "score": 2,
+    "reason": "The answer accurately states that UKKA 2023 advises temporarily withholding an SGLT2 inhibitor while treating acute pyelonephritis."
+  },
+  {
+    "id": "J006",
+    "score": 2,
+    "reason": "The answer correctly distinguishes that the 20% reduction does not apply because HbA1c is ≥58 mmol/mol, while UKKA's general advice to consider reducing the insulin dose still applies."
+  },
+  {
+    "id": "J007",
+    "score": 2,
+    "reason": "The answer accurately states that KDIGO 2024 recommends against using uric acid-lowering drugs to slow CKD progression in asymptomatic hyperuricaemia."
+  },
+  {
+    "id": "J008",
+    "score": 1,
+    "reason": "The answer correctly recommends starting an SGLT2 inhibitor if not pregnant, but completely omits the critical pregnancy/planning pregnancy contraindication required for a 34-year-old woman."
+  },
+  {
+    "id": "J009",
+    "score": 1,
+    "reason": "The answer correctly notes that UKKA's 20% reduction does not apply at eGFR 30, but partly contradicts the reference by still stating the recommendation to reduce insulin applies rather than no routine reduction."
+  },
+  {
+    "id": "J010",
+    "score": 2,
+    "reason": "The answer accurately advises temporarily discontinuing/withholding the SGLT2 inhibitor while treating acute pyelonephritis per UKKA 2023."
+  },
+  {
+    "id": "J011",
+    "score": 1,
+    "reason": "The answer provides the KDIGO target of <120 mmHg, but omits the UK NICE target (<140 mmHg / 120–139 mmHg for ACR <70) and substitutes an ADA target."
+  },
+  {
+    "id": "J012",
+    "score": 2,
+    "reason": "The answer accurately lists all six NICE NG203 indications for offering a renal ultrasound scan to adults with CKD."
+  },
+  {
+    "id": "J013",
+    "score": 2,
+    "reason": "The answer accurately covers both eGFR scenarios, noting that NICE suggests considering oral sodium bicarbonate only if eGFR <30 and that KDIGO's <18 mmol/L threshold is not reached."
+  },
+  {
+    "id": "J014",
+    "score": 2,
+    "reason": "The answer correctly recommends starting an SGLT2 inhibitor and cites KDIGO, ADA, and UKKA guidelines for this non-pregnant patient."
+  },
+  {
+    "id": "J015",
+    "score": 2,
+    "reason": "The answer accurately notes that NICE suggests considering oral sodium bicarbonate at eGFR <30 and bicarbonate 19 mmol/L, while KDIGO's <18 mmol/L threshold is not met."
+  }
+]

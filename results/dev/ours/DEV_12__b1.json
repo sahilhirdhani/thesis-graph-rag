@@ -7,17 +7,17 @@
  "branch": "If KDIGO / international",
  "branch_source": "case",
  "simulated_reply": "For this patient: KDIGO / international.",
- "answer": "[KDIGO 2024 R3.4.1] recommends aiming for a systolic blood pressure (SBP) target of <120 mmHg in adults with CKD and hypertension, when tolerated, using standardized office BP measurement. Since the patient is an adult and has CKD and hypertension, this recommendation applies. There are no other specific recommendations for this patient based on the provided information.",
+ "answer": "For this adult patient with CKD and hypertension, we should aim for a systolic blood pressure (SBP) target of <120 mmHg, when tolerated, using standardized office BP measurement [KDIGO 2024 R3.4.1]. If the patient's age were known and found to be a child, the target would be the 50th-75th percentile for age, sex, and height based on manual auscultatory office SBP [KDIGO 2024 PP3.4.3], but this does not apply to this patient as the age is not stated.",
  "insufficient_evidence": false,
  "sources": [
   "KDIGO 2024 R3.4.1 (2B), p.43",
   "KDIGO 2024 PP3.4.3, p.43",
-  "KDIGO 2024 PP3.4.2, p.43",
   "KDIGO 2024 R3.4.2 (2C), p.43",
-  "KDIGO 2024 R3.14.1, p.46",
-  "KDIGO 2024 R3.4.2, p.43"
+  "KDIGO 2024 PP3.4.2, p.43",
+  "KDIGO 2024 R3.7.2, p.44",
+  "KDIGO 2024 PP3.6.7, p.44"
  ],
- "trace": "• aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) — KDIGO 2024 R3.4.1 (2B), p.43\n    because age_group = adult ✓ AND hypertension = True ✓\n• Does NOT apply: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available) — KDIGO 2024 PP3.4.3, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP) — KDIGO 2024 PP3.4.2, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height) — KDIGO 2024 R3.4.2 (2C), p.43\n    because it needs age_group = child, patient has age not stated",
+ "trace": "• aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) — KDIGO 2024 R3.4.1 (2B), p.43\n    because age_group = adult ✓ AND hypertension = True ✓\n• Does NOT apply: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available) — KDIGO 2024 PP3.4.3, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height) — KDIGO 2024 R3.4.2 (2C), p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP) — KDIGO 2024 PP3.4.2, p.43\n    because it needs age_group = child, patient has age not stated",
  "turns": [
   {
    "question": "Is the patient managed under UK (NICE/UKKA), US (ADA), or international (KDIGO) practice? Is the patient frail? Does the patient have very limited life expectancy?",
@@ -40,6 +40,7 @@
   "age_group": "adult",
   "hypertension": true,
   "uACR": 10.0,
+  "guideline": "KDIGO_2024",
   "jurisdiction": "international",
   "frailty": false,
   "limited_life_expectancy": false,
@@ -61,7 +62,7 @@
     "BP_target"
    ],
    "problems": [],
-   "seconds": 19.0
+   "seconds": 17.6
   },
   {
    "event": "step",
@@ -97,7 +98,7 @@
     "limited_life_expectancy: ASK — changes which guidelines recommend what"
    ],
    "question": "Is the patient managed under UK (NICE/UKKA), US (ADA), or international (KDIGO) practice? Is the patient frail? Does the patient have very limited life expectancy?",
-   "seconds": 6.8
+   "seconds": 6.7
   },
   {
    "event": "reply",
@@ -107,10 +108,12 @@
     "frailty": false,
     "limited_life_expectancy": false
    },
-   "dialogue_facts_added": {},
+   "dialogue_facts_added": {
+    "guideline": "KDIGO_2024"
+   },
    "unknown": [],
    "problems": [],
-   "seconds": 31.1
+   "seconds": 53.0
   },
   {
    "event": "step",
@@ -118,32 +121,21 @@
     "kdigo_2024"
    ],
    "seeds": [
-    "kdigo_2024:R3.4.2",
-    "kdigo_2024:PP3.4.2",
-    "kdigo_2024:PP3.4.3",
     "kdigo_2024:R3.4.1",
-    "kdigo_2024:PP3.4.1",
-    "kdigo_2024:R3.7.1",
-    "kdigo_2024:PP3.7.1",
-    "kdigo_2024:PP3.7.2",
     "kdigo_2024:R3.7.2",
-    "kdigo_2024:PP3.7.3",
     "kdigo_2024:R3.7.3",
-    "kdigo_2024:PP5.1.1",
-    "kdigo_2024:PP3.2.1",
-    "kdigo_2024:R3.14.1",
-    "kdigo_2024:R3.6.1",
-    "kdigo_2024:R3.6.2",
-    "kdigo_2024:R3.6.3",
-    "kdigo_2024:R3.6.4",
-    "kdigo_2024:PP3.6.1",
-    "kdigo_2024:PP3.6.2",
-    "kdigo_2024:PP3.6.3",
-    "kdigo_2024:PP3.6.4",
-    "kdigo_2024:PP3.6.5",
-    "kdigo_2024:PP3.6.6",
+    "kdigo_2024:PP3.4.1",
+    "kdigo_2024:PP2.1.5",
+    "kdigo_2024:R3.4.2",
     "kdigo_2024:PP3.6.7",
-    "kdigo_2024:R3.15.1.2"
+    "kdigo_2024:R3.8.1",
+    "kdigo_2024:PP3.8.1",
+    "kdigo_2024:PP3.8.2",
+    "kdigo_2024:PP3.8.3",
+    "kdigo_2024:PP3.8.4",
+    "kdigo_2024:PP3.8.5",
+    "kdigo_2024:PP5.1.1",
+    "kdigo_2024:PP5.1.2"
    ],
    "targets": [
     "BP_target"
@@ -154,10 +146,10 @@
     "symptomatic_hypotension"
    ],
    "reasons": [
-    "symptomatic_hypotension: ASK — changes which guidelines recommend what"
+    "symptomatic_hypotension: ASK — the only open exception on the asked treatment"
    ],
    "question": "Does the patient have symptomatic (e.g., postural) hypotension? If not, what systolic blood pressure should we aim for in an adult with CKD, hypertension, and an ACR of 10 mg/mmol?",
-   "seconds": 8.4
+   "seconds": 8.2
   },
   {
    "event": "reply",
@@ -200,7 +192,7 @@
    "problems": [
     "guideline: 'KDIGO_2024|international' not in ('KDIGO_2024', 'NICE_NG203', 'ADA_2025', 'ADA_2024', 'ADA', 'UKKA_2023', 'any')"
    ],
-   "seconds": 124.6
+   "seconds": 122.7
   },
   {
    "event": "step",
@@ -209,30 +201,25 @@
    ],
    "seeds": [
     "kdigo_2024:R3.4.1",
-    "kdigo_2024:R3.4.2",
-    "kdigo_2024:PP3.4.2",
-    "kdigo_2024:PP3.4.3",
-    "kdigo_2024:PP3.4.1",
     "kdigo_2024:R3.7.1",
     "kdigo_2024:PP3.7.1",
     "kdigo_2024:PP3.7.2",
     "kdigo_2024:R3.7.2",
     "kdigo_2024:PP3.7.3",
     "kdigo_2024:R3.7.3",
-    "kdigo_2024:PP5.1.1",
+    "kdigo_2024:R3.4.2",
+    "kdigo_2024:PP3.4.2",
+    "kdigo_2024:PP3.4.3",
     "kdigo_2024:PP3.2.1",
-    "kdigo_2024:R3.14.1",
-    "kdigo_2024:R3.6.1",
-    "kdigo_2024:R3.6.2",
-    "kdigo_2024:R3.6.3",
-    "kdigo_2024:R3.6.4",
-    "kdigo_2024:PP3.6.1",
-    "kdigo_2024:PP3.6.2",
-    "kdigo_2024:PP3.6.3",
-    "kdigo_2024:PP3.6.4",
-    "kdigo_2024:PP3.6.5",
-    "kdigo_2024:PP3.6.6",
-    "kdigo_2024:PP3.6.7"
+    "kdigo_2024:PP3.6.7",
+    "kdigo_2024:PP3.4.1",
+    "kdigo_2024:R3.3.1.1",
+    "kdigo_2024:R3.8.1",
+    "kdigo_2024:PP3.8.1",
+    "kdigo_2024:PP3.8.2",
+    "kdigo_2024:PP3.8.3",
+    "kdigo_2024:PP3.8.4",
+    "kdigo_2024:PP3.8.5"
    ],
    "targets": [
     "BP_target"
@@ -241,7 +228,7 @@
    "plan": "answer",
    "ask": [],
    "reasons": [],
-   "answer": "[KDIGO 2024 R3.4.1] recommends aiming for a systolic blood pressure (SBP) target of <120 mmHg in adults with CKD and hypertension, when tolerated, using standardized office BP measurement. Since the patient is an adult and has CKD and hypertension, this recommendation applies. There are no other specific recommendations for this patient based on the provided information.",
+   "answer": "For this adult patient with CKD and hypertension, we should aim for a systolic blood pressure (SBP) target of <120 mmHg, when tolerated, using standardized office BP measurement [KDIGO 2024 R3.4.1]. If the patient's age were known and found to be a child, the target would be the 50th-75th percentile for age, sex, and height based on manual auscultatory office SBP [KDIGO 2024 PP3.4.3], but this does not apply to this patient as the age is not stated.",
    "insufficient_evidence": false,
    "unknown": [
     "anaemia",
@@ -270,31 +257,31 @@
     "smoker",
     "sodium_wasting_nephropathy"
    ],
-   "trace": "• aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) — KDIGO 2024 R3.4.1 (2B), p.43\n    because age_group = adult ✓ AND hypertension = True ✓\n• Does NOT apply: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available) — KDIGO 2024 PP3.4.3, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP) — KDIGO 2024 PP3.4.2, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height) — KDIGO 2024 R3.4.2 (2C), p.43\n    because it needs age_group = child, patient has age not stated",
+   "trace": "• aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement) — KDIGO 2024 R3.4.1 (2B), p.43\n    because age_group = adult ✓ AND hypertension = True ✓\n• Does NOT apply: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available) — KDIGO 2024 PP3.4.3, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height) — KDIGO 2024 R3.4.2 (2C), p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP) — KDIGO 2024 PP3.4.2, p.43\n    because it needs age_group = child, patient has age not stated",
    "sources": [
     "KDIGO 2024 R3.4.1 (2B), p.43",
     "KDIGO 2024 PP3.4.3, p.43",
-    "KDIGO 2024 PP3.4.2, p.43",
     "KDIGO 2024 R3.4.2 (2C), p.43",
-    "KDIGO 2024 R3.14.1, p.46",
-    "KDIGO 2024 R3.4.2, p.43"
+    "KDIGO 2024 PP3.4.2, p.43",
+    "KDIGO 2024 R3.7.2, p.44",
+    "KDIGO 2024 PP3.6.7, p.44"
    ],
-   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 R3.4.1] grade 2B, p.43: aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement)\n  met: age_group = adult ✓; hypertension = True ✓\n  text: We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, when tolerated, using standardized office BP measurement (2B).\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.4.3] p.43: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: In children with CKD, when ABPM is not available, it is reasonable to target manual auscultatory office SBP, obtained in a protocol-driven standardized setting, of 50th–75th percentile for age, sex, and height unless achieving this target is limited by signs or symptoms of hypotension.\n[KDIGO 2024 PP3.4.2] p.43: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Monitor BP once a year with ABPM and every 3–6 months with standardized auscultatory office BP in children with CKD.\n[KDIGO 2024 R3.4.2] p.43: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: We suggest that in children with CKD, 24-hour mean arterial pressure (MAP) by ambulatory blood pressure monitoring (ABPM) should be lowered to £50th percentile for age, sex, and height (2C).\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.97] The Work Group concurs with the KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease, which encourages individualized BP targets and use of agents according to age, coexistent CVD, and other comorbidities; risk of progression of CKD; and tolerance to treatments.21 We highlight the following guidance:\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 R3.14.1, p.46] We recommend people with CKD and symptomatic hyperuricemia should be offered uric acid–lowering intervention (1C).\n[KDIGO 2024 R3.4.2, p.43] We suggest that in children with CKD, 24-hour mean arterial pressure (MAP) by ambulatory blood pressure monitoring (ABPM) should be lowered to £50th percentile for age, sex, and height (2C).",
-   "seconds": 13.4
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 R3.4.1] grade 2B, p.43: aim for: the blood pressure target (SBP < 120 mmHg when tolerated, standardized office measurement)\n  met: age_group = adult ✓; hypertension = True ✓\n  text: We suggest that adults with high BP and CKD be treated with a target systolic blood pressure (SBP) of <120 mm Hg, when tolerated, using standardized office BP measurement (2B).\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.4.3] p.43: aim for: the blood pressure target (manual auscultatory office SBP of 50th-75th percentile for age, sex, and height when ABPM is not available)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: In children with CKD, when ABPM is not available, it is reasonable to target manual auscultatory office SBP, obtained in a protocol-driven standardized setting, of 50th–75th percentile for age, sex, and height unless achieving this target is limited by signs or symptoms of hypotension.\n[KDIGO 2024 R3.4.2] p.43: aim for: the blood pressure target (24-hour MAP by ABPM <=50th percentile for age, sex, and height)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: We suggest that in children with CKD, 24-hour mean arterial pressure (MAP) by ambulatory blood pressure monitoring (ABPM) should be lowered to £50th percentile for age, sex, and height (2C).\n[KDIGO 2024 PP3.4.2] p.43: monitor: the blood pressure target (once a year with ABPM and every 3-6 months with standardized auscultatory office BP)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Monitor BP once a year with ABPM and every 3–6 months with standardized auscultatory office BP in children with CKD.\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.97] The Work Group concurs with the KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in Chronic Kidney Disease, which encourages individualized BP targets and use of agents according to age, coexistent CVD, and other comorbidities; risk of progression of CKD; and tolerance to treatments.21 We highlight the following guidance:\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 R3.7.2, p.44] We recommend treating adults with CKD with an SGLT2i for the following (1A): • eGFR ≥20 ml/min per 1.73 m² with urine ACR ≥200 mg/g (≥20 mg/mmol), or • heart failure, irrespective of level of albuminuria.\n[KDIGO 2024 PP3.6.7, p.44] Continue ACEi or ARB in people with CKD even when the eGFR falls below 30 ml/min per 1.73 m².",
+   "seconds": 17.7
   }
  ],
- "seconds": 203.3,
+ "seconds": 226.0,
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly recommends an SBP target of <120 mmHg when tolerated using standardized office BP measurement per KDIGO.",
+   "reason": "Accurately identifies the SBP target of <120 mmHg when tolerated using standardized office BP measurement.",
    "item": "J017"
   }
  },
  "judge": {
   "model": "qwen2.5:7b",
   "score": 2,
-  "reason": "Correctly states the target SBP and references the appropriate guideline, matching the provided situation."
+  "reason": "Correctly states the target SBP and mentions the source, and includes the relevant KDIGO guideline for children without contradicting the given patient's age."
  }
 }

@@ -24,10 +24,10 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "kg"))
-import evaluator as E  # type:ignore
-from extract_rules import TARGETS  # type:ignore
-from llm import LLMError  # type:ignore
-from variables import VARIABLES, normalize  # type:ignore
+import evaluator as E  # noqa: E402
+from extract_rules import TARGETS  # noqa: E402
+from llm import LLMError  # noqa: E402
+from variables import VARIABLES, normalize  # noqa: E402
 
 ASKABLE_TARGETS = [t for t in TARGETS if t != "other"]
 
@@ -218,6 +218,26 @@ def dialogue_text(query: str, turns: list[tuple[str, str]]) -> str:
     for q, a in turns:
         out.append(f"Clarifying question: {q}\nClinician's answer: {a}")
     return "\n".join(out)
+
+
+def merged_query(query: str, addenda: list[str]) -> str:
+    """The question rewritten as ONE self-contained question that already contains what the clinician
+    answered: the case description, then the new facts, then the question itself.
+        "A patient with CKD has an ACR of 40 mg/mmol. Should an ARB be offered?" + ["The patient has type 2 diabetes."]
+     -> "A patient with CKD has an ACR of 40 mg/mmol. The patient has type 2 diabetes. Should an ARB be offered?"
+    A small model reads one coherent question far better than a question-and-answer transcript.
+    Done in code (no LLM), so nothing can be added or lost in the rewrite."""
+    if not addenda:
+        return query
+    parts = re.split(r"(?<=[.!?])\s+", query.strip())
+    if len(parts) > 1 and parts[-1].endswith("?"):
+        context, question = parts[:-1], [parts[-1]]
+    elif parts[-1].endswith("?"):
+        context, question = [], parts
+    else:
+        context, question = parts, []
+    end = lambda t: t if t.endswith((".", "!", "?")) else t + "."   # noqa: E731
+    return " ".join([end(c.strip()) for c in context] + [end(a.strip()) for a in addenda] + question)
 
 
 def extract_dialogue(llm, query: str, turns: list[tuple[str, str]]) -> dict:
@@ -537,3 +557,4 @@ def format_answer(res: dict) -> str:
     if res.get("sources"):
         out += "\n\nSources:\n" + "\n".join(f"- {s}" for s in res["sources"])
     return out
+

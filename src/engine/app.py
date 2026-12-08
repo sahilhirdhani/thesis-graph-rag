@@ -42,12 +42,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingest"))
-import answer as A  # type:ignore
-import evaluator as E  # type:ignore
-import planner as P  # type:ignore
-from llm import LLMError, Ollama  # type:ignore
+import answer as A  # noqa: E402
+import evaluator as E  # noqa: E402
+import planner as P  # noqa: E402
+from llm import LLMError, Ollama  # noqa: E402
 
-MAX_TURNS = 3          # clarifying questions per session
+MAX_TURNS = 2          # clarifying questions per session (a third round mostly re-asked what the user could not say)
 K_SEEDS = 10           # retrieved items used as entry points into the graph
 K_TARGET_SEEDS = 3     # when the query names no intervention, use the targets of the top-3 seed recs
 MAX_RATIONALE = 4      # rationale chunks in the evidence pack (about one per recommendation)
@@ -56,7 +56,7 @@ MAX_RETRIEVED = 2      # extra retrieved recommendations shown to the LLM (marke
 
 def load_retriever():
     try:
-        from build_index import Retriever # type:ignore
+        from build_index import Retriever
         return Retriever()
     except (FileNotFoundError, ImportError) as e:
         print(f"[warning] no retrieval index ({e}); continuing with the graph only", file=sys.stderr)
@@ -77,8 +77,10 @@ class Session:
         self.pending: list[str] = []          # variables of the question waiting for a reply
         self.pending_question = ""
         self.n_questions = 0
+        self.stop_asking = False              # set when a reply answered none of what was asked
         self.unknown: set[str] = set()        # asked, but the user could not say
         self.turns: list[tuple[str, str]] = []  # (clarifying question, reply)
+        self.addenda: list[str] = []          # what the replies told us, merged into the question (merged_query)
         self.reply_facts: dict = {}           # facts from the replies themselves (they win over everything)
         self.lookup = False                   # a "what does guideline X say" question: nothing to ask
         self._last = None                     # (evaluation, focus, targets) of the last step
@@ -90,6 +92,8 @@ class Session:
         s.facts, s.interventions, s.asked_before = dict(self.facts), set(self.interventions), set(self.asked_before)
         s.pending, s.unknown, s.log = list(self.pending), set(self.unknown), copy.deepcopy(self.log)
         s.turns, s.reply_facts = list(self.turns), dict(self.reply_facts)
+        s.addenda = list(self.addenda)
+        s.stop_asking = self.stop_asking
         return s
 
     # ------------------------------------------------------------- possible answers
@@ -221,15 +225,23 @@ class Session:
         # is hypertensive"). New facts from it are added; what the replies state directly wins over both
         # the dialogue reading and the first reading of the question.
         try:
-            dlg = A.extract_dialogue(self.llm, self.query, self.turns)
+            extra = text if len(text.split()) >= 4 else f"{self.pending_question.rstrip('?')}: {text}"
+            dlg = A.extract_query(self.llm, A.merged_query(self.query, self.addenda + [extra]))
         except LLMError as e:                                   # the reply facts alone still count
             dlg = {"facts": {}, "problems": [f"dialogue extraction failed: {e}"]}
         self.reply_facts.update(ex["facts"])
         added = {k: v for k, v in dlg["facts"].items() if k not in self.facts and k not in self.reply_facts}
+        # only a reply that told us something goes into the question ("I don't know" / "as I said" do not)
+        if ex["facts"] or added:
+            self.addenda.append(text if len(text.split()) >= 4 else f"{self.pending_question.rstrip('?')}: {text}")
         self.facts.update(added)
         self.facts.update(self.reply_facts)
         self.facts, _, _ = A.tidy_extraction(self.facts, set(), self.dialogue())
         known = set(E.derive(dict(self.facts))[0])            # "no diabetes" also answers diabetes_type
+        # the reply said nothing about what was asked ("I don't know", "as I said ..."): asking more
+        # only adds conditional evidence and drifts the answer — answer with what is known
+        if not (set(self.pending) & known):
+            self.stop_asking = True
         self.unknown |= (set(self.pending) - known) | set(ex["unknown"])
         self.unknown -= known
         self.log.append({"event": "reply", "text": text, "facts": ex["facts"], "dialogue_facts_added": added,
@@ -245,7 +257,9 @@ class Session:
         return self.retriever.search(self.dialogue(), k=len(self.retriever.items), sources=sorted(scope))
 
     def dialogue(self) -> str:
-        return A.dialogue_text(self.query, self.turns)
+        """The question with everything the clinician answered merged into it (used for retrieval and
+        for the answer prompt); the raw question/answer turns stay in the log."""
+        return A.merged_query(self.query, self.addenda)
 
     def _seeds(self, hits: list[dict]) -> list[str]:
         seeds = []
@@ -271,7 +285,8 @@ class Session:
         focus, targets = self._focus(seeds)
         asked_targets = self.interventions - {"other"}     # only what the QUESTION asks about engages rules
         ev = E.evaluate(self.graph, self.facts, focus, targets=asked_targets or None)
-        plan, ev = P.plan(self.graph, ev, self.query, self.asked_before)
+        can_ask = self.ask and not self.lookup and not self.stop_asking and self.n_questions < self.max_turns
+        plan, ev = P.plan(self.graph, ev, self.query, self.asked_before, can_ask=can_ask)
         if self.lookup:
             # a guideline lookup has no patient to check against: every rule on the asked topic is part of
             # the answer, stated with its conditions ("if eGFR < 30: ...")
@@ -282,7 +297,8 @@ class Session:
         step = {"event": "step", "scope": sorted(scope), "seeds": seeds, "targets": sorted(targets),
                 "focus_rules": len(focus), "plan": plan.action, "ask": plan.ask, "reasons": plan.reasons}
 
-        if self.ask and not self.lookup and plan.action == "ask" and self.n_questions < self.max_turns:
+        if self.ask and not self.lookup and not self.stop_asking and plan.action == "ask" \
+                and self.n_questions < self.max_turns:
             question = A.phrase_question(self.llm, plan.ask, self.query, plan.reasons)
             self.pending, self.pending_question = list(plan.ask), question
             self.asked_before |= set(plan.ask)

@@ -48,7 +48,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src" / d) for d in ("eval", "engine", "baselines", "ingest", "kg")]
 
-CASE_FILES = {"benchmark": ROOT / "data" / "benchmark_48.json", "dev": ROOT / "data" / "dev" / "dev_cases.json"}
+CASE_FILES = {"benchmark": ROOT / "data" / "benchmark_48.json", "dev": ROOT / "data" / "dev" / "dev_cases.json",
+              "benchmark2": ROOT / "data" / "benchmark2_48.json"}     # held-out set for v2 (make_benchmark2.py)
 SYSTEMS = ["llm_only", "rag", "no_ask", "ours"]
 import simulated_user as SU  # noqa: E402
 
