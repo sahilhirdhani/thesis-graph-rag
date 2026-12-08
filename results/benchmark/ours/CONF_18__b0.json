@@ -268,8 +268,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly states that no dose reduction is needed for metformin, DPP-4i, or GLP-1 when starting an SGLT2 inhibitor.",
-   "item": "J008"
+   "specific": 1,
+   "reason": "The answer correctly concludes that no dose adjustment is needed for the patient's metformin, DPP-4i, and GLP-1 therapy when starting an SGLT2 inhibitor.",
+   "item": "J028"
   }
  },
  "judge": {

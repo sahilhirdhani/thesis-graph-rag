@@ -1,0 +1,168 @@
+{
+ "case_id": "RAG2_10",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does KDIGO 2024 advise about over-the-counter medicines and herbal remedies in people with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[KDIGO 2024 PP4.1.3] advises to avoid or do not use nephrotoxic drugs, including over-the-counter medicines and dietary or herbal remedies that may be harmful for people with CKD. [KDIGO 2024 PP4.1.1] emphasizes the need to consider the benefits versus potential harms when prescribing potentially nephrotoxic medications. If the patient has any specific over-the-counter medicines or herbal remedies, these should be reviewed and limited as necessary. If the patient is already taking such medications, the benefits versus potential harms should be reassessed.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP4.1.1, p.49",
+  "KDIGO 2024 R3.15.2.1 (1C), p.47",
+  "KDIGO 2024 R3.16.1 (1C), p.48",
+  "KDIGO 2024 PP3.2.1, p.41",
+  "KDIGO 2024 R3.3.1.1 (2C), p.42",
+  "KDIGO 2024 PP3.3.1.3, p.42",
+  "KDIGO 2024 PP4.1.3, p.49",
+  "KDIGO 2024 PP3.3.2.1, p.43",
+  "KDIGO 2024 R3.3.2.1 (2C), p.42",
+  "KDIGO 2024 PP3.3.1.1, p.42",
+  "KDIGO 2024 R3.2.2.1 (1D), p.42",
+  "KDIGO 2024 PP3.2.2.2, p.42",
+  "KDIGO 2024 PP3.2.2.3, p.42",
+  "KDIGO 2024 PP3.3.2.2, p.43",
+  "KDIGO 2024 PP3.3.1.4, p.42",
+  "KDIGO 2024 PP3.2.2.5, p.42",
+  "KDIGO 2024 PP4.3.1.1, p.50",
+  "KDIGO 2024 R3.14.1, p.46"
+ ],
+ "trace": "• avoid / do not use: nephrotoxic drugs (consider benefits versus potential harms when prescribing potentially nephrotoxic medications) — KDIGO 2024 PP4.1.1, p.49\n    because (applies to everyone)\n• advise on: physical activity (compatible with cardiovascular health, tolerance, and level of frailty) — KDIGO 2024 PP3.2.1, p.41\n    because (applies to everyone)\n• avoid / do not use: nephrotoxic drugs (review and limit over-the-counter medicines and dietary or herbal remedies that may be harmful) — KDIGO 2024 PP4.1.3, p.49\n    because (applies to everyone)\n• aim for: dietary sodium (salt) intake (<2 g sodium/day (<90 mmol sodium, <5 g sodium chloride)) — KDIGO 2024 R3.3.2.1 (2C), p.42\n    because (applies to everyone)\n• avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression) — KDIGO 2024 PP3.3.1.1, p.42\n    because age_group = adult ✓\n• advise on: physical activity (moderate intensity, ≥150 min/week, or as tolerated) — KDIGO 2024 R3.2.2.1 (1D), p.42\n    because (applies to everyone)\n• advise on: physical activity (avoid sedentary behavior) — KDIGO 2024 PP3.2.2.2, p.42\n    because (applies to everyone)\n• start / offer: antiplatelet therapy (oral low-dose aspirin for secondary prevention) — KDIGO 2024 R3.15.2.1 (1C), p.47\n    only if ischemic_cvd = True (not known yet)\n• start / offer: an anticoagulant (use NOACs in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis) — KDIGO 2024 R3.16.1 (1C), p.48\n    only if atrial_fibrillation = True AND ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known yet)\n• aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) — KDIGO 2024 R3.3.1.1 (2C), p.42\n    only if ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] (not known yet)\n• avoid / do not use: dietary protein intake (low- or very low-protein diets) — KDIGO 2024 PP3.3.1.3, p.42\n    only if metabolically_unstable = True (not known yet)\n• avoid / do not use: dietary sodium (salt) intake (dietary sodium restriction is usually not appropriate) — KDIGO 2024 PP3.3.2.1, p.43\n    only if sodium_wasting_nephropathy = True (not known yet)\n• advise on: physical activity (intensity of physical activity (low, moderate, or vigorous) and type of exercises (aerobic vs. resistance, or both)) — KDIGO 2024 PP3.2.2.3, p.42\n    only if fall_risk = True (not known yet)\n• advise on: weight loss (advise/encourage people with obesity and CKD to lose weight) — KDIGO 2024 PP3.2.2.4, p.42\n    only if obesity (not checkable from the facts)\n• aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) — KDIGO 2024 PP3.3.1.2, p.42\n    only if willing and able; at risk of kidney failure (not checkable from the facts)\n• start / offer: antiplatelet therapy (consider other antiplatelet therapy (e.g., P2Y12 inhibitors) when there is aspirin intolerance) — KDIGO 2024 PP3.15.2.1, p.47\n    only if aspirin intolerance (not checkable from the facts)\n• Does NOT apply: advise on: dietary sodium (salt) intake (follow age-based Recommended Daily Intake when counseling about sodium intake) — KDIGO 2024 PP3.3.2.2, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: advise on: physical activity (WHO-advised levels (>=60 minutes daily)) — KDIGO 2024 PP3.2.2.5, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: weight loss (achieve a healthy weight) — KDIGO 2024 PP3.2.2.5, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n• Caveat: avoid / do not use: dietary protein intake (low- or very low-protein diets) if metabolically_unstable = True — KDIGO 2024 PP3.3.1.3, p.42\n• Caveat: avoid / do not use: dietary sodium (salt) intake (dietary sodium restriction is usually not appropriate) if sodium_wasting_nephropathy = True — KDIGO 2024 PP3.3.2.1, p.43",
+ "turns": [],
+ "facts": {
+  "guideline": "KDIGO_2024"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "What does KDIGO 2024 advise about over-the-counter medicines and herbal remedies in people with CKD?",
+   "facts": {
+    "guideline": "KDIGO_2024"
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "ESA",
+    "HIF_PHI",
+    "NSAIDs",
+    "anticoagulant",
+    "antiplatelet",
+    "contrast_media",
+    "dietary_phosphate",
+    "dietary_potassium",
+    "dietary_protein",
+    "dietary_sodium",
+    "diuretic",
+    "iron",
+    "nephrotoxins",
+    "phosphate_binder",
+    "physical_activity",
+    "potassium_binder",
+    "smoking_cessation",
+    "vitamin_D",
+    "weight_loss"
+   ],
+   "problems": [],
+   "seconds": 23.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:PP4.1.3",
+    "kdigo_2024:PP4.3.1.1",
+    "kdigo_2024:PP3.2.1",
+    "kdigo_2024:R3.14.1",
+    "kdigo_2024:R3.4.1",
+    "kdigo_2024:PP3.4.1",
+    "kdigo_2024:R3.4.2",
+    "kdigo_2024:PP3.4.2",
+    "kdigo_2024:PP3.4.3",
+    "kdigo_2024:PP4.1.1",
+    "kdigo_2024:PP4.1.2",
+    "kdigo_2024:PP4.1.4"
+   ],
+   "targets": [
+    "ESA",
+    "HIF_PHI",
+    "NSAIDs",
+    "anticoagulant",
+    "antiplatelet",
+    "contrast_media",
+    "dietary_phosphate",
+    "dietary_potassium",
+    "dietary_protein",
+    "dietary_sodium",
+    "diuretic",
+    "iron",
+    "nephrotoxins",
+    "phosphate_binder",
+    "physical_activity",
+    "potassium_binder",
+    "smoking_cessation",
+    "vitamin_D",
+    "weight_loss"
+   ],
+   "focus_rules": 102,
+   "plan": "ask",
+   "ask": [
+    "eGFR",
+    "atrial_fibrillation",
+    "ischemic_cvd"
+   ],
+   "reasons": [
+    "metabolically_unstable: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "sodium_wasting_nephropathy: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "fall_risk: not asked — no value of it changes which guidelines recommend what",
+    "eGFR: ASK — changes which guidelines recommend what",
+    "atrial_fibrillation: ASK — changes which guidelines recommend what",
+    "ischemic_cvd: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "[KDIGO 2024 PP4.1.3] advises to avoid or do not use nephrotoxic drugs, including over-the-counter medicines and dietary or herbal remedies that may be harmful for people with CKD. [KDIGO 2024 PP4.1.1] emphasizes the need to consider the benefits versus potential harms when prescribing potentially nephrotoxic medications. If the patient has any specific over-the-counter medicines or herbal remedies, these should be reviewed and limited as necessary. If the patient is already taking such medications, the benefits versus potential harms should be reassessed.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• avoid / do not use: nephrotoxic drugs (consider benefits versus potential harms when prescribing potentially nephrotoxic medications) — KDIGO 2024 PP4.1.1, p.49\n    because (applies to everyone)\n• advise on: physical activity (compatible with cardiovascular health, tolerance, and level of frailty) — KDIGO 2024 PP3.2.1, p.41\n    because (applies to everyone)\n• avoid / do not use: nephrotoxic drugs (review and limit over-the-counter medicines and dietary or herbal remedies that may be harmful) — KDIGO 2024 PP4.1.3, p.49\n    because (applies to everyone)\n• aim for: dietary sodium (salt) intake (<2 g sodium/day (<90 mmol sodium, <5 g sodium chloride)) — KDIGO 2024 R3.3.2.1 (2C), p.42\n    because (applies to everyone)\n• avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression) — KDIGO 2024 PP3.3.1.1, p.42\n    because age_group = adult ✓\n• advise on: physical activity (moderate intensity, ≥150 min/week, or as tolerated) — KDIGO 2024 R3.2.2.1 (1D), p.42\n    because (applies to everyone)\n• advise on: physical activity (avoid sedentary behavior) — KDIGO 2024 PP3.2.2.2, p.42\n    because (applies to everyone)\n• start / offer: antiplatelet therapy (oral low-dose aspirin for secondary prevention) — KDIGO 2024 R3.15.2.1 (1C), p.47\n    only if ischemic_cvd = True (not known yet)\n• start / offer: an anticoagulant (use NOACs in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis) — KDIGO 2024 R3.16.1 (1C), p.48\n    only if atrial_fibrillation = True AND ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known yet)\n• aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) — KDIGO 2024 R3.3.1.1 (2C), p.42\n    only if ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] (not known yet)\n• avoid / do not use: dietary protein intake (low- or very low-protein diets) — KDIGO 2024 PP3.3.1.3, p.42\n    only if metabolically_unstable = True (not known yet)\n• avoid / do not use: dietary sodium (salt) intake (dietary sodium restriction is usually not appropriate) — KDIGO 2024 PP3.3.2.1, p.43\n    only if sodium_wasting_nephropathy = True (not known yet)\n• advise on: physical activity (intensity of physical activity (low, moderate, or vigorous) and type of exercises (aerobic vs. resistance, or both)) — KDIGO 2024 PP3.2.2.3, p.42\n    only if fall_risk = True (not known yet)\n• advise on: weight loss (advise/encourage people with obesity and CKD to lose weight) — KDIGO 2024 PP3.2.2.4, p.42\n    only if obesity (not checkable from the facts)\n• aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) — KDIGO 2024 PP3.3.1.2, p.42\n    only if willing and able; at risk of kidney failure (not checkable from the facts)\n• start / offer: antiplatelet therapy (consider other antiplatelet therapy (e.g., P2Y12 inhibitors) when there is aspirin intolerance) — KDIGO 2024 PP3.15.2.1, p.47\n    only if aspirin intolerance (not checkable from the facts)\n• Does NOT apply: advise on: dietary sodium (salt) intake (follow age-based Recommended Daily Intake when counseling about sodium intake) — KDIGO 2024 PP3.3.2.2, p.43\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: advise on: physical activity (WHO-advised levels (>=60 minutes daily)) — KDIGO 2024 PP3.2.2.5, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: weight loss (achieve a healthy weight) — KDIGO 2024 PP3.2.2.5, p.42\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth) — KDIGO 2024 PP3.3.1.4, p.42\n    because it needs age_group = child, patient has age not stated\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n• Caveat: avoid / do not use: dietary protein intake (low- or very low-protein diets) if metabolically_unstable = True — KDIGO 2024 PP3.3.1.3, p.42\n• Caveat: avoid / do not use: dietary sodium (salt) intake (dietary sodium restriction is usually not appropriate) if sodium_wasting_nephropathy = True — KDIGO 2024 PP3.3.2.1, p.43",
+   "sources": [
+    "KDIGO 2024 PP4.1.1, p.49",
+    "KDIGO 2024 R3.15.2.1 (1C), p.47",
+    "KDIGO 2024 R3.16.1 (1C), p.48",
+    "KDIGO 2024 PP3.2.1, p.41",
+    "KDIGO 2024 R3.3.1.1 (2C), p.42",
+    "KDIGO 2024 PP3.3.1.3, p.42",
+    "KDIGO 2024 PP4.1.3, p.49",
+    "KDIGO 2024 PP3.3.2.1, p.43",
+    "KDIGO 2024 R3.3.2.1 (2C), p.42",
+    "KDIGO 2024 PP3.3.1.1, p.42",
+    "KDIGO 2024 R3.2.2.1 (1D), p.42",
+    "KDIGO 2024 PP3.2.2.2, p.42",
+    "KDIGO 2024 PP3.2.2.3, p.42",
+    "KDIGO 2024 PP3.3.2.2, p.43",
+    "KDIGO 2024 PP3.3.1.4, p.42",
+    "KDIGO 2024 PP3.2.2.5, p.42",
+    "KDIGO 2024 PP4.3.1.1, p.50",
+    "KDIGO 2024 R3.14.1, p.46"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[KDIGO 2024 PP4.1.1] grade n/a, p.49: avoid / do not use: nephrotoxic drugs (consider benefits versus potential harms when prescribing potentially nephrotoxic medications)\n  met: applies to everyone with CKD\n  text: People with CKD may be more susceptible to the nephrotoxic effects of medications. When prescribing such medications to people with CKD, always consider the benefits versus potential harms.\n[KDIGO 2024 PP3.2.1] grade n/a, p.41: advise on: physical activity (compatible with cardiovascular health, tolerance, and level of frailty)\n  met: applies to everyone with CKD\n  text: Encourage people with CKD to undertake physical activity compatible with cardiovascular health, tolerance, and level of frailty; achieve an optimal body mass index (BMI); and not to use tobacco products. Referral to providers and programs (e.g., psychologists, renal dietitians or accredited nutrition providers, pharmacists, physical and occupational therapy, and smoking cessation programs) should be offered where indicated and available.\n[KDIGO 2024 PP4.1.3] grade n/a, p.49: avoid / do not use: nephrotoxic drugs (review and limit over-the-counter medicines and dietary or herbal remedies that may be harmful)\n  met: applies to everyone with CKD\n  text: Review and limit the use of over-the-counter medicines and dietary or herbal remedies that may be harmful for people with CKD. Medications and pregnancy.\n[KDIGO 2024 R3.3.2.1] grade 2C, p.42: aim for: dietary sodium (salt) intake (<2 g sodium/day (<90 mmol sodium, <5 g sodium chloride))\n  met: applies to everyone with CKD\n  text: We suggest that sodium intake be <2 g of sodium per day (or <90 mmol of sodium per day, or <5 g of sodium chloride per day) in people with CKD (2C).\n[KDIGO 2024 PP3.3.1.1] grade n/a, p.42: avoid / do not use: dietary protein intake (avoid high protein intake >1.3 g/kg/day in adults at risk of progression)\n  met: age_group = adult ✓\n  text: Avoid high protein intake (>1.3 g/kg body weight/d) in adults with CKD at risk of progression.\n[KDIGO 2024 R3.2.2.1] grade 1D, p.42: advise on: physical activity (moderate intensity, ≥150 min/week, or as tolerated)\n  met: applies to everyone with CKD\n  text: We recommend that people with CKD be advised to undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week, or to a level compatible with their cardiovascular and physical tolerance (1D).\n[KDIGO 2024 PP3.2.2.2] grade n/a, p.42: advise on: physical activity (avoid sedentary behavior)\n  met: applies to everyone with CKD\n  text: People with CKD should be advised to avoid sedentary behavior.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[KDIGO 2024 R3.15.2.1] grade 1C, p.47: start / offer: antiplatelet therapy (oral low-dose aspirin for secondary prevention)\n  met: applies to everyone with CKD\n  text: We recommend oral low-dose aspirin for prevention of recurrent ischemic cardiovascular disease events (i.e., secondary prevention) in people with CKD and established ischemic cardiovascular disease (1C).\n  applies only if: ischemic_cvd = True (not known for this patient)\n[KDIGO 2024 R3.16.1] grade 1C, p.48: start / offer: an anticoagulant (use NOACs in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis)\n  met: applies to everyone with CKD\n  text: We recommend use of non–vitamin K antagonist oral anticoagulants (NOACs) in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis in atrial fibrillation in people with CKD G1–G4 (1C).\n  applies only if: atrial_fibrillation = True AND ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known for this patient)\n[KDIGO 2024 R3.3.1.1] grade 2C, p.42: aim for: dietary protein intake (maintain 0.8 g/kg body weight/day)\n  met: age_group = adult ✓\n  text: We suggest maintaining a protein intake of 0.8 g/kg body weight/d in adults with CKD G3–G5 (2C).\n  applies only if: ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] (not known for this patient)\n[KDIGO 2024 PP3.3.1.3] grade n/a, p.42: avoid / do not use: dietary protein intake (low- or very low-protein diets)\n  met: applies to everyone with CKD\n  text: Do not prescribe low- or very low–protein diets in metabolically unstable people with CKD.\n  applies only if: metabolically_unstable = True (not known for this patient)\n[KDIGO 2024 PP3.3.2.1] grade n/a, p.43: avoid / do not use: dietary sodium (salt) intake (dietary sodium restriction is usually not appropriate)\n  met: applies to everyone with CKD\n  text: Dietary sodium restriction is usually not appropriate for patients with sodium-wasting nephropathy\n  applies only if: sodium_wasting_nephropathy = True (not known for this patient)\n[KDIGO 2024 PP3.2.2.3] grade n/a, p.42: advise on: physical activity (intensity of physical activity (low, moderate, or vigorous) and type of exercises (aerobic vs. resistance, or both))\n  met: applies to everyone with CKD\n  text: For people at higher risk of falls, healthcare providers should provide advice on the intensity of physical activity (low, moderate, or vigorous) and the type of exercises (aerobic vs. resistance, or both).\n  applies only if: fall_risk = True (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.3.2.2] p.43: advise on: dietary sodium (salt) intake (follow age-based Recommended Daily Intake when counseling about sodium intake)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Follow age-based Recommended Daily Intake when counseling about sodium intake for children with CKD who have systolic and/or diastolic blood pressure >90th percentile for age, sex, and height.\n[KDIGO 2024 PP3.3.1.4] p.42: avoid / do not use: dietary protein intake (do not restrict protein intake due to risk of growth impairment)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Do not restrict protein intake in children with CKD due to the risk of growth impairment. The target protein and energy intake in children with CKD G2–G5 should be at the upper end of the normal range for healthy children to promote optimal growth. Older adults.\n[KDIGO 2024 PP3.2.2.5] p.42: advise on: physical activity (WHO-advised levels (>=60 minutes daily))\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Encourage children with CKD to undertake physical activity aiming for World Health Organization (WHO)-advised levels (i.e., ≥60 minutes daily) and to achieve a healthy weight.\n[KDIGO 2024 PP3.2.2.5] p.42: aim for: weight loss (achieve a healthy weight)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Encourage children with CKD to undertake physical activity aiming for World Health Organization (WHO)-advised levels (i.e., ≥60 minutes daily) and to achieve a healthy weight.\n[KDIGO 2024 PP3.3.1.4] p.42: aim for: dietary protein intake (upper end of normal range for healthy children for protein and energy intake to promote optimal growth)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Do not restrict protein intake in children with CKD due to the risk of growth impairment. The target protein and energy intake in children with CKD G2–G5 should be at the upper end of the normal range for healthy children to promote optimal growth. Older adults.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP3.2.2.4] grade n/a, p.42: advise on: weight loss (advise/encourage people with obesity and CKD to lose weight)\n  met: applies to everyone with CKD\n  text: Physicians should consider advising/encouraging people with obesity and CKD to lose weight.\n  only if: obesity\n[KDIGO 2024 PP3.3.1.2] grade n/a, p.42: aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision)\n  met: age_group = adult ✓\n  text: In adults with CKD who are willing and able, and who are at risk of kidney failure, consider prescribing, under close supervision, a very low–protein diet (0.3–0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d).\n  only if: willing and able; at risk of kidney failure\n[KDIGO 2024 PP3.15.2.1] grade n/a, p.47: start / offer: antiplatelet therapy (consider other antiplatelet therapy (e.g., P2Y12 inhibitors) when there is aspirin intolerance)\n  met: applies to everyone with CKD\n  text: Consider other antiplatelet therapy (e.g., P2Y12 inhibitors) when there is aspirin intolerance.\n  only if: aspirin intolerance\n\nEXCEPTION (when its conditions hold): avoid / do not use: dietary protein intake (low- or very low-protein diets) [KDIGO 2024 PP3.3.1.3] overrides aim for: dietary protein intake (very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs (up to 0.6 g/kg body weight/d) under close supervision) [KDIGO 2024 PP3.3.1.2]; aim for: dietary protein intake (consider higher protein and calorie dietary targets) [KDIGO 2024 PP3.3.1.5]; aim for: dietary protein intake (maintain 0.8 g/kg body weight/day) [KDIGO 2024 R3.3.1.1]\n\nEXCEPTION (when its conditions hold): avoid / do not use: dietary sodium (salt) intake (dietary sodium restriction is usually not appropriate) [KDIGO 2024 PP3.3.2.1] overrides aim for: dietary sodium (salt) intake (<2 g sodium/day (<90 mmol sodium, <5 g sodium chloride)) [KDIGO 2024 R3.3.2.1]\n\nASSUMPTIONS: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n\nCAVEATS: avoid / do not use: dietary protein intake (low- or very low-protein diets) if metabolically_unstable = True — KDIGO 2024 PP3.3.1.3, p.42; avoid / do not use: dietary sodium (salt) intake (dietary sodium restriction is usually not appropriate) if sodium_wasting_nephropathy = True — KDIGO 2024 PP3.3.2.1, p.43\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.90] We also appreciate that different healthcare systems and regions will have variable access to such specialized services or teams, and thus availability may be an issue. 3.2.1 Avoiding use of tobacco products The Work Group concurs with the previous KDIGO recommendations to advise people with diabetes and CKD who use tobacco to quit using tobacco products23 and extends that advice to all people with CKD who use tobacco products to reduce the risk of associated premature mortality from CVD, as well as risk of respiratory diseases and cancer.437 Intensive nurse-led programs appear effective at supporting smoking abstinence and can be combined with pharmacological intervention (e.g., nicotine re\n[KDIGO 2024 rationale, p.131] Abnormal kidney function results in alteration in pharmacokinetics and pharmacodynamics, and for people with CKD, as the GFR worsens, so does the prevalence of polypharmacy and comorbidities.725 People with CKD are at increased risk of medication errors and inappropriate prescribing (noted to be up to 37% in ambulatory outpatient studies and up to 43% in long-term care studies726,727). Thus, improved understanding and collaboration with pharmacists in developing care plans and medication review is strongly recommended. People with CKD have reduced ability to excrete medications and/or their metabolites (which may increase adverse event risk or exaggerate/diminish efficacy) and increased sens\n[KDIGO 2024 rationale, p.118] Data suggest the underuse of proven effective treatment in people with CKD presenting with acute coronary syndrome.663 Prevention of ASCVD should consider pharmaceutical, dietary, and lifestyle intervention, which target traditional cardiovascular risk factors (e.g., BP and dyslipidemias), as well as CKD-MBD, which accelerates vascular calcification resulting in both vascular intima (resulting in increased amounts of calcium in atherosclerotic plaques664) and vascular media calcification (leading to increased vascular stiffness).604 recommendations on when to initiate such therapies set out in the KDIGO Clinical Practice Guideline for Lipid Management in Chronic Kidney Disease.19 The Work Gr\n[KDIGO 2024 rationale, p.92] The Work Group concurs with all the recommendation and practice points relating to physical activity from the KDIGO 2022 Clinical Practice Guideline for Diabetes Management in Chronic Kidney Disease23 and considers that they should extend to all adults with CKD. We draw attention to the following statements:\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP4.3.1.1, p.50] Educate and inform people with CKD regarding the expected benefits and possible risks of medications so that they can identify and report adverse events that can be managed.\n[KDIGO 2024 R3.14.1, p.46] We recommend people with CKD and symptomatic hyperuricemia should be offered uric acid–lowering intervention (1C).",
+   "seconds": 24.9
+  }
+ ],
+ "seconds": 48.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 1,
+   "reason": "Accurately advises reviewing and limiting over-the-counter medicines and dietary or herbal remedies that may be harmful in people with CKD.",
+   "item": "J144"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer covers the key points from the reference, including the need to review and limit potentially harmful over-the-counter medicines and herbal remedies, and considers the benefits versus potential harms."
+ }
+}

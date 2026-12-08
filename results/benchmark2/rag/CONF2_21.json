@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_21",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with type 2 diabetes and CKD is about to start an SGLT2 inhibitor. Can it be started routinely, according to UKKA 2023?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The UKKA 2023 guidelines specifically mention the use of SGLT2 inhibitors in people with type 2 diabetes and CKD, but do not provide a blanket recommendation for routine use. Instead, they suggest initiating SGLT2 inhibition based on specific clinical scenarios, such as an eGFR of 20-45 mL/min/1.73 m² or a urinary albumin-to-creatinine ratio of ≥25 mg/mmol. The ADA 2024 guidelines support the use of SGLT2 inhibitors for reducing CKD progression and cardiovascular events in individuals with an eGFR ≥20 mL/min/1.73 m², but do not specify routine use without additional criteria. Therefore, the UKKA 2023 guidelines do not provide a clear recommendation for routine use of SGLT2 inhibitors in this context.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 11.5b, p.2",
+  "UKKA 2023 implementation.kidney_transplant_recipients.2, p.5",
+  "UKKA 2023 use.people_with_type_2_dm.1, p.3",
+  "ADA 2024 rationale, p.6",
+  "KDIGO 2024 rationale, p.99",
+  "ADA 2025 rationale, p.7"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:11.5b",
+  "ukka_2023:implementation.kidney_transplant_recipients.2",
+  "ukka_2023:use.people_with_type_2_dm.1",
+  "ada_2024:c0027",
+  "kdigo_2024:c0186",
+  "ada_2025:c0028"
+ ],
+ "seconds": 22.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Incorrectly states UKKA 2023 does not recommend routine SGLT2i initiation in T2D with CKD and misses the DKA risk stratification and sick-day/withholding guidance.",
+   "item": "J004"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key points about DKA risk and specific guidance for caution."
+ }
+}

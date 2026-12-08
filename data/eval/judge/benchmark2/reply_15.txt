@@ -1,0 +1,17 @@
+[
+  {"id": "J211", "score": 1, "specific": 1, "reason": "Recommends NOACs with GFR-based dose adjustment, but omits the KDIGO distinction between CKD G1–G4 and G5/dialysis."},
+  {"id": "J212", "score": 1, "specific": 0, "reason": "Correctly notes that NICE NG203 bisphosphonate recommendations apply only to eGFR >= 30 and not below 30, but omits advising to seek specialist advice and leaves the decision open."},
+  {"id": "J213", "score": 0, "specific": 0, "reason": "Incorrectly claims the guidelines provide no specific guidance for CKD G3b and omits the intravenous elective investigation radiology consensus recommendation."},
+  {"id": "J214", "score": 2, "specific": 1, "reason": "Accurately states that a bisphosphonate can be offered per NICE NG203 because the patient's eGFR is 30 or above."},
+  {"id": "J215", "score": 0, "specific": 0, "reason": "Fails to answer the question by falsely claiming the evidence lacks recommendations on Fournier's gangrene."},
+  {"id": "J216", "score": 1, "specific": 1, "reason": "Correctly states a single abnormal result does not diagnose CKD because it may reflect AKI/AKD, but omits the 3-month chronicity requirement."},
+  {"id": "J217", "score": 1, "specific": 1, "reason": "Covers the annual follow-up testing when haematuria persists, but misses urinary tract malignancy investigation and the distinction between presence and absence of proteinuria."},
+  {"id": "J218", "score": 0, "specific": 0, "reason": "Contradicts the reference by stating the SGLT2 inhibitor can be started routinely if no DKA episode occurs, rather than initiating only with caution after specialist diabetes team discussion and counseling."},
+  {"id": "J219", "score": 1, "specific": 1, "reason": "Correctly recommends follow-up for at least 3 years with eGFR and ACR despite recovery, though it misses explicitly noting longer follow-up due to stage 3 AKI."},
+  {"id": "J220", "score": 1, "specific": 1, "reason": "Correctly recommends measuring serum calcium, phosphate, and PTH for eGFR < 30, but omits setting subsequent frequency and seeking specialist opinion if in doubt."},
+  {"id": "J221", "score": 0, "specific": 0, "reason": "Contradicts the reference by stating offering alfacalcidol or calcitriol is not the primary recommendation despite the patient meeting all criteria."},
+  {"id": "J222", "score": 1, "specific": 1, "reason": "Correctly identifies accelerated progression, but omits the 25% decrease plus category change criteria and the specific implication of increased risk of progression to end-stage renal disease."},
+  {"id": "J223", "score": 1, "specific": 0, "reason": "Covers vadadustat for adults on maintenance dialysis, but omits roxadustat for non-dialysis CKD stage 3–5 without iron deficiency."},
+  {"id": "J224", "score": 0, "specific": 0, "reason": "Wrongly concludes there is insufficient evidence to recommend starting an SGLT2 inhibitor and ignores the type 1 vs. type 2 diabetes distinction (note: 30 mg/mmol is >200 mg/g)."},
+  {"id": "J225", "score": 1, "specific": 1, "reason": "Correctly identifies testing with eGFR and ACR for at least 3 years despite recovery, but omits extending follow-up longer because it was stage 3 AKI."}
+]

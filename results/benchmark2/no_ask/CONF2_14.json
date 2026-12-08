@@ -1,0 +1,92 @@
+{
+ "case_id": "CONF2_14",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and atrial fibrillation needs anticoagulation. Should a NOAC or warfarin be used?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "The recommendation to use NOACs in preference to warfarin for thromboprophylaxis in atrial fibrillation applies only if the patient has CKD G1–G4. Since the patient's CKD stage is not known, if the patient has CKD G1–G4: NOACs should be used in preference to warfarin; if the patient does not have CKD G1–G4: the recommendation does not apply, and warfarin may be an option.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 R3.16.1 (1C), p.48",
+  "KDIGO 2024 PP3.16.2, p.48",
+  "KDIGO 2024 PP3.16.3, p.48"
+ ],
+ "trace": "• start / offer: an anticoagulant (use NOACs in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis) — KDIGO 2024 R3.16.1 (1C), p.48\n    only if ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known yet)\n• Does NOT apply: reduce the dose of: an anticoagulant (NOAC dose adjustment for GFR is required, with caution needed at CKD G4–G5) — KDIGO 2024 PP3.16.2, p.48\n    because it needs on_anticoagulant = True, patient has on_anticoagulant = no\n• Does NOT apply: temporarily withhold: an anticoagulant (duration of NOAC discontinuation before elective procedures needs to consider procedural bleeding risk, NOAC prescribed, and level of GFR (Figure 44)) — KDIGO 2024 PP3.16.3, p.48\n    because it needs on_anticoagulant = True, patient has on_anticoagulant = no",
+ "turns": [],
+ "facts": {
+  "primary_kidney_disease": "other",
+  "atrial_fibrillation": true,
+  "on_anticoagulant": false
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with CKD and atrial fibrillation needs anticoagulation. Should a NOAC or warfarin be used?",
+   "facts": {
+    "primary_kidney_disease": "other",
+    "atrial_fibrillation": true,
+    "on_anticoagulant": false
+   },
+   "question_type": "case",
+   "interventions": [
+    "anticoagulant"
+   ],
+   "problems": [],
+   "seconds": 16.3
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "kdigo_2024:R3.16.1",
+    "kdigo_2024:PP3.16.2"
+   ],
+   "targets": [
+    "anticoagulant"
+   ],
+   "focus_rules": 3,
+   "plan": "ask",
+   "ask": [
+    "eGFR"
+   ],
+   "reasons": [
+    "eGFR: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "The recommendation to use NOACs in preference to warfarin for thromboprophylaxis in atrial fibrillation applies only if the patient has CKD G1–G4. Since the patient's CKD stage is not known, if the patient has CKD G1–G4: NOACs should be used in preference to warfarin; if the patient does not have CKD G1–G4: the recommendation does not apply, and warfarin may be an option.",
+   "insufficient_evidence": true,
+   "unknown": [],
+   "trace": "• start / offer: an anticoagulant (use NOACs in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis) — KDIGO 2024 R3.16.1 (1C), p.48\n    only if ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known yet)\n• Does NOT apply: reduce the dose of: an anticoagulant (NOAC dose adjustment for GFR is required, with caution needed at CKD G4–G5) — KDIGO 2024 PP3.16.2, p.48\n    because it needs on_anticoagulant = True, patient has on_anticoagulant = no\n• Does NOT apply: temporarily withhold: an anticoagulant (duration of NOAC discontinuation before elective procedures needs to consider procedural bleeding risk, NOAC prescribed, and level of GFR (Figure 44)) — KDIGO 2024 PP3.16.3, p.48\n    because it needs on_anticoagulant = True, patient has on_anticoagulant = no",
+   "sources": [
+    "KDIGO 2024 R3.16.1 (1C), p.48",
+    "KDIGO 2024 PP3.16.2, p.48",
+    "KDIGO 2024 PP3.16.3, p.48"
+   ],
+   "evidence": "\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[KDIGO 2024 R3.16.1] grade 1C, p.48: start / offer: an anticoagulant (use NOACs in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis)\n  met: atrial_fibrillation = True ✓\n  text: We recommend use of non–vitamin K antagonist oral anticoagulants (NOACs) in preference to vitamin K antagonists (e.g., warfarin) for thromboprophylaxis in atrial fibrillation in people with CKD G1–G4 (1C).\n  applies only if: ckd_g_category in ['G1', 'G2', 'G3a', 'G3b', 'G4'] (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP3.16.2] p.48: reduce the dose of: an anticoagulant (NOAC dose adjustment for GFR is required, with caution needed at CKD G4–G5)\n  does not apply because: requires on_anticoagulant = True, but the patient has on_anticoagulant = no\n  text: NOAC dose adjustment for GFR is required, with caution needed at CKD G4–G5.\n[KDIGO 2024 PP3.16.3] p.48: temporarily withhold: an anticoagulant (duration of NOAC discontinuation before elective procedures needs to consider procedural bleeding risk, NOAC prescribed, and level of GFR (Figure 44))\n  does not apply because: requires on_anticoagulant = True, but the patient has on_anticoagulant = no\n  text: Duration of NOAC discontinuation before elective procedures needs to consider procedural bleeding risk, NOAC prescribed, and level of GFR (Figure 44).\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.126] High value on the use of NOACs included the conclusion that the simple dosing and lack of INR monitoring compared with vitamin K antagonists would lead to a substantial reduction in burden for those with an indication for anticoagulation and their health services. There is also good evidence for improved efficacy and a relatively similar safety profile. Most fully informed people with CKD would be expected to select a NOAC over a vitamin K antagonist. Resource use and costs. NOACs have been shown to be cost-effective for stroke prevention in atrial fibrillation and may even be cost-saving in people with CKD. Vitamin K antagonist use may be associated with higher costs and achieve fewer quali\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP3.16.2, p.48] NOAC dose adjustment for GFR is required, with caution needed at CKD G4–G5.",
+   "seconds": 14.6
+  }
+ ],
+ "seconds": 30.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "Accurately covers both CKD G1–G4 (prefer NOACs) and non-G1–G4/G5 (recommendation does not apply) situations conditionally.",
+   "item": "J107"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly addresses the key points of the reference, including the preference for NOACs over warfarin for CKD G1–G4 and the lack of specific recommendation for CKD G5/dialysis."
+ }
+}

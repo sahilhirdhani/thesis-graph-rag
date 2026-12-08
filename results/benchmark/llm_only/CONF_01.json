@@ -19,9 +19,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer cites a 0.6-0.8 g/kg/day protein target without addressing metabolic stability or the specific guideline disagreement between KDIGO and NICE at 0.8 g/kg/day.",
-   "item": "J228"
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly claims insufficient evidence and cites an inaccurate KDIGO target range while missing the metabolic stability condition and NICE disagreement.",
+   "item": "J156"
   }
  },
  "judge": {

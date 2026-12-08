@@ -1,0 +1,75 @@
+[
+{
+"id": "R086",
+"answer_claims": [
+{"claim": "Insufficient evidence is provided to decide on red cell transfusion at Hb 72 g/L.", "ctx": 1, "ref": 0},
+{"claim": "The guideline does not specify a haemoglobin transfusion threshold in CKD patients.", "ctx": 1, "ref": 1},
+{"claim": "The guidelines suggest investigating and managing anaemia when Hb is 110 g/L or less.", "ctx": 1, "ref": 0},
+{"claim": "The guidelines recommend avoiding transfusions in CKD patients who are kidney transplant candidates.", "ctx": 1, "ref": 1}
+],
+"reference_claims": [
+{"claim": "Avoid blood transfusion if possible in kidney transplant candidates.", "ctx": 1, "ans": 1},
+{"claim": "If clinically indicated in transplant candidates, weigh risks and benefits including future transplant impact.", "ctx": 0, "ans": 0},
+{"claim": "For non-transplant candidates, decide based on symptoms, quality of life, underlying conditions, and Hb.", "ctx": 0, "ans": 0},
+{"claim": "For non-transplant candidates, discuss risks and benefits with the person before deciding.", "ctx": 0, "ans": 0}
+],
+"context_useful": [0, 1, 1, 0, 0, 0]
+},
+{
+"id": "R087",
+"answer_claims": [
+{"claim": "Vadadustat is recommended as an option for symptomatic CKD anaemia in adults on maintenance dialysis.", "ctx": 1, "ref": 0},
+{"claim": "Androgens are not recommended to treat anaemia in people with anaemia of CKD.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Roxadustat is recommended as an option for symptomatic anaemia of CKD.", "ctx": 0, "ans": 0}
+],
+"context_useful": [0, 0]
+},
+{
+"id": "R088",
+"answer_claims": [
+{"claim": "NICE NG203 recommends considering ESAs for CKD anaemia when Hb is below 105 g/m³.", "ctx": null, "ref": 0},
+{"claim": "NICE NG203 recommends considering ESAs when anaemia symptoms are present, even without iron deficiency.", "ctx": null, "ref": 0},
+{"claim": "KDIGO 2024 does not provide a specific recommendation for starting ESAs in this scenario.", "ctx": null, "ref": 0}
+],
+"reference_claims": [
+{"claim": "If iron deficient, offer iron therapy before discussing ESA therapy.", "ctx": null, "ans": 0},
+{"claim": "Give an oral iron trial first unless the patient is on haemodialysis.", "ctx": null, "ans": 0},
+{"claim": "Review the response to iron therapy and offer an ESA if still needed.", "ctx": null, "ans": 0},
+{"claim": "If iron replete, offer an ESA if likely to benefit quality of life and function.", "ctx": null, "ans": 0}
+],
+"context_useful": []
+},
+{
+"id": "R089",
+"answer_claims": [
+{"claim": "A NOAC is preferred over warfarin for thromboprophylaxis in atrial fibrillation with CKD G1–G4.", "ctx": 1, "ref": 1},
+{"claim": "NOAC dose adjustment guidelines do not apply because the patient is not on an anticoagulant.", "ctx": 1, "ref": 0},
+{"claim": "Temporary withholding guidelines do not apply because the patient is not on an anticoagulant.", "ctx": 1, "ref": 0},
+{"claim": "NOACs have a simpler pharmacokinetic profile and dosing than vitamin K antagonists.", "ctx": 1, "ref": 0},
+{"claim": "NOACs offer improved efficacy and a relatively similar safety profile in people with CKD.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Use a NOAC in preference to warfarin for thromboprophylaxis in atrial fibrillation.", "ctx": 1, "ans": 1},
+{"claim": "Adjust the NOAC dose for GFR.", "ctx": 1, "ans": 0},
+{"claim": "Exercise extra caution when dosing NOACs at CKD stage G4.", "ctx": 1, "ans": 0}
+],
+"context_useful": [1, 1, 0, 0, 1]
+},
+{
+"id": "R090",
+"answer_claims": [
+{"claim": "Monitor haemoglobin every 2 to 4 weeks during the induction phase of ESA therapy.", "ctx": 1, "ref": 0},
+{"claim": "Monitor haemoglobin every 1 to 3 months during the maintenance phase of ESA therapy.", "ctx": 1, "ref": 1},
+{"claim": "Monitor haemoglobin more frequently after an ESA dose adjustment.", "ctx": 1, "ref": 1},
+{"claim": "Assess the effectiveness of an ESA therapy trial after an agreed interval.", "ctx": 1, "ref": 0},
+{"claim": "Review treatment after an agreed interval to decide whether to continue using ESAs.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Monitor haemoglobin every 1 to 3 months in people on ESA therapy.", "ctx": 1, "ans": 1},
+{"claim": "Monitor haemoglobin more frequently after any ESA dose adjustment.", "ctx": 1, "ans": 1}
+],
+"context_useful": [0, 1, 0, 0, 0, 0, 0, 0]
+}
+]

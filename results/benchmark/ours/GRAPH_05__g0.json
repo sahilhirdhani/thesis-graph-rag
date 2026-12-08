@@ -375,9 +375,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "Correctly recommends a long-acting GLP-1 RA, but omits prioritizing agents with documented cardiovascular benefits and adds an inappropriate suggestion for finerenone despite an ACR of 0 mg/mmol.",
-   "item": "J064"
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer fails to prioritize cardiovascular benefit for GLP-1 RA selection, wrongly suggests starting finerenone despite a uACR of 0 mg/mmol, and leaves the recommendation conditional on potassium levels.",
+   "item": "J059"
   }
  },
  "judge": {

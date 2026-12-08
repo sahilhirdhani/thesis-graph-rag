@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_17",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD G3b needs a procedure with iodinated contrast. How should the contrast-associated AKI risk be handled, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The passages do not provide specific guidance on handling the contrast-associated AKI risk for a patient with CKD G3b undergoing a procedure with iodinated contrast. The guidelines mention the risk of contrast-associated AKI in patients with CKD G4–G5, but do not provide clear recommendations for G3b patients. There is a recommendation to use validated tools to assess the risk for AKI in people with CKD receiving intra-arterial contrast for cardiac procedures, but no specific advice on how to manage the risk in this particular scenario.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 rationale, p.137",
+  "KDIGO 2024 rationale, p.137",
+  "KDIGO 2024 PP4.4.1.1, p.50",
+  "KDIGO 2024 rationale, p.138",
+  "KDIGO 2024 rationale, p.54",
+  "KDIGO 2024 rationale, p.54"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0334",
+  "kdigo_2024:c0333",
+  "kdigo_2024:PP4.4.1.1",
+  "kdigo_2024:c0339",
+  "kdigo_2024:c0003",
+  "kdigo_2024:c0000"
+ ],
+ "seconds": 15.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly claims the guidelines provide no specific guidance for CKD G3b and omits the intravenous elective investigation radiology consensus recommendation.",
+   "item": "J213"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific guidance for G3b patients undergoing intravenous procedures with iodinated contrast."
+ }
+}

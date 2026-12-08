@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Fails to address the necessary 50% dose reduction of gliclazide to prevent hypoglycemia and inaccurately states that UKKA 2023 recommends SGLT2i for eGFR 20-45 when the patient's eGFR is 55.",
-   "item": "J081"
+   "specific": 1,
+   "reason": "The answer fails to recommend reducing the gliclazide dose by 50%, misstates that eGFR 55 falls within 20–45, and ignores UKKA's specific sulfonylurea adjustment guidance.",
+   "item": "J071"
   }
  },
  "judge": {

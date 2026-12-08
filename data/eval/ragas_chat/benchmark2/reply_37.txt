@@ -1,0 +1,177 @@
+[
+  {
+    "id": "R181",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 does not recommend vitamin C, folic acid, or carnitine for CKD anaemia.",
+        "ctx": 0,
+        "ref": 1
+      },
+      {
+        "claim": "NICE NG203 advises against prescribing these supplements as adjuvants for CKD anaemia management.",
+        "ctx": 0,
+        "ref": 1
+      },
+      {
+        "claim": "Patients already taking these supplements should continue following their current regimen.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "There is no specific recommendation to start these supplements for anaemia treatment.",
+        "ctx": 0,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "NICE says not to prescribe vitamin C, folic acid or carnitine as anaemia adjuvants.",
+        "ctx": 0,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R182",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 PP2.1.1 recommends monitoring eGFR and ACR annually in adults with CKD.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The general CKD kidney-failure risk equation is not directly applicable to this patient.",
+        "ctx": 0,
+        "ref": 1
+      },
+      {
+        "claim": "An eGFR of 85 and ACR of 60 do not meet high-risk criteria.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Neither 2-year risk >10% nor 5-year risk 3-5% is indicated for this patient.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "The general CKD kidney-failure risk equation cannot be reliably used for his prognosis.",
+        "ctx": 0,
+        "ans": 1
+      },
+      {
+        "claim": "Risk equations developed for CKD G3-G5 may not be valid in G1-G2.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "KDIGO advises using disease-specific, externally validated prediction equations for IgA nephropathy.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0]
+  },
+  {
+    "id": "R183",
+    "answer_claims": [
+      {
+        "claim": "The guidelines recommend continuing the ACE inhibitor given eGFR 24 and no hyperkalaemia.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO 2024 PP3.6.1 and PP3.6.7 support continuing the ACE inhibitor below eGFR 30.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "NICE NG203 1.6.18 suggests stopping the ACE inhibitor if serum potassium rises above 5.0.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Continuing the ACE inhibitor depends on whether creatinine rises >30% within 4 weeks.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "The ACE inhibitor should not be stopped.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Continue the ACE inhibitor even though eGFR is below 30 per KDIGO PP3.6.7.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R184",
+    "answer_claims": [
+      {
+        "claim": "The KDIGO 2024 recommendation does not apply because eGFR and CKD G4-G5 are absent.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO suggests assessing AKI risk using validated tools for intra-arterial cardiac contrast.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Manage according to radiology societies' consensus statements for people with GFR < 60.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0]
+  },
+  {
+    "id": "R185",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 recommends urology referral for adults with CKD and persistent invisible haematuria.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Further investigation is needed to rule out bladder or kidney cancer.",
+        "ctx": null,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Without proteinuria, investigate for urinary tract malignancy if in an appropriate age group.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Without proteinuria, follow up annually with haematuria, ACR, GFR and BP while haematuria persists.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "With proteinuria, investigate for urinary tract malignancy in appropriate age groups.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "With proteinuria, the annual haematuria-only follow-up pathway does not apply.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  }
+]

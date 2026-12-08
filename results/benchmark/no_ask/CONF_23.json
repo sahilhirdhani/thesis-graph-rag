@@ -125,8 +125,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer mentions that ADPKD is excluded from certain trial-based recommendations, but it fails to cover the separate heart failure indication required when no clinical details are provided.",
-   "item": "J036"
+   "specific": 0,
+   "reason": "The answer notes that ADPKD is excluded from standard CKD SGLT2i recommendations and leaves it to clinical judgment, but omits the separate symptomatic heart failure indication.",
+   "item": "J072"
   }
  },
  "judge": {

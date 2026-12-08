@@ -1,0 +1,76 @@
+[
+  {
+    "id": "R116",
+    "answer_claims": [
+      {"claim": "NOACs are preferred over warfarin for thromboprophylaxis in AF with CKD G1–G4.", "ctx": 1, "ref": 1},
+      {"claim": "NOACs offer improved efficacy and a relatively similar safety profile to warfarin.", "ctx": 1, "ref": 0},
+      {"claim": "NOACs have simpler dosing and require no INR monitoring, reducing burden.", "ctx": 1, "ref": 0},
+      {"claim": "Evidence comparing NOACs with warfarin in CKD and AF has low certainty.", "ctx": 1, "ref": 0},
+      {"claim": "NOAC benefits, especially reducing hemorrhagic stroke risk, are consistent across CKD stages.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Use a NOAC in preference to warfarin for CKD G1–G4 (R3.16.1, 1C).", "ctx": 1, "ans": 1},
+      {"claim": "Adjust NOAC dose for GFR with extra caution at G4 (PP3.16.2).", "ctx": 0, "ans": 0},
+      {"claim": "KDIGO's preference for NOACs is limited to CKD G1–G4, not G5 or dialysis.", "ctx": 0, "ans": 0},
+      {"claim": "At CKD G5, any NOAC requires GFR-based dose adjustment with caution (PP3.16.2).", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R117",
+    "answer_claims": [
+      {"claim": "A bisphosphonate can be offered to the patient with CKD and osteoporosis.", "ctx": 0, "ref": 1},
+      {"claim": "NICE NG203 recommends bisphosphonates for osteoporosis in adults with GFR 30 or more.", "ctx": 0, "ref": 0},
+      {"claim": "GFR 30 ml/min/1.73 m² or more corresponds to GFR categories G1, G2, or G3.", "ctx": 0, "ref": 0},
+      {"claim": "Because the patient's eGFR is 30 or above, this recommendation applies.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer bisphosphonates if indicated for osteoporosis (NICE 1.12.3).", "ctx": 0, "ans": 1}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R118",
+    "answer_claims": [
+      {"claim": "NICE NG203 states age, ethnicity, or obesity alone should not prompt CKD testing.", "ctx": null, "ref": 1},
+      {"claim": "Age, ethnicity, or obesity may increase CKD risk.", "ctx": null, "ref": 0},
+      {"claim": "Other symptoms or risk factors should also be considered before testing for CKD.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Age, gender, ethnicity, and obesity alone should not indicate CKD testing.", "ctx": null, "ans": 1},
+      {"claim": "Those factors require metabolic syndrome, diabetes, or hypertension to warrant CKD testing.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R119",
+    "answer_claims": [
+      {"claim": "Screen for malnutrition twice annually in CKD G4–G5, age >65, or poor growth.", "ctx": 1, "ref": 1},
+      {"claim": "Screen twice annually in patients with involuntary weight loss, frailty, or poor appetite.", "ctx": 1, "ref": 1},
+      {"claim": "The passages do not provide a general malnutrition screening recommendation for all CKD patients.", "ctx": 1, "ref": 1},
+      {"claim": "No specific malnutrition screening frequency is given for CKD patients outside those categories.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Screen twice yearly with a validated tool for CKD G4–G5 or age >65.", "ctx": 1, "ans": 1},
+      {"claim": "Screen twice yearly if weight loss, frailty, or poor appetite is present.", "ctx": 1, "ans": 1},
+      {"claim": "Offer medical nutrition therapy if signs of malnutrition are found (PP5.2.3.3).", "ctx": 1, "ans": 0},
+      {"claim": "Twice-yearly screening does not apply to earlier CKD, age ≤65, without symptoms.", "ctx": 1, "ans": 1},
+      {"claim": "No specific malnutrition screening schedule is recommended for those lower-risk CKD patients.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 0, 1, 1, 0, 0]
+  },
+  {
+    "id": "R120",
+    "answer_claims": [
+      {"claim": "NICE NG203 1.11.12 recommends calcium acetate for adults with CKD 4–5 and hyperphosphataemia.", "ctx": 1, "ref": 1},
+      {"claim": "NICE NG203 1.11.15 suggests lanthanum carbonate only if other phosphate binders cannot be used.", "ctx": 1, "ref": 0},
+      {"claim": "NICE NG203 1.11.15 does not apply because the patient's age is not stated.", "ctx": 0, "ref": 0},
+      {"claim": "Switch to the next recommended phosphate binder if problems occur taking calcium acetate.", "ctx": 1, "ref": 0},
+      {"claim": "Consider combining calcium-based and non-calcium-based binders if hyperphosphataemic at maximum dose.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer calcium acetate for hyperphosphataemia (NICE 1.11.12).", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+]

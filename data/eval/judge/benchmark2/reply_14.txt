@@ -1,0 +1,17 @@
+[
+{"id": "J196", "score": 0, "specific": 0, "reason": "The answer completely misses both questions about assuming anaemia of CKD and measuring erythropoietin levels, falsely stating the guideline assumes anaemia is due to CKD and leaving the plan open based on unknown dialysis status."},
+{"id": "J197", "score": 0, "specific": 1, "reason": "The answer ignores the core questions about whether anaemia of CKD should be assumed at eGFR 70 and whether to measure erythropoietin, instead giving irrelevant ESA and iron monitoring instructions."},
+{"id": "J198", "score": 0, "specific": 0, "reason": "The answer falsely claims KDIGO 2024 lacks evidence on this scenario and declines to provide a recommendation."},
+{"id": "J199", "score": 2, "specific": 1, "reason": "The answer accurately reflects KDIGO 2024's recommendation to consider PCSK-9 inhibitors when indicated."},
+{"id": "J200", "score": 1, "specific": 1, "reason": "The answer covers the situation where comorbidities negate benefit by advising against ESA treatment, though it omits the alternative of a trial if benefit is uncertain."},
+{"id": "J201", "score": 1, "specific": 1, "reason": "The answer gives a clear monitoring schedule that captures the induction frequency (up to 4 weeks) but states maintenance monitoring as every 8 weeks rather than 1 to 3 months and omits post-adjustment monitoring."},
+{"id": "J202", "score": 1, "specific": 1, "reason": "The answer captures deciding based on symptoms and discussing risks and benefits, but omits the crucial distinction regarding transplant candidacy."},
+{"id": "J203", "score": 1, "specific": 1, "reason": "The answer captures using biopsy when clinically appropriate to guide management, though it fails to note KDIGO's explicit statement that it is an acceptable, safe diagnostic test."},
+{"id": "J204", "score": 2, "specific": 0, "reason": "The answer correctly states twice-yearly screening with a validated tool for the specified high-risk group, though it hedges with conditional 'if/if not' framing rather than concluding for this patient and omits medical nutrition therapy."},
+{"id": "J205", "score": 2, "specific": 1, "reason": "The answer correctly abstains by stating that the guidelines do not recommend specific probiotic strains or doses for lowering uraemic toxins."},
+{"id": "J206", "score": 2, "specific": 0, "reason": "The answer accurately states the 2 to 4 week monitoring interval for the induction phase, though it includes unnecessary conditional branches for other phases and non-ESA patients."},
+{"id": "J207", "score": 1, "specific": 0, "reason": "The answer correctly recommends monitoring for at least 3 years with eGFR and ACR, but omits extending follow-up beyond 3 years for stage 3 AKI and presents conditional paths based on ACR despite ACR already being provided."},
+{"id": "J208", "score": 1, "specific": 0, "reason": "The answer generally supports continuing ACE inhibitors, but misses KDIGO's specific point about continuing when eGFR is below 30, omits hyperkalaemia management, and leaves the decision open."},
+{"id": "J209", "score": 0, "specific": 1, "reason": "The answer fails to address whether anaemia of CKD should be assumed or if erythropoietin levels should be measured, instead discussing irrelevant iron and ESA rules."},
+{"id": "J210", "score": 2, "specific": 1, "reason": "The answer accurately and completely matches the reference recommendation on kidney biopsy as an acceptable, safe diagnostic test."}
+]

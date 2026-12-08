@@ -1,0 +1,48 @@
+{
+ "case_id": "GRAPH2_03",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G4 (eGFR 22) had vitamin D deficiency, which has now been corrected, but symptoms of CKD–mineral and bone disorder persist. According to NICE NG203, what should be offered and what monitoring is needed?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, alfacalcidol or calcitriol should be offered to manage symptoms of CKD–mineral and bone disorders in patients with a GFR of less than 30 ml/min/1.73 m² (GFR category G4 or G5) after vitamin D deficiency has been corrected. However, the specific monitoring requirements are not provided in the given passages. The KDIGO 2024 rationale suggests referring to the 2017 KDIGO guideline for detailed recommendations on therapeutic agents and dosing, but this information is not included in the provided guidelines.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.12.6, p.66",
+  "KDIGO 2024 rationale, p.113",
+  "NICE NG203 1.12.4, p.66",
+  "NICE NG203 1.12.5, p.66",
+  "NICE NG203 1.3.5, p.21",
+  "NICE NG203 1.12.1, p.65"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.12.6",
+  "kdigo_2024:c0238",
+  "nice_ng203:1.12.4",
+  "nice_ng203:1.12.5",
+  "nice_ng203:1.3.5",
+  "nice_ng203:1.12.1"
+ ],
+ "seconds": 16.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly recommends offering alfacalcidol or calcitriol for persistent CKD-MBD symptoms with GFR <30 after deficiency correction, but omits serum calcium and phosphate monitoring.",
+   "item": "J083"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about monitoring serum calcium and phosphate levels."
+ }
+}

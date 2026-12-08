@@ -178,8 +178,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly states that a nonsteroidal MRA can be added to RASi + SGLT2i if baseline potassium is normal (<5.0 mmol/L) and monitored before and after.",
-   "item": "J045"
+   "specific": 1,
+   "reason": "The answer correctly confirms that a nonsteroidal MRA (finerenone) can be added to RASi + SGLT2i given the eGFR and UACR, and specifies checking serum potassium before and after initiation.",
+   "item": "J064"
   }
  },
  "judge": {

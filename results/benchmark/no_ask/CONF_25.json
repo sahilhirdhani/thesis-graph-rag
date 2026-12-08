@@ -583,8 +583,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly advises against standard dipstick testing in favor of quantitative lab measurements, though it omits the NICE allowance for ACR-specific reagent strips in adults.",
-   "item": "J143"
+   "specific": 1,
+   "reason": "The answer advises against standard dipstick screening in favor of quantitative albumin measurement but misses the NICE NG203 exception permitting ACR-specific reagent strips in adults.",
+   "item": "J091"
   }
  },
  "judge": {

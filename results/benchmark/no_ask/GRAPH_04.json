@@ -112,8 +112,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer incorrectly maps the 5-year 3%-5% risk threshold to multidisciplinary care instead of nephrology referral.",
-   "item": "J233"
+   "specific": 0,
+   "reason": "Incorrectly states that a 5-year risk of 3%–5% triggers multidisciplinary care rather than nephrology referral.",
+   "item": "J158"
   }
  },
  "judge": {

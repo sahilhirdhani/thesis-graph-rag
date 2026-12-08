@@ -111,8 +111,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately states both that ESA therapy should not be started immediately before managing absolute iron deficiency and that neither TSAT nor serum ferritin should be used alone to assess iron deficiency.",
-   "item": "J046"
+   "specific": 1,
+   "reason": "The answer accurately states that ESA therapy should not be started immediately in absolute iron deficiency without managing the iron deficiency first, and that neither TSAT nor serum ferritin should be used alone.",
+   "item": "J119"
   }
  },
  "judge": {

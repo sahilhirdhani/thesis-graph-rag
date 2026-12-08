@@ -1,0 +1,138 @@
+{
+ "case_id": "RAG2_01",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to NICE NG203, what should adults be advised about eating before a blood test for eGFRcreatinine, and how quickly should the sample reach the laboratory?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "According to NICE NG203, adults should not eat any meat in the 12 hours before having a blood test for eGFRcreatinine [NICE NG203 1.1.4, p.8]. The sample should be received and processed by the laboratory within 12 hours of venepuncture to avoid delays [NICE NG203 1.1.4, p.8]. Dietary advice about controlling phosphate intake is recommended for everyone with chronic kidney disease [NICE NG203 1.11.1, p.58; NICE NG203 1.11.2, p.58; NICE NG203 1.11.3, p.59], but this advice should be tailored to the individual's learning needs and preferences [NICE NG203 1.11.2, p.58].",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.1.21 ([2021]), p.13",
+  "NICE NG203 1.11.1 ([2013]), p.58",
+  "NICE NG203 1.1.20 ([2021]), p.13",
+  "NICE NG203 1.3.8 ([2008]), p.22",
+  "NICE NG203 1.4.7 ([2008, amended 2014]), p.24",
+  "NICE NG203 1.3.2 ([2021]), p.18",
+  "NICE NG203 1.3.6 ([2008, amended 2014]), p.21",
+  "NICE NG203 1.3.4 ([2008, amended 2014]), p.21",
+  "NICE NG203 1.11.3 ([2013]), p.59",
+  "NICE NG203 1.11.2 ([2013]), p.58",
+  "NICE NG203 1.1.3 ([2008]), p.8",
+  "NICE NG203 1.1.23 ([2021]), p.14",
+  "NICE NG203 1.1.22 ([2021]), p.14",
+  "NICE NG203 1.1.4, p.8",
+  "NICE NG203 1.1.8, p.8"
+ ],
+ "trace": "• advise on: dietary phosphate intake (Carry out dietary assessment and give individualised information and advice on dietary phosphate management by a specialist renal dietitian) — NICE NG203 1.11.1 ([2013]), p.58\n    because (applies to everyone)\n• advise on: dietary phosphate intake (appropriate to severity of CKD) — NICE NG203 1.4.7 ([2008, amended 2014]), p.24\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) — NICE NG203 1.3.2 ([2021]), p.18\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) — NICE NG203 1.3.6 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• advise on: dietary phosphate intake (Give information about controlling intake of phosphate-rich foods and phosphate additives while maintaining protein intake at or above minimum recommended level) — NICE NG203 1.11.3 ([2013]), p.59\n    because (applies to everyone)\n• advise on: dietary phosphate intake (Tailor advice on dietary phosphate management to the person's learning needs and preferences) — NICE NG203 1.11.2 ([2013]), p.58\n    because (applies to everyone)\n• test with: creatinine-based eGFR (offer testing for CKD) — NICE NG203 1.1.21 ([2021]), p.13\n    only if hypertension = True (not known yet)\n• monitor: creatinine-based eGFR (monitor GFR at least annually (long-term chronic use of NSAIDs)) — NICE NG203 1.1.20 ([2021]), p.13\n    only if on_nsaid = True (not known yet)\n• monitor: creatinine-based eGFR (monitor effects of NSAIDs on GFR, particularly with low baseline GFR or other progression risks; exercise caution with prolonged use) — NICE NG203 1.3.8 ([2008]), p.22\n    only if on_nsaid = True (not known yet)\n• test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR) — NICE NG203 1.1.3 ([2008]), p.8\n    only if muscle_mass_extreme = True (not known yet)\n• test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip) — NICE NG203 1.1.15 ([2021]), p.11\n    only if unexplained proteinuria is an incidental finding on a reagent strip (not checkable from the facts)\n• avoid / do not use: creatinine-based eGFR (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD) — NICE NG203 1.1.24 ([2021]), p.14\n    only if the only reason for testing is age, gender, ethnicity or obesity alone (not checkable from the facts)\n• test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist)) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    only if new finding of reduced GFR (not checkable from the facts)\n• test with: creatinine-based eGFR (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria) — NICE NG203 1.1.21 ([2021]), p.13\n    only if multisystem diseases with potential kidney involvement or incidental proteinuria (not checkable from the facts)\n• Does NOT apply: test with: creatinine-based eGFR (consider testing for CKD (structural renal tract disease or recurrent calculi)) — NICE NG203 1.1.23 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)",
+ "turns": [],
+ "facts": {
+  "guideline": "NICE_NG203",
+  "egfr_method": "creatinine"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "According to NICE NG203, what should adults be advised about eating before a blood test for eGFRcreatinine, and how quickly should the sample reach the laboratory?",
+   "facts": {
+    "guideline": "NICE_NG203",
+    "egfr_method": "creatinine"
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "dietary_phosphate",
+    "dietary_sodium",
+    "eGFR_creatinine"
+   ],
+   "problems": [],
+   "seconds": 14.7
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.1.4",
+    "nice_ng203:1.1.8",
+    "nice_ng203:1.1.21",
+    "nice_ng203:1.6.12",
+    "nice_ng203:1.6.13",
+    "nice_ng203:1.6.14",
+    "nice_ng203:1.6.15",
+    "nice_ng203:1.6.16",
+    "nice_ng203:1.6.17",
+    "nice_ng203:1.6.18",
+    "nice_ng203:1.6.19",
+    "nice_ng203:1.6.20",
+    "nice_ng203:1.6.21",
+    "nice_ng203:1.6.22",
+    "nice_ng203:1.6.23",
+    "nice_ng203:1.7.1",
+    "nice_ng203:1.7.2",
+    "nice_ng203:1.1.22",
+    "nice_ng203:1.1.3"
+   ],
+   "targets": [
+    "dietary_phosphate",
+    "dietary_sodium",
+    "eGFR_creatinine"
+   ],
+   "focus_rules": 53,
+   "plan": "ask",
+   "ask": [
+    "aki_history",
+    "diabetes_type",
+    "family_history_kidney_disease"
+   ],
+   "reasons": [
+    "on_nsaid: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "on_lithium_or_cni: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "aki_history: ASK — changes which guidelines recommend what",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "family_history_kidney_disease: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "According to NICE NG203, adults should not eat any meat in the 12 hours before having a blood test for eGFRcreatinine [NICE NG203 1.1.4, p.8]. The sample should be received and processed by the laboratory within 12 hours of venepuncture to avoid delays [NICE NG203 1.1.4, p.8]. Dietary advice about controlling phosphate intake is recommended for everyone with chronic kidney disease [NICE NG203 1.11.1, p.58; NICE NG203 1.11.2, p.58; NICE NG203 1.11.3, p.59], but this advice should be tailored to the individual's learning needs and preferences [NICE NG203 1.11.2, p.58].",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• advise on: dietary phosphate intake (Carry out dietary assessment and give individualised information and advice on dietary phosphate management by a specialist renal dietitian) — NICE NG203 1.11.1 ([2013]), p.58\n    because (applies to everyone)\n• advise on: dietary phosphate intake (appropriate to severity of CKD) — NICE NG203 1.4.7 ([2008, amended 2014]), p.24\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) — NICE NG203 1.3.2 ([2021]), p.18\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) — NICE NG203 1.3.6 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• advise on: dietary phosphate intake (Give information about controlling intake of phosphate-rich foods and phosphate additives while maintaining protein intake at or above minimum recommended level) — NICE NG203 1.11.3 ([2013]), p.59\n    because (applies to everyone)\n• advise on: dietary phosphate intake (Tailor advice on dietary phosphate management to the person's learning needs and preferences) — NICE NG203 1.11.2 ([2013]), p.58\n    because (applies to everyone)\n• test with: creatinine-based eGFR (offer testing for CKD) — NICE NG203 1.1.21 ([2021]), p.13\n    only if hypertension = True (not known yet)\n• monitor: creatinine-based eGFR (monitor GFR at least annually (long-term chronic use of NSAIDs)) — NICE NG203 1.1.20 ([2021]), p.13\n    only if on_nsaid = True (not known yet)\n• monitor: creatinine-based eGFR (monitor effects of NSAIDs on GFR, particularly with low baseline GFR or other progression risks; exercise caution with prolonged use) — NICE NG203 1.3.8 ([2008]), p.22\n    only if on_nsaid = True (not known yet)\n• test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR) — NICE NG203 1.1.3 ([2008]), p.8\n    only if muscle_mass_extreme = True (not known yet)\n• test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip) — NICE NG203 1.1.15 ([2021]), p.11\n    only if unexplained proteinuria is an incidental finding on a reagent strip (not checkable from the facts)\n• avoid / do not use: creatinine-based eGFR (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD) — NICE NG203 1.1.24 ([2021]), p.14\n    only if the only reason for testing is age, gender, ethnicity or obesity alone (not checkable from the facts)\n• test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist)) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    only if new finding of reduced GFR (not checkable from the facts)\n• test with: creatinine-based eGFR (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria) — NICE NG203 1.1.21 ([2021]), p.13\n    only if multisystem diseases with potential kidney involvement or incidental proteinuria (not checkable from the facts)\n• Does NOT apply: test with: creatinine-based eGFR (consider testing for CKD (structural renal tract disease or recurrent calculi)) — NICE NG203 1.1.23 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age not stated\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)",
+   "sources": [
+    "NICE NG203 1.1.21 ([2021]), p.13",
+    "NICE NG203 1.11.1 ([2013]), p.58",
+    "NICE NG203 1.1.20 ([2021]), p.13",
+    "NICE NG203 1.3.8 ([2008]), p.22",
+    "NICE NG203 1.4.7 ([2008, amended 2014]), p.24",
+    "NICE NG203 1.3.2 ([2021]), p.18",
+    "NICE NG203 1.3.6 ([2008, amended 2014]), p.21",
+    "NICE NG203 1.3.4 ([2008, amended 2014]), p.21",
+    "NICE NG203 1.11.3 ([2013]), p.59",
+    "NICE NG203 1.11.2 ([2013]), p.58",
+    "NICE NG203 1.1.3 ([2008]), p.8",
+    "NICE NG203 1.1.23 ([2021]), p.14",
+    "NICE NG203 1.1.22 ([2021]), p.14",
+    "NICE NG203 1.1.4, p.8",
+    "NICE NG203 1.1.8, p.8"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.11.1] grade [2013], p.58: advise on: dietary phosphate intake (Carry out dietary assessment and give individualised information and advice on dietary phosphate management by a specialist renal dietitian)\n  met: applies to everyone with CKD\n  text: A specialist renal dietitian, supported by healthcare professionals with the necessary skills and competencies, should carry out a dietary assessment and give individualised information and advice on dietary phosphate management.\n[NICE NG203 1.4.7] grade [2008, amended 2014], p.24: advise on: dietary phosphate intake (appropriate to severity of CKD)\n  met: applies to everyone with CKD\n  text: Offer dietary advice about potassium, phosphate, calorie and salt intake appropriate to the severity of CKD.\n[NICE NG203 1.3.2] grade [2021], p.18: monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management)\n  met: applies to everyone with CKD\n  text: Use table 2 to guide the minimum frequency of eGFRcreatinine monitoring, but tailor it according to: • the underlying cause of CKD • the rate of decline in eGFR or increase in ACR (but be aware that CKD progression is often non-linear) • other risk factors, including heart failure, diabetes and hypertension • changes to their treatment (such as renin–angiotensin–aldosterone system [RAAS] antagonists, NSAIDs and diuretics) • intercurrent illness (for example acute kidney injury) • whether they ha\n[NICE NG203 1.3.6] grade [2008, amended 2014], p.21: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed)\n  met: applies to everyone with CKD\n  text: When assessing CKD progression, extrapolate the current rate of decline of GFR and take this into account when planning intervention strategies, particularly if it suggests that the person might need renal replacement therapy in their lifetime.\n[NICE NG203 1.3.4] grade [2008, amended 2014], p.21: monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression)\n  met: applies to everyone with CKD\n  text: Take the following steps to identify the rate of progression of CKD: • Obtain a minimum of 3 GFR estimations over a period of not less than 90 days. • In adults with a new finding of reduced GFR, repeat the GFR within 2 weeks to exclude causes of acute deterioration of GFR. For example, acute kidney injury or starting renin–angiotensin system antagonist therapy.\n[NICE NG203 1.11.3] grade [2013], p.59: advise on: dietary phosphate intake (Give information about controlling intake of phosphate-rich foods and phosphate additives while maintaining protein intake at or above minimum recommended level)\n  met: applies to everyone with CKD\n  text: Give information about controlling intake of phosphate-rich foods (in particular, foods with a high phosphate content per gram of protein, as well as food and drinks with high levels of phosphate additives) to control serum phosphate, while avoiding malnutrition by maintaining a protein intake at or above the minimum recommended level. For people on dialysis, take into account possible dialysate protein losses.\n[NICE NG203 1.11.2] grade [2013], p.58: advise on: dietary phosphate intake (Tailor advice on dietary phosphate management to the person's learning needs and preferences)\n  met: applies to everyone with CKD\n  text: Tailor advice on dietary phosphate management to the person's learning needs and preferences, rather than using a generalised or complex multicomponent programme of delivery.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.1.21] grade [2021], p.13: test with: creatinine-based eGFR (offer testing for CKD)\n  met: age_group = adult ✓\n  text: Offer testing for CKD using eGFRcreatinine and ACR to adults with any of the following risk factors: • diabetes • hypertension • previous episode of acute kidney injury • cardiovascular disease (ischaemic heart disease, chronic heart failure, peripheral vascular disease or cerebral vascular disease) • structural renal tract disease, recurrent renal calculi or prostatic hypertrophy • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • gout • family \n  applies only if: hypertension = True (not known for this patient)\n[NICE NG203 1.1.20] grade [2021], p.13: monitor: creatinine-based eGFR (monitor GFR at least annually (long-term chronic use of NSAIDs))\n  met: applies to everyone with CKD\n  text: Monitor GFR at least annually in adults, children and young people who are taking medicines that can adversely affect kidney function, such as calcineurin inhibitors (for example, ciclosporin or tacrolimus), lithium or non-steroidal anti-inflammatory drugs (long-term chronic use of NSAIDs).\n  applies only if: on_nsaid = True (not known for this patient)\n[NICE NG203 1.3.8] grade [2008], p.22: monitor: creatinine-based eGFR (monitor effects of NSAIDs on GFR, particularly with low baseline GFR or other progression risks; exercise caution with prolonged use)\n  met: age_group = adult ✓\n  text: In adults with CKD the chronic use of NSAIDs may be associated with progression and acute use is associated with a reversible decrease in GFR. Exercise caution when giving NSAIDs to people with CKD over prolonged periods of time. Monitor the effects on GFR, particularly in people with a low baseline GFR and/or in the presence of other risks for progression.\n  applies only if: on_nsaid = True (not known for this patient)\n[NICE NG203 1.1.3] grade [2008], p.8: test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR)\n  met: age_group = adult ✓\n  text: Interpret eGFRcreatinine with caution in adults with extremes of muscle mass, for example, in bodybuilders, people who have had an amputation or people with muscle wasting disorders. (Reduced muscle mass will lead to overestimation and increased muscle mass to underestimation of the GFR.)\n  applies only if: muscle_mass_extreme = True (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.1.23] p.14: test with: creatinine-based eGFR (consider testing for CKD (structural renal tract disease or recurrent calculi))\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Consider testing for CKD using eGFRcreatinine and ACR in children and young people with any of the following risk factors: • low birth weight (2,500 g or lower) • diabetes • hypertension • cardiac disease • structural renal tract disease or recurrent renal calculi • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • family history of end-stage renal\n[NICE NG203 1.1.22] p.14: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney))\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Offer testing for CKD using eGFRcreatinine and ACR to children and young people with any of the following risk factors: • previous episode of acute kidney injury • solitary functioning kidney.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.1.15] grade [2021], p.11: test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip)\n  met: applies to everyone with CKD\n  text: If unexplained proteinuria is an incidental finding on a reagent strip, offer testing for CKD using eGFRcreatinine and ACR.\n  only if: unexplained proteinuria is an incidental finding on a reagent strip\n[NICE NG203 1.1.24] grade [2021], p.14: avoid / do not use: creatinine-based eGFR (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD)\n  met: applies to everyone with CKD\n  text: Do not use any of the following as risk factors indicating testing for CKD in adults, children and young people: • age • gender • ethnicity • obesity in the absence of metabolic syndrome, diabetes or hypertension.\n  only if: the only reason for testing is age, gender, ethnicity or obesity alone\n[NICE NG203 1.3.4] grade [2008, amended 2014], p.21: test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist))\n  met: age_group = adult ✓\n  text: Take the following steps to identify the rate of progression of CKD: • Obtain a minimum of 3 GFR estimations over a period of not less than 90 days. • In adults with a new finding of reduced GFR, repeat the GFR within 2 weeks to exclude causes of acute deterioration of GFR. For example, acute kidney injury or starting renin–angiotensin system antagonist therapy.\n  only if: new finding of reduced GFR\n[NICE NG203 1.1.21] grade [2021], p.13: test with: creatinine-based eGFR (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria)\n  met: age_group = adult ✓\n  text: Offer testing for CKD using eGFRcreatinine and ACR to adults with any of the following risk factors: • diabetes • hypertension • previous episode of acute kidney injury • cardiovascular disease (ischaemic heart disease, chronic heart failure, peripheral vascular disease or cerebral vascular disease) • structural renal tract disease, recurrent renal calculi or prostatic hypertrophy • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • gout • family \n  only if: multisystem diseases with potential kidney involvement or incidental proteinuria\n\nASSUMPTIONS: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.10] For children and young people with CKD, there was no evidence for the accuracy of measuring albumin:creatinine ratio (ACR) compared with protein:creatinine ratio (PCR) to quantify proteinuria. The committee discussed the recommendations for adults and agreed that, overall, these fit well with current practice and can be recommended for children and young people as well. The committee discussed the eGFR threshold recommended for quantifying urinary albumin or urinary protein loss in adults without diabetes. They agreed that this threshold is not appropriate for children and young people because any reduction in GFR in this population would prompt measuring proteinuria. Therefore, for children\n[NICE NG203 rationale, p.28] New evidence found a UK validation of the 4-variable Kidney Failure Risk Equation for adults, which can be used as one of the referral criteria (5-year risk of needing renal replacement therapy greater than 5%). The results of both the validation study and cost-effectiveness modelling undertaken for the guideline showed using this equation and threshold as a referral criteria (rather than an eGFR threshold) was likely to be both more sensitive and more specific than the criteria in the 2014 NICE guideline, meaning people who will progress to needing renal replacement therapy are identified earlier, and there are fewer unnecessary referrals to secondary care. The benefits of this approach ove\n[NICE NG203 rationale, p.63] Therefore, before offering phosphate binders it is important to provide dietary advice and ensure people are on the dialysis regime that works best for them. The committee made a recommendation for research to address the lack of evidence in adults not on dialysis. Full details of the evidence and the committee's discussion are in evidence review L: use of phosphate binders.\n[NICE NG203 rationale, p.20] Most of the evidence showed that with eGFR decline, the risk of kidney disease progression and mortality increases, and this risk increases with the rate of eGFR decline. The committee agreed this is observed in clinical practice and any person presenting with an increase in eGFR decline would be monitored more frequently. The committee reviewed the recommendations and agreed that they are consistent with the evidence and clinical practice. They agreed to clarify monitoring by stating that repeat assessment is to be agreed with each person with or at risk of CKD. The committee agreed that the frequency of monitoring they recommended was a minimum level and that more frequent monitoring would\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.1.4, p.8] Advise adults not to eat any meat in the 12 hours before having a blood test for eGFRcreatinine. Avoid delaying the despatch of blood samples to ensure that they are received and processed by the laboratory within 12 hours of venepuncture.\n[NICE NG203 1.1.8, p.8] Confirm an eGFR result of less than 60 ml/min/1.73 m² in an adult not previously tested by repeating the test within 2 weeks. Allow for biological and analytical variability of serum creatinine (±5%) when interpreting changes in eGFR.",
+   "seconds": 35.4
+  }
+ ],
+ "seconds": 50.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 1,
+   "reason": "Accurately covers both the 12-hour restriction on eating meat and the 12-hour laboratory receipt and processing requirement, adding harmless extra dietary context.",
+   "item": "J098"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific dietary advice about meat intake and the 12-hour time frame for sample processing."
+ }
+}

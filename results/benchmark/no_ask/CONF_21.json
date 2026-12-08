@@ -138,8 +138,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly states that ACE inhibitors should be avoided without reliable contraception due to pregnancy risk, but fails to clearly state that it is appropriate if reliable contraception is used.",
-   "item": "J283"
+   "specific": 0,
+   "reason": "The answer correctly states that an ACE inhibitor should be avoided without reliable contraception per ADA 11.6, but assumes contraception status is absent rather than clearly outlining that it is appropriate if she is not pregnant and uses reliable contraception.",
+   "item": "J095"
   }
  },
  "judge": {

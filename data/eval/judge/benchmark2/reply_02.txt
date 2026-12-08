@@ -1,0 +1,92 @@
+[
+  {
+    "id": "J016",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer covers counselling on mycotic genital infection risk and hygiene, but completely omits the required preconception counselling regarding pregnancy risks."
+  },
+  {
+    "id": "J017",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately states that NICE NG203 recommends against prescribing vitamin C, folic acid, or carnitine supplements as adjuvants for treating anaemia of CKD."
+  },
+  {
+    "id": "J018",
+    "score": 0,
+    "specific": 1,
+    "reason": "The answer incorrectly recommends annual screening for all CKD patients rather than twice-yearly screening specifically for high-risk groups (G4–G5, age > 65, or symptoms of malnutrition)."
+  },
+  {
+    "id": "J019",
+    "score": 2,
+    "specific": 0,
+    "reason": "The answer correctly states the 1–4 times per year monitoring frequency depending on CKD stage, leaving the exact frequency conditional on knowing the patient's stage."
+  },
+  {
+    "id": "J020",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately identifies vadadustat as the recommended HIF prolyl hydroxylase inhibitor option for symptomatic anaemia in an adult on maintenance dialysis."
+  },
+  {
+    "id": "J021",
+    "score": 0,
+    "specific": 1,
+    "reason": "The answer falsely claims the patient's GFR is not provided despite the clinician noting eGFR < 30, and fails to recommend ACR group II or III gadolinium-based contrast agents."
+  },
+  {
+    "id": "J022",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly supports comprehensive conservative management since the patient declined KRT, but misses explicitly ensuring he has been informed about both KRT and conservative care options."
+  },
+  {
+    "id": "J023",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately recommends high-dose, low-frequency IV iron (maximum 2 infusions of at least 500 mg each) and specifies offering oral iron only if IV iron is contraindicated or declined."
+  },
+  {
+    "id": "J024",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly advises continuing the SGLT2 inhibitor while treating the infection, but omits the UKKA guidance on considering prophylactic antifungals reviewed after 6 months for recurrent infections."
+  },
+  {
+    "id": "J025",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer incorrectly recommends a renal ultrasound for all adults with persistent invisible haematuria and omits investigating for urinary tract malignancy and annual follow-up testing (haematuria, ACR, GFR, and BP)."
+  },
+  {
+    "id": "J026",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly identifies ESA resistance, but fails to recommend considering a referral to a haematology service given the suspected underlying haematological disorder."
+  },
+  {
+    "id": "J027",
+    "score": 1,
+    "specific": 0,
+    "reason": "The answer includes the correct rule that no specific screening frequency applies to patients outside the high-risk criteria, but fails to resolve the conditional logic for the given patient."
+  },
+  {
+    "id": "J028",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly advises at least 3 years of CKD follow-up with ACR testing, but omits extending monitoring beyond 3 years for stage 3 AKI and fails to explicitly include eGFR testing."
+  },
+  {
+    "id": "J029",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer misclassifies the condition instead of identifying it as ESA resistance and omits considering a referral to a haematology service."
+  },
+  {
+    "id": "J030",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer clearly and correctly recommends initiating an SGLT2 inhibitor for this patient with type 2 diabetes and CKD."
+  }
+]

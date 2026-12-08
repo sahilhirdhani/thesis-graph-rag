@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer fails to state that guidelines explicitly forbid dual ACEi and ARB therapy, falsely claiming the guidelines do not address adding an ARB to an ACE inhibitor.",
-   "item": "J294"
+   "specific": 0,
+   "reason": "Fails to answer the question and falsely claims the guidelines do not specify whether to add an ARB to an ACE inhibitor, whereas both NICE and ADA forbid dual blockade.",
+   "item": "J138"
   }
  },
  "judge": {

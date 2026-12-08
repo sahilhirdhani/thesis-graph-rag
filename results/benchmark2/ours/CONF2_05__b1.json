@@ -1,0 +1,127 @@
+{
+ "case_id": "CONF2_05",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD stage 4 has hyperphosphataemia despite dietary measures. Which phosphate binder should be offered first?",
+ "branch": "Hypercalcaemia or low PTH (or calcium acetate not tolerated)",
+ "branch_source": "case",
+ "simulated_reply": "The patient has hypercalcaemia or low PTH.",
+ "answer": "[NICE NG203 1.11.12] recommends starting calcium acetate for adults with CKD stage 4 or 5 and hyperphosphataemia. [NICE NG203 1.11.15] suggests considering lanthanum carbonate if other phosphate binders cannot be used, but this does not apply to this patient as the patient's age is not stated. If the patient is already taking a calcium-based phosphate binder and experiencing problems, [NICE NG203 1.11.8] suggests switching to the next recommended phosphate binder. If the patient is on the maximum dose of a calcium-based phosphate binder and still has hyperphosphataemia, [NICE NG203 1.11.16] recommends considering combining a calcium-based phosphate binder with a non-calcium-based phosphate binder.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.11.7 ([2021]), p.59",
+  "NICE NG203 1.11.12 ([2021]), p.60",
+  "NICE NG203 1.11.9 ([2021]), p.60",
+  "NICE NG203 1.11.11 ([2021]), p.60",
+  "NICE NG203 1.11.5, p.59",
+  "NICE NG203 1.11.16, p.61"
+ ],
+ "trace": "• advise on: a phosphate binder (take into account person's preferences on phosphate binders) — NICE NG203 1.11.7 ([2021]), p.59\n    because (applies to everyone)\n• start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels) — NICE NG203 1.11.12 ([2021]), p.60\n    because age_group = adult ✓ AND ckd_g_category in ['G4', 'G5'] ✓ AND hyperphosphataemia = True ✓\n• start / offer: a phosphate binder (Consider switching to the next recommended phosphate binder if having problems taking the first one) — NICE NG203 1.11.8 ([2021]), p.60\n    only if problems taking the first phosphate binder offered (not checkable from the facts)\n• start / offer: a phosphate binder (Only consider lanthanum carbonate if other phosphate binders cannot be used) — NICE NG203 1.11.15 ([2021]), p.61\n    only if other phosphate binders cannot be used (not checkable from the facts)\n• reduce the dose of: a phosphate binder (Consider reducing dose of calcium-based phosphate binder and adding sevelamer carbonate, or switching to sevelamer carbonate alone) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit; on calcium-based phosphate binder (not checkable from the facts)\n• start / offer: a phosphate binder (Consider calcium carbonate if calcium acetate and sevelamer carbonate cannot be used and a calcium-based binder is needed) — NICE NG203 1.11.14 ([2021]), p.61\n    only if calcium acetate and sevelamer carbonate cannot be used; calcium-based phosphate binder needed (not checkable from the facts)\n• start / offer: a phosphate binder (Consider combining a calcium-based phosphate binder with a non-calcium-based phosphate binder) — NICE NG203 1.11.16 ([2021]), p.61\n    only if taking maximum BNF or tolerated dose of calcium-based phosphate binder (not checkable from the facts)\n• Does NOT apply: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels) — NICE NG203 1.11.9 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: a phosphate binder (Titrate dosage to achieve best possible control of serum phosphate while keeping serum calcium below upper normal limit) — NICE NG203 1.11.11 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated",
+ "turns": [],
+ "facts": {
+  "age_group": "adult",
+  "ckd_g_category": "G4",
+  "hyperphosphataemia": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD stage 4 has hyperphosphataemia despite dietary measures. Which phosphate binder should be offered first?",
+   "facts": {
+    "age_group": "adult",
+    "ckd_g_category": "G4",
+    "hyperphosphataemia": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "phosphate_binder"
+   ],
+   "problems": [],
+   "seconds": 19.0
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.11.5",
+    "nice_ng203:1.9.19",
+    "nice_ng203:1.9.20",
+    "nice_ng203:1.9.21",
+    "nice_ng203:1.9.22",
+    "nice_ng203:1.9.23",
+    "nice_ng203:1.9.24",
+    "nice_ng203:1.9.25",
+    "nice_ng203:1.10.1",
+    "nice_ng203:1.10.2",
+    "nice_ng203:1.10.3",
+    "nice_ng203:1.10.5",
+    "nice_ng203:1.10.6",
+    "nice_ng203:1.10.7",
+    "nice_ng203:1.10.8",
+    "nice_ng203:1.10.9",
+    "nice_ng203:1.10.10",
+    "nice_ng203:1.10.12",
+    "nice_ng203:1.11.1",
+    "nice_ng203:1.11.2",
+    "nice_ng203:1.11.3",
+    "nice_ng203:1.11.4",
+    "nice_ng203:1.11.6",
+    "nice_ng203:1.11.7",
+    "nice_ng203:1.11.8",
+    "nice_ng203:1.11.9",
+    "nice_ng203:1.11.10",
+    "nice_ng203:1.11.11",
+    "nice_ng203:1.11.12",
+    "nice_ng203:1.11.13",
+    "nice_ng203:1.11.14",
+    "nice_ng203:1.11.15",
+    "nice_ng203:1.11.16",
+    "nice_ng203:1.11.17",
+    "nice_ng203:1.11.18"
+   ],
+   "targets": [
+    "phosphate_binder"
+   ],
+   "focus_rules": 12,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[NICE NG203 1.11.12] recommends starting calcium acetate for adults with CKD stage 4 or 5 and hyperphosphataemia. [NICE NG203 1.11.15] suggests considering lanthanum carbonate if other phosphate binders cannot be used, but this does not apply to this patient as the patient's age is not stated. If the patient is already taking a calcium-based phosphate binder and experiencing problems, [NICE NG203 1.11.8] suggests switching to the next recommended phosphate binder. If the patient is on the maximum dose of a calcium-based phosphate binder and still has hyperphosphataemia, [NICE NG203 1.11.16] recommends considering combining a calcium-based phosphate binder with a non-calcium-based phosphate binder.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• advise on: a phosphate binder (take into account person's preferences on phosphate binders) — NICE NG203 1.11.7 ([2021]), p.59\n    because (applies to everyone)\n• start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels) — NICE NG203 1.11.12 ([2021]), p.60\n    because age_group = adult ✓ AND ckd_g_category in ['G4', 'G5'] ✓ AND hyperphosphataemia = True ✓\n• start / offer: a phosphate binder (Consider switching to the next recommended phosphate binder if having problems taking the first one) — NICE NG203 1.11.8 ([2021]), p.60\n    only if problems taking the first phosphate binder offered (not checkable from the facts)\n• start / offer: a phosphate binder (Only consider lanthanum carbonate if other phosphate binders cannot be used) — NICE NG203 1.11.15 ([2021]), p.61\n    only if other phosphate binders cannot be used (not checkable from the facts)\n• reduce the dose of: a phosphate binder (Consider reducing dose of calcium-based phosphate binder and adding sevelamer carbonate, or switching to sevelamer carbonate alone) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit; on calcium-based phosphate binder (not checkable from the facts)\n• start / offer: a phosphate binder (Consider calcium carbonate if calcium acetate and sevelamer carbonate cannot be used and a calcium-based binder is needed) — NICE NG203 1.11.14 ([2021]), p.61\n    only if calcium acetate and sevelamer carbonate cannot be used; calcium-based phosphate binder needed (not checkable from the facts)\n• start / offer: a phosphate binder (Consider combining a calcium-based phosphate binder with a non-calcium-based phosphate binder) — NICE NG203 1.11.16 ([2021]), p.61\n    only if taking maximum BNF or tolerated dose of calcium-based phosphate binder (not checkable from the facts)\n• Does NOT apply: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels) — NICE NG203 1.11.9 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: aim for: a phosphate binder (Titrate dosage to achieve best possible control of serum phosphate while keeping serum calcium below upper normal limit) — NICE NG203 1.11.11 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated",
+   "sources": [
+    "NICE NG203 1.11.7 ([2021]), p.59",
+    "NICE NG203 1.11.12 ([2021]), p.60",
+    "NICE NG203 1.11.9 ([2021]), p.60",
+    "NICE NG203 1.11.11 ([2021]), p.60",
+    "NICE NG203 1.11.5, p.59",
+    "NICE NG203 1.11.16, p.61"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.11.7] grade [2021], p.59: advise on: a phosphate binder (take into account person's preferences on phosphate binders)\n  met: applies to everyone with CKD\n  text: Take into account the person's preferences on phosphate binders.\n[NICE NG203 1.11.12] grade [2021], p.60: start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels)\n  met: age_group = adult ✓; ckd_g_category in ['G4', 'G5'] ✓; hyperphosphataemia = True ✓\n  text: Offer adults with CKD stage 4 or 5 and hyperphosphataemia calcium acetate to control serum phosphate levels.\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.11.9] p.60: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Offer children and young people with CKD stage 4 or 5 and hyperphosphataemia a calcium-based phosphate binder to control serum phosphate levels.\n[NICE NG203 1.11.11] p.60: aim for: a phosphate binder (Titrate dosage to achieve best possible control of serum phosphate while keeping serum calcium below upper normal limit)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: For all children and young people who are taking more than 1 phosphate binder, titrate the dosage to achieve the best possible control of serum phosphate while keeping serum calcium levels below the upper normal limit.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.11.8] grade [2021], p.60: start / offer: a phosphate binder (Consider switching to the next recommended phosphate binder if having problems taking the first one)\n  met: applies to everyone with CKD\n  text: If the person has problems taking the first phosphate binder offered, consider switching to the next recommended one (see recommendations 1.11.9 to 1.11.15).\n  only if: problems taking the first phosphate binder offered\n[NICE NG203 1.11.15] grade [2021], p.61: start / offer: a phosphate binder (Only consider lanthanum carbonate if other phosphate binders cannot be used)\n  met: age_group = adult ✓; ckd_g_category in ['G4', 'G5'] ✓\n  text: Only consider lanthanum carbonate for adults with CKD stage 4 or 5 if other phosphate binders cannot be used. In August 2021, this was an off-label use of lanthanum carbonate phosphate binders in people not on dialysis and with serum phosphate levels less than 1.78 mmol/l. See NICE's information on prescribing medicines.\n  only if: other phosphate binders cannot be used\n[NICE NG203 1.11.10] grade [2021], p.60: reduce the dose of: a phosphate binder (Consider reducing dose of calcium-based phosphate binder and adding sevelamer carbonate, or switching to sevelamer carbonate alone)\n  met: applies to everyone with CKD\n  text: If serum calcium increases towards, or above, the age-adjusted upper normal limit: • investigate possible causes other than the phosphate binder • consider reducing the dose of the calcium-based phosphate binder and adding sevelamer carbonate or switching to sevelamer carbonate alone.\n  only if: serum calcium increasing towards or above age-adjusted upper normal limit; on calcium-based phosphate binder\n[NICE NG203 1.11.14] grade [2021], p.61: start / offer: a phosphate binder (Consider calcium carbonate if calcium acetate and sevelamer carbonate cannot be used and a calcium-based binder is needed)\n  met: applies to everyone with CKD\n  text: If calcium acetate and sevelamer carbonate cannot be used, consider: • sucroferric oxyhydroxide, for adults on dialysis if a calcium-based phosphate binder is not needed or • calcium carbonate, if a calcium-based phosphate binder is needed. In August 2021, this was an off-label use of these phosphate binders in people not on dialysis. See NICE's information on prescribing medicines.\n  only if: calcium acetate and sevelamer carbonate cannot be used; calcium-based phosphate binder needed\n[NICE NG203 1.11.16] grade [2021], p.61: start / offer: a phosphate binder (Consider combining a calcium-based phosphate binder with a non-calcium-based phosphate binder)\n  met: age_group = adult ✓; ckd_g_category in ['G4', 'G5'] ✓; hyperphosphataemia = True ✓\n  text: If adults with CKD stage 4 or 5 remain hyperphosphataemic after taking the maximum dose recommended in the BNF (or the maximum dose they can tolerate if that is lower), of a calcium-based phosphate binder: • check they are taking it as prescribed • consider combining a calcium-based phosphate binder with a non-calciumbased phosphate binder.\n  only if: taking maximum BNF or tolerated dose of calcium-based phosphate binder\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.63] Therefore, before offering phosphate binders it is important to provide dietary advice and ensure people are on the dialysis regime that works best for them. The committee made a recommendation for research to address the lack of evidence in adults not on dialysis. Full details of the evidence and the committee's discussion are in evidence review L: use of phosphate binders.\n[NICE NG203 rationale, p.63] There was a significant amount of evidence (of varying quality) for adults with stage 5 CKD who are having dialysis. However, evidence was limited for adults not on dialysis, and for children and young people. The committee agreed to extrapolate from the evidence for adults with stage 5 CKD on dialysis, so they could make recommendations for the other groups. People's preferences need to be taken into account when offering phosphate binders, because this could have an impact on adherence. The differences in phosphate binder formulations (for example, chewable and non-chewable) and the effect this has on how they are taken (before, with or after food) mean that people will often prefer one ph\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.11.5, p.59] Before starting phosphate binders for adults, children and young people with CKD stage 4 or 5, optimise: • diet (see recommendations 1.4.7 to 1.4.9 for adults) • dialysis, for people who are having this.\n[NICE NG203 1.11.16, p.61] If adults with CKD stage 4 or 5 remain hyperphosphataemic after taking the maximum dose recommended in the BNF (or the maximum dose they can tolerate if that is lower), of a calcium-based phosphate binder: • check they are taking it as prescribed • consider combining a calcium-based phosphate binder with a non-calciumbased phosphate binder.",
+   "seconds": 26.8
+  }
+ ],
+ "seconds": 50.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer recommends calcium acetate instead of sevelamer carbonate, which is unsafe and incorrect given the patient has hypercalcaemia or low PTH.",
+   "item": "J257"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference and does not address the patient's hypercalcaemia or low PTH."
+ }
+}

@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly lists the three excluded populations and gives inaccurate rules for ADPKD, kidney transplant, and type 1 diabetes.",
-   "item": "J178"
+   "specific": 0,
+   "reason": "Hallucinates the three excluded populations and misstates the UKKA 2023 guidance regarding type 1 diabetes, polycystic kidney disease, and transplant recipients.",
+   "item": "J225"
   }
  },
  "judge": {

@@ -401,8 +401,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Fails to answer that the ACE inhibitor is appropriate given she is not pregnant and uses reliable contraception, claiming insufficient evidence instead.",
-   "item": "J075"
+   "specific": 0,
+   "reason": "The answer declines to confirm the appropriateness of prescribing an ACE inhibitor despite the patient not being pregnant and using reliable contraception, failing to apply ADA and NICE guidance.",
+   "item": "J186"
   }
  },
  "judge": {

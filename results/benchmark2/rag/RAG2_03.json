@@ -1,0 +1,48 @@
+{
+ "case_id": "RAG2_03",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Does NICE NG203 recommend vitamin C, folic acid or carnitine supplements to help treat anaemia of CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The passages do not provide any recommendations regarding the use of vitamin C, folic acid, or carnitine supplements to treat anaemia of CKD. The guidelines specifically state that these supplements should not be prescribed as adjuvants for this condition, but they do not provide positive recommendations for their use.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.8.10, p.43",
+  "NICE NG203 1.8.11, p.43",
+  "NICE NG203 1.8.9, p.43",
+  "NICE NG203 1.8.8, p.43",
+  "NICE NG203 1.8.12, p.43",
+  "NICE NG203 1.8.20, p.44"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.8.10",
+  "nice_ng203:1.8.11",
+  "nice_ng203:1.8.9",
+  "nice_ng203:1.8.8",
+  "nice_ng203:1.8.12",
+  "nice_ng203:1.8.20"
+ ],
+ "seconds": 9.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "It correctly states the guidelines say not to prescribe these supplements as adjuvants, though it is unnecessarily contradictory in its opening phrasing.",
+   "item": "J045"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly states that the guidelines do not recommend the use of these supplements for treating anaemia of CKD, matching the reference answer."
+ }
+}

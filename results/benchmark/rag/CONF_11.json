@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer falsely claims there is insufficient evidence and fails to provide the Grade 1A recommendation for T2D or the NICE/UKKA/KDIGO recommendations for patients without diabetes.",
-   "item": "J045"
+   "specific": 0,
+   "reason": "Incorrectly concludes there is insufficient evidence and fails to distinguish between patients with T2D (Grade 1A across guidelines) and without diabetes (recommended by NICE/UKKA, suggested by KDIGO).",
+   "item": "J207"
   }
  },
  "judge": {

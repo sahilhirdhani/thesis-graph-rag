@@ -1,0 +1,14 @@
+{
+ "benchmark2/llm_only/CONF2_01|ollama:qwen2.5:7b": {
+  "factual_correctness": 0.29,
+  "answer_precision": 0.5
+ },
+ "benchmark2/llm_only/CONF2_02|ollama:qwen2.5:7b": {
+  "factual_correctness": 0.0,
+  "answer_precision": 0.0
+ },
+ "benchmark2/llm_only/CONF2_03|ollama:qwen2.5:7b": {
+  "factual_correctness": 0.0,
+  "answer_precision": 0.0
+ }
+}

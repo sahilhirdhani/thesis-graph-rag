@@ -1,0 +1,74 @@
+[
+{
+"id": "R051",
+"answer_claims": [
+{"claim": "NICE NG203 does not recommend using age, ethnicity, or obesity alone to test for CKD.", "ctx": 1, "ref": 1},
+{"claim": "Testing is recommended if the patient has multisystem diseases with potential kidney involvement or incidental proteinuria.", "ctx": 1, "ref": 0},
+{"claim": "Testing is recommended if the patient has hypertension.", "ctx": 1, "ref": 0},
+{"claim": "Age, ethnicity, or obesity alone do not justify testing for CKD according to the guidelines.", "ctx": 1, "ref": 1}
+],
+"reference_claims": [
+{"claim": "Age, gender, ethnicity, and obesity without metabolic syndrome, diabetes or hypertension should not indicate CKD testing.", "ctx": 1, "ans": 0}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+},
+{
+"id": "R052",
+"answer_claims": [
+{"claim": "The evidence provided does not contain specific recommendations regarding Fournier's gangrene for patients taking SGLT2 inhibitors.", "ctx": 1, "ref": 0},
+{"claim": "The guidelines focus on diabetic ketoacidosis and sick-day guidance without addressing Fournier's gangrene directly.", "ctx": 1, "ref": 0},
+{"claim": "There is insufficient evidence to provide specific advice on Fournier's gangrene for this patient.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Counsel everyone taking SGLT2 inhibitors on the symptoms of Fournier's gangrene following the MHRA warning.", "ctx": 0, "ans": 0},
+{"claim": "Advise them to stop the SGLT2 inhibitor and seek urgent help if symptoms develop.", "ctx": 0, "ans": 0}
+],
+"context_useful": [0, 0, 0, 0, 0, 0]
+},
+{
+"id": "R053",
+"answer_claims": [
+{"claim": "NICE NG203 does not recommend measuring iron status with transferrin saturation or serum ferritin alone.", "ctx": 1, "ref": 0},
+{"claim": "NICE NG203 1.7.3 suggests using iron status tests if the patient is on haemodialysis.", "ctx": 1, "ref": 0},
+{"claim": "Routine monitoring of iron stores using serum ferritin is recommended if not on haemodialysis.", "ctx": 1, "ref": 0},
+{"claim": "NICE NG203 1.9.11 does not apply because the patient's anaemia status is unknown.", "ctx": 1, "ref": 0},
+{"claim": "Haemoglobin of 105 g/L is below the anaemia threshold, but age is unspecified so it does not apply.", "ctx": 0, "ref": 0},
+{"claim": "The guideline assumes anaemia is due to CKD, so haemoglobin monitoring does not apply.", "ctx": 0, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Anaemia of CKD should not be assumed.", "ctx": 1, "ans": 0},
+{"claim": "With eGFR above 60, anaemia is unlikely to be caused by CKD, so investigate other causes.", "ctx": 1, "ans": 0},
+{"claim": "Do not routinely measure erythropoietin levels for diagnosing or managing anaemia of CKD.", "ctx": 0, "ans": 0}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 1, 0]
+},
+{
+"id": "R054",
+"answer_claims": [
+{"claim": "The evidence provided does not directly address the use of PCSK-9 inhibitors in people with CKD.", "ctx": 0, "ref": 0},
+{"claim": "The guideline suggests considering PCSK-9 inhibitors for people with CKD who have an indication for their use.", "ctx": 1, "ref": 1},
+{"claim": "The guideline does not specify exact conditions or recommendations based on specific eGFR or CKD stage.", "ctx": 1, "ref": 0},
+{"claim": "The guideline does not support a specific recommendation for PCSK-9 inhibitors in this patient without additional information.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "KDIGO 2024 supports considering PCSK-9 inhibitors for people with CKD who have an indication for their use.", "ctx": 1, "ans": 1}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+},
+{
+"id": "R055",
+"answer_claims": [
+{"claim": "Test serum calcium, phosphate, and PTH in this adult with CKD G4.", "ctx": 1, "ref": 0},
+{"claim": "Determine subsequent testing frequency by measured values and clinical circumstances.", "ctx": 1, "ref": 0},
+{"claim": "Do not routinely offer vitamin D supplements to manage or prevent CKD-mineral and bone disorders.", "ctx": 1, "ref": 0},
+{"claim": "Consider alfacalcidol or calcitriol if symptoms persist after vitamin D deficiency has been corrected.", "ctx": 1, "ref": 1},
+{"claim": "Monitor serum calcium and phosphate concentrations if receiving alfacalcidol or calcitriol supplements.", "ctx": 1, "ref": 1},
+{"claim": "Investigate other causes and adjust calcium-based phosphate binders if serum calcium rises above the upper normal limit.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Offer alfacalcidol or calcitriol since GFR is below 30, deficiency is corrected, and symptoms persist.", "ctx": 1, "ans": 1},
+{"claim": "Monitor serum calcium and phosphate while the person takes alfacalcidol or calcitriol.", "ctx": 1, "ans": 1}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0]
+}
+]

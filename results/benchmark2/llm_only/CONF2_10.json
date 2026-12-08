@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_10",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should serum calcium, phosphate and parathyroid hormone be measured in an adult with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, serum calcium, phosphate, and parathyroid hormone levels should be measured in adults with chronic kidney disease to monitor for secondary hyperparathyroidism, which is common in CKD stages 3 to 5. This monitoring is crucial for managing bone and mineral metabolism disorders.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Incorrectly recommends measuring calcium, phosphate, and PTH in all adults with CKD rather than restricting routine measurement to eGFR < 30.",
+   "item": "J049"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific eGFR threshold for measurement and the recommendation not to routinely measure these in eGFR >= 30."
+ }
+}

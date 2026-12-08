@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer inaccurately states that NICE NG203 supports routine dipstick testing without specifying that standard dipsticks are advised against and only ACR-specific strips are permitted.",
-   "item": "J010"
+   "specific": 0,
+   "reason": "Incorrectly states NICE supports general dipstick screening without distinguishing ACR-capable strips from standard dipsticks (which NICE and ADA advise against).",
+   "item": "J176"
   }
  },
  "judge": {

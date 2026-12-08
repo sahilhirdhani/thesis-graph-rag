@@ -179,8 +179,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately identifies the NICE NG203 threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD.",
-   "item": "J074"
+   "specific": 1,
+   "reason": "The answer accurately identifies the NICE NG203 haemoglobin threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD.",
+   "item": "J105"
   }
  },
  "judge": {

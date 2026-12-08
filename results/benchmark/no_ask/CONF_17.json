@@ -146,8 +146,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly states that routine early eGFR checks are not required, but misses the specific conditions of concurrent RASi initiation or high hypovolemia risk requiring a 1–2 week check.",
-   "item": "J259"
+   "specific": 1,
+   "reason": "The answer correctly states that routine early eGFR testing within 2 weeks is not required for an SGLT2i, but omits the exception for concurrent RASi initiation or high hypovolemia risk.",
+   "item": "J053"
   }
  },
  "judge": {

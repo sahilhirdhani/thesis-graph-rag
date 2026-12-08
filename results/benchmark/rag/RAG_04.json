@@ -34,9 +34,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "Correctly identifies the 150 minutes per week target but omits the qualifying condition that it must be compatible with cardiovascular and physical tolerance.",
-   "item": "J077"
+   "score": 2,
+   "specific": 1,
+   "reason": "Accurately states the KDIGO 2024 recommendation of at least 150 minutes per week of moderate-intensity physical activity as a single clear recommendation.",
+   "item": "J121"
   }
  },
  "judge": {

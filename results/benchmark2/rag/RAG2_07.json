@@ -1,0 +1,48 @@
+{
+ "case_id": "RAG2_07",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Does KDIGO 2024 support PCSK-9 inhibitors in people with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guidelines, PCSK-9 inhibitors can be considered for people with CKD who have an indication for their use. The guidelines suggest that their safety profile and efficacy are similar in individuals with and without CKD, and they can be added to maximal tolerated statin-based regimens in people at high coronary risk.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.15.1.4, p.47",
+  "KDIGO 2024 rationale, p.90",
+  "KDIGO 2024 rationale, p.121",
+  "KDIGO 2024 rationale, p.90",
+  "KDIGO 2024 rationale, p.99",
+  "KDIGO 2024 rationale, p.90"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP3.15.1.4",
+  "kdigo_2024:c0153",
+  "kdigo_2024:c0266",
+  "kdigo_2024:c0152",
+  "kdigo_2024:c0186",
+  "kdigo_2024:c0154"
+ ],
+ "seconds": 12.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 1,
+   "reason": "The answer accurately reflects KDIGO 2024's recommendation to consider PCSK-9 inhibitors when indicated.",
+   "item": "J199"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states that PCSK-9 inhibitors can be considered for people with CKD and provides relevant additional information from the guidelines."
+ }
+}

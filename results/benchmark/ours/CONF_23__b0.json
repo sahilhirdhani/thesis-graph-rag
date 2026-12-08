@@ -232,8 +232,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer fails to recognize that ADPKD is excluded from UKKA's trial-based SGLT2i recommendations due to evidence uncertainty and instead falsely claims UKKA recommends starting an SGLT2i based on eGFR.",
-   "item": "J030"
+   "specific": 0,
+   "reason": "Incorrectly applies UKKA eGFR-based initiation rules to an ADPKD patient without heart failure, which is excluded from UKKA's trial-based recommendation, and leaves the decision open.",
+   "item": "J137"
   }
  },
  "judge": {

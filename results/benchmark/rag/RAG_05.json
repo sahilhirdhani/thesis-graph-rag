@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately states the KDIGO 2024 suggested limit of less than 2 g of sodium per day (<5 g sodium chloride per day).",
-   "item": "J164"
+   "specific": 1,
+   "reason": "Accurately states the KDIGO 2024 suggested limit of less than 2 g of sodium per day (less than 5 g of sodium chloride per day).",
+   "item": "J006"
   }
  },
  "judge": {

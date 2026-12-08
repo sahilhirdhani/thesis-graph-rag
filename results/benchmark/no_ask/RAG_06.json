@@ -329,8 +329,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately states the threshold of 6.0 mmol/litre or more after discontinuing other hyperkalemia-promoting medicines.",
-   "item": "J146"
+   "specific": 1,
+   "reason": "The answer accurately identifies the NICE NG203 threshold of stopping renin-angiotensin system antagonists when serum potassium reaches 6.0 mmol/litre or more after discontinuing other hyperkalemia-promoting drugs.",
+   "item": "J096"
   }
  },
  "judge": {

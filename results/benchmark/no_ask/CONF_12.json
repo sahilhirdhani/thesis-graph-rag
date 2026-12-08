@@ -93,8 +93,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately covers both age >= 50 and age 18–49 conditional KDIGO criteria for starting a statin.",
-   "item": "J277"
+   "specific": 0,
+   "reason": "Accurately covers both age-based KDIGO criteria (≥50 years vs. 18–49 years with specific CV risk factors) without making a single recommendation.",
+   "item": "J088"
   }
  },
  "judge": {

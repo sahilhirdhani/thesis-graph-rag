@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer fails to resolve the question, omitting UKKA's option to consider initiating an SGLT2i below eGFR 20 as well as the explicit >=20 initiation cutoff in NICE, ADA, and KDIGO.",
-   "item": "J012"
+   "specific": 0,
+   "reason": "The answer declines to decide and misses all clinical scenarios, including continuing therapy until dialysis/transplant, excluding dialysis/transplant patients, and UKKA's option to consider initiation below eGFR 20 versus other guidelines' >=20 threshold.",
+   "item": "J116"
   }
  },
  "judge": {

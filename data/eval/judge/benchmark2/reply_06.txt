@@ -1,0 +1,17 @@
+[
+  {"id": "J076", "score": 1, "specific": 1, "reason": "Correctly confirms accelerated progression and gives patient-specific management, but misses the definition details (>25% drop and GFR category change) and the implication of increased ESRD risk."},
+  {"id": "J077", "score": 0, "specific": 0, "reason": "Contradicts the reference by recommending dose reduction upfront and leaves the final action contingent on unspecified potassium thresholds rather than assessing/treating other causes first."},
+  {"id": "J078", "score": 0, "specific": 0, "reason": "Incorrectly states that KDIGO 2024 has insufficient evidence and lacks recommendations, missing the eGFR <30 ACR group II/III preference and >=30 no-preference guidance."},
+  {"id": "J079", "score": 2, "specific": 0, "reason": "Correctly abstains by stating that the guidelines do not contain recommendations for probiotic strains or daily doses to lower uraemic toxins."},
+  {"id": "J080", "score": 0, "specific": 1, "reason": "Misses the child vs. adult distinction and cites an incorrect recommendation (150 minutes/week instead of PP3.2.1's compatibility with cardiovascular health, tolerance, and frailty)."},
+  {"id": "J081", "score": 1, "specific": 1, "reason": "Correctly states that NICE NG203 advises against androgens for anaemia of CKD, but misses the recommendation to treat clinically relevant secondary hyperparathyroidism to improve anaemia management."},
+  {"id": "J082", "score": 0, "specific": 0, "reason": "Wrongly claims NICE NG203 recommends routine vitamin D supplementation to prevent CKD-MBD in G3b+, directly contradicting the guideline when not deficient."},
+  {"id": "J083", "score": 1, "specific": 1, "reason": "Correctly recommends offering alfacalcidol or calcitriol for persistent CKD-MBD symptoms with GFR <30 after deficiency correction, but omits serum calcium and phosphate monitoring."},
+  {"id": "J084", "score": 1, "specific": 1, "reason": "Correctly states that erythropoietin levels should not be measured, but fails to address whether anaemia of CKD should be assumed at eGFR 70 (investigating other causes)."},
+  {"id": "J085", "score": 0, "specific": 1, "reason": "Fabricates a NICE NG203 recommendation (2023, Rec 11.1.10) advising nephrology referral, phosphate binders, and calcimimetics rather than offering alfacalcidol/calcitriol and monitoring calcium/phosphate."},
+  {"id": "J086", "score": 0, "specific": 1, "reason": "Incorrectly recommends a renal ultrasound for eGFR <30 (which was not stated) instead of investigating for urinary tract malignancy in appropriate age groups."},
+  {"id": "J087", "score": 1, "specific": 1, "reason": "Covers the genital infection counselling well (risk, self-care/hygiene, seeking help), but completely omits the required preconception counselling on pregnancy risks."},
+  {"id": "J088", "score": 2, "specific": 1, "reason": "Accurately recommends intravenous iron using a high-dose, low-frequency regimen while accounting for preferences, costs, and resuscitation facilities."},
+  {"id": "J089", "score": 0, "specific": 0, "reason": "Fails to address the DKA risk distinction (caution with diabetes team vs. routine start with DKA/sick-day advice) and hallucinates an eGFR <20 parameter."},
+  {"id": "J090", "score": 2, "specific": 0, "reason": "Correctly abstains by stating that the guidelines do not contain recommendations for probiotic strains or daily doses to lower uraemic toxins."}
+]

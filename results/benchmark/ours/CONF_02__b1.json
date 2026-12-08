@@ -161,8 +161,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly states the NICE target of <130 mmHg (120–129 mmHg) for ACR >= 70, but omits the KDIGO target of <120 mmHg.",
-   "item": "J078"
+   "specific": 1,
+   "reason": "The answer correctly states the NICE target of <130 mmHg (120-129 mmHg) for ACR >= 70, but omits KDIGO's suggested target of <120 mmHg.",
+   "item": "J048"
   }
  },
  "judge": {

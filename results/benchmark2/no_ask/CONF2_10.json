@@ -1,0 +1,118 @@
+{
+ "case_id": "CONF2_10",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should serum calcium, phosphate and parathyroid hormone be measured in an adult with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[NICE NG203 1.12.4] advises against routinely measuring serum calcium, phosphate, and parathyroid hormone in adults with CKD unless there is a specific indication, such as vitamin D deficiency. However, [NICE NG203 1.12.2] recommends measuring these levels in adults with an eGFR < 30 mL/min/1.73m² and CKD G4 or G5. Since the patient's eGFR is not provided, if the eGFR is < 30 mL/min/1.73m² and the patient is in CKD G4 or G5, these tests should be measured. If the eGFR is ≥ 30 mL/min/1.73m², these tests are not routinely recommended. The decision should also consider the patient's preferences and clinical circumstances, as advised by [NICE NG203 1.11.7] and [NICE NG203 1.11.18].",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.12.2 ([2008]), p.65",
+  "NICE NG203 1.12.4 ([2014]), p.66",
+  "NICE NG203 1.12.5 ([2014]), p.66",
+  "NICE NG203 1.11.12 ([2021]), p.60",
+  "NICE NG203 1.11.7 ([2021]), p.59",
+  "NICE NG203 1.11.18 ([2021]), p.62",
+  "NICE NG203 1.11.11 ([2021]), p.60",
+  "NICE NG203 1.11.9 ([2021]), p.60",
+  "NICE NG203 1.12.1, p.65",
+  "NICE NG203 1.12.7, p.66"
+ ],
+ "trace": "• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• advise on: a phosphate binder (take into account person's preferences on phosphate binders) — NICE NG203 1.11.7 ([2021]), p.59\n    because (applies to everyone)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis) — NICE NG203 1.11.18 ([2021]), p.62\n    because (applies to everyone)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances) — NICE NG203 1.12.2 ([2008]), p.65\n    only if eGFR < 30.0 mL/min/1.73m² AND ckd_g_category in ['G4', 'G5'] (not known yet)\n• start / offer: vitamin D supplements (colecalciferol or ergocalciferol) — NICE NG203 1.12.5 ([2014]), p.66\n    only if vitamin_d_deficiency = True (not known yet)\n• start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels) — NICE NG203 1.11.12 ([2021]), p.60\n    only if ckd_g_category in ['G4', 'G5'] AND hyperphosphataemia = True (not known yet)\n• start / offer: a phosphate binder (Consider switching to the next recommended phosphate binder if having problems taking the first one) — NICE NG203 1.11.8 ([2021]), p.60\n    only if problems taking the first phosphate binder offered (not checkable from the facts)\n• reduce the dose of: a phosphate binder (Consider reducing dose of calcium-based phosphate binder and adding sevelamer carbonate, or switching to sevelamer carbonate alone) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit; on calcium-based phosphate binder (not checkable from the facts)\n• start / offer: a phosphate binder (Consider calcium carbonate if calcium acetate and sevelamer carbonate cannot be used and a calcium-based binder is needed) — NICE NG203 1.11.14 ([2021]), p.61\n    only if calcium acetate and sevelamer carbonate cannot be used; calcium-based phosphate binder needed (not checkable from the facts)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (serum calcium and phosphate concentrations) — NICE NG203 1.12.7 ([2014]), p.66\n    only if receiving alfacalcidol or calcitriol supplements (not checkable from the facts)\n• start / offer: a phosphate binder (Sevelamer carbonate if calcium acetate is not indicated (e.g. hypercalcaemia or low PTH) or not tolerated) — NICE NG203 1.11.13 ([2021]), p.61\n    only if calcium acetate not indicated or not tolerated (not checkable from the facts)\n• Does NOT apply: aim for: a phosphate binder (Titrate dosage to achieve best possible control of serum phosphate while keeping serum calcium below upper normal limit) — NICE NG203 1.11.11 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels) — NICE NG203 1.11.9 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated\n• Caveat: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels) if eGFR ≥ 30.0 mL/min/1.73m² and ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'] — NICE NG203 1.12.1 ([2008]), p.65",
+ "turns": [],
+ "facts": {
+  "age_group": "adult"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "Should serum calcium, phosphate and parathyroid hormone be measured in an adult with CKD?",
+   "facts": {
+    "age_group": "adult"
+   },
+   "question_type": "case",
+   "interventions": [
+    "bone_mineral_test",
+    "phosphate_binder",
+    "vitamin_D"
+   ],
+   "problems": [],
+   "seconds": 13.5
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.12.2",
+    "nice_ng203:1.11.18",
+    "nice_ng203:1.11.12",
+    "kdigo_2024:PP3.11.5.1",
+    "kdigo_2024:PP3.11.5.2",
+    "nice_ng203:1.12.1",
+    "nice_ng203:1.12.7",
+    "nice_ng203:1.11.10",
+    "nice_ng203:1.11.17"
+   ],
+   "targets": [
+    "bone_mineral_test",
+    "phosphate_binder",
+    "vitamin_D"
+   ],
+   "focus_rules": 21,
+   "plan": "ask",
+   "ask": [
+    "eGFR",
+    "hyperphosphataemia",
+    "vitamin_d_deficiency"
+   ],
+   "reasons": [
+    "on_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: ASK — changes which guidelines recommend what",
+    "hyperphosphataemia: ASK — changes which guidelines recommend what",
+    "vitamin_d_deficiency: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "[NICE NG203 1.12.4] advises against routinely measuring serum calcium, phosphate, and parathyroid hormone in adults with CKD unless there is a specific indication, such as vitamin D deficiency. However, [NICE NG203 1.12.2] recommends measuring these levels in adults with an eGFR < 30 mL/min/1.73m² and CKD G4 or G5. Since the patient's eGFR is not provided, if the eGFR is < 30 mL/min/1.73m² and the patient is in CKD G4 or G5, these tests should be measured. If the eGFR is ≥ 30 mL/min/1.73m², these tests are not routinely recommended. The decision should also consider the patient's preferences and clinical circumstances, as advised by [NICE NG203 1.11.7] and [NICE NG203 1.11.18].",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• advise on: a phosphate binder (take into account person's preferences on phosphate binders) — NICE NG203 1.11.7 ([2021]), p.59\n    because (applies to everyone)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis) — NICE NG203 1.11.18 ([2021]), p.62\n    because (applies to everyone)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances) — NICE NG203 1.12.2 ([2008]), p.65\n    only if eGFR < 30.0 mL/min/1.73m² AND ckd_g_category in ['G4', 'G5'] (not known yet)\n• start / offer: vitamin D supplements (colecalciferol or ergocalciferol) — NICE NG203 1.12.5 ([2014]), p.66\n    only if vitamin_d_deficiency = True (not known yet)\n• start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels) — NICE NG203 1.11.12 ([2021]), p.60\n    only if ckd_g_category in ['G4', 'G5'] AND hyperphosphataemia = True (not known yet)\n• start / offer: a phosphate binder (Consider switching to the next recommended phosphate binder if having problems taking the first one) — NICE NG203 1.11.8 ([2021]), p.60\n    only if problems taking the first phosphate binder offered (not checkable from the facts)\n• reduce the dose of: a phosphate binder (Consider reducing dose of calcium-based phosphate binder and adding sevelamer carbonate, or switching to sevelamer carbonate alone) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit; on calcium-based phosphate binder (not checkable from the facts)\n• start / offer: a phosphate binder (Consider calcium carbonate if calcium acetate and sevelamer carbonate cannot be used and a calcium-based binder is needed) — NICE NG203 1.11.14 ([2021]), p.61\n    only if calcium acetate and sevelamer carbonate cannot be used; calcium-based phosphate binder needed (not checkable from the facts)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (serum calcium and phosphate concentrations) — NICE NG203 1.12.7 ([2014]), p.66\n    only if receiving alfacalcidol or calcitriol supplements (not checkable from the facts)\n• start / offer: a phosphate binder (Sevelamer carbonate if calcium acetate is not indicated (e.g. hypercalcaemia or low PTH) or not tolerated) — NICE NG203 1.11.13 ([2021]), p.61\n    only if calcium acetate not indicated or not tolerated (not checkable from the facts)\n• Does NOT apply: aim for: a phosphate binder (Titrate dosage to achieve best possible control of serum phosphate while keeping serum calcium below upper normal limit) — NICE NG203 1.11.11 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated\n• Does NOT apply: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels) — NICE NG203 1.11.9 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated\n• Caveat: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels) if eGFR ≥ 30.0 mL/min/1.73m² and ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'] — NICE NG203 1.12.1 ([2008]), p.65",
+   "sources": [
+    "NICE NG203 1.12.2 ([2008]), p.65",
+    "NICE NG203 1.12.4 ([2014]), p.66",
+    "NICE NG203 1.12.5 ([2014]), p.66",
+    "NICE NG203 1.11.12 ([2021]), p.60",
+    "NICE NG203 1.11.7 ([2021]), p.59",
+    "NICE NG203 1.11.18 ([2021]), p.62",
+    "NICE NG203 1.11.11 ([2021]), p.60",
+    "NICE NG203 1.11.9 ([2021]), p.60",
+    "NICE NG203 1.12.1, p.65",
+    "NICE NG203 1.12.7, p.66"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.12.4] grade [2014], p.66: avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders)\n  met: applies to everyone with CKD\n  text: Do not routinely offer vitamin D supplementation to manage or prevent CKD–mineral and bone disorders.\n[NICE NG203 1.11.7] grade [2021], p.59: advise on: a phosphate binder (take into account person's preferences on phosphate binders)\n  met: applies to everyone with CKD\n  text: Take into account the person's preferences on phosphate binders.\n[NICE NG203 1.11.18] grade [2021], p.62: monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis)\n  met: applies to everyone with CKD\n  text: At every routine clinical review, assess the person's serum phosphate control, taking into account: • diet • whether they are taking the phosphate binders as prescribed • other relevant factors, such as vitamin D levels, serum parathyroid hormone levels, alkaline phosphatase, serum calcium, medications that might affect serum phosphate, or dialysis.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.12.2] grade [2008], p.65: test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances)\n  met: age_group = adult ✓\n  text: Measure serum calcium, phosphate and parathyroid hormone concentrations in adults with a GFR of less than 30 ml/min/1.73 m² (GFR category G4 or G5). Determine the subsequent frequency of testing by the measured values and the clinical circumstances. If doubt exists, seek specialist opinion.\n  applies only if: eGFR < 30.0 mL/min/1.73m² AND ckd_g_category in ['G4', 'G5'] (not known for this patient)\n[NICE NG203 1.12.5] grade [2014], p.66: start / offer: vitamin D supplements (colecalciferol or ergocalciferol)\n  met: applies to everyone with CKD\n  text: Offer colecalciferol or ergocalciferol to treat vitamin D deficiency in people with CKD and vitamin D deficiency.\n  applies only if: vitamin_d_deficiency = True (not known for this patient)\n[NICE NG203 1.11.12] grade [2021], p.60: start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels)\n  met: age_group = adult ✓\n  text: Offer adults with CKD stage 4 or 5 and hyperphosphataemia calcium acetate to control serum phosphate levels.\n  applies only if: ckd_g_category in ['G4', 'G5'] AND hyperphosphataemia = True (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.11.11] p.60: aim for: a phosphate binder (Titrate dosage to achieve best possible control of serum phosphate while keeping serum calcium below upper normal limit)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: For all children and young people who are taking more than 1 phosphate binder, titrate the dosage to achieve the best possible control of serum phosphate while keeping serum calcium levels below the upper normal limit.\n[NICE NG203 1.11.9] p.60: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: Offer children and young people with CKD stage 4 or 5 and hyperphosphataemia a calcium-based phosphate binder to control serum phosphate levels.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.11.8] grade [2021], p.60: start / offer: a phosphate binder (Consider switching to the next recommended phosphate binder if having problems taking the first one)\n  met: applies to everyone with CKD\n  text: If the person has problems taking the first phosphate binder offered, consider switching to the next recommended one (see recommendations 1.11.9 to 1.11.15).\n  only if: problems taking the first phosphate binder offered\n[NICE NG203 1.11.10] grade [2021], p.60: reduce the dose of: a phosphate binder (Consider reducing dose of calcium-based phosphate binder and adding sevelamer carbonate, or switching to sevelamer carbonate alone)\n  met: applies to everyone with CKD\n  text: If serum calcium increases towards, or above, the age-adjusted upper normal limit: • investigate possible causes other than the phosphate binder • consider reducing the dose of the calcium-based phosphate binder and adding sevelamer carbonate or switching to sevelamer carbonate alone.\n  only if: serum calcium increasing towards or above age-adjusted upper normal limit; on calcium-based phosphate binder\n[NICE NG203 1.11.14] grade [2021], p.61: start / offer: a phosphate binder (Consider calcium carbonate if calcium acetate and sevelamer carbonate cannot be used and a calcium-based binder is needed)\n  met: applies to everyone with CKD\n  text: If calcium acetate and sevelamer carbonate cannot be used, consider: • sucroferric oxyhydroxide, for adults on dialysis if a calcium-based phosphate binder is not needed or • calcium carbonate, if a calcium-based phosphate binder is needed. In August 2021, this was an off-label use of these phosphate binders in people not on dialysis. See NICE's information on prescribing medicines.\n  only if: calcium acetate and sevelamer carbonate cannot be used; calcium-based phosphate binder needed\n[NICE NG203 1.12.7] grade [2014], p.66: monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (serum calcium and phosphate concentrations)\n  met: age_group = adult ✓\n  text: Monitor serum calcium and phosphate concentrations in people receiving alfacalcidol or calcitriol supplements.\n  only if: receiving alfacalcidol or calcitriol supplements\n[NICE NG203 1.11.13] grade [2021], p.61: start / offer: a phosphate binder (Sevelamer carbonate if calcium acetate is not indicated (e.g. hypercalcaemia or low PTH) or not tolerated)\n  met: applies to everyone with CKD\n  text: Offer sevelamer carbonate if calcium acetate is not indicated (for example, because of hypercalcaemia or low serum parathyroid hormone levels) or not tolerated.\n  only if: calcium acetate not indicated or not tolerated\n\nEXCEPTION (when its conditions hold): avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) [NICE NG203 1.12.4] overrides start / offer: vitamin D supplements (colecalciferol or ergocalciferol) [NICE NG203 1.12.5]; start / offer: vitamin D supplements (alfacalcidol or calcitriol) [NICE NG203 1.12.6]\n\nCAVEATS: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels) if eGFR ≥ 30.0 mL/min/1.73m² and ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'] — NICE NG203 1.12.1 ([2008]), p.65\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.63] There was a significant amount of evidence (of varying quality) for adults with stage 5 CKD who are having dialysis. However, evidence was limited for adults not on dialysis, and for children and young people. The committee agreed to extrapolate from the evidence for adults with stage 5 CKD on dialysis, so they could make recommendations for the other groups. People's preferences need to be taken into account when offering phosphate binders, because this could have an impact on adherence. The differences in phosphate binder formulations (for example, chewable and non-chewable) and the effect this has on how they are taken (before, with or after food) mean that people will often prefer one ph\n[NICE NG203 rationale, p.63] For children and young people with high serum calcium, they agreed to recommend sevelamer carbonate instead of sevelamer hydrochloride. This is because sevelamer carbonate offers a better balance of benefits and costs. The committee highlighted that in growing children and young people, calcium is often maintained close to, but not above the upper limit of the age-related reference range. Calcium is essential for bone development in children. Which phosphate binders to use for adults The committee reviewed the evidence for phosphate binders both in adults on dialysis and adults not having dialysis. Although the evidence for those not on dialysis was limited, it did reflect the evidence for a\n[NICE NG203 rationale, p.63] Therefore, before offering phosphate binders it is important to provide dietary advice and ensure people are on the dialysis regime that works best for them. The committee made a recommendation for research to address the lack of evidence in adults not on dialysis. Full details of the evidence and the committee's discussion are in evidence review L: use of phosphate binders.\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.12.1, p.65] Do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels in adults with a GFR of 30 ml/min/1.73 m² or more (GFR category G1, G2 or G3).\n[NICE NG203 1.12.7, p.66] Monitor serum calcium and phosphate concentrations in people receiving alfacalcidol or calcitriol supplements.",
+   "seconds": 35.1
+  }
+ ],
+ "seconds": 48.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "Accurately covers both eGFR >= 30 (do not routinely measure) and eGFR < 30 (measure calcium, phosphate, and PTH) without giving a single unconditional recommendation.",
+   "item": "J013"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly addresses the reference's key points for both eGFR >= 30 and < 30, and mentions the need for specific indications."
+ }
+}

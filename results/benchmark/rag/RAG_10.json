@@ -34,9 +34,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 0,
-   "reason": "The answer begins by falsely stating that KDIGO 2024 does not provide a specific serum bicarbonate level at which treatment should be considered.",
-   "item": "J035"
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer correctly notes the <18 mmol/l threshold for considering treatment, but is partly contradictory by claiming the guidelines do not provide a specific threshold.",
+   "item": "J041"
   }
  },
  "judge": {

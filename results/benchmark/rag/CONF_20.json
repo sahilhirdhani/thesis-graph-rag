@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer fails to answer the question, claiming the guidelines do not address active foot ulceration.",
-   "item": "J119"
+   "specific": 0,
+   "reason": "The answer fails to provide the UKKA recommendation to avoid initiating and to withhold SGLT2 inhibitors in patients with active foot ulceration until the complication resolves.",
+   "item": "J190"
   }
  },
  "judge": {

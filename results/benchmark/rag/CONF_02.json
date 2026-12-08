@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Accurately covers the NICE targets stratified by ACR and the KDIGO <120 mmHg target, but omits the need for less intensive targets in frail patients.",
-   "item": "J102"
+   "specific": 0,
+   "reason": "The answer accurately contrasts NICE NG203's proteinuria-stratified systolic BP targets with KDIGO 2024's <120 mmHg target, but omits the shared recommendation for less intensive targets in frail patients.",
+   "item": "J094"
   }
  },
  "judge": {

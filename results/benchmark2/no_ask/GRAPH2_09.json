@@ -1,0 +1,111 @@
+{
+ "case_id": "GRAPH2_09",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with anaemia of CKD who is receiving ESA therapy and is not on haemodialysis is found to be iron deficient; there is no contraindication to intravenous iron. Per NICE NG203, which iron route and regimen should be offered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[NICE NG203 1.9.23] recommends offering intravenous iron therapy for adults with anaemia of CKD who are iron deficient and receiving ESA therapy. [NICE NG203 1.9.24] states that oral iron therapy should be offered only if IV iron is contraindicated or the patient declines IV iron after discussion. Since the patient does not have any contraindications to IV iron and is not on haemodialysis, [NICE NG203 1.9.23] applies, and intravenous iron therapy should be offered. If the patient has any contraindications to IV iron or declines it, [NICE NG203 1.9.24] would apply, and oral iron therapy should be considered instead.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.9.20 ([2015]), p.53",
+  "NICE NG203 1.9.17 ([2015]), p.50",
+  "NICE NG203 1.9.23 ([2015]), p.55",
+  "NICE NG203 1.9.18 ([2021]), p.51",
+  "NICE NG203 1.9.21 ([2015]), p.54",
+  "NICE NG203 1.9.21, p.54",
+  "NICE NG203 1.9.24, p.55"
+ ],
+ "trace": "• monitor: iron status tests (typically monitor iron status every 3 months (little benefit if full blood count is normal)) — NICE NG203 1.9.20 ([2015]), p.53\n    because on_esa = True ✓ AND dialysis_modality in ['none', 'peritoneal'] ✓\n• start / offer: iron therapy (offer intravenous iron therapy; discuss risks, benefits and choice) — NICE NG203 1.9.23 ([2015]), p.55\n    only if anaemia = True (not known yet)\n• start / offer: iron therapy (offer iron (most adults need 500-1,000 mg) to achieve hypochromic RBC <6%, reticulocyte Hb >29 pg, or TSAT >20% and ferritin >100 micrograms/litre; IV iron requires resuscitation facilities) — NICE NG203 1.9.17 ([2015]), p.50\n    only if anaemia = True AND serum_ferritin ≤ 800.0 micrograms/L (not known yet)\n• start / offer: iron therapy (consider high-dose low-frequency IV iron (max 2 infusions, min 500 mg each for adults) for iron repletion, considering preferences, costs and resuscitation facilities) — NICE NG203 1.9.25 ([2015]), p.55\n    only if offering intravenous iron therapy for iron repletion (not checkable from the facts)\n• start / offer: iron therapy (offer oral iron therapy only if IV iron is contraindicated or person chooses not to have IV iron after discussion) — NICE NG203 1.9.24 ([2015]), p.55\n    only if IV iron contraindicated or patient declines IV iron (not checkable from the facts)\n• advise on: iron therapy (discuss results of iron therapy with the person or family/carers) — NICE NG203 1.9.22 ([2015]), p.54\n    only if completed iron therapy (not checkable from the facts)\n• start / offer: iron therapy (optimise iron status before or at the same time as starting ESAs and during maintenance ESA treatment) — NICE NG203 1.9.14 ([2006, amended 2011]), p.50\n    only if starting or maintaining ESA treatment (not checkable from the facts)\n• Does NOT apply: start / offer: iron therapy (offer high-dose IV iron regimen for in-centre haemodialysis (maximum BNFc regimen for children/young people)) — NICE NG203 1.9.18 ([2021]), p.51\n    because it needs dialysis_modality = haemodialysis, patient has dialysis_modality = none\n• Does NOT apply: start / offer: iron therapy (offer IV iron therapy; offer oral iron only if IV iron is contraindicated or declined after discussion) — NICE NG203 1.9.21 ([2015]), p.54\n    because it needs on_esa = False, patient has on_esa = yes; needs dialysis_modality = haemodialysis, patient has dialysis_modality = none\n• Does NOT apply: temporarily withhold: iron therapy (withhold IV iron dose in children and young people when serum ferritin >800 micrograms/litre) — NICE NG203 1.9.18 ([2021]), p.51\n    because it needs dialysis_modality = haemodialysis, patient has dialysis_modality = none\n• Caveat: reduce the dose of: iron therapy (review iron dose at ferritin 500 µg/L; ferritin should not exceed 800 µg/L) if serum_ferritin ≥ 500.0 micrograms/L — NICE NG203 1.8.2 ([2006]), p.42",
+ "turns": [],
+ "facts": {
+  "guideline": "NICE_NG203",
+  "age_group": "adult",
+  "on_esa": true,
+  "dialysis_modality": "none",
+  "iron_deficiency": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with anaemia of CKD who is receiving ESA therapy and is not on haemodialysis is found to be iron deficient; there is no contraindication to intravenous iron. Per NICE NG203, which iron route and regimen should be offered?",
+   "facts": {
+    "guideline": "NICE_NG203",
+    "age_group": "adult",
+    "on_esa": true,
+    "dialysis_modality": "none",
+    "iron_deficiency": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "iron"
+   ],
+   "problems": [],
+   "seconds": 21.4
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.9.21",
+    "nice_ng203:1.9.23",
+    "nice_ng203:1.9.24",
+    "nice_ng203:1.8.1",
+    "nice_ng203:1.9.17",
+    "nice_ng203:1.9.1",
+    "nice_ng203:1.9.7",
+    "nice_ng203:1.10.8",
+    "nice_ng203:1.9.18",
+    "nice_ng203:1.9.4"
+   ],
+   "targets": [
+    "iron"
+   ],
+   "focus_rules": 16,
+   "plan": "ask",
+   "ask": [
+    "anaemia",
+    "serum_ferritin"
+   ],
+   "reasons": [
+    "anaemia: ASK — changes which guidelines recommend what",
+    "serum_ferritin: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "[NICE NG203 1.9.23] recommends offering intravenous iron therapy for adults with anaemia of CKD who are iron deficient and receiving ESA therapy. [NICE NG203 1.9.24] states that oral iron therapy should be offered only if IV iron is contraindicated or the patient declines IV iron after discussion. Since the patient does not have any contraindications to IV iron and is not on haemodialysis, [NICE NG203 1.9.23] applies, and intravenous iron therapy should be offered. If the patient has any contraindications to IV iron or declines it, [NICE NG203 1.9.24] would apply, and oral iron therapy should be considered instead.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• monitor: iron status tests (typically monitor iron status every 3 months (little benefit if full blood count is normal)) — NICE NG203 1.9.20 ([2015]), p.53\n    because on_esa = True ✓ AND dialysis_modality in ['none', 'peritoneal'] ✓\n• start / offer: iron therapy (offer intravenous iron therapy; discuss risks, benefits and choice) — NICE NG203 1.9.23 ([2015]), p.55\n    only if anaemia = True (not known yet)\n• start / offer: iron therapy (offer iron (most adults need 500-1,000 mg) to achieve hypochromic RBC <6%, reticulocyte Hb >29 pg, or TSAT >20% and ferritin >100 micrograms/litre; IV iron requires resuscitation facilities) — NICE NG203 1.9.17 ([2015]), p.50\n    only if anaemia = True AND serum_ferritin ≤ 800.0 micrograms/L (not known yet)\n• start / offer: iron therapy (consider high-dose low-frequency IV iron (max 2 infusions, min 500 mg each for adults) for iron repletion, considering preferences, costs and resuscitation facilities) — NICE NG203 1.9.25 ([2015]), p.55\n    only if offering intravenous iron therapy for iron repletion (not checkable from the facts)\n• start / offer: iron therapy (offer oral iron therapy only if IV iron is contraindicated or person chooses not to have IV iron after discussion) — NICE NG203 1.9.24 ([2015]), p.55\n    only if IV iron contraindicated or patient declines IV iron (not checkable from the facts)\n• advise on: iron therapy (discuss results of iron therapy with the person or family/carers) — NICE NG203 1.9.22 ([2015]), p.54\n    only if completed iron therapy (not checkable from the facts)\n• start / offer: iron therapy (optimise iron status before or at the same time as starting ESAs and during maintenance ESA treatment) — NICE NG203 1.9.14 ([2006, amended 2011]), p.50\n    only if starting or maintaining ESA treatment (not checkable from the facts)\n• Does NOT apply: start / offer: iron therapy (offer high-dose IV iron regimen for in-centre haemodialysis (maximum BNFc regimen for children/young people)) — NICE NG203 1.9.18 ([2021]), p.51\n    because it needs dialysis_modality = haemodialysis, patient has dialysis_modality = none\n• Does NOT apply: start / offer: iron therapy (offer IV iron therapy; offer oral iron only if IV iron is contraindicated or declined after discussion) — NICE NG203 1.9.21 ([2015]), p.54\n    because it needs on_esa = False, patient has on_esa = yes; needs dialysis_modality = haemodialysis, patient has dialysis_modality = none\n• Does NOT apply: temporarily withhold: iron therapy (withhold IV iron dose in children and young people when serum ferritin >800 micrograms/litre) — NICE NG203 1.9.18 ([2021]), p.51\n    because it needs dialysis_modality = haemodialysis, patient has dialysis_modality = none\n• Caveat: reduce the dose of: iron therapy (review iron dose at ferritin 500 µg/L; ferritin should not exceed 800 µg/L) if serum_ferritin ≥ 500.0 micrograms/L — NICE NG203 1.8.2 ([2006]), p.42",
+   "sources": [
+    "NICE NG203 1.9.20 ([2015]), p.53",
+    "NICE NG203 1.9.17 ([2015]), p.50",
+    "NICE NG203 1.9.23 ([2015]), p.55",
+    "NICE NG203 1.9.18 ([2021]), p.51",
+    "NICE NG203 1.9.21 ([2015]), p.54",
+    "NICE NG203 1.9.21, p.54",
+    "NICE NG203 1.9.24, p.55"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.9.20] grade [2015], p.53: monitor: iron status tests (typically monitor iron status every 3 months (little benefit if full blood count is normal))\n  met: on_esa = True ✓; dialysis_modality in ['none', 'peritoneal'] ✓\n  text: Offer iron therapy to adults, children and young people receiving ESA maintenance therapy to keep their: • percentage of hypochromic red blood cells less than 6% (unless serum ferritin is greater than 800 micrograms/litre) • reticulocyte Hb count or equivalent tests above 29 pg (unless serum ferritin is greater than 800 micrograms/litre) • transferrin saturation level above 20% and serum ferritin level above 100 micrograms/litre (unless serum ferritin is greater than 800 micrograms/ litre). The \n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.9.23] grade [2015], p.55: start / offer: iron therapy (offer intravenous iron therapy; discuss risks, benefits and choice)\n  met: iron_deficiency = True ✓; on_esa = True ✓; age_group = adult ✓\n  text: Offer iron therapy to adults, children and young people with anaemia of CKD who are iron deficient and who are receiving ESA therapy. (In August 2021, this was an off-label use of intravenous iron products for some ages of children and young people. See NICE's information on prescribing medicines). • Discuss the risks and benefits of treatment options. Take into account the person's choice. • For adults and young people, offer intravenous iron therapy. • For children who are having haemodialysis\n  applies only if: anaemia = True (not known for this patient)\n[NICE NG203 1.9.17] grade [2015], p.50: start / offer: iron therapy (offer iron (most adults need 500-1,000 mg) to achieve hypochromic RBC <6%, reticulocyte Hb >29 pg, or TSAT >20% and ferritin >100 micrograms/litre; IV iron requires resuscitation facilities)\n  met: on_esa = True ✓\n  text: Offer iron therapy to adults, children and young people with anaemia of CKD who are receiving ESAs to achieve: • percentage of hypochromic red blood cells less than 6% (unless ferritin is greater than 800 micrograms/litre) • reticulocyte Hb count or equivalent tests above 29 pg (unless serum ferritin is greater than 800 micrograms/litre). If these tests are not available or the person has thalassaemia or thalassaemia trait, iron therapy should maintain transferrin saturation greater than 20% and\n  applies only if: anaemia = True AND serum_ferritin ≤ 800.0 micrograms/L (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.9.18] p.51: start / offer: iron therapy (offer high-dose IV iron regimen for in-centre haemodialysis (maximum BNFc regimen for children/young people))\n  does not apply because: requires dialysis_modality = haemodialysis, but the patient has dialysis_modality = none\n  text: Offer a high-dose intravenous iron regimen to adults, children and young people with stage 5 CKD on in-centre (hospital or satellite unit) haemodialysis, if they have iron deficiency (see recommendation 1.7.3). See table 3 for an example of a high-dose intravenous iron regimen for adults or use a bioequivalent dose of iron. For children and young people, use the maximum dosing regimen in the Briti\n[NICE NG203 1.9.21] p.54: start / offer: iron therapy (offer IV iron therapy; offer oral iron only if IV iron is contraindicated or declined after discussion)\n  does not apply because: requires on_esa = False, but the patient has on_esa = yes; requires dialysis_modality = haemodialysis, but the patient has dialysis_modality = none\n  text: Offer iron therapy to adults, children and young people with anaemia of CKD who are iron deficient and who are not receiving ESA therapy, before discussing ESA therapy. (In August 2021, this was an off-label use of intravenous iron products for some ages of children and young people. See NICE's information on prescribing medicines). • Discuss the risks and benefits of treatment options. Take into \n[NICE NG203 1.9.18] p.51: temporarily withhold: iron therapy (withhold IV iron dose in children and young people when serum ferritin >800 micrograms/litre)\n  does not apply because: requires dialysis_modality = haemodialysis, but the patient has dialysis_modality = none\n  text: Offer a high-dose intravenous iron regimen to adults, children and young people with stage 5 CKD on in-centre (hospital or satellite unit) haemodialysis, if they have iron deficiency (see recommendation 1.7.3). See table 3 for an example of a high-dose intravenous iron regimen for adults or use a bioequivalent dose of iron. For children and young people, use the maximum dosing regimen in the Briti\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.9.25] grade [2015], p.55: start / offer: iron therapy (consider high-dose low-frequency IV iron (max 2 infusions, min 500 mg each for adults) for iron repletion, considering preferences, costs and resuscitation facilities)\n  met: age_group = adult ✓; dialysis_modality ≠ haemodialysis ✓\n  text: When offering intravenous iron therapy to people not having haemodialysis, consider high-dose low-frequency intravenous iron as the treatment of choice for adults and young people when trying to achieve iron repletion. Take into account all of the following: • preferences of the person with anaemia of CKD or, if appropriate, their family or carers • nursing and administration costs • cost of local medicine supply • provision of resuscitation facilities. High-dose and low-frequency iron is a maxi\n  only if: offering intravenous iron therapy for iron repletion\n[NICE NG203 1.9.24] grade [2015], p.55: start / offer: iron therapy (offer oral iron therapy only if IV iron is contraindicated or person chooses not to have IV iron after discussion)\n  met: age_group = adult ✓; on_esa = True ✓\n  text: Offer oral iron therapy to adults and young people who are receiving ESA therapy only if: • intravenous iron therapy is contraindicated or • the person chooses not to have intravenous iron therapy after discussing the relative efficacy and side effects of oral and intravenous iron therapy.\n  only if: IV iron contraindicated or patient declines IV iron\n[NICE NG203 1.9.22] grade [2015], p.54: advise on: iron therapy (discuss results of iron therapy with the person or family/carers)\n  met: applies to everyone with CKD\n  text: Discuss the results of the iron therapy with the person or, if appropriate, with their family or carers and offer ESA therapy if needed (see recommendation 1.9.1).\n  only if: completed iron therapy\n[NICE NG203 1.9.14] grade [2006, amended 2011], p.50: start / offer: iron therapy (optimise iron status before or at the same time as starting ESAs and during maintenance ESA treatment)\n  met: applies to everyone with CKD\n  text: Optimise iron status before or at the same time as starting ESAs and during maintenance treatment with ESAs.\n  only if: starting or maintaining ESA treatment\n\nCAVEATS: reduce the dose of: iron therapy (review iron dose at ferritin 500 µg/L; ferritin should not exceed 800 µg/L) if serum_ferritin ≥ 500.0 micrograms/L — NICE NG203 1.8.2 ([2006]), p.42\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.52] The alert states that 'intravenous iron products should only be administered when staff trained to evaluate and manage anaphylactic or anaphylactoid reactions – as well as resuscitation facilities – are immediately available.' The committee agreed that intravenous iron should not be administered at home but recognised that this has a significant impact on people on home dialysis. Most of the evidence was from studies with participants on haemodialysis. The committee agreed that more research would help to inform future guidance on intravenous iron for people with stage 5 CKD who are on peritoneal dialysis. Full details of the evidence and the committee's discussion are in evidence review K: \n[NICE NG203 rationale, p.63] Therefore, before offering phosphate binders it is important to provide dietary advice and ensure people are on the dialysis regime that works best for them. The committee made a recommendation for research to address the lack of evidence in adults not on dialysis. Full details of the evidence and the committee's discussion are in evidence review L: use of phosphate binders.\n[NICE NG203 rationale, p.63] There was a significant amount of evidence (of varying quality) for adults with stage 5 CKD who are having dialysis. However, evidence was limited for adults not on dialysis, and for children and young people. The committee agreed to extrapolate from the evidence for adults with stage 5 CKD on dialysis, so they could make recommendations for the other groups. People's preferences need to be taken into account when offering phosphate binders, because this could have an impact on adherence. The differences in phosphate binder formulations (for example, chewable and non-chewable) and the effect this has on how they are taken (before, with or after food) mean that people will often prefer one ph\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.9.21, p.54] Offer iron therapy to adults, children and young people with anaemia of CKD who are iron deficient and who are not receiving ESA therapy, before discussing ESA therapy. (In August 2021, this was an off-label use of intravenous iron products for some ages of children and young people. See NICE's information on prescribing medicines). • Discuss the risks and benefits of treatment options. Take into \n[NICE NG203 1.9.24, p.55] Offer oral iron therapy to adults and young people who are receiving ESA therapy only if: • intravenous iron therapy is contraindicated or • the person chooses not to have intravenous iron therapy after discussing the relative efficacy and side effects of oral and intravenous iron therapy.",
+   "seconds": 28.9
+  }
+ ],
+ "seconds": 50.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly recommends offering intravenous iron over oral iron, but misses the specific recommendation for high-dose, low-frequency IV iron in non-haemodialysis patients.",
+   "item": "J063"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies the appropriate iron route and regimen based on the patient's situation and NICE guidelines."
+ }
+}

@@ -287,9 +287,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer correctly identifies the three excluded populations, but wrongly states SGLT2i should never be initiated in T1DM instead of noting it can be initiated under strict diabetes team direction.",
-   "item": "J116"
+   "score": 0,
+   "specific": 1,
+   "reason": "Correctly identifies the three excluded populations, but wrongly states that SGLT2i should never be initiated in type 1 diabetes rather than only under strict diabetes team direction (1C).",
+   "item": "J083"
   }
  },
  "judge": {

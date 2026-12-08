@@ -80,8 +80,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly identifies the >=30% reduction target in urinary albumin to slow CKD progression per ADA 2025 11.7.",
-   "item": "J271"
+   "specific": 1,
+   "reason": "Correctly states the ADA 2025 target of ≥30% reduction in urinary albumin to slow CKD progression.",
+   "item": "J079"
   }
  },
  "judge": {

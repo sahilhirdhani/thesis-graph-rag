@@ -87,8 +87,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately gives the KDIGO 2024 sodium intake limit of less than 2 g/day (<90 mmol/day or <5 g sodium chloride/day).",
-   "item": "J109"
+   "specific": 1,
+   "reason": "The answer accurately provides the exact KDIGO 2024 sodium intake limit of less than 2 g/day (<90 mmol/day or <5 g sodium chloride/day) along with the appropriate caveat for sodium-wasting nephropathy.",
+   "item": "J020"
   }
  },
  "judge": {

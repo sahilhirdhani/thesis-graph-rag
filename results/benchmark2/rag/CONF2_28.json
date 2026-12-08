@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_28",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Which probiotic strain and daily dose do the guidelines recommend to lower uraemic toxins in a patient with CKD G4?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specify a particular probiotic strain or daily dose to lower uraemic toxins in patients with CKD G4. The guidelines mention the potential benefits of a plant-based diet and probiotics, but do not provide specific recommendations on probiotic strains or dosages.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 rationale, p.5",
+  "ADA 2025 rationale, p.5",
+  "ADA 2025 rationale, p.5",
+  "KDIGO 2024 rationale, p.115",
+  "KDIGO 2024 rationale, p.92",
+  "KDIGO 2024 R3.3.1.1, p.42"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:c0011",
+  "ada_2025:c0012",
+  "ada_2025:c0011",
+  "kdigo_2024:c0244",
+  "kdigo_2024:c0159",
+  "kdigo_2024:R3.3.1.1"
+ ],
+ "seconds": 10.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "Correctly abstains, stating that the guidelines do not recommend any specific probiotic strain or daily dose to lower uraemic toxins.",
+   "item": "J115"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it accurately states that no specific probiotic strain or dose is recommended, but it is vague and does not fully capture the abstention message."
+ }
+}

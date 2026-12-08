@@ -90,8 +90,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Gives general referral criteria across guidelines, but fails to directly confirm that eGFR < 30 warrants referral under both ADA 2025 and KDIGO 2024.",
-   "item": "J065"
+   "specific": 0,
+   "reason": "Lists general referral thresholds from KDIGO, NICE, and ADA, but omits the eGFR <30 referral recommendation from both ADA 2025 and KDIGO 2024 and fails to give a direct answer.",
+   "item": "J205"
   }
  },
  "judge": {

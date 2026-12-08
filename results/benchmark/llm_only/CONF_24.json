@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer falsely claims that KDIGO 2024 does not mention using cystatin C over serum creatinine, directly contradicting KDIGO's 1C recommendation for eGFRcr-cys in extremes of muscle mass.",
-   "item": "J034"
+   "specific": 1,
+   "reason": "The answer gets the guidelines backward—stating KDIGO 2024 does not mention cystatin C while NICE NG203 recommends it for muscle mass variations—whereas KDIGO 1C specifically recommends eGFRcr-cys for extremes of muscle mass.",
+   "item": "J062"
   }
  },
  "judge": {

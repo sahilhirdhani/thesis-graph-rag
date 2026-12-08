@@ -329,8 +329,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly identifies the 6.0 mmol/litre stopping threshold but omits the key condition that other medicines known to promote hyperkalemia should also be discontinued.",
-   "item": "J003"
+   "specific": 1,
+   "reason": "Correctly identifies the 6.0 mmol/L threshold to stop RAS antagonists, though it misses the condition that other hyperkalemia-promoting medicines should be discontinued.",
+   "item": "J211"
   }
  },
  "judge": {

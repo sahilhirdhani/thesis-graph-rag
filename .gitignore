@@ -6,9 +6,11 @@
 .venv
 .env
 
-/data
-/results
+# /data
+# /results
 
 --pycache__/
 *.py[cod]
 *$py.class
+
+.venv-ragas/

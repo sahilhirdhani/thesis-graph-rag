@@ -400,9 +400,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 0,
-   "reason": "The answer misses NICE 1.1.11's specific allowance for ACR-capable strips and instead incorrectly advises using a general dipstick test followed by confirmatory ACR.",
-   "item": "J014"
+   "score": 1,
+   "specific": 1,
+   "reason": "Concludes a dipstick can be used followed by confirmatory testing, but misses the specific NICE 1.1.11 allowance for ACR-capable strips.",
+   "item": "J159"
   }
  },
  "judge": {

@@ -98,8 +98,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly advises against starting an ACEi or ARB for primary prevention, but incorrectly states that annual UACR/eGFR monitoring does not apply to this patient.",
-   "item": "J014"
+   "specific": 1,
+   "reason": "The answer correctly recommends against starting an ACEi/ARB for primary prevention, but fails to state that annual UACR/eGFR screening should be continued (claiming screening recommendations do not apply).",
+   "item": "J052"
   }
  },
  "judge": {

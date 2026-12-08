@@ -141,8 +141,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Fails to answer how soon serum creatinine and potassium should be monitored after initiating an ACEi or ARB, discussing general CKD progression monitoring instead.",
-   "item": "J098"
+   "specific": 0,
+   "reason": "Fails to provide the monitoring timeframes after initiating or changing the dose of an ACEi/ARB (7–14 days for ADA, 1–2 weeks for NICE, 2–4 weeks for KDIGO), discussing general CKD progression monitoring instead.",
+   "item": "J203"
   }
  },
  "judge": {

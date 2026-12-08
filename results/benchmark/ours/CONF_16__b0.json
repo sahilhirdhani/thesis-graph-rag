@@ -405,8 +405,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer fails to give a clear recommendation, claiming the evidence does not provide a clear answer when both ADA and NICE clearly support continuing the ACE inhibitor without dose reduction.",
-   "item": "J056"
+   "specific": 0,
+   "reason": "The answer declines to give a clear recommendation by claiming the decision depends on an unknown uACR, rather than stating that both ADA and NICE agree on continuing the ACE inhibitor.",
+   "item": "J057"
   }
  },
  "judge": {

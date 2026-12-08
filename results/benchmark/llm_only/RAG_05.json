@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer falsely states that KDIGO 2024 does not provide a specific sodium intake limit, contradicting the guideline's recommendation of less than 2 g of sodium per day.",
-   "item": "J290"
+   "specific": 0,
+   "reason": "The answer falsely claims KDIGO 2024 does not provide a specific sodium intake limit when it recommends less than 2 g of sodium per day.",
+   "item": "J108"
   }
  },
  "judge": {

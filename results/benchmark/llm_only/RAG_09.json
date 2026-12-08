@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer incorrectly states the upper limit is 1000 μg/L instead of the reference value of 800 micrograms/litre.",
-   "item": "J229"
+   "specific": 1,
+   "reason": "Incorrectly states the upper serum ferritin limit is 1000 μg/L instead of 800 micrograms/litre.",
+   "item": "J157"
   }
  },
  "judge": {

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "R156",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 lacks evidence on the CKD kidney-failure risk equation for IgA nephropathy.", "ctx": null, "ref": 0},
+      {"claim": "KDIGO 2024 guidelines primarily focus on general CKD management.", "ctx": null, "ref": 0},
+      {"claim": "KDIGO 2024 lacks detailed recommendations for specific subgroups like IgA nephropathy.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "The general CKD kidney-failure risk equation cannot be relied on reliably.", "ctx": null, "ans": 0},
+      {"claim": "Risk equations developed for CKD G3–G5 may not be valid in G1–G2.", "ctx": null, "ans": 0},
+      {"claim": "The patient's eGFR of 85 places him in CKD G1–G2.", "ctx": null, "ans": 0},
+      {"claim": "For IgA nephropathy, KDIGO advises using disease-specific, externally validated prediction equations.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R157",
+    "answer_claims": [
+      {"claim": "The patient should be tested for CKD using a urine ACR test.", "ctx": 1, "ref": 1},
+      {"claim": "CKD testing is indicated due to his history of acute kidney injury.", "ctx": 1, "ref": 1},
+      {"claim": "The patient should have his creatinine-based eGFR monitored to identify CKD progression rate.", "ctx": 1, "ref": 0},
+      {"claim": "Monitoring should continue for at least 3 years after the acute kidney injury.", "ctx": 1, "ref": 1},
+      {"claim": "Monitoring is needed even if his eGFR has returned to baseline.", "ctx": 1, "ref": 1},
+      {"claim": "If ACR is 70 mg/mmol or more without diabetes, refer for nephrology assessment.", "ctx": 1, "ref": 0},
+      {"claim": "If ACR is 70 mg/mmol or more without diabetes, offer an ARB or ACE inhibitor.", "ctx": 1, "ref": 0},
+      {"claim": "If ACR is 30 to 70 mg/mmol, tailor monitoring according to patient risk factors.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Yes, the patient needs follow-up for CKD.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor for development or progression of CKD for at least 3 years after AKI.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor longer than 3 years because the patient had stage 3 AKI.", "ctx": 1, "ans": 0},
+      {"claim": "Monitoring is required even though eGFR has recovered to baseline.", "ctx": 1, "ans": 1},
+      {"claim": "Previous AKI is a risk factor for which NICE offers CKD testing.", "ctx": 1, "ans": 1},
+      {"claim": "NICE offers CKD testing using eGFRcreatinine and ACR.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R158",
+    "answer_claims": [
+      {"claim": "Insufficient evidence is provided to determine the specific follow-up requirements.", "ctx": 0, "ref": 0},
+      {"claim": "The patient should be monitored for at least 3 years after stage 3 AKI.", "ctx": 1, "ref": 1},
+      {"claim": "The guidelines do not specify exact tests for follow-up after eGFR returns to baseline.", "ctx": 0, "ref": 0},
+      {"claim": "The guidelines do not specify follow-up frequency after eGFR returns to baseline.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Yes, the patient needs follow-up for CKD.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor for development or progression of CKD for at least 3 years after AKI.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor longer than 3 years because the patient had stage 3 AKI.", "ctx": 1, "ans": 0},
+      {"claim": "Monitoring is required even though eGFR has recovered to baseline.", "ctx": 1, "ans": 0},
+      {"claim": "Previous AKI is a risk factor for which NICE offers CKD testing.", "ctx": 0, "ans": 0},
+      {"claim": "NICE offers CKD testing using eGFRcreatinine and ACR.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R159",
+    "answer_claims": [
+      {"claim": "Insufficient evidence is provided to state whether anaemia of CKD should be assumed.", "ctx": 0, "ref": 0},
+      {"claim": "At an eGFR of 70 ml/min/1.73 m², other causes of anaemia should be investigated.", "ctx": 1, "ref": 1},
+      {"claim": "The guideline lacks a clear threshold for assuming CKD-related anaemia.", "ctx": 1, "ref": 0},
+      {"claim": "The guideline does not recommend measuring erythropoietin levels for anaemia in CKD.", "ctx": 1, "ref": 1},
+      {"claim": "Measuring erythropoietin levels may be context-dependent.", "ctx": 0, "ref": 0},
+      {"claim": "More research is needed on specific eGFR thresholds for attributing anaemia to CKD.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "No, anaemia of CKD should not be assumed.", "ctx": 1, "ans": 0},
+      {"claim": "With eGFR above 60, anaemia is unlikely to be caused by CKD.", "ctx": 1, "ans": 0},
+      {"claim": "Other causes of anaemia should be investigated when eGFR is above 60.", "ctx": 1, "ans": 1},
+      {"claim": "Do not routinely measure erythropoietin levels to diagnose or manage anaemia of CKD.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 0, 0, 1, 0]
+  },
+  {
+    "id": "R160",
+    "answer_claims": [
+      {"claim": "ESA treatment decisions should consider potential benefits and risks.", "ctx": 1, "ref": 0},
+      {"claim": "ESAs need not be started if comorbidities or prognosis likely negate benefits.", "ctx": 1, "ref": 1},
+      {"claim": "Offer ESAs if the patient is likely to benefit in quality of life and physical function.", "ctx": 1, "ref": 0},
+      {"claim": "Start a trial of anaemia correction if comorbidity or prognosis impact is uncertain.", "ctx": 1, "ref": 1},
+      {"claim": "The route of administration should be agreed between patient and prescriber.", "ctx": 1, "ref": 0},
+      {"claim": "Adjust ESA dose to maintain Hb increase between 10 and 20 g/litre/month.", "ctx": 1, "ref": 0},
+      {"claim": "Do not start ESA with absolute iron deficiency without also managing the iron deficiency.", "ctx": 1, "ref": 0},
+      {"claim": "Reduce ESA dose if the patient's haemoglobin level is above 115 g/L.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "ESAs need not be administered if comorbidities or prognosis clearly negate benefit.", "ctx": 1, "ans": 1},
+      {"claim": "Start a trial of anaemia correction with an ESA if benefit is uncertain.", "ctx": 1, "ans": 1},
+      {"claim": "Assess the trial's effectiveness after an agreed interval.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+  }
+]

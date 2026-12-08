@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R206",
+    "answer_claims": [
+      {"claim": "NICE NG203 1.9.23 recommends offering intravenous iron for iron-deficient adults with CKD anaemia on ESAs.", "ctx": 1, "ref": 1},
+      {"claim": "NICE NG203 1.9.24 states oral iron is offered only if IV iron is contraindicated or declined.", "ctx": 1, "ref": 1},
+      {"claim": "Intravenous iron therapy should be offered to this patient.", "ctx": 1, "ref": 1},
+      {"claim": "Oral iron therapy should be considered if the patient has contraindications to or declines IV iron.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Offer intravenous iron.", "ctx": 1, "ans": 1},
+      {"claim": "Offer oral iron only if IV iron is contraindicated or declined after discussion.", "ctx": 1, "ans": 1},
+      {"claim": "Because she is not on haemodialysis, consider high-dose, low-frequency IV iron.", "ctx": 1, "ans": 0},
+      {"claim": "High-dose, low-frequency IV iron is at most 2 infusions of at least 500 mg each.", "ctx": 1, "ans": 0},
+      {"claim": "Take into account preferences, costs and resuscitation facilities.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R207",
+    "answer_claims": [
+      {"claim": "NICE NG203 1.11.12 recommends starting calcium acetate for adults with CKD stage 4 or 5 and hyperphosphataemia.", "ctx": 1, "ref": 0},
+      {"claim": "NICE NG203 1.11.15 suggests considering lanthanum carbonate if other phosphate binders cannot be used.", "ctx": 1, "ref": 0},
+      {"claim": "NICE NG203 1.11.15 does not apply because the patient's age is not stated.", "ctx": 0, "ref": 0},
+      {"claim": "NICE NG203 1.11.8 suggests switching to the next recommended binder if having problems taking the first.", "ctx": 1, "ref": 0},
+      {"claim": "NICE NG203 1.11.16 recommends combining calcium-based and non-calcium-based binders if hyperphosphataemic on maximum dose.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer sevelamer carbonate instead (NICE 1.11.13).", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R208",
+    "answer_claims": [
+      {"claim": "NICE NG203 allows bisphosphonates for adults with CKD and osteoporosis if GFR is 30 or more.", "ctx": 1, "ref": 1},
+      {"claim": "UKKA 2023 guidelines do not specifically address bisphosphonates in CKD patients with osteoporosis.", "ctx": 0, "ref": 0},
+      {"claim": "UKKA 2023 emphasizes monitoring bone health in CKD patients regardless of SGLT-2 inhibitor use.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "For eGFR >= 30, offer bisphosphonates if indicated for osteoporosis (NICE 1.12.3).", "ctx": 1, "ans": 1},
+      {"claim": "For eGFR < 30, NICE NG203's bisphosphonate recommendation covers only GFR 30 or above.", "ctx": 1, "ans": 0},
+      {"claim": "NICE NG203 does not recommend bisphosphonates at G4–G5, so seek specialist advice.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R209",
+    "answer_claims": [
+      {"claim": "The evidence does not contain specific recommendations for timing pre-emptive kidney transplantation at eGFR 14.", "ctx": 1, "ref": 0},
+      {"claim": "KDIGO 2024 PP5.4.5 suggests preemptive transplantation for children without a specific adult eGFR threshold.", "ctx": 0, "ref": 1},
+      {"claim": "An eGFR of 14 is in the G5 stage of CKD.", "ctx": 0, "ref": 0},
+      {"claim": "It is advisable to refer the patient to nephrology for further evaluation on transplantation timing.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "For adults, planning for pre-emptive transplantation or dialysis access should already be under way (GFR <15–20).", "ctx": 0, "ans": 0},
+      {"claim": "For children, pursue pre-emptive living or deceased donor transplantation as the treatment of choice.", "ctx": 0, "ans": 1},
+      {"claim": "In children, transplantation timing is usually at eGFR 5–15 depending on age, size, and progression.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R210",
+    "answer_claims": [
+      {"claim": "NICE NG203 1.8.9 recommends vadadustat as an option for symptomatic CKD anaemia in adults on maintenance dialysis.", "ctx": 1, "ref": 1},
+      {"claim": "Androgens are not recommended to treat anaemia of CKD according to NICE NG203 1.8.11.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Vadadustat is an option (NICE 1.8.9 / TA1035).", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0]
+  }
+]

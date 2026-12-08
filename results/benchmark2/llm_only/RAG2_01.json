@@ -1,0 +1,33 @@
+{
+ "case_id": "RAG2_01",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to NICE NG203, what should adults be advised about eating before a blood test for eGFRcreatinine, and how quickly should the sample reach the laboratory?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, adults should fast for at least 4 hours before a blood test for eGFRcreatinine. The sample should be sent to the laboratory as soon as possible after collection, ideally within 2 hours, to ensure accurate results.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "The answer contradicts NICE NG203 by advising a 4-hour fast and 2-hour sample processing window instead of avoiding meat for 12 hours and processing the sample within 12 hours.",
+   "item": "J170"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by recommending a 4-hour fast instead of a 12-hour fast, and by suggesting the sample should be sent within 2 hours instead of within 12 hours."
+ }
+}

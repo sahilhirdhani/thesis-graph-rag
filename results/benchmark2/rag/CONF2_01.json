@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_01",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G2 is starting a new long-term medicine. Does kidney function need closer monitoring because of it?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specifically address the need for closer monitoring of kidney function when starting a new long-term medicine in an adult with CKD G2. While the guidelines mention monitoring in those with chronic use of NSAIDs and other risk factors for CKD progression, they do not provide a clear recommendation for all new long-term medications in CKD G2 patients.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.3.8, p.22",
+  "NICE NG203 1.3.5, p.21",
+  "KDIGO 2024 rationale, p.81",
+  "NICE NG203 1.3.7, p.21",
+  "NICE NG203 1.1.20, p.13",
+  "KDIGO 2024 rationale, p.81"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.3.8",
+  "nice_ng203:1.3.5",
+  "kdigo_2024:c0115",
+  "nice_ng203:1.3.7",
+  "nice_ng203:1.1.20",
+  "kdigo_2024:c0114"
+ ],
+ "seconds": 11.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Declines to give a clear recommendation and misses the specific guidance for nephrotoxic drugs versus non-nephrotoxic medicines.",
+   "item": "J053"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for calcineurin inhibitors, lithium, or long-term NSAIDs but is not incorrect."
+ }
+}

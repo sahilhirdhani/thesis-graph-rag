@@ -1,0 +1,17 @@
+[
+  {"id": "J181", "score": 1, "specific": 1, "reason": "Supports comprehensive conservative management as an option, though it omits explicitly confirming he has been informed about KRT and conservative care options."},
+  {"id": "J182", "score": 0, "specific": 1, "reason": "Gives the adult physical activity target (150 min/week) rather than the child recommendation of at least 60 minutes daily."},
+  {"id": "J183", "score": 1, "specific": 1, "reason": "Concludes no preferred gadolinium agent applies since the GFR <30 preference does not apply, though it frames this slightly inaccurately as 'insufficient evidence' rather than KDIGO having no preference above GFR 30."},
+  {"id": "J184", "score": 1, "specific": 1, "reason": "Mentions basing the decision on symptoms rather than Hb alone, but misses quality of life, underlying conditions, and discussing risks and benefits, while adding unrelated ESA/iron advice."},
+  {"id": "J185", "score": 1, "specific": 0, "reason": "Correctly notes mycotic genital infections are not a reason to stop the SGLT2 inhibitor per UKKA, but misses the specific guidance for first vs. recurrent episodes (antifungal treatment and 6-month prophylactic review) and leaves the decision open."},
+  {"id": "J186", "score": 2, "specific": 1, "reason": "Accurately states that age, ethnicity, or obesity on their own should not be used as the sole reason to test for CKD without other risk factors."},
+  {"id": "J187", "score": 0, "specific": 1, "reason": "Fabricates an incorrect KDIGO recommendation about routine creatinine timing and non-iodinated agents instead of distinguishing intra-arterial cardiac procedures from elective intravenous investigations."},
+  {"id": "J188", "score": 1, "specific": 1, "reason": "Covers counseling on KRT options via multidisciplinary care, but omits informing about and supporting comprehensive conservative management."},
+  {"id": "J189", "score": 1, "specific": 1, "reason": "Recommends calcium acetate first, but misses the alternative first-line recommendation of sevelamer carbonate for patients with hypercalcaemia or low PTH."},
+  {"id": "J190", "score": 1, "specific": 1, "reason": "Supports comprehensive conservative management as an option, though it does not explicitly state ensuring the patient is informed about both KRT and conservative care options."},
+  {"id": "J191", "score": 1, "specific": 1, "reason": "Correctly states the 25% eGFR drop warrants evaluation, though it contradicts itself by stating 25% does not exceed 20%."},
+  {"id": "J192", "score": 1, "specific": 1, "reason": "Correctly identifies accelerated progression, but omits the criteria (sustained >25% drop and GFR category change within 12 months) and its specific implication of increased risk of progression to end-stage renal disease."},
+  {"id": "J193", "score": 1, "specific": 1, "reason": "Correctly advises giving dietary advice on potassium appropriate to CKD severity, though it does not explicitly state that routine restriction is not advised."},
+  {"id": "J194", "score": 0, "specific": 0, "reason": "Incorrectly claims guidelines provide no specific recommendations on ACEi/ARB initiation or specialist referral for a child with CKD and no diabetes."},
+  {"id": "J195", "score": 0, "specific": 0, "reason": "Incorrectly claims there is insufficient evidence to decide because the 5-year KFRE is unknown, even though the patient's eGFR of 14 already meets the <15-20 threshold for planning."}
+]

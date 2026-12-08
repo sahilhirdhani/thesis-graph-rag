@@ -148,8 +148,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer contradicts both NICE and KDIGO by claiming frailty or high fall risk does not change the blood pressure target.",
-   "item": "J005"
+   "specific": 1,
+   "reason": "The answer contradicts the reference by recommending a standard BP target below 140/90 mmHg and falsely claiming that frailty or high fall risk does not change the target.",
+   "item": "J019"
   }
  },
  "judge": {

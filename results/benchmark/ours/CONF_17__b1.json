@@ -322,8 +322,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly advises routine early eGFR and potassium blood tests within 2 weeks given the concurrent RASi start or high hypovolemia risk.",
-   "item": "J006"
+   "specific": 1,
+   "reason": "Correctly confirms that early eGFR and potassium blood tests within 2 weeks are recommended given the concurrent RASi start or high hypovolemia risk.",
+   "item": "J009"
   }
  },
  "judge": {

@@ -227,8 +227,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly advises starting an ACEi/ARB, but applies NICE NG203 ACR >= 70 referral criteria instead of the KDIGO criteria (eGFR <30 or 5-year KFRE 3–5%) specified by the clinician's added context.",
-   "item": "J086"
+   "specific": 1,
+   "reason": "The answer correctly advises starting an ACEi or ARB in primary care, but applies NICE's ACR ≥70 mg/mmol referral threshold instead of the specified KDIGO referral criteria (eGFR <30 or 5-year KFRE 3–5%).",
+   "item": "J187"
   }
  },
  "judge": {

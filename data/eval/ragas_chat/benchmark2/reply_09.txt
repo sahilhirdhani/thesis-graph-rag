@@ -1,0 +1,79 @@
+[
+{
+"id": "R041",
+"answer_claims": [
+{"claim": "NICE NG203 states age, ethnicity, and obesity should not be used alone to test for CKD.", "ctx": 1, "ref": 1},
+{"claim": "KDIGO 2024 says testing for CKD without regard to age generates controversy.", "ctx": 1, "ref": 0},
+{"claim": "Older adults experience the greatest burden of CKD and highest cardiovascular risk.", "ctx": 1, "ref": 0},
+{"claim": "Conflicting positions leave insufficient evidence to say if these factors should be used alone.", "ctx": 0, "ref": 0}
+],
+"reference_claims": [
+{"claim": "No, these factors alone should not indicate CKD testing.", "ctx": 1, "ans": 1},
+{"claim": "Age, gender, and ethnicity should not be used alone as risk factors for CKD testing.", "ctx": 1, "ans": 1},
+{"claim": "Obesity without metabolic syndrome, diabetes, or hypertension should not indicate CKD testing.", "ctx": 1, "ans": 0}
+],
+"context_useful": [1, 0, 0, 0, 0, 0]
+},
+{
+"id": "R042",
+"answer_claims": [
+{"claim": "NOACs over warfarin for AF thromboprophylaxis applies only if the patient has CKD G1–G4.", "ctx": 1, "ref": 1},
+{"claim": "The patient's CKD stage is not known.", "ctx": 1, "ref": 0},
+{"claim": "If the patient has CKD G1–G4, NOACs should be used over warfarin.", "ctx": 1, "ref": 1},
+{"claim": "If the patient does not have CKD G1–G4, the NOAC preference recommendation does not apply.", "ctx": 1, "ref": 1},
+{"claim": "If the patient does not have CKD G1–G4, warfarin may be an option.", "ctx": 0, "ref": 0}
+],
+"reference_claims": [
+{"claim": "In CKD G1–G4, use a NOAC in preference to warfarin.", "ctx": 1, "ans": 1},
+{"claim": "In CKD G1–G4, adjust NOAC dose for GFR with extra caution at G4.", "ctx": 1, "ans": 0},
+{"claim": "KDIGO's preference for NOACs is limited to CKD G1–G4, not G5 or dialysis.", "ctx": 1, "ans": 1},
+{"claim": "At CKD G5, any NOAC needs GFR-based dose adjustment with caution.", "ctx": 1, "ans": 0}
+],
+"context_useful": [1, 1, 0, 0, 1]
+},
+{
+"id": "R043",
+"answer_claims": [
+{"claim": "KDIGO 2024 recommends NSAIDs or colchicine to treat gout flares in CKD G3a.", "ctx": null, "ref": 0},
+{"claim": "Uric acid-lowering therapy should be considered.", "ctx": null, "ref": 1},
+{"claim": "Medication choice and dose adjustment may be needed due to CKD stage.", "ctx": null, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Treat the gout flare with low-dose colchicine or glucocorticoids rather than NSAIDs.", "ctx": null, "ans": 0},
+{"claim": "Consider starting urate-lowering therapy if there is no avoidable precipitant or urate exceeds 9 mg/dl.", "ctx": null, "ans": 0},
+{"claim": "If there is an avoidable precipitant and urate is 9 mg/dl or less, address the precipitant.", "ctx": null, "ans": 0},
+{"claim": "Urate-lowering therapy is less clearly indicated when an avoidable precipitant exists and urate is <= 9 mg/dl.", "ctx": null, "ans": 0}
+],
+"context_useful": []
+},
+{
+"id": "R044",
+"answer_claims": [
+{"claim": "NICE NG203 advises against using androgens to treat anaemia in anaemia of CKD.", "ctx": 1, "ref": 1},
+{"claim": "NICE NG203 gives no specific advice on using androgens for secondary hyperparathyroidism here.", "ctx": 1, "ref": 0},
+{"claim": "The passages do not directly address using androgens for both conditions simultaneously.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Do not use androgens to treat anaemia of CKD.", "ctx": 1, "ans": 1},
+{"claim": "Treat clinically relevant secondary hyperparathyroidism to improve anaemia management.", "ctx": 1, "ans": 0}
+],
+"context_useful": [1, 1, 0, 0, 0, 0]
+},
+{
+"id": "R045",
+"answer_claims": [
+{"claim": "NICE NG203 does not recommend androgens for treating anaemia in CKD patients.", "ctx": 1, "ref": 1},
+{"claim": "NICE NG203 advises using erythropoiesis-stimulating agents (ESAs) for managing anaemia.", "ctx": 1, "ref": 0},
+{"claim": "Clinicians should discuss ESA choice with the patient and agree on a treatment plan.", "ctx": 1, "ref": 0},
+{"claim": "Adjust ESA dose to keep haemoglobin increase between 10 and 20 g/litre/month.", "ctx": 1, "ref": 0},
+{"claim": "Consider patient preferences and comorbidities when managing ESA therapy.", "ctx": 1, "ref": 0},
+{"claim": "Start a trial of ESA therapy if benefit is uncertain due to comorbidities or prognosis.", "ctx": 1, "ref": 0},
+{"claim": "Do not administer ESAs if comorbidities or prognosis likely negate benefits.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Do not use androgens to treat anaemia of CKD.", "ctx": 1, "ans": 1},
+{"claim": "Treat clinically relevant secondary hyperparathyroidism to improve anaemia management.", "ctx": 1, "ans": 0}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+}
+]

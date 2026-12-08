@@ -160,8 +160,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Gives a wrong and contradictory recommendation by claiming a potassium of 4.9 mmol/L is above the 5.0 mmol/L threshold and advising against starting finerenone.",
-   "item": "J044"
+   "specific": 1,
+   "reason": "Falsely claims that a serum potassium of 4.9 mmol/L is above 5.0 mmol/L and wrongly advises against starting finerenone.",
+   "item": "J164"
   }
  },
  "judge": {

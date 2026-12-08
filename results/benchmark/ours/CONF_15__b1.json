@@ -189,8 +189,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly notes that an ACEi or ARB is indicated for hypertension despite the low uACR of 10 mg/g, aligning with KDIGO guidance.",
-   "item": "J071"
+   "specific": 1,
+   "reason": "The answer correctly recommends starting an ACE inhibitor or ARB for the patient's hypertension indication per KDIGO despite a uACR below 30 mg/g.",
+   "item": "J112"
   }
  },
  "judge": {

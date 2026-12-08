@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_27",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "How much physical activity should a person with CKD G3 be encouraged to do, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024, a person with CKD G3 should be encouraged to undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week, or to a level compatible with their cardiovascular and physical tolerance. Sedentary behavior should be avoided, and weight management should be considered.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 rationale, p.92",
+  "KDIGO 2024 R3.2.2.1, p.42",
+  "KDIGO 2024 PP3.2.2.2, p.42",
+  "KDIGO 2024 PP3.2.2.4, p.42",
+  "KDIGO 2024 PP3.2.2.5, p.42",
+  "KDIGO 2024 R3.3.1.1, p.42"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0155",
+  "kdigo_2024:R3.2.2.1",
+  "kdigo_2024:PP3.2.2.2",
+  "kdigo_2024:PP3.2.2.4",
+  "kdigo_2024:PP3.2.2.5",
+  "kdigo_2024:R3.3.1.1"
+ ],
+ "seconds": 9.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer covers the adult physical activity recommendation (compatible with cardiovascular/physical tolerance and weight management) but omits the specific guidance for children.",
+   "item": "J261"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer covers the key points of the reference, including physical activity duration and weight management, and aligns with the adult guidance for CKD G3."
+ }
+}

@@ -97,8 +97,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer correctly states the 50% gliclazide reduction, but wrongly states that renal function should be re-checked early, directly contradicting the reference answer.",
-   "item": "J226"
+   "specific": 1,
+   "reason": "Correctly recommends a 50% gliclazide reduction, but falsely states that renal function should be re-checked early when routine early reassessment is not required.",
+   "item": "J154"
   }
  },
  "judge": {

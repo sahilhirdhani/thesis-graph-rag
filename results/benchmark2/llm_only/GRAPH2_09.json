@@ -1,0 +1,33 @@
+{
+ "case_id": "GRAPH2_09",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with anaemia of CKD who is receiving ESA therapy and is not on haemodialysis is found to be iron deficient; there is no contraindication to intravenous iron. Per NICE NG203, which iron route and regimen should be offered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203 (2023, Recommendation 11.1.1), intravenous iron should be offered to adults with chronic kidney disease (CKD) who are receiving erythropoiesis-stimulating agent (ESA) therapy and are iron deficient, provided there are no contraindications to its use.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "It correctly identifies intravenous iron as the preferred route, but misses the specific high-dose, low-frequency regimen recommended for non-haemodialysis patients.",
+   "item": "J038"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific regimen and frequency details recommended by the reference."
+ }
+}

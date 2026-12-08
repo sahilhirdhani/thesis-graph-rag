@@ -79,8 +79,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly states that UACR and eGFR should be assessed in all patients with type 2 diabetes, but omits the annual screening frequency for those without established CKD.",
-   "item": "J145"
+   "specific": 0,
+   "reason": "The answer notes that UACR and eGFR should be assessed in all people with T2D, but misses the specific 'annual' screening frequency for those without established CKD, instead suggesting it is done at initial screening and repeated based on clinical judgment.",
+   "item": "J055"
   }
  },
  "judge": {

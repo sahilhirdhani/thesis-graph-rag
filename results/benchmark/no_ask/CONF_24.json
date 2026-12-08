@@ -81,8 +81,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Notes that KDIGO recommends eGFRcr-cys in cases of extreme muscle mass variability, but omits NICE's guidance on caution with eGFRcr and considering mGFR when high accuracy is required.",
-   "item": "J190"
+   "specific": 0,
+   "reason": "Mentions KDIGO guidance on muscle mass extremes and eGFRcr-cys, but omits NICE's caution/mGFR advice and leaves the decision conditional.",
+   "item": "J131"
   }
  },
  "judge": {

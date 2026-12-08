@@ -1,0 +1,48 @@
+{
+ "case_id": "GRAPH2_09",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with anaemia of CKD who is receiving ESA therapy and is not on haemodialysis is found to be iron deficient; there is no contraindication to intravenous iron. Per NICE NG203, which iron route and regimen should be offered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, for adults with anaemia of CKD who are receiving ESA therapy and are not on haemodialysis, intravenous iron therapy should be offered if they are iron deficient and oral iron therapy is not tolerated or target Hb levels are not reached within 3 months. This is based on [NICE NG203 1.9.23, p.55].",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.9.21, p.54",
+  "NICE NG203 1.9.23, p.55",
+  "NICE NG203 1.9.24, p.55",
+  "NICE NG203 1.8.1, p.42",
+  "NICE NG203 1.9.17, p.50",
+  "NICE NG203 1.9.1, p.45"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.9.21",
+  "nice_ng203:1.9.23",
+  "nice_ng203:1.9.24",
+  "nice_ng203:1.8.1",
+  "nice_ng203:1.9.17",
+  "nice_ng203:1.9.1"
+ ],
+ "seconds": 12.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Incorrectly states that intravenous iron should only be offered if oral iron is not tolerated or fails within 3 months (which applies to patients not on ESAs), and omits the high-dose, low-frequency IV iron regimen.",
+   "item": "J160"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for high-dose, low-frequency IV iron and the consideration of preferences, costs, and resuscitation facilities."
+ }
+}

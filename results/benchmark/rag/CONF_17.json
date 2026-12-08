@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly notes routine early monitoring is not needed when starting an SGLT2i alone, but misses the exception for concurrent RASi initiation or high hypovolemia risk.",
-   "item": "J278"
+   "specific": 1,
+   "reason": "The answer correctly notes that routine early lab testing is not needed when starting an SGLT2 inhibitor alone, but misses the condition requiring a 1–2 week lab check if there is high hypovolemia risk or concurrent RASi initiation.",
+   "item": "J181"
   }
  },
  "judge": {

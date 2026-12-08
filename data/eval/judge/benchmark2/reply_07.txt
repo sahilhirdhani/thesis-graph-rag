@@ -1,0 +1,17 @@
+[
+  {"id": "J091", "score": 2, "specific": 1, "reason": "Correctly states both the 12-hour meat restriction before testing and the 12-hour window for laboratory receipt and processing, with extraneous but non-contradictory phosphate information."},
+  {"id": "J092", "score": 2, "specific": 1, "reason": "Accurately states that over-the-counter medicines and herbal remedies should be reviewed and limited in people with CKD due to potential harm."},
+  {"id": "J093", "score": 1, "specific": 0, "reason": "Notes that recommendations apply to GFR <30 ml/min/1.73 m² and leaves the decision open due to missing GFR, but omits the preferred ACR group II or III agents and the guidance for eGFR >= 30."},
+  {"id": "J094", "score": 0, "specific": 0, "reason": "Incorrectly states that the guidelines do not address the adequacy of creatinine-based eGFR for drug dosing in CKD G3a."},
+  {"id": "J095", "score": 0, "specific": 1, "reason": "Contradicts the reference and itself by stating that offering alfacalcidol or calcitriol does not apply to this patient despite persistent symptoms and corrected vitamin D deficiency, and omits calcium/phosphate monitoring on therapy."},
+  {"id": "J096", "score": 0, "specific": 1, "reason": "Fails to answer whether anaemia of CKD should be assumed or whether erythropoietin levels should be measured, instead focusing on irrelevant iron testing protocols."},
+  {"id": "J097", "score": 2, "specific": 0, "reason": "Correctly identifies colchicine or glucocorticoids over NSAIDs for the acute flare and outlines the conditions for starting urate-lowering therapy (urate >9 mg/dl or no avoidable precipitants)."},
+  {"id": "J098", "score": 2, "specific": 1, "reason": "Accurately covers both the 12-hour restriction on eating meat and the 12-hour laboratory receipt and processing requirement, adding harmless extra dietary context."},
+  {"id": "J099", "score": 1, "specific": 1, "reason": "Covers the counselling on mycotic genital infection risk and genital hygiene, but omits counselling on infection symptoms/seeking help and pre-conception pregnancy risks."},
+  {"id": "J100", "score": 1, "specific": 1, "reason": "Correctly gives the KDIGO 24-hour MAP by ABPM <=50th percentile target, but omits the office SBP target when ABPM is unavailable, the NICE ACR >=70 target, and inappropriately adds an adult <130/80 mmHg target."},
+  {"id": "J101", "score": 2, "specific": 1, "reason": "Correctly advises continuing the SGLT2 inhibitor during treatment of a mycotic genital infection and considering prophylactic antifungal therapy for recurrent infections."},
+  {"id": "J102", "score": 1, "specific": 1, "reason": "Correctly states that a single abnormal result does not diagnose CKD because it may reflect AKI or AKD, but omits the >=3-month chronicity requirement."},
+  {"id": "J103", "score": 2, "specific": 1, "reason": "Accurately states that the test should be repeated within 2 weeks while accounting for ±5% biological and analytical variability of serum creatinine."},
+  {"id": "J104", "score": 0, "specific": 1, "reason": "Fails to classify the presentation as ESA resistance and omits recommending referral to a haematology service, instead suggesting an ESA dose increase."},
+  {"id": "J105", "score": 1, "specific": 0, "reason": "Correctly notes that creatinine-based eGFR can be used for dosing, but misses the specific conditions requiring combined creatinine-cystatin C eGFR or measured GFR (narrow therapeutic range or unreliable eGFRcr)."}
+]

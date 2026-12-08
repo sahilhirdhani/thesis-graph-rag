@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly states the ACE inhibitor should be continued given the creatinine rise is under 30% in the absence of volume depletion.",
-   "item": "J148"
+   "specific": 1,
+   "reason": "Correctly advises continuing the ACE inhibitor since the 22% rise is under the 30% threshold in the absence of volume depletion, though it omits the K+ < 6.0 caveat.",
+   "item": "J076"
   }
  },
  "judge": {

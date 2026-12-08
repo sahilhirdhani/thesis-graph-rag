@@ -1,0 +1,82 @@
+[
+  {
+    "id": "R126",
+    "answer_claims": [
+      {"claim": "The evidence lacks specific red cell transfusion recommendations at Hb 72 g/L.", "ctx": 1, "ref": 0},
+      {"claim": "The guidelines focus on erythropoiesis-stimulating agents and iron therapy.", "ctx": 1, "ref": 0},
+      {"claim": "The guidelines do not address the threshold for red cell transfusions.", "ctx": 1, "ref": 0},
+      {"claim": "The guidelines suggest starting ESAs and iron therapy when Hb is below 105 g/L.", "ctx": 0, "ref": 0},
+      {"claim": "The guidelines do not specify when a red cell transfusion should be given.", "ctx": 1, "ref": 0},
+      {"claim": "Red cell transfusion decisions depend on clinical judgment and patient symptoms.", "ctx": 1, "ref": 1},
+      {"claim": "Transfusion decisions are not based on a specific haemoglobin threshold.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Transplant candidates should avoid red cell transfusion if possible.", "ctx": 0, "ref": 0},
+      {"claim": "If clinically indicated in transplant candidates, weigh risks and benefits including future transplant effects.", "ctx": 0, "ref": 0},
+      {"claim": "For non-transplant candidates, decide based on symptoms, quality of life, underlying conditions, and Hb.", "ctx": 0, "ref": 1},
+      {"claim": "Discuss risks and benefits with non-transplant candidates before deciding on transfusion.", "ctx": 0, "ref": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R127",
+    "answer_claims": [
+      {"claim": "UKKA 2023 recommends starting an SGLT2 inhibitor in this patient.", "ctx": 1, "ref": 1},
+      {"claim": "The patient has type 2 diabetes and CKD with eGFR 40 and uACR 30.", "ctx": 1, "ref": 1},
+      {"claim": "UKKA 2023 suggests starting an SGLT2 inhibitor if acute decompensated heart failure is present.", "ctx": 1, "ref": 0},
+      {"claim": "Acute decompensated heart failure status is not known for this patient.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Initiate an SGLT2 inhibitor in this patient.", "ctx": 1, "ans": 1},
+      {"claim": "The patient has an eGFR of 20 to 45 mL/min/1.73m².", "ctx": 1, "ans": 1},
+      {"claim": "This is a grade 1A recommendation under UKKA 2023.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R128",
+    "answer_claims": [
+      {"claim": "Per NICE NG203, an eGFR decline from 52 to 38 over 10 months is accelerated progression.", "ctx": null, "ref": 1},
+      {"claim": "This rapid decline may imply a higher risk of further kidney function loss.", "ctx": null, "ref": 1},
+      {"claim": "This decline could necessitate more frequent monitoring and intervention to slow progression.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "This eGFR decline meets NICE's definition of accelerated progression.", "ctx": null, "ans": 1},
+      {"claim": "It is a sustained decrease of about 27% (over 25%) within 12 months.", "ctx": null, "ans": 0},
+      {"claim": "It involves a GFR category change from G3a to G3b within 12 months.", "ctx": null, "ans": 0},
+      {"claim": "Accelerated progression means an increased risk of progression to end-stage renal disease.", "ctx": null, "ans": 1}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R129",
+    "answer_claims": [
+      {"claim": "NICE NG203 recommends offering intravenous iron to iron-deficient adults with CKD receiving ESA therapy.", "ctx": null, "ref": 1},
+      {"claim": "Intravenous iron should be offered when there are no contraindications to its use.", "ctx": null, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Offer intravenous iron.", "ctx": null, "ans": 1},
+      {"claim": "Offer oral iron only if IV iron is contraindicated or declined after discussion.", "ctx": null, "ans": 0},
+      {"claim": "Consider high-dose, low-frequency IV iron because the patient is not on haemodialysis.", "ctx": null, "ans": 0},
+      {"claim": "High-dose, low-frequency IV iron consists of at most 2 infusions of at least 500 mg.", "ctx": null, "ans": 0},
+      {"claim": "Take into account preferences, costs, and resuscitation facilities.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R130",
+    "answer_claims": [
+      {"claim": "Guidelines lack specific recommendations on starting an ACE inhibitor or ARB here.", "ctx": null, "ref": 0},
+      {"claim": "There is no clear guidance on specialist referral in this scenario.", "ctx": null, "ref": 0},
+      {"claim": "ACE inhibitors or ARBs may be considered case-by-case with nephrologist input.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "If ACR is 70 mg/mmol or more, offer a maximally tolerated ARB or ACE inhibitor.", "ctx": null, "ans": 0},
+      {"claim": "If ACR is 70 mg/mmol or more, refer for specialist assessment.", "ctx": null, "ans": 0},
+      {"claim": "If ACR is 30–70 mg/mmol, do not start an ACE inhibitor or ARB.", "ctx": null, "ans": 0},
+      {"claim": "If ACR is 30–70 mg/mmol, monitor and consider discussing with a nephrologist.", "ctx": null, "ans": 0},
+      {"claim": "If ACR is 30–70 mg/mmol, refer for specialist assessment since ACR is 3 or more.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  }
+]

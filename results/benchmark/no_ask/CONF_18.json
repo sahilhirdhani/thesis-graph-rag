@@ -109,9 +109,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "The answer accurately covers both no dose changes for non-hypoglycemic agents and reducing insulin/sulfonylurea doses to prevent hypoglycemia.",
-   "item": "J118"
+   "score": 1,
+   "specific": 0,
+   "reason": "The answer covers no adjustment for non-hypoglycemic drugs and the 20% insulin reduction when HbA1c < 58 and eGFR > 45, but omits the specific 50% dose reduction and thresholds for sulfonylureas.",
+   "item": "J075"
   }
  },
  "judge": {

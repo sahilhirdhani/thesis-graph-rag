@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly states that the guidelines do not address starting an ACE inhibitor or ARB when serum potassium is 5.2 mmol/L.",
-   "item": "J029"
+   "specific": 0,
+   "reason": "Fails to answer the question and falsely claims the guidelines do not address initiating RASi at a serum potassium of 5.2 mmol/L.",
+   "item": "J078"
   }
  },
  "judge": {

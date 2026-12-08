@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly mentions the 0.8 g/kg/day target and individualizing for older/frail adults, but misses the NICE disagreement/nuance at that boundary.",
-   "item": "J264"
+   "specific": 1,
+   "reason": "The answer recommends 0.8 g/kg/day from KDIGO, but omits NICE's opposing guidance against restricting below 0.6-0.8 g/kg/day and fails to address avoiding protein restriction in metabolically unstable or frail adults.",
+   "item": "J051"
   }
  },
  "judge": {

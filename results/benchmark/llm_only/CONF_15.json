@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer wrongly states that KDIGO recommends starting an ACEi or ARB regardless of uACR, contradicting the reference.",
-   "item": "J260"
+   "specific": 1,
+   "reason": "Contradicts the guidelines by stating that all patients with CKD and diabetes should start an ACEi/ARB regardless of uACR (even at 10 mg/g without hypertension or HFrEF).",
+   "item": "J149"
   }
  },
  "judge": {

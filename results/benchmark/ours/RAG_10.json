@@ -74,8 +74,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately identifies the <18.0 mmol/L serum bicarbonate threshold from KDIGO 2024 for considering pharmacological or dietary treatment of metabolic acidosis.",
-   "item": "J016"
+   "specific": 1,
+   "reason": "Accurately states the KDIGO 2024 threshold of serum bicarbonate <18 mmol/L for considering treatment of metabolic acidosis.",
+   "item": "J142"
   }
  },
  "judge": {

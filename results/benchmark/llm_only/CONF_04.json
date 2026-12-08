@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly claims there is insufficient evidence to recommend SGLT2 inhibitors for eGFR 52 mL/min/1.73m2, failing to distinguish between patients with T2D (strongly recommended) and those without diabetes/low ACR.",
-   "item": "J020"
+   "specific": 0,
+   "reason": "Falsely claims insufficient evidence exists for initiating SGLT2 inhibitors at eGFR 52 mL/min/1.73m² across guidelines.",
+   "item": "J165"
   }
  },
  "judge": {

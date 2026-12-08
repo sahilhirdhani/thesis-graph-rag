@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_17",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD G3b needs a procedure with iodinated contrast. How should the contrast-associated AKI risk be handled, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024 (Recommendation 2.2.2), patients with CKD G3b should have their serum creatinine measured 24-48 hours before the procedure, and again 24-72 hours after the procedure, to monitor for contrast-associated acute kidney injury (CAKI). If the estimated glomerular filtration rate (eGFR) is less than 30 mL/min/1.73 m², a non-iodinated contrast agent or another imaging modality without contrast should be considered.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 14.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Fabricates an incorrect KDIGO recommendation about routine creatinine timing and non-iodinated agents instead of distinguishing intra-arterial cardiac procedures from elective intravenous investigations.",
+   "item": "J187"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific guidance for intra-arterial or intravenous procedures and the use of validated tools or radiology societies' consensus statements."
+ }
+}

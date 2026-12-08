@@ -288,8 +288,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer misidentifies the three excluded populations (citing breastfeeding and active foot disease instead of polycystic kidney disease and kidney transplant recipients) and omits the rule that SGLT2i in T1DM may only be initiated under strict diabetes team direction.",
-   "item": "J076"
+   "specific": 1,
+   "reason": "The answer incorrectly lists breastfeeding and active foot disease instead of polycystic kidney disease and kidney transplant recipients as the three excluded populations, and omits that T1DM initiation is permitted under strict diabetes team direction.",
+   "item": "J114"
   }
  },
  "judge": {

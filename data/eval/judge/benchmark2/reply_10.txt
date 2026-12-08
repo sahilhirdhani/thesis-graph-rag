@@ -1,0 +1,17 @@
+[
+  {"id": "J136", "score": 2, "specific": 0, "reason": "Correctly recommends limiting foods rich in bioavailable potassium such as processed foods for CKD G3-G5 with hyperkalaemia, though framed conditionally across multiple scenarios."},
+  {"id": "J137", "score": 2, "specific": 1, "reason": "Accurately identifies alfacalcidol or calcitriol given persistent symptoms after vitamin D correction, along with monitoring serum calcium and phosphate."},
+  {"id": "J138", "score": 1, "specific": 1, "reason": "Correctly recommends intravenous iron therapy for this patient, but omits the high-dose, low-frequency IV iron regimen (maximum 2 infusions of at least 500 mg) for non-haemodialysis patients."},
+  {"id": "J139", "score": 1, "specific": 1, "reason": "Recommends IV iron and notes high-dose low-frequency IV iron, but incorrectly implies maintaining/not reducing iron dose at ferritin 960 µg/L (NICE advises not exceeding 800 µg/L and reducing dose at 500 µg/L)."},
+  {"id": "J140", "score": 0, "specific": 0, "reason": "Declines to answer due to 'insufficient evidence' and fails to mention counselling patients on Fournier's gangrene symptoms, stopping the SGLT2 inhibitor, and seeking urgent help."},
+  {"id": "J141", "score": 1, "specific": 1, "reason": "Correctly notes that ESAs may not be recommended when comorbidities complicate treatment, but misses the option of a trial of anaemia correction with an ESA if benefit is uncertain."},
+  {"id": "J142", "score": 1, "specific": 1, "reason": "Correctly recommends low-dose colchicine or glucocorticoids over NSAIDs for the flare, but fails to clearly conclude against starting urate-lowering therapy given it is a first episode with uric acid <= 9 mg/dl."},
+  {"id": "J143", "score": 2, "specific": 1, "reason": "Correctly advises continuing the ACE inhibitor despite eGFR < 30 ml/min/1.73 m² in the absence of hyperkalaemia."},
+  {"id": "J144", "score": 2, "specific": 1, "reason": "Accurately advises reviewing and limiting over-the-counter medicines and dietary or herbal remedies that may be harmful in people with CKD."},
+  {"id": "J145", "score": 1, "specific": 0, "reason": "Notes investigating other causes and not measuring erythropoietin levels, but hedges with 'insufficient evidence' instead of clearly stating anaemia of CKD should not be assumed at eGFR > 60."},
+  {"id": "J146", "score": 0, "specific": 0, "reason": "Incorrectly states there is insufficient evidence in KDIGO 2024 rather than advising to consider PCSK-9 inhibitors when indicated."},
+  {"id": "J147", "score": 0, "specific": 0, "reason": "Incorrectly recommends a renal ultrasound (which is for polycystic kidney disease/obstruction, not persistent invisible haematuria follow-up) and reverses the persistence condition for annual follow-up."},
+  {"id": "J148", "score": 0, "specific": 0, "reason": "Incorrectly states NICE NG203 lacks recommendations on bisphosphonates in CKD rather than distinguishing eGFR >= 30 (offer bisphosphonates) versus eGFR < 30 (seek specialist advice)."},
+  {"id": "J149", "score": 1, "specific": 1, "reason": "Covers adult physical activity compatible with cardiovascular health and tolerance, but omits paediatric physical activity guidance (60 minutes daily) as well as optimal BMI and tobacco avoidance."},
+  {"id": "J150", "score": 1, "specific": 1, "reason": "Accurately recommends physical activity compatible with cardiovascular health, tolerance, and frailty for an adult with CKD G3, though omits encouraging optimal BMI and avoiding tobacco."}
+]

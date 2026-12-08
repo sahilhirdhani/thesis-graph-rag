@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R196",
+    "answer_claims": [
+      {"claim": "Start an ESA trial if uncertain whether comorbidities or prognosis negate benefits.", "ctx": 1, "ref": 1},
+      {"claim": "ESAs need not be given if comorbidities or prognosis likely negate anaemia benefits.", "ctx": 1, "ref": 0},
+      {"claim": "Avoid ESA treatment if comorbidities or prognosis are likely to negate benefits.", "ctx": 1, "ref": 0},
+      {"claim": "Consider quality of life and physical function when deciding on ESA treatment.", "ctx": 1, "ref": 0},
+      {"claim": "Consider the specific route and dose of ESA administration.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Start a trial of anaemia correction with an ESA.", "ctx": 1, "ref": 1, "ans": 1},
+      {"claim": "Assess the effectiveness of the ESA trial after an agreed interval.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R197",
+    "answer_claims": [
+      {"claim": "Refer to a nephrologist because eGFR is below 30 mL/min/1.73m².", "ctx": 0, "ref": 0},
+      {"claim": "Start an ACE inhibitor or ARB for moderately increased albuminuria without diabetes.", "ctx": 0, "ref": 0},
+      {"claim": "Refer to nephrology if there is a sustained decrease in eGFR.", "ctx": 1, "ref": 0},
+      {"claim": "The patient's specific albuminuria category and eGFR are not known.", "ctx": 1, "ref": 0},
+      {"claim": "Consider nephrology referral if persistent hematuria or other KDIGO indications exist.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Do not start an ACE inhibitor or ARB.", "ctx": 1, "ans": 0},
+      {"claim": "Monitor and consider discussing with a nephrologist.", "ctx": 1, "ans": 0},
+      {"claim": "Refer for specialist assessment since ACR is 3 mg/mmol or more.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R198",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 recommendation does not apply because eGFR is unstated and not CKD G4-G5.", "ctx": 1, "ref": 0},
+      {"claim": "Assess AKI risk using validated tools for intra-arterial contrast in cardiac procedures.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Assess AKI risk using validated tools for intra-arterial cardiac procedures.", "ctx": 1, "ans": 1},
+      {"claim": "Manage elective intravenous investigations per radiology consensus statements for GFR < 60.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 1, 1]
+  },
+  {
+    "id": "R199",
+    "answer_claims": [
+      {"claim": "Screen for malnutrition in CKD G4-G5, age >65, poor growth, weight loss, frailty, or poor appetite.", "ctx": 0, "ref": 0},
+      {"claim": "Screen for malnutrition twice annually using a validated assessment tool.", "ctx": 0, "ref": 1},
+      {"claim": "KDIGO 2024 does not specify screening frequency for other CKD stages.", "ctx": 0, "ref": 0},
+      {"claim": "General KDIGO recommendations focus on patient education and dietary advice.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Screen twice a year for malnutrition with a validated tool.", "ctx": 0, "ans": 1},
+      {"claim": "Offer medical nutrition therapy if signs of malnutrition are found.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R200",
+    "answer_claims": [
+      {"claim": "Provided guidelines do not explicitly address eGFR 40, uACR 30 mg/mmol, and max ACEi.", "ctx": 0, "ref": 0},
+      {"claim": "SGLT2 inhibitors are recommended for eGFR >= 20 and urinary albumin >= 200 mg/g.", "ctx": 1, "ref": 0},
+      {"claim": "Guidelines lack clear guidance for an exact uACR of 30 mg/mmol.", "ctx": 0, "ref": 0},
+      {"claim": "There is insufficient evidence to definitively recommend starting an SGLT2 inhibitor.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "For type 2 diabetes, initiate an SGLT2 inhibitor.", "ctx": 1, "ans": 0},
+      {"claim": "For type 1 diabetes, do not start an SGLT2 inhibitor in primary care.", "ctx": 0, "ans": 0},
+      {"claim": "For type 1 diabetes, consider referral to the specialist diabetes team to initiate.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 1, 0, 1, 0, 1]
+  }
+]

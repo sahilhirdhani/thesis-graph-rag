@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "It accurately states the UKKA 2023 recommendation to discontinue the SGLT2 inhibitor when DKA develops.",
-   "item": "J049"
+   "specific": 1,
+   "reason": "The answer accurately states the UKKA 2023 recommendation to discontinue the SGLT2 inhibitor when a patient develops diabetic ketoacidosis.",
+   "item": "J097"
   }
  },
  "judge": {

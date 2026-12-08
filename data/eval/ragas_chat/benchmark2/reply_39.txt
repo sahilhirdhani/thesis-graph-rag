@@ -1,0 +1,212 @@
+[
+  {
+    "id": "R191",
+    "answer_claims": [
+      {
+        "claim": "eGFR decline from 52 to 38 over 10 months is not accelerated progression.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 does not specify a threshold for accelerated decline.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "If uACR is above 30 and below 70, monitoring and ARB/ACEi are recommended.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "If uACR is 70 mg/mmol or more, an ARB or ACE inhibitor should be offered.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Patient should be monitored for further changes in eGFR and ACR.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Consider discussing with a nephrologist if eGFR declines or ACR increases further.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Yes, this meets NICE's definition of accelerated progression.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "It is a sustained decrease of about 27% (more than 25%) within 12 months.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "It involves a change in GFR category from G3a to G3b within 12 months.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Such a decline means an increased risk of progression to end-stage renal disease.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R192",
+    "answer_claims": [
+      {
+        "claim": "Per KDIGO 2024, an eGFR change of 25% or more from previous should be evaluated.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "A 25% eGFR drop may indicate declining kidney function requiring further investigation.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "With no new haemodynamically active therapy, a change over 20% warrants evaluation.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "With recently started RASi or SGLT2i, a 25% fall is within the expected range.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "After starting RASi or SGLT2i, evaluation is warranted only above a 30% fall.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "After starting RASi or SGLT2i, a 25% fall does not by itself warrant evaluation.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R193",
+    "answer_claims": [
+      {
+        "claim": "There is insufficient evidence from KDIGO 2024 to recommend a preferred gadolinium agent.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 guidelines do not provide specific recommendations on preferred gadolinium agents.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For eGFR < 30, preferentially use ACR group II or III gadolinium-based contrast agents.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "For eGFR >= 30, KDIGO states no specific gadolinium agent preference.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R194",
+    "answer_claims": [
+      {
+        "claim": "Per ADA 2025, UACR and eGFR should be monitored 1-4 times yearly in established CKD.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Monitoring frequency depends on the stage of the kidney disease.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Monitoring enables timely diagnosis and tracks CKD progression.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Monitoring detects superimposed kidney diseases and assesses complication risk.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Monitoring helps determine the need for nephrology referral.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "UACR and eGFR should be monitored 1 to 4 times per year.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Monitoring frequency depends on the stage of the kidney disease.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 1, 0, 0, 0, 0]
+  },
+  {
+    "id": "R195",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 recommends starting calcium acetate for adults with CKD stage 4-5 and hyperphosphataemia.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "NICE NG203 suggests considering lanthanum carbonate if other phosphate binders cannot be used.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Lanthanum carbonate does not apply to this patient because the patient's age is unstated.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "If having problems taking calcium acetate, consider switching to the next recommended binder.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "If hyperphosphataemic on max calcium-based binder, consider adding a non-calcium-based binder.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "If normal calcium and PTH, offer calcium acetate.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "If hypercalcaemia, low PTH, or calcium acetate not tolerated, offer sevelamer carbonate instead.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+]

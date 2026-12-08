@@ -1,0 +1,48 @@
+{
+ "case_id": "RAG2_06",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does KDIGO 2024 say about kidney biopsy for evaluating the cause of CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the KDIGO 2024 guidelines, a kidney biopsy is suggested as an acceptable, safe diagnostic test to evaluate the cause of chronic kidney disease (CKD) and guide treatment decisions when clinically appropriate [KDIGO 2024 R1.1.4.1, p.35]. The guidelines emphasize the importance of considering the potential benefits and harms, including the low risk of complications associated with the procedure [KDIGO 2024 rationale, p.60]. However, the decision to pursue a biopsy should be a shared decision, taking into account the probability of obtaining useful information and the potential impact on prognosis and treatment planning [KDIGO 2024 rationale, p.58].",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 rationale, p.58",
+  "KDIGO 2024 rationale, p.58",
+  "KDIGO 2024 R1.1.4.1, p.35",
+  "KDIGO 2024 rationale, p.60",
+  "KDIGO 2024 rationale, p.58",
+  "KDIGO 2024 rationale, p.58"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0018",
+  "kdigo_2024:c0016",
+  "kdigo_2024:R1.1.4.1",
+  "kdigo_2024:c0025",
+  "kdigo_2024:c0023",
+  "kdigo_2024:c0019"
+ ],
+ "seconds": 19.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "Accurately states that KDIGO 2024 suggests kidney biopsy as an acceptable, safe diagnostic test to evaluate the cause and guide treatment when clinically appropriate.",
+   "item": "J051"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key points from the reference, including the acceptability and safety of the test, its use in evaluating CKD, and the importance of shared decision-making."
+ }
+}

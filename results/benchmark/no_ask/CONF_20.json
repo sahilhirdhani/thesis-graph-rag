@@ -124,9 +124,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "Mentions withholding SGLT2 inhibitors in active foot disease under UKKA, but incorrectly states initiation depends on eGFR/uACR rather than advising against initiation until the foot complication resolves.",
-   "item": "J156"
+   "score": 0,
+   "specific": 0,
+   "reason": "Fails to give a clear recommendation against initiating an SGLT2i during active foot ulceration, instead suggesting initiation if eGFR 20-45 and uACR >=25 while only mentioning withholding if already on one.",
+   "item": "J007"
   }
  },
  "judge": {

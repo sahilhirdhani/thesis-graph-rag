@@ -1,0 +1,207 @@
+[
+  {
+    "id": "R001",
+    "answer_claims": [
+      {
+        "claim": "Evidence is insufficient to determine which HIF prolyl hydroxylase inhibitor NICE NG203 recommends.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "The passages mention vadadustat and roxadustat.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The passages do not explicitly state a recommendation for one over the other.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Roxadustat is an option if not on dialysis with CKD stage 3–5 and no iron deficiency.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Vadadustat is an option if on maintenance dialysis.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [1, 0, 0, 1, 0, 0]
+  },
+  {
+    "id": "R002",
+    "answer_claims": [
+      {
+        "claim": "The passages lack specific guidance on contrast-associated AKI risk for CKD G3b patients.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Guidelines mention contrast-associated AKI risk in patients with CKD G4–G5.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Validated tools are recommended to assess AKI risk for intra-arterial cardiac contrast in CKD.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "There is no specific advice on managing risk in this scenario.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Assess AKI risk using validated tools for intra-arterial cardiac procedures.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Manage elective intravenous investigations per radiology consensus statements for GFR under 60.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 1, 0, 0, 0]
+  },
+  {
+    "id": "R003",
+    "answer_claims": [
+      {
+        "claim": "Evidence is insufficient to determine whether to start an erythropoiesis-stimulating agent.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Guidelines suggest offering ESA therapy to those likely to benefit.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Guidelines do not provide specific criteria for initiating treatment without iron deficiency.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Guidelines do not address patients without iron deficiency who are not on anaemia treatment.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "If iron deficient, offer iron therapy first before discussing ESA therapy.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Offer an oral iron trial first unless on haemodialysis.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Review the iron response and offer an ESA if still needed.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "If iron replete, offer an ESA if likely to benefit quality of life and function.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 1, 1, 0, 0, 0]
+  },
+  {
+    "id": "R004",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 generally recommends continuing ACE inhibitors in patients with CKD.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Blood pressure and proteinuria benefits often outweigh risks of further reducing eGFR.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 lacks a specific recommendation for eGFR of 24 ml/min/1.73 m².",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 emphasizes individualized decision-making considering the patient's overall condition.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "The decision should be made case-by-case by weighing benefits and risks.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "If no hyperkalaemia, continue the ACE inhibitor even though eGFR is below 30.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "If hyperkalaemia prevents RAS antagonist use, assess and treat other hyperkalaemia-promoting factors.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Recheck serum potassium rather than simply stopping the ACE inhibitor.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R005",
+    "answer_claims": [
+      {
+        "claim": "Adults should not eat meat in the 12 hours before an eGFRcreatinine blood test.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The sample should reach and be processed by the laboratory within 12 hours of venepuncture.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Dietary advice about controlling phosphate intake is recommended for everyone with chronic kidney disease.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Dietary phosphate advice should be tailored to individual learning needs and preferences.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Advise not to eat any meat in the 12 hours before the test.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Ensure the sample is received and processed by the laboratory within 12 hours.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+  }
+]

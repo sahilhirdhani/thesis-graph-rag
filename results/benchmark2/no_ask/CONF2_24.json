@@ -1,0 +1,97 @@
+{
+ "case_id": "CONF2_24",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD has persistent invisible haematuria. What follow-up does NICE NG203 recommend?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[NICE NG203 1.2.5] recommends offering a renal ultrasound scan to adults with CKD who have persistent invisible haematuria. If the patient has persistent invisible haematuria, a renal ultrasound should be performed. If the haematuria is not persistent, NICE suggests annual follow-up with repeat testing for haematuria, proteinuria, GFR, and blood pressure monitoring as long as the haematuria persists.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.2.5 ([2008, amended 2014]), p.17",
+  "NICE NG203 1.1.18, p.13",
+  "NICE NG203 1.1.19, p.13"
+ ],
+ "trace": "• test with: a kidney ultrasound (visible or persistent invisible haematuria) — NICE NG203 1.2.5 ([2008, amended 2014]), p.17\n    because age_group = adult ✓ AND haematuria = True ✓",
+ "turns": [],
+ "facts": {
+  "guideline": "NICE_NG203",
+  "age_group": "adult",
+  "haematuria": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD has persistent invisible haematuria. What follow-up does NICE NG203 recommend?",
+   "facts": {
+    "guideline": "NICE_NG203",
+    "age_group": "adult",
+    "haematuria": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "kidney_biopsy",
+    "kidney_ultrasound"
+   ],
+   "problems": [
+    "could not convert string to float: ''"
+   ],
+   "seconds": 40.6
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.1.18",
+    "nice_ng203:1.1.19",
+    "nice_ng203:1.2.5",
+    "nice_ng203:1.1.16",
+    "nice_ng203:1.4.6",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.6.12"
+   ],
+   "targets": [
+    "kidney_biopsy",
+    "kidney_ultrasound"
+   ],
+   "focus_rules": 5,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "eGFR: not asked — no value of it changes which guidelines recommend what",
+    "egfr_rapid_decline: not asked — no value of it changes which guidelines recommend what"
+   ],
+   "answer": "[NICE NG203 1.2.5] recommends offering a renal ultrasound scan to adults with CKD who have persistent invisible haematuria. If the patient has persistent invisible haematuria, a renal ultrasound should be performed. If the haematuria is not persistent, NICE suggests annual follow-up with repeat testing for haematuria, proteinuria, GFR, and blood pressure monitoring as long as the haematuria persists.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• test with: a kidney ultrasound (visible or persistent invisible haematuria) — NICE NG203 1.2.5 ([2008, amended 2014]), p.17\n    because age_group = adult ✓ AND haematuria = True ✓",
+   "sources": [
+    "NICE NG203 1.2.5 ([2008, amended 2014]), p.17",
+    "NICE NG203 1.1.18, p.13",
+    "NICE NG203 1.1.19, p.13"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.2.5] grade [2008, amended 2014], p.17: test with: a kidney ultrasound (visible or persistent invisible haematuria)\n  met: age_group = adult ✓; haematuria = True ✓\n  text: Offer a renal ultrasound scan to all adults with CKD who: • have accelerated progression of CKD (see recommendation 1.3.3) • have visible or persistent invisible haematuria • have symptoms of urinary tract obstruction • have a family history of polycystic kidney disease and are older than 20 • have a GFR of less than 30 ml/min/1.73 m² (GFR category G4 or G5) • are considered by a nephrologist to need a renal biopsy.\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.20] Most of the evidence showed that with eGFR decline, the risk of kidney disease progression and mortality increases, and this risk increases with the rate of eGFR decline. The committee agreed this is observed in clinical practice and any person presenting with an increase in eGFR decline would be monitored more frequently. The committee reviewed the recommendations and agreed that they are consistent with the evidence and clinical practice. They agreed to clarify monitoring by stating that repeat assessment is to be agreed with each person with or at risk of CKD. The committee agreed that the frequency of monitoring they recommended was a minimum level and that more frequent monitoring would\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.1.18, p.13] Persistent invisible haematuria, with or without proteinuria, should prompt investigation for urinary tract malignancy in appropriate age groups (see NICE's guideline on suspected cancer: recognition and referral).\n[NICE NG203 1.1.19, p.13] Persistent invisible haematuria in the absence of proteinuria should be followed up annually with repeat testing for haematuria (see recommendations 1.1.17 and 1.1.18), proteinuria or albuminuria, GFR and blood pressure monitoring as long as the haematuria persists.",
+   "seconds": 13.8
+  }
+ ],
+ "seconds": 54.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly recommends a renal ultrasound (which is for polycystic kidney disease/obstruction, not persistent invisible haematuria follow-up) and reverses the persistence condition for annual follow-up.",
+   "item": "J147"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for investigating urinary tract malignancy in the appropriate age group."
+ }
+}

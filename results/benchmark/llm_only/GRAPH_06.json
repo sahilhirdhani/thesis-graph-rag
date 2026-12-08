@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer claims insufficient evidence and fails to state the 20% insulin reduction or avoidance of a ketogenic diet.",
-   "item": "J106"
+   "specific": 0,
+   "reason": "The answer claims insufficient evidence from the guidelines and fails to provide the specific 20% insulin dose reduction or the warning against a ketogenic diet.",
+   "item": "J054"
   }
  },
  "judge": {

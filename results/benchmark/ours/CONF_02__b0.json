@@ -253,9 +253,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "The answer covers both the NICE target (<140 mmHg, 120–139 mmHg) and the KDIGO target (<120 mmHg when tolerated) alongside contextual guideline differences.",
-   "item": "J021"
+   "score": 1,
+   "specific": 1,
+   "reason": "Mentions the NICE (<140 mmHg) and KDIGO (<120 mmHg) targets, but incorrectly applies ADA 2025 diabetes guidelines to conclude <130/80 mmHg without diabetes being mentioned.",
+   "item": "J173"
   }
  },
  "judge": {

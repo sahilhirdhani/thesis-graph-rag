@@ -19,9 +19,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 0,
-   "reason": "Incorrectly states KDIGO does not provide a specific recommendation for this scenario and equates DPP-4 inhibitors with GLP-1 RAs rather than recommending a long-acting GLP-1 RA with documented cardiovascular benefits.",
-   "item": "J197"
+   "score": 1,
+   "specific": 0,
+   "reason": "Mentions GLP-1 RA and cardiovascular risk profile, but incorrectly includes DPP-4 inhibitors as an equal next step and claims KDIGO lacks a specific recommendation for this scenario.",
+   "item": "J201"
   }
  },
  "judge": {

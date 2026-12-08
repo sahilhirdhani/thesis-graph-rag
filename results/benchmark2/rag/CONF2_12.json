@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_12",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD has osteoporosis. Can a bisphosphonate be offered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, bisphosphonates can be offered to adults with chronic kidney disease (CKD) and osteoporosis if their glomerular filtration rate (GFR) is 30 ml/min/1.73 m² or more (GFR categories G1, G2, or G3). The UKKA 2023 guidelines do not specifically address the use of bisphosphonates in CKD patients with osteoporosis, but they emphasize the importance of monitoring bone health in CKD patients, regardless of SGLT-2 inhibitor use.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.12.3, p.65",
+  "UKKA 2023 rationale, p.14",
+  "UKKA 2023 implementation.fracture_risk.1, p.5",
+  "NICE NG203 1.12.6, p.66",
+  "NICE NG203 1.12.4, p.66",
+  "NICE NG203 1.12.5, p.66"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.12.3",
+  "ukka_2023:c0022",
+  "ukka_2023:implementation.fracture_risk.1",
+  "nice_ng203:1.12.6",
+  "nice_ng203:1.12.4",
+  "nice_ng203:1.12.5"
+ ],
+ "seconds": 16.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "It correctly states bisphosphonates can be offered if GFR >= 30, but omits guidance for eGFR < 30 (not recommended in G4-G5, seek specialist advice).",
+   "item": "J035"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific GFR cutoff for not recommending bisphosphonates in GFR < 30, and includes an irrelevant mention of SGLT-2 inhibitors."
+ }
+}

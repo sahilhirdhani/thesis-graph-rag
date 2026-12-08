@@ -112,8 +112,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately maps all three KDIGO 2024 kidney failure risk thresholds (3%–5% at 5 years, >10% at 2 years, and >40% at 2 years) to their corresponding clinical actions.",
-   "item": "J019"
+   "specific": 0,
+   "reason": "Accurately provides all three KDIGO 2024 KFRE thresholds (5-year 3–5%, 2-year >10%, and 2-year >40%) and their corresponding actions.",
+   "item": "J177"
   }
  },
  "judge": {

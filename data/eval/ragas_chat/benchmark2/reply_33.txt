@@ -1,0 +1,202 @@
+[
+  {
+    "id": "R161",
+    "answer_claims": [
+      {
+        "claim": "Provided guidelines do not define accelerated CKD progression in adults.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 1.1.8 focuses on confirming eGFR and accounting for variability.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO guidelines discuss risk prediction models for CKD progression.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO guidelines do not provide a threshold for accelerated progression.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Insufficient evidence in passages to determine if decline is accelerated progression.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "This represents accelerated progression per NICE.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "The eGFR fell by about 27% (more than 25%).",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "The decline involved a GFR category change from G3a to G3b within 12 months.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Such a decline indicates increased risk of progression to end-stage renal disease.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R162",
+    "answer_claims": [
+      {
+        "claim": "SGLT2 inhibitor should not be stopped during a mycotic genital infection.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Therapy can be continued while treating mycotic genital infections.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Prophylactic antifungal treatment may be considered for recurrent mycotic genital infections.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Continue the SGLT2 inhibitor during a first mycotic genital infection while treating it.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Continue the SGLT2 inhibitor during recurrent mycotic genital infections.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Consider prophylactic antifungal treatment for recurrent infections.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Review prophylactic antifungal treatment after 6 months or earlier if clinically indicated.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 1, 1, 0, 0, 0]
+  },
+  {
+    "id": "R163",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 recommends screening patients with CKD for malnutrition.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Screening should be performed at least annually or more frequently if indicated.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Screen CKD G4-G5, age >65, or symptomatic patients twice yearly with a validated tool.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Offer medical nutrition therapy if signs of malnutrition are found.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Twice-yearly screening does not apply to earlier CKD, age <=65, without symptoms.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "No specific screening schedule is recommended for earlier asymptomatic CKD in younger patients.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R164",
+    "answer_claims": [
+      {
+        "claim": "Provided guidelines do not address creatinine-based eGFR adequacy for drug dosing in CKD G3a.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The guidelines focus on using eGFR in managing diabetes and kidney disease.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The guidelines do not provide detailed recommendations for drug dosing in CKD stages.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Validated creatinine-based eGFR is appropriate for dosing ordinary drugs when reliable.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Use combined creatinine-cystatin C eGFR or measured GFR for narrow therapeutic drugs.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Use combined creatinine-cystatin C eGFR or measured GFR when eGFRcr is unreliable.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R165",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 recommends ACR group II and III gadolinium agents for GFR <30.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Passages do not specify a preferred gadolinium agent for CKD G4-G5 patients.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Preferentially use ACR group II or III gadolinium agents when eGFR <30.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "KDIGO states no specific agent preference when eGFR is >=30.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [1, 1, 0, 0, 0, 0]
+  }
+]

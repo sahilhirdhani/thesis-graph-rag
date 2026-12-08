@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly states that ADA 2025 recommends annual UACR and eGFR screening for patients with type 2 diabetes.",
-   "item": "J220"
+   "specific": 1,
+   "reason": "Correctly states annual screening of UACR and eGFR for patients with type 2 diabetes per ADA 2025.",
+   "item": "J151"
   }
  },
  "judge": {

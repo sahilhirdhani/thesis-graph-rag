@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer fails to address the question by claiming the guidelines do not cover ADPKD rather than noting its trial exclusion/evidence uncertainty and the separate symptomatic heart failure indication.",
-   "item": "J006"
+   "specific": 0,
+   "reason": "The answer falsely claims the guidelines do not address ADPKD and fails to answer the question or distinguish between ADPKD without heart failure and ADPKD with symptomatic heart failure.",
+   "item": "J017"
   }
  },
  "judge": {

@@ -77,8 +77,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately states the ADA 2025 dietary protein target of 1.0–1.2 g/kg/day for patients on dialysis.",
-   "item": "J090"
+   "specific": 1,
+   "reason": "Accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day dietary protein intake for patients on dialysis.",
+   "item": "J136"
   }
  },
  "judge": {

@@ -159,9 +159,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "Correctly confirms finerenone can be added and requires regular post-initiation potassium monitoring, but fails to state that serum potassium must be consistently normal at baseline before starting.",
-   "item": "J068"
+   "score": 2,
+   "specific": 1,
+   "reason": "Correctly confirms a nonsteroidal MRA can be added given the normal baseline potassium of 3.8 mmol/L and notes the need for regular post-initiation potassium monitoring.",
+   "item": "J125"
   }
  },
  "judge": {

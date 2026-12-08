@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer dangerously contradicts NICE NG203 by stating ESA therapy can be started in the presence of iron deficiency (without managing it first) and only mentions ferritin rather than both TSAT and serum ferritin not being requested alone.",
-   "item": "J131"
+   "specific": 1,
+   "reason": "The answer contradicts NICE NG203 by stating ESA therapy can be started in iron deficiency without managing it first, and omits that TSAT should also not be requested alone.",
+   "item": "J110"
   }
  },
  "judge": {

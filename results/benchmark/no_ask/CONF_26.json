@@ -140,8 +140,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Gives an unsafe and incorrect recommendation to add an ARB to a maximum-tolerated ACE inhibitor, which is forbidden by guidelines.",
-   "item": "J094"
+   "specific": 1,
+   "reason": "The answer gives an unsafe recommendation to consider adding an ARB to an ACE inhibitor, directly contradicting NICE and ADA guidelines that forbid dual RAS blockade.",
+   "item": "J193"
   }
  },
  "judge": {

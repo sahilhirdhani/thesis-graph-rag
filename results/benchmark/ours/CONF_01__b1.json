@@ -147,8 +147,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Provides KDIGO's 0.8 g/kg/day recommendation, but fails to mention NICE's conflicting guidance or preserve the uncertainty between the two guidelines.",
-   "item": "J070"
+   "specific": 1,
+   "reason": "Accurately gives the KDIGO recommendation of 0.8 g/kg/day, but omits the NICE guideline perspective and the genuine guideline disagreement at the 0.8 g/kg/day boundary.",
+   "item": "J011"
   }
  },
  "judge": {

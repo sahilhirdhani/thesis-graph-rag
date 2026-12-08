@@ -1,0 +1,100 @@
+{
+ "case_id": "CONF2_07",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Which HIF prolyl hydroxylase inhibitor does NICE NG203 recommend as an option for symptomatic anaemia caused by CKD in an adult?",
+ "branch": "Not on dialysis, CKD stage 3–5, no iron deficiency",
+ "branch_source": "case",
+ "simulated_reply": "The patient is not on dialysis, has CKD stage 3–5, and does not have iron deficiency.",
+ "answer": "[NICE NG203 1.8.9] recommends vadadustat as an option for treating symptomatic anaemia caused by CKD in adults having maintenance dialysis. Androgens are not recommended for this condition according to NICE NG203 [1.8.11].",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.8.9, p.43",
+  "NICE NG203 1.8.11, p.43"
+ ],
+ "trace": "• No guideline rule applied to this case.",
+ "turns": [],
+ "facts": {
+  "guideline": "NICE_NG203",
+  "age_group": "adult",
+  "anaemia": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "Which HIF prolyl hydroxylase inhibitor does NICE NG203 recommend as an option for symptomatic anaemia caused by CKD in an adult?",
+   "facts": {
+    "guideline": "NICE_NG203",
+    "age_group": "adult",
+    "anaemia": true
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "HIF_PHI"
+   ],
+   "problems": [],
+   "seconds": 15.0
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.8.9",
+    "nice_ng203:1.8.11",
+    "nice_ng203:1.8.8",
+    "nice_ng203:1.6.12",
+    "nice_ng203:1.6.13",
+    "nice_ng203:1.6.14",
+    "nice_ng203:1.6.15",
+    "nice_ng203:1.6.16",
+    "nice_ng203:1.6.17",
+    "nice_ng203:1.6.18",
+    "nice_ng203:1.6.19",
+    "nice_ng203:1.6.20",
+    "nice_ng203:1.6.21",
+    "nice_ng203:1.6.22",
+    "nice_ng203:1.6.23",
+    "nice_ng203:1.7.1",
+    "nice_ng203:1.7.2",
+    "nice_ng203:1.6.9",
+    "nice_ng203:1.9.1"
+   ],
+   "targets": [
+    "HIF_PHI"
+   ],
+   "focus_rules": 2,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[NICE NG203 1.8.9] recommends vadadustat as an option for treating symptomatic anaemia caused by CKD in adults having maintenance dialysis. Androgens are not recommended for this condition according to NICE NG203 [1.8.11].",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• No guideline rule applied to this case.",
+   "sources": [
+    "NICE NG203 1.8.9, p.43",
+    "NICE NG203 1.8.11, p.43"
+   ],
+   "evidence": "\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.8.9, p.43] Vadadustat is recommended as an option for treating symptomatic anaemia caused by CKD in adults having maintenance dialysis. For full details, see NICE's technology appraisal guidance on vadadustat (TA1035, 2025).\n[NICE NG203 1.8.11, p.43] Do not use androgens to treat anaemia in people with anaemia of CKD.",
+   "seconds": 10.8
+  }
+ ],
+ "seconds": 30.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Incorrectly recommends vadadustat for dialysis patients instead of roxadustat for a patient not on dialysis.",
+   "item": "J229"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference, as it mentions vadadustat instead of roxadustat and the patient is not on dialysis."
+ }
+}

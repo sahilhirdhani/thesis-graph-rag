@@ -34,9 +34,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer notes that ACEi/ARB is not recommended for normal UACR primary prevention, but fails to address the hypertension/HFrEF exception and inaccurately claims the guidelines do not address a uACR of 10 mg/g.",
-   "item": "J257"
+   "score": 0,
+   "specific": 0,
+   "reason": "Fails to answer and inaccurately claims guidelines lack clear guidance for a uACR of 10 mg/g (1.1 mg/mmol, which is <3 mg/mmol), omitting both primary prevention and BP/HF exceptions.",
+   "item": "J146"
   }
  },
  "judge": {

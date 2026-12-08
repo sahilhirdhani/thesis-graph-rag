@@ -19,9 +19,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "Notes the lack of specific ADPKD guidance in UKKA 2023, though it misses the separate heart failure indication and incorrectly limits general SGLT2i use to stages 3b–5.",
-   "item": "J219"
+   "score": 0,
+   "specific": 0,
+   "reason": "Fails to mention that ADPKD without heart failure is excluded from UKKA's trial-based recommendation and omits the separate symptomatic heart failure indication.",
+   "item": "J150"
   }
  },
  "judge": {

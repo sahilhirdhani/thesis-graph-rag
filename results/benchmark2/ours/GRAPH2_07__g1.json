@@ -1,0 +1,165 @@
+{
+ "case_id": "GRAPH2_07",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult's eGFR fell from 52 to 38 ml/min/1.73 m² over 10 months, confirmed on repeat testing. Per NICE NG203, is this accelerated progression, and what does it imply?",
+ "branch": "aki_history=False; diabetes_type=T1; uACR=50.0",
+ "branch_source": "generated",
+ "simulated_reply": "The patient has never had acute kidney injury. The patient has type 1 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 50 mg/mmol.",
+ "answer": "[NICE NG203 1.1.14] p.9 applies: the patient has type 1 diabetes, so the ACR should be measured. The patient's ACR of 50 mg/mmol is above 30 mg/mmol, indicating proteinuria. [NICE NG203 1.3.1] p.12 applies: for adults with CKD and diabetes, if ACR is 30-70 mg/mmol, monitor eGFR and ACR. Since the eGFR has declined from 52 to 38 ml/min/1.73 m², this is considered accelerated progression. [NICE NG203 1.3.2] p.12 applies: if ACR is 70 mg/mmol or more, offer an ARB or an ACE inhibitor. Although the patient's ACR is 50 mg/mmol, the significant decline in eGFR suggests the need for intervention. If the patient's ACR were 70 mg/mmol or more, an ARB or ACE inhibitor would be offered. The accelerated decline in eGFR implies a need for closer monitoring and potential intervention to manage the progression of chronic kidney disease.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.6.8 ([2021]), p.33",
+  "NICE NG203 1.6.6 ([2021]), p.32",
+  "NICE NG203 1.1.25 ([2021]), p.15",
+  "NICE NG203 1.1.14, p.9",
+  "NICE NG203 1.1.6, p.8"
+ ],
+ "trace": "• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    because it needs diabetes_type = none, patient has diabetes_type = T1\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated; needs diabetes_type = none, patient has diabetes_type = T1\n• Does NOT apply: monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    because it needs aki_history = True, patient has aki_history = no",
+ "turns": [
+  {
+   "question": "Has the patient had an episode of acute kidney injury; does the patient have diabetes, and if so which type; and what is the patient's urine albumin-to-creatinine ratio (ACR)?",
+   "asked_vars": [
+    "aki_history",
+    "diabetes_type",
+    "uACR"
+   ],
+   "reply": "The patient has never had acute kidney injury. The patient has type 1 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 50 mg/mmol."
+  }
+ ],
+ "facts": {
+  "guideline": "NICE_NG203",
+  "age_group": "adult",
+  "eGFR": 38.0,
+  "egfr_drop_pct": 26.9,
+  "egfr_rapid_decline": true,
+  "aki_history": false,
+  "diabetes_type": "T1",
+  "uACR": 50.0
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult's eGFR fell from 52 to 38 ml/min/1.73 m² over 10 months, confirmed on repeat testing. Per NICE NG203, is this accelerated progression, and what does it imply?",
+   "facts": {
+    "guideline": "NICE_NG203",
+    "age_group": "adult",
+    "eGFR": 38.0,
+    "egfr_drop_pct": 26.9,
+    "egfr_rapid_decline": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "eGFR_uACR_monitoring"
+   ],
+   "problems": [],
+   "seconds": 29.2
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.1.8",
+    "nice_ng203:1.1.25",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.2.3",
+    "nice_ng203:1.2.4",
+    "nice_ng203:1.2.5",
+    "nice_ng203:1.2.6",
+    "nice_ng203:1.3.1",
+    "nice_ng203:1.3.2",
+    "nice_ng203:1.6.20",
+    "nice_ng203:1.6.21"
+   ],
+   "targets": [
+    "eGFR_uACR_monitoring"
+   ],
+   "focus_rules": 11,
+   "plan": "ask",
+   "ask": [
+    "aki_history",
+    "diabetes_type",
+    "uACR"
+   ],
+   "reasons": [
+    "aki_history: ASK — the only open exception on the asked treatment",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "uACR: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Has the patient had an episode of acute kidney injury; does the patient have diabetes, and if so which type; and what is the patient's urine albumin-to-creatinine ratio (ACR)?",
+   "seconds": 7.7
+  },
+  {
+   "event": "reply",
+   "text": "The patient has never had acute kidney injury. The patient has type 1 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 50 mg/mmol.",
+   "facts": {
+    "aki_history": false,
+    "diabetes_type": "T1",
+    "uACR": 50.0
+   },
+   "dialogue_facts_added": {},
+   "unknown": [],
+   "problems": [],
+   "seconds": 47.0
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.1.14",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.1.3",
+    "nice_ng203:1.1.4",
+    "nice_ng203:1.1.8",
+    "nice_ng203:1.1.9",
+    "nice_ng203:1.1.10",
+    "nice_ng203:1.1.11",
+    "nice_ng203:1.1.12",
+    "nice_ng203:1.6.21",
+    "nice_ng203:1.6.8",
+    "nice_ng203:1.5.6"
+   ],
+   "targets": [
+    "eGFR_uACR_monitoring"
+   ],
+   "focus_rules": 11,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[NICE NG203 1.1.14] p.9 applies: the patient has type 1 diabetes, so the ACR should be measured. The patient's ACR of 50 mg/mmol is above 30 mg/mmol, indicating proteinuria. [NICE NG203 1.3.1] p.12 applies: for adults with CKD and diabetes, if ACR is 30-70 mg/mmol, monitor eGFR and ACR. Since the eGFR has declined from 52 to 38 ml/min/1.73 m², this is considered accelerated progression. [NICE NG203 1.3.2] p.12 applies: if ACR is 70 mg/mmol or more, offer an ARB or an ACE inhibitor. Although the patient's ACR is 50 mg/mmol, the significant decline in eGFR suggests the need for intervention. If the patient's ACR were 70 mg/mmol or more, an ARB or ACE inhibitor would be offered. The accelerated decline in eGFR implies a need for closer monitoring and potential intervention to manage the progression of chronic kidney disease.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    because it needs diabetes_type = none, patient has diabetes_type = T1\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated; needs diabetes_type = none, patient has diabetes_type = T1\n• Does NOT apply: monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    because it needs aki_history = True, patient has aki_history = no",
+   "sources": [
+    "NICE NG203 1.6.8 ([2021]), p.33",
+    "NICE NG203 1.6.6 ([2021]), p.32",
+    "NICE NG203 1.1.25 ([2021]), p.15",
+    "NICE NG203 1.1.14, p.9",
+    "NICE NG203 1.1.6, p.8"
+   ],
+   "evidence": "\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.6.8] p.33: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  does not apply because: requires diabetes_type = none, but the patient has diabetes_type = T1\n  text: For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[NICE NG203 1.6.6] p.32: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  does not apply because: requires age_group = child, but the patient has age not stated; requires diabetes_type = none, but the patient has diabetes_type = T1\n  text: For children and young people with CKD but without diabetes: • offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate) if ACR is 70 mg/mol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 mg/ mmol but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[NICE NG203 1.1.25] p.15: monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline)\n  does not apply because: requires aki_history = True, but the patient has aki_history = no\n  text: Monitor adults, children and young people for the development or progression of CKD for at least 3 years after acute kidney injury (longer for people with acute kidney injury stage 3) even if eGFR has returned to baseline.\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.1.14, p.9] Measure proteinuria with urine ACR in the following groups: • adults, children and young people with diabetes (type 1 or type 2) • adults with an eGFR of less than 60 ml/min/1.73 m² • adults with an eGFR of 60 ml/min/1.73 m² or more if there is a strong suspicion of CKD • children and young people without diabetes and with creatinine above the upper limit of the age-appropriate reference range. Wh\n[NICE NG203 1.1.6, p.8] If eGFR is greater than 90 ml/min/1.73 m², use an increase in serum creatinine concentration of more than 20% to infer significant reduction in kidney function.",
+   "seconds": 33.2
+  }
+ ],
+ "seconds": 80.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly identifies accelerated progression, but omits the criteria (sustained >25% drop and GFR category change within 12 months) and its specific implication of increased risk of progression to end-stage renal disease.",
+   "item": "J192"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies accelerated progression and the need for intervention, aligning with the reference."
+ }
+}

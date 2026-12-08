@@ -1,0 +1,33 @@
+{
+ "case_id": "RAG2_08",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to UKKA 2023, what should people taking an SGLT2 inhibitor be told about Fournier's gangrene?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence from the provided guidelines addresses the specific recommendation for people taking SGLT2 inhibitors regarding Fournier's gangrene. However, KDIGO 2024 and NICE NG203 emphasize the need for healthcare providers to be aware of the increased risk of genital infections and amputations associated with SGLT2 inhibitors, which may include Fournier's gangrene, and to monitor patients accordingly.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Declines to answer due to 'insufficient evidence' and fails to mention counselling patients on Fournier's gangrene symptoms, stopping the SGLT2 inhibitor, and seeking urgent help.",
+   "item": "J140"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Partly correct as it mentions the need for awareness and monitoring, but does not directly address the specific recommendation to counsel on symptoms and seek urgent help."
+ }
+}

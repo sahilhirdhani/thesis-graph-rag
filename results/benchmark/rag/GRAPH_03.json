@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly claims the guidelines do not address an 18% eGFR drop and 20% creatinine rise and contradicts itself by saying the <25%/30% rule does not apply to an 18% drop.",
-   "item": "J067"
+   "specific": 0,
+   "reason": "The answer falsely claims the guidelines do not address an 18% eGFR drop and 20% creatinine rise or specify a potassium threshold, and fails to state not to modify the ACEi dose.",
+   "item": "J063"
   }
  },
  "judge": {

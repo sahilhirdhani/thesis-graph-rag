@@ -1,0 +1,50 @@
+[
+  {
+    "id": "J256",
+    "score": 0,
+    "specific": 1,
+    "reason": "The answer incorrectly states that CKD can be diagnosed from a single abnormal result, contradicting the reference requirement of at least 3 months to establish chronicity."
+  },
+  {
+    "id": "J257",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer recommends calcium acetate instead of sevelamer carbonate, which is unsafe and incorrect given the patient has hypercalcaemia or low PTH."
+  },
+  {
+    "id": "J258",
+    "score": 2,
+    "specific": 0,
+    "reason": "The answer covers monitoring every 1 to 3 months in the maintenance phase and more frequently after dose adjustments, though it leaves the choice open by repeating both phases at the end."
+  },
+  {
+    "id": "J259",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly recommends low-dose colchicine or glucocorticoids over NSAIDs and considering urate-lowering therapy after a first gout episode."
+  },
+  {
+    "id": "J260",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer declines to decide and misses the guidance on weighing symptoms, quality of life, and underlying conditions for non-transplant candidates."
+  },
+  {
+    "id": "J261",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer covers the adult physical activity recommendation (compatible with cardiovascular/physical tolerance and weight management) but omits the specific guidance for children."
+  },
+  {
+    "id": "J262",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer declines to provide a recommendation, failing to identify calcium acetate or sevelamer carbonate based on calcium and PTH levels."
+  },
+  {
+    "id": "J263",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer declines to answer and fails to mention informing the patient of options and supporting comprehensive conservative management."
+  }
+]

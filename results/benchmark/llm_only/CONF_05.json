@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "It fails to address key prerequisites for starting finerenone—namely normal potassium and NICE's requirement to add an SGLT2 inhibitor first—and makes inaccurate claims about KDIGO.",
-   "item": "J053"
+   "specific": 0,
+   "reason": "Misses the critical distinction that NICE NG203 requires adding an SGLT2 inhibitor before finerenone, and leaves the clinical decision open.",
+   "item": "J126"
   }
  },
  "judge": {

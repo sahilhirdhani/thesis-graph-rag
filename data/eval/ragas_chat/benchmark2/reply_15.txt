@@ -1,0 +1,177 @@
+[
+  {
+    "id": "R071",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 advises offering dietary potassium advice appropriate to CKD severity.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO advises limiting bioavailable potassium foods in CKD G3-G5 with hyperkalemia history or risk.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO suggests an individualized dietary and pharmacologic approach for emergent hyperkalemia.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Otherwise, general dietary advice appropriate to CKD severity is recommended.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Patients with CKD should be advised to limit foods rich in bioavailable potassium.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Examples of foods rich in bioavailable potassium include processed foods.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 1, 0, 0, 1, 0]
+  },
+  {
+    "id": "R072",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 does not recommend vitamin C, folic acid, or carnitine for CKD anaemia.",
+        "ctx": 0,
+        "ref": 1
+      },
+      {
+        "claim": "NICE specifically advises against prescribing these supplements as adjuvants for CKD anaemia.",
+        "ctx": 0,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "NICE says not to prescribe vitamin C, folic acid, or carnitine as adjuvants.",
+        "ctx": 0,
+        "ans": 1
+      },
+      {
+        "claim": "This applies specifically to treating anaemia of CKD.",
+        "ctx": 0,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R073",
+    "answer_claims": [
+      {
+        "claim": "Closer monitoring of kidney function is needed due to calcineurin inhibitor use.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "NICE NG203 recommends monitoring GFR at least annually for adults taking calcineurin inhibitors.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "ADA and KDIGO recommend monitoring eGFR and ACR 1-4 times annually by stage.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Calcineurin inhibitor use necessitates more frequent monitoring per NICE guidelines.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Closer monitoring is needed by monitoring GFR at least annually.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Electrolytes and drug levels should also be monitored where indicated.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+  },
+  {
+    "id": "R074",
+    "answer_claims": [
+      {
+        "claim": "Insufficient evidence is provided to determine if CKD can be diagnosed from one abnormal result.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "The passages discuss monitoring and eGFR changes but lack a stance on single-result diagnosis.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Chronicity should not be assumed from a single abnormal eGFR or ACR.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "A single abnormal result may reflect a recent AKI or acute kidney disease.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Chronicity requires a duration of at least 3 months.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 1, 0, 0]
+  },
+  {
+    "id": "R075",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 recommends alfacalcidol or calcitriol for persistent CKD-MBD symptoms in G4 or G5.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "This applies when GFR is under 30 ml/min/1.73 m2 after vitamin D correction.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Specific monitoring requirements are not provided in the given passages.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 refers to the 2017 guideline for therapeutic agent selection and dosing.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer alfacalcidol or calcitriol when GFR is below 30, deficiency corrected, and symptoms persist.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Monitor serum calcium and phosphate while the person takes the medication.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  }
+]

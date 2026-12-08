@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_19",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with progressive, irreversible CKD has an eGFR of 14. When should pre-emptive kidney transplantation be planned or pursued, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024 (Recommendation 1.2.2), pre-emptive kidney transplantation should be discussed with patients with an eGFR of 15 or less, which includes an eGFR of 14. The timing of transplantation should be individualized based on the patient's symptoms, quality of life, and other comorbidities.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 10.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Addresses the eGFR <= 15 threshold for pre-emptive transplantation, though it cites the wrong recommendation number and omits the paediatric distinction.",
+   "item": "J014"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies the eGFR threshold for discussing pre-emptive transplantation and mentions individualization, aligning with the reference."
+ }
+}

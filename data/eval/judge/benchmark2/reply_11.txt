@@ -1,0 +1,92 @@
+[
+  {
+    "id": "J151",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly identifies that KDIGO's preference for NOACs is limited to G1-G4 and not G5, though it omits the detail that NOACs can still be considered with GFR-based dose adjustment and caution."
+  },
+  {
+    "id": "J152",
+    "score": 0,
+    "specific": 0,
+    "reason": "Fails to classify the condition as ESA resistance and fails to recommend referral to a haematology service, instead offering irrelevant and contradictory statements about Hb thresholds and eGFR."
+  },
+  {
+    "id": "J153",
+    "score": 0,
+    "specific": 1,
+    "reason": "Does not answer whether the eGFR drop represents accelerated progression or its implication of increased risk of end-stage renal disease, focusing only on AKI monitoring and ACEi/ARB thresholds."
+  },
+  {
+    "id": "J154",
+    "score": 1,
+    "specific": 0,
+    "reason": "Mentions considering PCSK-9 inhibitors for those with an indication, but opens by falsely claiming the guideline does not address them and fails to give a clear affirmative answer."
+  },
+  {
+    "id": "J155",
+    "score": 1,
+    "specific": 0,
+    "reason": "Covers the iron-replete scenario accurately, but completely omits the crucial condition of checking for iron deficiency and offering iron therapy first before starting an ESA."
+  },
+  {
+    "id": "J156",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly concludes that an SGLT2 inhibitor can be started for this patient, though it fails to distinguish between Type 2 diabetes (initiate directly) and Type 1 diabetes (specialist initiation only) and cites slightly inaccurate eGFR/albuminuria details."
+  },
+  {
+    "id": "J157",
+    "score": 2,
+    "specific": 0,
+    "reason": "Accurately advises reviewing and limiting over-the-counter medicines and dietary or herbal remedies that may be harmful in people with CKD."
+  },
+  {
+    "id": "J158",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly states that a repeat test is needed to confirm the result, but omits the key timeframe of within 2 weeks and the ±5% variability explanation."
+  },
+  {
+    "id": "J159",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly advises providing support for comprehensive conservative management since the patient declines KRT, though it omits ensuring he is informed about both KRT and conservative care options and phrases the conservative care advice conditionally."
+  },
+  {
+    "id": "J160",
+    "score": 0,
+    "specific": 1,
+    "reason": "Incorrectly states that intravenous iron should only be offered if oral iron is not tolerated or fails within 3 months (which applies to patients not on ESAs), and omits the high-dose, low-frequency IV iron regimen."
+  },
+  {
+    "id": "J161",
+    "score": 2,
+    "specific": 1,
+    "reason": "Correctly states that ESA treatment should not be given because comorbidities and prognosis clearly negate the benefit per NICE NG203 1.8.4."
+  },
+  {
+    "id": "J162",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly identifies the need for at least annual GFR monitoring due to the calcineurin inhibitor per NICE 1.1.20, but omits monitoring electrolytes and drug levels where indicated."
+  },
+  {
+    "id": "J163",
+    "score": 0,
+    "specific": 0,
+    "reason": "Incorrectly claims KDIGO 2024 gives no direct recommendation for a 25% eGFR decline (despite noting the >20% threshold) and misses the distinction regarding recently started RASi or SGLT2i therapy."
+  },
+  {
+    "id": "J164",
+    "score": 0,
+    "specific": 0,
+    "reason": "Declines to answer by claiming there is insufficient evidence, missing the UKKA 2023 advice to counsel patients on Fournier's gangrene symptoms and to stop the drug and seek urgent help if they occur."
+  },
+  {
+    "id": "J165",
+    "score": 2,
+    "specific": 1,
+    "reason": "Correctly identifies the NICE NG203 1.6.3 target of a clinic systolic blood pressure below the 50th percentile for height for this child with ACR >= 70 mg/mmol."
+  }
+]

@@ -145,8 +145,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer claims primary care can start an ACEi/ARB without nephrology referral if eGFR >=30, contradicting NICE 1.6.8 which requires both starting RASi and referring to nephrology when ACR >=70 mg/mmol, and misstates ADA 11.4a as applying only without diabetes.",
-   "item": "J129"
+   "specific": 0,
+   "reason": "Incorrectly states primary care can start an ACEi/ARB without referral if eGFR is >=30, missing NICE 1.6.8 requiring nephrology assessment at ACR >=70, and falsely claims ADA 2025 11.4a only applies if the patient does not have diabetes.",
+   "item": "J001"
   }
  },
  "judge": {

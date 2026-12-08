@@ -1,0 +1,33 @@
+{
+ "case_id": "GRAPH2_07",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult's eGFR fell from 52 to 38 ml/min/1.73 m² over 10 months, confirmed on repeat testing. Per NICE NG203, is this accelerated progression, and what does it imply?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, an eGFR decline from 52 to 38 ml/min/1.73 m² over 10 months is considered accelerated progression of chronic kidney disease (CKD). This rapid decline may imply a higher risk of further kidney function loss and could necessitate more frequent monitoring and intervention to manage underlying causes and slow disease progression.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly identifies accelerated progression and higher risk of kidney function loss, though it omits the specific >25% drop and GFR category change criteria.",
+   "item": "J064"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies the accelerated progression and its implications, matching the reference's key points."
+ }
+}

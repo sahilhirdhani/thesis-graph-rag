@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer covers the eGFR <30 threshold and KDIGO's 3-5% 5-year KFRE threshold, though it misses KDIGO's eGFR <30 rule and ADA's criteria for eGFR >=30.",
-   "item": "J135"
+   "specific": 0,
+   "reason": "Covers ADA's eGFR <30 threshold and KDIGO's 3-5% 5-year kidney failure risk threshold, though it misses KDIGO's eGFR <30 threshold and ADA's criteria for eGFR >=30.",
+   "item": "J198"
   }
  },
  "judge": {

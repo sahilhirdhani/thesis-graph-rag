@@ -234,8 +234,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Mentions the >10% 10-year CV risk threshold for ages 18-49, but omits the other qualifying conditions (CAD, diabetes, or prior stroke) and falsely implies statins may be suggested below 10% risk without those conditions.",
-   "item": "J033"
+   "specific": 0,
+   "reason": "Correctly notes the >10% 10-year cardiovascular risk criterion, but misses the other explicit indications (CAD, diabetes, prior stroke) and falsely claims a statin may still be appropriate below 10% risk.",
+   "item": "J180"
   }
  },
  "judge": {

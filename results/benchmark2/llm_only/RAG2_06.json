@@ -1,0 +1,33 @@
+{
+ "case_id": "RAG2_06",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does KDIGO 2024 say about kidney biopsy for evaluating the cause of CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "KDIGO 2024 does not provide specific recommendations on the routine use of kidney biopsy for evaluating the cause of CKD. However, it emphasizes that a kidney biopsy should be considered in cases where the diagnosis is uncertain, the clinical course is atypical, or there is a need to guide management, such as in the differentiation of glomerular diseases from tubulointerstitial diseases.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 12.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer captures using biopsy when clinically appropriate to guide management, though it fails to note KDIGO's explicit statement that it is an acceptable, safe diagnostic test.",
+   "item": "J203"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key points from the reference, including the conditions under which a kidney biopsy should be considered."
+ }
+}

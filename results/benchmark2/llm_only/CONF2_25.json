@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_25",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient on an ACE inhibitor now has an eGFR of 24 ml/min/1.73 m². Should the ACE inhibitor be stopped?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, it is generally recommended to continue ACE inhibitors in patients with CKD as the benefits of blood pressure control and reduced proteinuria often outweigh the risks of further reducing eGFR. However, the KDIGO 2024 guideline does not provide a specific recommendation for eGFR of 24 ml/min/1.73 m² but emphasizes individualized decision-making considering the patient's overall condition. Therefore, the decision should be made on a case-by-case basis, weighing the benefits and risks.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 13.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "The answer generally supports continuing ACE inhibitors, but misses KDIGO's specific point about continuing when eGFR is below 30, omits hyperkalaemia management, and leaves the decision open.",
+   "item": "J208"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for no hyperkalaemia, but provides a reasonable overview of the guidelines."
+ }
+}

@@ -1,0 +1,69 @@
+[
+  {
+    "id": "R056",
+    "answer_claims": [
+      {"claim": "NICE NG203 recommends vitamin D supplementation for adults with CKD to prevent CKD-MBD.", "ctx": null, "ref": 0},
+      {"claim": "NICE NG203 recommends vitamin D particularly for CKD G3b and above.", "ctx": null, "ref": 0},
+      {"claim": "KDIGO 2024 does not provide a specific recommendation for vitamin D in CKD G3b.", "ctx": null, "ref": 0},
+      {"claim": "KDIGO 2024 states the decision should rely on individual factors and clinical judgment.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer colecalciferol or ergocalciferol to treat vitamin D deficiency.", "ctx": null, "ans": 0},
+      {"claim": "Do not routinely offer vitamin D supplementation if not deficient to manage or prevent CKD-MBD.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R057",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 advises malnutrition screening for CKD G4-G5, age >65, poor growth, or relevant symptoms.", "ctx": 0, "ref": 1},
+      {"claim": "Malnutrition screening is recommended twice annually using a validated assessment tool.", "ctx": 0, "ref": 1},
+      {"claim": "For other CKD stages, KDIGO 2024 does not specifically address screening frequency.", "ctx": 0, "ref": 1},
+      {"claim": "General KDIGO 2024 recommendations focus on patient education and dietary advice.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Screen twice yearly with a validated tool for CKD G4-G5, age >65, or symptoms.", "ctx": 0, "ans": 1},
+      {"claim": "Offer medical nutrition therapy if signs of malnutrition are found.", "ctx": 0, "ans": 0},
+      {"claim": "Twice-yearly screening does not apply to earlier CKD, age <=65, without symptoms.", "ctx": 0, "ans": 1},
+      {"claim": "No specific screening schedule is recommended for earlier CKD without symptoms or age >65.", "ctx": 0, "ans": 1}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R058",
+    "answer_claims": [
+      {"claim": "NICE NG203 advises adults to fast at least 4 hours before an eGFRcreatinine blood test.", "ctx": null, "ref": 0},
+      {"claim": "The sample should reach the laboratory ideally within 2 hours of collection.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Advise not eating any meat in the 12 hours before the test.", "ctx": null, "ans": 0},
+      {"claim": "Ensure the sample is received and processed by the lab within 12 hours.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R059",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 suggests kidney biopsy as an acceptable, safe diagnostic test when clinically appropriate.", "ctx": 1, "ref": 1},
+      {"claim": "Kidney biopsy evaluates the cause of CKD and guides treatment decisions.", "ctx": 1, "ref": 1},
+      {"claim": "This recommendation places high value on the safety profile of kidney biopsies.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "KDIGO suggests kidney biopsy as an acceptable, safe diagnostic test.", "ctx": 1, "ans": 1},
+      {"claim": "Kidney biopsy evaluates the cause and guides treatment decisions when clinically appropriate.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0]
+  },
+  {
+    "id": "R060",
+    "answer_claims": [
+      {"claim": "The provided guidelines do not address a 79-year-old with CKD G5 declining dialysis or transplant.", "ctx": 1, "ref": 0},
+      {"claim": "The provided guidelines focus on statin and SGLT2 inhibitor use in CKD.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Ensure the patient is informed about kidney replacement therapy and comprehensive conservative care.", "ctx": 0, "ans": 0},
+      {"claim": "Support comprehensive conservative management since he chooses not to pursue KRT.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0]
+  }
+]

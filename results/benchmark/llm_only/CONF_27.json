@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Mentions NICE and KDIGO monitoring frequencies, though it omits the ADA recommendation of 3 visits/year and misstates the NICE frequency as twice a year rather than referencing the GFR/ACR table.",
-   "item": "J018"
+   "specific": 1,
+   "reason": "Mentions NICE tailoring by GFR/ACR frequency (citing >=2/yr) and concludes with a recommendation, but misses ADA's 3 visits/year recommendation and instead cites KDIGO at 4 times/year.",
+   "item": "J227"
   }
  },
  "judge": {

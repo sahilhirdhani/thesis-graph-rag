@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_02",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD be screened for malnutrition, and how often, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided passages do not specifically address the frequency of screening for malnutrition in patients with CKD. While they mention that screening for malnutrition should be done twice annually for certain groups, such as those with CKD G4–G5, aged >65, poor growth (pediatrics), or symptoms such as involuntary weight loss, frailty, or poor appetite, the passages do not provide a general recommendation for all CKD patients. Additionally, the passages do not specify the frequency of screening for malnutrition in CKD patients who do not fall into these specific categories.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 rationale, p.54",
+  "KDIGO 2024 rationale, p.144",
+  "KDIGO 2024 PP5.2.3.2, p.52",
+  "KDIGO 2024 PP5.2.3.3, p.52",
+  "KDIGO 2024 rationale, p.58",
+  "KDIGO 2024 rationale, p.54"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:c0003",
+  "kdigo_2024:c0358",
+  "kdigo_2024:PP5.2.3.2",
+  "kdigo_2024:PP5.2.3.3",
+  "kdigo_2024:c0016",
+  "kdigo_2024:c0004"
+ ],
+ "seconds": 15.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "Accurately covers twice-annual malnutrition screening for CKD G4–G5, age >65, or symptomatic patients, and notes no specific schedule applies to those outside these groups.",
+   "item": "J117"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for screening frequency in earlier stages of CKD and in younger patients without symptoms."
+ }
+}

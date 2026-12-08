@@ -1,0 +1,17 @@
+[
+  {"id": "J046", "score": 1, "specific": 1, "reason": "It mentions avoiding meat for 12 hours and processing within 12 hours, but misses that the sample must be received within 12 hours and hedges with 'insufficient evidence'."},
+  {"id": "J047", "score": 2, "specific": 0, "reason": "Covers both CKD G3–G5 with hyperkalaemia (limit bioavailable potassium like processed foods) and earlier stages without restriction."},
+  {"id": "J048", "score": 1, "specific": 1, "reason": "Recommends follow-up for at least 3 years and ACR testing, but omits eGFRcreatinine testing and the need to monitor longer than 3 years due to stage 3 AKI."},
+  {"id": "J049", "score": 0, "specific": 1, "reason": "Incorrectly recommends measuring calcium, phosphate, and PTH in all adults with CKD rather than restricting routine measurement to eGFR < 30."},
+  {"id": "J050", "score": 1, "specific": 0, "reason": "Accurately gives the 2–4 week induction and 1–3 month maintenance intervals, but omits more frequent monitoring after ESA dose adjustments."},
+  {"id": "J051", "score": 2, "specific": 0, "reason": "Accurately states that KDIGO 2024 suggests kidney biopsy as an acceptable, safe diagnostic test to evaluate the cause and guide treatment when clinically appropriate."},
+  {"id": "J052", "score": 1, "specific": 0, "reason": "Correctly notes monitoring for at least 3 years after stage 3 AKI, but fails to specify monitoring longer than 3 years or testing with eGFRcreatinine and ACR."},
+  {"id": "J053", "score": 0, "specific": 0, "reason": "Declines to give a clear recommendation and misses the specific guidance for nephrotoxic drugs versus non-nephrotoxic medicines."},
+  {"id": "J054", "score": 1, "specific": 1, "reason": "Correctly advises against using androgens for anaemia of CKD, but misses the key recommendation to treat the clinically relevant secondary hyperparathyroidism."},
+  {"id": "J055", "score": 2, "specific": 0, "reason": "Covers both limiting bioavailable potassium in CKD G3–G5 with hyperkalaemia and giving stage-appropriate advice without routine restriction otherwise."},
+  {"id": "J056", "score": 2, "specific": 0, "reason": "Covers both scenarios: avoiding routine vitamin D for CKD-MBD prevention while offering colecalciferol or ergocalciferol if vitamin D deficient."},
+  {"id": "J057", "score": 1, "specific": 1, "reason": "Confirms accelerated progression per NICE NG203, but fails to explain the numerical criteria (>25% drop and category change within 12 months) or its implication of increased ESRD risk."},
+  {"id": "J058", "score": 1, "specific": 1, "reason": "Identifies accelerated progression, but omits the definition criteria (>25% drop and category change within 12 months) and the specific implication of increased ESRD risk."},
+  {"id": "J059", "score": 2, "specific": 1, "reason": "Advises avoiding blood transfusion if possible given the patient's transplant candidacy."},
+  {"id": "J060", "score": 0, "specific": 1, "reason": "Fails to classify the condition as ESA resistance and omits the recommendation to consider referral to a haematology service."}
+]

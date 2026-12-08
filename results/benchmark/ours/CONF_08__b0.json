@@ -247,8 +247,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Mentions the 7–14 day monitoring window under ADA 2025, though it unnecessarily hedges at the start about needing eGFR/ACR.",
-   "item": "J034"
+   "specific": 0,
+   "reason": "Mentions the 7–14 day monitoring period from ADA 2025, but unnecessarily hedges that there is insufficient evidence without eGFR/ACR and leaves the decision conditional.",
+   "item": "J175"
   }
  },
  "judge": {

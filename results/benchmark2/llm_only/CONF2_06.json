@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_06",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with anaemia of CKD is not yet on any anaemia treatment. Should an erythropoiesis-stimulating agent be started?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, erythropoiesis-stimulating agents (ESAs) should be considered for the treatment of anaemia in chronic kidney disease (CKD) when the haemoglobin level is below 105 g/m³ or when symptoms of anaemia are present, even in the absence of iron deficiency. However, KDIGO 2024 does not provide a specific recommendation for starting ESAs in this scenario, making the decision more context-dependent.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 12.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "Mentions considering ESAs for anaemia, but misses the key distinction of offering iron therapy first in iron deficiency before discussing ESA therapy.",
+   "item": "J066"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation to offer iron therapy first if iron deficient, and is vague about the iron replete scenario."
+ }
+}

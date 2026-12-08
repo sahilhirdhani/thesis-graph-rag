@@ -1,0 +1,222 @@
+[
+{
+"id": "R146",
+"answer_claims": [
+{
+"claim": "Refer the patient for multidisciplinary care.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Multidisciplinary care includes dietary counseling, medication management, education, and KRT modality counseling.",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Multidisciplinary care includes transplant options, dialysis access surgery, and ethical, psychological, and social care.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Advise physical activity compatible with cardiovascular health, tolerance, and frailty.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Advise achieving an optimal body mass index.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Encourage the patient to stop using tobacco products.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Nephrology referral does not apply because the patient refuses dialysis or transplant.",
+"ctx": 0,
+"ref": 0
+}
+],
+"reference_claims": [
+{
+"claim": "Ensure the patient is informed about kidney replacement therapy options.",
+"ctx": 1,
+"ans": 1
+},
+{
+"claim": "Ensure the patient is informed about comprehensive conservative care.",
+"ctx": 1,
+"ans": 0
+},
+{
+"claim": "Support comprehensive conservative management since the patient chooses not to pursue KRT.",
+"ctx": 1,
+"ans": 0
+}
+],
+"context_useful": [0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1]
+},
+{
+"id": "R147",
+"answer_claims": [
+{
+"claim": "Monitor UACR and eGFR 1 to 4 times yearly in established CKD.",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Monitoring frequency depends on the stage of kidney disease.",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Specific frequency can be determined from Figure 11.1 if CKD stage is known.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "If stage is unknown, monitor 1 to 4 times per year regardless of stage.",
+"ctx": 0,
+"ref": 0
+}
+],
+"reference_claims": [
+{
+"claim": "Monitor UACR and eGFR 1 to 4 times per year.",
+"ctx": 1,
+"ans": 1
+},
+{
+"claim": "The monitoring frequency depends on the stage of kidney disease.",
+"ctx": 1,
+"ans": 1
+}
+],
+"context_useful": [1, 0]
+},
+{
+"id": "R148",
+"answer_claims": [
+{
+"claim": "Consider an SGLT2 inhibitor in diabetes and CKD with eGFR 30-59 mL/min/1.73 m2.",
+"ctx": null,
+"ref": 0
+},
+{
+"claim": "This applies regardless of albuminuria presence.",
+"ctx": null,
+"ref": 0
+},
+{
+"claim": "The patient has eGFR 40 mL/min/1.73 m2 and uACR 30 mg/mmol.",
+"ctx": null,
+"ref": 0
+},
+{
+"claim": "A uACR of 30 mg/mmol is within the range of microalbuminuria.",
+"ctx": null,
+"ref": 0
+},
+{
+"claim": "An SGLT2 inhibitor can be started in this patient.",
+"ctx": null,
+"ref": 1
+}
+],
+"reference_claims": [
+{
+"claim": "In type 2 diabetes, initiate an SGLT2 inhibitor for eGFR 20 to 45.",
+"ctx": null,
+"ans": 0
+},
+{
+"claim": "In type 1 diabetes, do not start an SGLT2 inhibitor in primary care.",
+"ctx": null,
+"ans": 0
+},
+{
+"claim": "In type 1 diabetes, consider referral to the specialist diabetes team to initiate.",
+"ctx": null,
+"ans": 0
+},
+{
+"claim": "Specialist initiation applies for eGFR >= 20 and uACR >= 25 despite max ACEi.",
+"ctx": null,
+"ans": 0
+}
+],
+"context_useful": []
+},
+{
+"id": "R149",
+"answer_claims": [
+{
+"claim": "Offer dietary advice on potassium intake appropriate to CKD severity.",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Limit bioavailable potassium foods in CKD G3a-G5 with hyperkalemia history or risk.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Use an individualized dietary and pharmacologic approach for emergent hyperkalemia.",
+"ctx": 1,
+"ref": 0
+}
+],
+"reference_claims": [
+{
+"claim": "Do not apply routine potassium restriction.",
+"ctx": 0,
+"ans": 0
+},
+{
+"claim": "Give dietary advice on potassium appropriate to CKD severity.",
+"ctx": 1,
+"ans": 1
+}
+],
+"context_useful": [1, 0, 0, 0, 0, 0]
+},
+{
+"id": "R150",
+"answer_claims": [
+{
+"claim": "Giving vitamin D supplements to protect against CKD-MBD does not apply here.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Do not routinely offer vitamin D supplementation to manage or prevent CKD-MBD.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Offer alfacalcidol or calcitriol if eGFR < 30 and symptoms persist after deficiency correction.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "The patient's eGFR is not stated.",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "The decision on vitamin D supplementation depends on the eGFR value.",
+"ctx": 0,
+"ref": 0
+}
+],
+"reference_claims": [
+{
+"claim": "Offer colecalciferol or ergocalciferol to treat vitamin D deficiency.",
+"ctx": 1,
+"ans": 0
+}
+],
+"context_useful": [1, 0, 0, 0, 0, 0]
+}
+]

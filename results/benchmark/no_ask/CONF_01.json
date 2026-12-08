@@ -94,8 +94,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly cites KDIGO's 0.8 g/kg/day protein target for stable adults, but omits NICE's guidance against restricting below 0.6–0.8 g/kg/day, the metabolic instability/frailty exception, and the guideline disagreement.",
-   "item": "J253"
+   "specific": 1,
+   "reason": "Identifies KDIGO's 0.8 g/kg/day recommendation for metabolically stable adults, but omits NICE's guidance and the caveat against protein restriction in frail or metabolically unstable patients.",
+   "item": "J197"
   }
  },
  "judge": {

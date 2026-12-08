@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly claims NICE NG203 refers all patients at CKD stage 3 and above, missing the eGFR < 30 and KFRE/progression criteria.",
-   "item": "J176"
+   "specific": 0,
+   "reason": "Incorrectly states that all patients with CKD stage 3 and above should be referred to a nephrologist, missing the eGFR <30 and KFRE/progression criteria.",
+   "item": "J179"
   }
  },
  "judge": {

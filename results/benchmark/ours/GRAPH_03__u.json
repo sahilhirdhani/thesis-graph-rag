@@ -243,9 +243,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer correctly states the 1–2 week repeat lab interval and <25% eGFR drop threshold, but it incorrectly claims diabetes status is required to decide on dose modification and omits the <30% creatinine and K+ <6.0 mmol/L thresholds.",
-   "item": "J017"
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly claims insufficient evidence and splits the recommendation by diabetes status, whereas NICE NG203 applies uniformly and advises not modifying the ACEi dose.",
+   "item": "J214"
   }
  },
  "judge": {

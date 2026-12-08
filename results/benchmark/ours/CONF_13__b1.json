@@ -298,8 +298,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Accurately reflects NICE's recommendation against routine initiation when K+ > 5.0 mmol/L, but omits KDIGO's approach of using potassium-lowering measures to enable RASi.",
-   "item": "J069"
+   "specific": 0,
+   "reason": "Correctly notes NICE NG203 advises avoiding RASi initiation when K+ > 5.0 mmol/L, but omits KDIGO's approach of using K+-lowering measures to enable RASi and leaves the final recommendation open based on uACR.",
+   "item": "J090"
   }
  },
  "judge": {

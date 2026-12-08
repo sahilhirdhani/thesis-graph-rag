@@ -161,8 +161,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately notes that a nonsteroidal MRA cannot be added because the patient's serum potassium is 6 mmol/L (not normal) and mentions the required potassium monitoring.",
-   "item": "J013"
+   "specific": 1,
+   "reason": "The answer correctly states that a nonsteroidal MRA cannot be added because the serum potassium of 6 mmol/L exceeds the threshold, while accurately noting the required baseline and post-initiation monitoring.",
+   "item": "J031"
   }
  },
  "judge": {

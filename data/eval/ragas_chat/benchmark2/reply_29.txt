@@ -1,0 +1,77 @@
+[
+  {
+    "id": "R141",
+    "answer_claims": [
+      {"claim": "UACR and eGFR should be monitored at least annually in established CKD.", "ctx": null, "ref": 1},
+      {"claim": "More frequent monitoring may be needed based on CKD stage and clinical factors.", "ctx": null, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "UACR and eGFR should be monitored 1 to 4 times per year.", "ctx": null, "ans": 1},
+      {"claim": "Monitoring frequency depends on the stage of kidney disease.", "ctx": null, "ans": 1}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R142",
+    "answer_claims": [
+      {"claim": "Measure serum calcium, phosphate, and PTH in adults with GFR under 30 ml/min/1.73 m².", "ctx": 1, "ref": 1},
+      {"claim": "Testing frequency is determined by measured values and clinical circumstances.", "ctx": 1, "ref": 1},
+      {"claim": "Assess serum phosphate control at every routine clinical review.", "ctx": 1, "ref": 0},
+      {"claim": "Consider diet, phosphate binder adherence, and other relevant factors when assessing phosphate control.", "ctx": 1, "ref": 0},
+      {"claim": "KDIGO 2024 supports monitoring these parameters as eGFR declines to detect bone mineral abnormalities.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Do not routinely measure calcium, phosphate, PTH, or vitamin D if eGFR is >= 30.", "ctx": 1, "ans": 0},
+      {"claim": "Measure serum calcium, phosphate, and PTH if eGFR is < 30.", "ctx": 1, "ans": 1},
+      {"claim": "Set later testing frequency based on results and clinical circumstances.", "ctx": 1, "ans": 1},
+      {"claim": "Seek specialist opinion if in doubt.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R143",
+    "answer_claims": [
+      {"claim": "NICE NG203 recommends offering bisphosphonates for osteoporosis in adults with GFR >= 30.", "ctx": 0, "ref": 1},
+      {"claim": "The patient's GFR category is not specified.", "ctx": 1, "ref": 0},
+      {"claim": "Bisphosphonates can be offered if the patient's GFR is 30 ml/min/1.73 m² or more.", "ctx": 0, "ref": 1},
+      {"claim": "If the GFR is lower, other guideline recommendations may apply.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer bisphosphonates if indicated for osteoporosis when eGFR is >= 30.", "ctx": 0, "ans": 1},
+      {"claim": "NICE NG203's bisphosphonate recommendation covers only GFR 30 or above.", "ctx": 0, "ans": 0},
+      {"claim": "NICE NG203 does not recommend bisphosphonates at G4–G5, so seek specialist advice.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R144",
+    "answer_claims": [
+      {"claim": "The SGLT2 inhibitor should continue to be used.", "ctx": 1, "ref": 1},
+      {"claim": "UKKA 2023 guidelines state SGLT2 inhibitors can be continued during mycotic genital infection treatment.", "ctx": 1, "ref": 1},
+      {"claim": "UKKA 2023 guidelines recommend continuing SGLT2 inhibitors until dialysis or kidney transplantation is needed.", "ctx": 1, "ref": 0},
+      {"claim": "No known facts override these recommendations.", "ctx": 1, "ref": 0},
+      {"claim": "Recurrent infections do not change the guideline's stance on continuing the medication.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Continue the SGLT2 inhibitor.", "ctx": 1, "ans": 1},
+      {"claim": "Consider prophylactic antifungal treatment.", "ctx": 0, "ref": 0},
+      {"claim": "Review after 6 months or earlier if indicated.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R145",
+    "answer_claims": [
+      {"claim": "Hemoglobin of 72 g/L is below the routine blood transfusion threshold in CKD.", "ctx": 0, "ref": 0},
+      {"claim": "Red cell transfusion decision depends on symptoms and likelihood of benefit from ESA therapy.", "ctx": 0, "ref": 0},
+      {"claim": "Consider ESA therapy if likely to benefit quality of life and physical function.", "ctx": 1, "ref": 0},
+      {"claim": "Tailor ESA route and dose to patient needs considering pain, frequency, and cost.", "ctx": 1, "ref": 0},
+      {"claim": "Review iron dose if ferritin is above 500 µg/L to keep it under 800 µg/L.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Decide on transfusion based on symptoms, quality of life, underlying conditions, and Hb.", "ctx": 0, "ans": 0},
+      {"claim": "Discuss risks and benefits with the person before deciding.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+]

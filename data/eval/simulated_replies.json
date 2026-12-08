@@ -514,5 +514,179 @@
   "branch": "No avoidable precipitant or urate > 9 mg/dl",
   "reply": "There is no avoidable precipitant and urate is not greater than 9 mg/dl.",
   "how": "llm"
+ },
+ "CONF2_13 || Avoidable precipitant and urate <= 9 mg/dl": {
+  "case_id": "CONF2_13",
+  "branch": "Avoidable precipitant and urate <= 9 mg/dl",
+  "reply": "The uric acid level is <= 9 mg/dl.",
+  "how": "llm"
+ },
+ "CONF2_14 || CKD G1–G4": {
+  "case_id": "CONF2_14",
+  "branch": "CKD G1–G4",
+  "reply": "The patient's CKD stage is G1–G4.",
+  "how": "llm"
+ },
+ "CONF2_14 || CKD G5 / dialysis": {
+  "case_id": "CONF2_14",
+  "branch": "CKD G5 / dialysis",
+  "reply": "The patient is in CKD G5 or on dialysis.",
+  "how": "llm"
+ },
+ "CONF2_15 || No new haemodynamically active therapy": {
+  "case_id": "CONF2_15",
+  "branch": "No new haemodynamically active therapy",
+  "reply": "No new haemodynamically active therapy has been started.",
+  "how": "llm"
+ },
+ "CONF2_15 || Recently started RASi or SGLT2i": {
+  "case_id": "CONF2_15",
+  "branch": "Recently started RASi or SGLT2i",
+  "reply": "The patient has recently started RASi or SGLT2i.",
+  "how": "llm"
+ },
+ "CONF2_16 || Ordinary drug, eGFRcr reliable": {
+  "case_id": "CONF2_16",
+  "branch": "Ordinary drug, eGFRcr reliable",
+  "reply": "For this patient: Ordinary drug, eGFRcr reliable.",
+  "how": "fallback"
+ },
+ "CONF2_16 || Narrow therapeutic range or eGFRcr unreliable": {
+  "case_id": "CONF2_16",
+  "branch": "Narrow therapeutic range or eGFRcr unreliable",
+  "reply": "The eGFRcr is unreliable.",
+  "how": "llm"
+ },
+ "CONF2_17 || Intra-arterial, cardiac procedure": {
+  "case_id": "CONF2_17",
+  "branch": "Intra-arterial, cardiac procedure",
+  "reply": "The procedure is intra-arterial and cardiac.",
+  "how": "llm"
+ },
+ "CONF2_17 || Intravenous, elective investigation": {
+  "case_id": "CONF2_17",
+  "branch": "Intravenous, elective investigation",
+  "reply": "The procedure is an intravenous, elective investigation.",
+  "how": "llm"
+ },
+ "CONF2_18 || eGFR < 30": {
+  "case_id": "CONF2_18",
+  "branch": "eGFR < 30",
+  "reply": "Her eGFR is < 30.",
+  "how": "llm"
+ },
+ "CONF2_18 || eGFR >= 30": {
+  "case_id": "CONF2_18",
+  "branch": "eGFR >= 30",
+  "reply": "Her eGFR is 30 or greater.",
+  "how": "llm"
+ },
+ "CONF2_19 || Adult": {
+  "case_id": "CONF2_19",
+  "branch": "Adult",
+  "reply": "The patient is an adult.",
+  "how": "llm"
+ },
+ "CONF2_19 || Child": {
+  "case_id": "CONF2_19",
+  "branch": "Child",
+  "reply": "The patient is a child.",
+  "how": "llm"
+ },
+ "CONF2_20 || Type 2 diabetes": {
+  "case_id": "CONF2_20",
+  "branch": "Type 2 diabetes",
+  "reply": "The patient has type 2 diabetes.",
+  "how": "llm"
+ },
+ "CONF2_20 || Type 1 diabetes": {
+  "case_id": "CONF2_20",
+  "branch": "Type 1 diabetes",
+  "reply": "The patient has type 1 diabetes.",
+  "how": "llm"
+ },
+ "CONF2_21 || Increased DKA risk": {
+  "case_id": "CONF2_21",
+  "branch": "Increased DKA risk",
+  "reply": "The patient has an increased risk of DKA.",
+  "how": "llm"
+ },
+ "CONF2_21 || No increased DKA risk": {
+  "case_id": "CONF2_21",
+  "branch": "No increased DKA risk",
+  "reply": "There is no increased risk of DKA.",
+  "how": "llm"
+ },
+ "CONF2_22 || First episode": {
+  "case_id": "CONF2_22",
+  "branch": "First episode",
+  "reply": "This is the patient's first episode.",
+  "how": "llm"
+ },
+ "CONF2_22 || Recurrent infections": {
+  "case_id": "CONF2_22",
+  "branch": "Recurrent infections",
+  "reply": "The patient has recurrent infections.",
+  "how": "llm"
+ },
+ "CONF2_23 || CKD G3–G5 with history of hyperkalaemia": {
+  "case_id": "CONF2_23",
+  "branch": "CKD G3–G5 with history of hyperkalaemia",
+  "reply": "The patient has CKD G3–G5 with a history of hyperkalaemia.",
+  "how": "llm"
+ },
+ "CONF2_23 || No hyperkalaemia / earlier stage": {
+  "case_id": "CONF2_23",
+  "branch": "No hyperkalaemia / earlier stage",
+  "reply": "The patient has no hyperkalaemia and is at an earlier stage of CKD.",
+  "how": "llm"
+ },
+ "CONF2_24 || No proteinuria": {
+  "case_id": "CONF2_24",
+  "branch": "No proteinuria",
+  "reply": "No proteinuria.",
+  "how": "llm"
+ },
+ "CONF2_24 || With proteinuria": {
+  "case_id": "CONF2_24",
+  "branch": "With proteinuria",
+  "reply": "For this patient: With proteinuria.",
+  "how": "fallback"
+ },
+ "CONF2_25 || No hyperkalaemia": {
+  "case_id": "CONF2_25",
+  "branch": "No hyperkalaemia",
+  "reply": "There is no hyperkalaemia.",
+  "how": "llm"
+ },
+ "CONF2_25 || Hyperkalaemia preventing RAS antagonist use": {
+  "case_id": "CONF2_25",
+  "branch": "Hyperkalaemia preventing RAS antagonist use",
+  "reply": "Hyperkalaemia is preventing RAS antagonist use.",
+  "how": "llm"
+ },
+ "CONF2_26 || Transplant candidate": {
+  "case_id": "CONF2_26",
+  "branch": "Transplant candidate",
+  "reply": "The patient is a transplant candidate.",
+  "how": "llm"
+ },
+ "CONF2_26 || Not a transplant candidate": {
+  "case_id": "CONF2_26",
+  "branch": "Not a transplant candidate",
+  "reply": "The patient is not a transplant candidate.",
+  "how": "llm"
+ },
+ "CONF2_27 || Child": {
+  "case_id": "CONF2_27",
+  "branch": "Child",
+  "reply": "The patient is a child.",
+  "how": "llm"
+ },
+ "CONF2_27 || Adult": {
+  "case_id": "CONF2_27",
+  "branch": "Adult",
+  "reply": "The patient is an adult.",
+  "how": "llm"
  }
 }

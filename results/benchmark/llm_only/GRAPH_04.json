@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Falsely states that KDIGO 2024 does not specify exact 5-year and 2-year kidney failure risk equation thresholds for referral, multidisciplinary care, and KRT education.",
-   "item": "J193"
+   "specific": 0,
+   "reason": "Incorrectly claims KDIGO 2024 does not specify exact risk thresholds for nephrology referral, multidisciplinary care, or KRT education.",
+   "item": "J167"
   }
  },
  "judge": {

@@ -1,0 +1,115 @@
+{
+ "case_id": "CONF2_01",
+ "system": "no_ask",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G2 is starting a new long-term medicine. Does kidney function need closer monitoring because of it?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[ADA 2025 11.1b] and [KDIGO 2024 PP2.1.1] both recommend monitoring eGFR and ACR at least annually for adults with CKD. Since the patient has CKD G2, monitoring should be performed 1–4 times per year depending on the stage of the kidney disease. [NICE NG203 1.6.8] and [NICE NG203 1.1.25] would apply depending on unknown facts, but they do not apply to this patient as the necessary conditions are not met. [NICE NG203 1.6.6] does not apply because the patient is not a child. The rationale for these guidelines emphasizes the importance of monitoring to assess the progression of CKD and the effectiveness of treatments.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.6.8 ([2021]), p.33",
+  "NICE NG203 1.1.25 ([2021]), p.15",
+  "ADA 2025 11.1b (B), p.1",
+  "ADA 2025 11.1a (B), p.1",
+  "KDIGO 2024 PP2.1.1, p.40",
+  "NICE NG203 1.6.6 ([2021]), p.32",
+  "NICE NG203 1.3.8, p.22",
+  "NICE NG203 1.3.5, p.21"
+ ],
+ "trace": "• monitor: monitoring eGFR and ACR (UACR and eGFR 1–4 times per year depending on CKD stage (Fig. 11.1)) — ADA 2025 11.1b (B), p.1\n    because (applies to everyone)\n• monitor: monitoring eGFR and ACR (assess albuminuria and GFR at least annually) — KDIGO 2024 PP2.1.1, p.40\n    because age_group = adult ✓\n• monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    only if diabetes_type = none AND uACR > 30.0 mg/mmol AND uACR < 70.0 mg/mmol (not known yet)\n• monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    only if aki_history = True (not known yet)\n• test with: monitoring eGFR and ACR (if diabetes duration ≥5 years (duration is not a modelled variable)) — ADA 2025 11.1a (B), p.1\n    only if diabetes_type = T1 (not known yet)\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated",
+ "turns": [],
+ "facts": {
+  "age_group": "adult",
+  "ckd_g_category": "G2",
+  "starting_rasi": false
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD G2 is starting a new long-term medicine. Does kidney function need closer monitoring because of it?",
+   "facts": {
+    "age_group": "adult",
+    "ckd_g_category": "G2",
+    "starting_rasi": false
+   },
+   "question_type": "case",
+   "interventions": [
+    "eGFR_uACR_monitoring"
+   ],
+   "problems": [],
+   "seconds": 16.6
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.3.8",
+    "kdigo_2024:PP2.1.2",
+    "nice_ng203:1.3.7",
+    "nice_ng203:1.1.20",
+    "kdigo_2024:PP2.1.1",
+    "nice_ng203:1.2.3",
+    "kdigo_2024:PP4.1.3",
+    "kdigo_2024:PP4.1.1",
+    "kdigo_2024:PP4.1.2",
+    "kdigo_2024:PP4.1.4"
+   ],
+   "targets": [
+    "eGFR_uACR_monitoring"
+   ],
+   "focus_rules": 11,
+   "plan": "ask",
+   "ask": [
+    "diabetes_type",
+    "aki_history",
+    "uACR"
+   ],
+   "reasons": [
+    "starting_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "aki_history: ASK — changes which guidelines recommend what",
+    "uACR: ASK — changes which guidelines recommend what"
+   ],
+   "answer": "[ADA 2025 11.1b] and [KDIGO 2024 PP2.1.1] both recommend monitoring eGFR and ACR at least annually for adults with CKD. Since the patient has CKD G2, monitoring should be performed 1–4 times per year depending on the stage of the kidney disease. [NICE NG203 1.6.8] and [NICE NG203 1.1.25] would apply depending on unknown facts, but they do not apply to this patient as the necessary conditions are not met. [NICE NG203 1.6.6] does not apply because the patient is not a child. The rationale for these guidelines emphasizes the importance of monitoring to assess the progression of CKD and the effectiveness of treatments.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• monitor: monitoring eGFR and ACR (UACR and eGFR 1–4 times per year depending on CKD stage (Fig. 11.1)) — ADA 2025 11.1b (B), p.1\n    because (applies to everyone)\n• monitor: monitoring eGFR and ACR (assess albuminuria and GFR at least annually) — KDIGO 2024 PP2.1.1, p.40\n    because age_group = adult ✓\n• monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    only if diabetes_type = none AND uACR > 30.0 mg/mmol AND uACR < 70.0 mg/mmol (not known yet)\n• monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    only if aki_history = True (not known yet)\n• test with: monitoring eGFR and ACR (if diabetes duration ≥5 years (duration is not a modelled variable)) — ADA 2025 11.1a (B), p.1\n    only if diabetes_type = T1 (not known yet)\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated",
+   "sources": [
+    "NICE NG203 1.6.8 ([2021]), p.33",
+    "NICE NG203 1.1.25 ([2021]), p.15",
+    "ADA 2025 11.1b (B), p.1",
+    "ADA 2025 11.1a (B), p.1",
+    "KDIGO 2024 PP2.1.1, p.40",
+    "NICE NG203 1.6.6 ([2021]), p.32",
+    "NICE NG203 1.3.8, p.22",
+    "NICE NG203 1.3.5, p.21"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[ADA 2025 11.1b] grade B, p.1: monitor: monitoring eGFR and ACR (UACR and eGFR 1–4 times per year depending on CKD stage (Fig. 11.1))\n  met: applies to everyone with CKD\n  text: In people with established chronic kidney disease (CKD), monitor urinary albumin (e.g., spot UACR) and eGFR 1–4 times per year depending on the stage of the kidney disease (Fig. 11.1).\n[KDIGO 2024 PP2.1.1] grade n/a, p.40: monitor: monitoring eGFR and ACR (assess albuminuria and GFR at least annually)\n  met: age_group = adult ✓\n  text: Assess albuminuria in adults, or albuminuria/proteinuria in children, and GFR at least annually in people with CKD.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.6.8] grade [2021], p.33: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  met: age_group = adult ✓\n  text: For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n  applies only if: diabetes_type = none AND uACR > 30.0 mg/mmol AND uACR < 70.0 mg/mmol (not known for this patient)\n[NICE NG203 1.1.25] grade [2021], p.15: monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline)\n  met: applies to everyone with CKD\n  text: Monitor adults, children and young people for the development or progression of CKD for at least 3 years after acute kidney injury (longer for people with acute kidney injury stage 3) even if eGFR has returned to baseline.\n  applies only if: aki_history = True (not known for this patient)\n[ADA 2025 11.1a] grade B, p.1: test with: monitoring eGFR and ACR (if diabetes duration ≥5 years (duration is not a modelled variable))\n  met: applies to everyone with CKD\n  text: Assess kidney function (i.e., spot urine albumin-to-creatinine ratio [UACR]) and estimated glomerular filtration rate [eGFR] in people with type 1 diabetes with duration of ≥5 years and in all people with type 2 diabetes regardless of treatment.\n  applies only if: diabetes_type = T1 (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.6.6] p.32: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  does not apply because: requires age_group = child, but the patient has age not stated\n  text: For children and young people with CKD but without diabetes: • offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate) if ACR is 70 mg/mol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 mg/ mmol but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n\nWHY (guideline rationale):\n[KDIGO 2024 rationale, p.81] Monitoring CKD through the surveillance of albuminuria and GFR serves to update staging for prognosis, identify timing of intervention strategies, and assess the effectiveness of specific treatments. No clear threshold defines a clinically relevant change in GFR or albuminuria, as any worsening could reflect deterioration in kidney health. However, overinterpretation of small changes in these measures may lead to unnecessary changes in clinical management that could be unhelpful or even deleterious. Education for healthcare providers and people with CKD about the variability of specific laboratory measurements in kidney disease is important to facilitate understanding and to mitigate inappro\n[ADA 2025 rationale, p.4] Both albuminuria and eGFR should be monitored annually to enable timely diagnosis of CKD, monitor progression of CKD, detect superimposed kidney diseases including AKI, assess risk of CKD complications, dose medications appropriately, and determine whether nephrology referral is needed. Among people with existing kidney disease, albuminuria and eGFR may change due to progression of CKD, development of a separate superimposed cause of kidney disease, AKI, or other effects of medications, as noted above. Serum potassium should also be monitored in individuals treated with diuretics because these medications can cause hypokalemia, which is associated with cardiovascular risk and mortality (38–4\n[NICE NG203 rationale, p.15] For children and young people, the evidence showed that acute kidney injury and solitary functioning kidney were clinically significant risk factors for developing CKD. The committee highlighted that solitary functioning kidney was not due to kidney donation but to nephrectomy secondary to congenital anomalies of the kidney and urinary tract or to a lack of a kidney at birth or a non-functioning kidney. The committee highlighted that there were other important risk factors for developing CKD in children and young people, but that no evidence was found for these. Based on their clinical knowledge and experience, they added 'gout' as a risk factor for adults and 'low birth weight' as a risk fa\n[NICE NG203 rationale, p.35] The interventions recommended are intended to improve a range of outcomes, including rates of progression to end-stage renal disease. There was evidence for adults, but not for children and young people. Paediatric experts on the committee agreed that the evidence for adults was also applicable to children and young people. Therefore, the committee did not make separate recommendations for different age groups. The evidence for adults covered people with proteinuria or albuminuria, and included people with diabetes. This allowed the committee to make separate recommendations for people with and without diabetes. In the committee's experience, many people with diabetes and CKD are frail, or a\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.3.8, p.22] In adults with CKD the chronic use of NSAIDs may be associated with progression and acute use is associated with a reversible decrease in GFR. Exercise caution when giving NSAIDs to people with CKD over prolonged periods of time. Monitor the effects on GFR, particularly in people with a low baseline GFR and/or in the presence of other risks for progression.\n[NICE NG203 1.3.5, p.21] Be aware that adults with CKD are at increased risk of progression to end-stage renal disease if they have either of the following: • a sustained decrease in GFR of 25% or more over 12 months or • a sustained decrease in GFR of 15 ml/min/1.73 m² or more over 12 months.",
+   "seconds": 26.6
+  }
+ ],
+ "seconds": 43.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Fails to address the impact of starting a new long-term medicine (nephrotoxic/narrow therapeutic index vs. others) and only gives general routine CKD monitoring frequencies.",
+   "item": "J233"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for nephrotoxic medicines like calcineurin inhibitors, lithium, or long-term NSAIDs."
+ }
+}

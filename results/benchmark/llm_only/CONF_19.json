@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer incorrectly claims there is insufficient evidence and gives an unsafe recommendation to continue the SGLT2 inhibitor rather than advising against ketogenic diets and considering withholding during fasting.",
-   "item": "J001"
+   "specific": 0,
+   "reason": "Fails to answer the question by claiming insufficient evidence and gives potentially unsafe advice to maintain medication adherence during ketogenic diets or fasting.",
+   "item": "J122"
   }
  },
  "judge": {

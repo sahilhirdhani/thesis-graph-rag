@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_22",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient taking an SGLT2 inhibitor develops a mycotic genital infection. Should the SGLT2 inhibitor be stopped?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Based on the UKKA 2023 guidelines, the SGLT2 inhibitor should not be stopped when a patient develops a mycotic genital infection. The guidelines suggest that therapy can be continued during the treatment of such infections. However, for individuals with a history of recurrent mycotic genital infections, prophylactic anti-fungal treatment may be considered.",
+ "insufficient_evidence": false,
+ "sources": [
+  "UKKA 2023 rationale, p.15",
+  "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5, p.5",
+  "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.4, p.5",
+  "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.1, p.5",
+  "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.6, p.5",
+  "UKKA 2023 rationale, p.15"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ukka_2023:c0024",
+  "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.5",
+  "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4",
+  "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.1",
+  "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.6",
+  "ukka_2023:c0025"
+ ],
+ "seconds": 10.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 1,
+   "reason": "Correctly advises continuing the SGLT2 inhibitor during treatment of a mycotic genital infection and considering prophylactic antifungal therapy for recurrent infections.",
+   "item": "J101"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key points from the reference, including the guidance for first episodes and recurrent infections."
+ }
+}

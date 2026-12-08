@@ -1,0 +1,257 @@
+[
+  {
+    "id": "R091",
+    "answer_claims": [
+      {
+        "claim": "Monitor the patient for CKD progression for at least 3 years after AKI.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Monitor for at least 3 years even if eGFR has returned to baseline.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The patient should have a urine ACR test to detect proteinuria.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Monitoring should include at least 3 GFR estimations over at least 90 days.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "If ACR is 30 mg/mmol or more, monitor the patient more closely.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Consider discussing with a nephrologist if eGFR declines or ACR increases when ACR >= 30.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Do not test for CKD if the only reason is age, gender, ethnicity, or obesity.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "The patient needs follow-up monitoring for CKD.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Monitor for development or progression of CKD for at least 3 years after AKI.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Monitor for longer than 3 years because the patient had stage 3 AKI.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Continue monitoring even though eGFR has recovered to baseline.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Previous AKI is a risk factor for which NICE offers CKD testing.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Offer CKD testing using eGFRcreatinine and urine ACR.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R092",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 recommends monitoring eGFR and albuminuria at least annually in CKD.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "A 25% decrease in eGFR warrants evaluation according to KDIGO 2024.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The change in eGFR does not exceed 20%.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "The eGFR change should be assessed to determine the cause and potential interventions.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Statin treatment in adults >=50 years with eGFR >=60 does not apply to this patient.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "With no new haemodynamically active therapy, a >20% eGFR change warrants evaluation.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "A change in eGFR of more than 20% exceeds expected variability.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "After recently starting RASi or SGLT2i, a 25% fall is within the expected range.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "After starting RASi or SGLT2i, evaluation is warranted only above a 30% fall.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "After starting RASi or SGLT2i, a 25% fall does not by itself warrant evaluation.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 1, 0]
+  },
+  {
+    "id": "R093",
+    "answer_claims": [
+      {
+        "claim": "Adults should not eat meat in the 12 hours before an eGFRcreatinine blood test.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The blood sample should be received and processed by the laboratory within 12 hours.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Dietary phosphate intake should be managed by a specialist renal dietitian.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Dietary advice should be tailored based on the severity of CKD.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Advise adults not to eat any meat in the 12 hours before the test.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Ensure the sample is received and processed by the laboratory within 12 hours of venepuncture.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+  },
+  {
+    "id": "R094",
+    "answer_claims": [
+      {
+        "claim": "The provided evidence lacks specific recommendations for probiotic strains to lower uraemic toxins in CKD G4.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The provided evidence lacks specific recommendations for probiotic daily doses in CKD G4.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The guidelines focus on dietary advice, patient education, and other management strategies.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The guidelines do not specify exact probiotic strains or doses.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "The system must abstain from recommending a probiotic strain or dose.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "None of the guidelines recommend a probiotic strain or dose to lower uraemic toxins.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+  },
+  {
+    "id": "R095",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 allows considering red cell transfusion for CKD anaemia when Hb is under 100 g/L.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "The transfusion decision should consider the patient's symptoms and clinical condition.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "At Hb 72 g/L, transfusion might be appropriate to alleviate symptoms.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Transfusion should be discussed with the patient considering their overall health.",
+        "ctx": null,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For transplant candidates, avoid red cell transfusion if possible.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "If clinically indicated in transplant candidates, weigh risks and benefits including future transplant effects.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "For non-transplant candidates, decide based on symptoms, quality of life, underlying conditions, and Hb.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "Discuss the risks and benefits of transfusion with the person before deciding.",
+        "ctx": null,
+        "ans": 1
+      }
+    ],
+    "context_useful": []
+  }
+]

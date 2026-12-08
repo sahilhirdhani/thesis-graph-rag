@@ -96,9 +96,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "The answer accurately distinguishes between NICE NG203's requirement for prior SGLT2 inhibitor therapy and ADA/KDIGO's support for starting finerenone directly alongside normal potassium monitoring.",
-   "item": "J247"
+   "score": 1,
+   "specific": 0,
+   "reason": "Covers the SGLT2i and potassium conditions across ADA, KDIGO, and NICE, though it is slightly imprecise about initiating SGLT2i first under NICE.",
+   "item": "J163"
   }
  },
  "judge": {

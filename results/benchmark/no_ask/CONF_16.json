@@ -132,9 +132,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "It correctly advises continuing the ACEi without dose reduction for a <30% creatinine rise without volume depletion, though it omits checking potassium (<6.0) and managing volume depletion if present.",
-   "item": "J055"
+   "score": 2,
+   "specific": 1,
+   "reason": "Accurately states that both NICE NG203 and ADA 2025 support continuing the ACE inhibitor without dose reduction for a creatinine rise under 30% in the absence of volume depletion.",
+   "item": "J202"
   }
  },
  "judge": {

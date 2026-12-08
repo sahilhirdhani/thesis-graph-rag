@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Fails to answer the question by falsely stating that KDIGO 2024 does not specify a serum bicarbonate threshold (<18 mmol/L).",
-   "item": "J070"
+   "specific": 0,
+   "reason": "The answer falsely claims that KDIGO 2024 does not specify a serum bicarbonate threshold, contradicting the guideline's <18 mmol/L threshold for considering treatment in adults.",
+   "item": "J099"
   }
  },
  "judge": {

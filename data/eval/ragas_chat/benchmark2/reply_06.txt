@@ -1,0 +1,197 @@
+[
+  {
+    "id": "R026",
+    "answer_claims": [
+      {
+        "claim": "For acute gout, low-dose colchicine or intra-articular/oral glucocorticoids are preferred over NSAIDs.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "UKKA 2023 hypoglycaemia guideline does not apply without starting an SGLT-2 inhibitor.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Uric acid-lowering therapy should be considered after a first gout episode in CKD G3a.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Uric acid-lowering therapy is particularly considered if no avoidable precipitant or serum uric acid >9 mg/dl.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Treat the flare with low-dose colchicine or glucocorticoids rather than NSAIDs.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Urate-lowering therapy is less clearly indicated.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Address the precipitant as PP3.14.1 emphasises other situations.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 1, 1]
+  },
+  {
+    "id": "R027",
+    "answer_claims": [
+      {
+        "claim": "A single abnormal eGFR or ACR result does not diagnose CKD.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "CKD should be monitored via albuminuria and GFR surveillance at least annually in adults.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Worsening albuminuria or GFR could reflect deterioration in kidney health.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Overinterpretation of small changes may cause unnecessary changes in clinical management.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "A single abnormal result should be evaluated but does not definitively diagnose CKD.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "A single abnormal result could be due to AKI or AKD.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "CKD cannot be diagnosed from a single abnormal eGFR or ACR result.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Chronicity should not be assumed because it may reflect recent AKI or AKD.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Chronicity requires at least 3 months.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R028",
+    "answer_claims": [
+      {
+        "claim": "Over-the-counter medicines and herbal remedies should be reviewed and limited in CKD due to harm.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The guideline emphasizes educating patients about the risks and benefits of medications.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Patients are encouraged to inform prescribers about their kidney disease status.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Review and limit over-the-counter medicines and dietary or herbal remedies that may harm people with CKD.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R029",
+    "answer_claims": [
+      {
+        "claim": "The evidence does not provide the patient's current eGFR or eGFR decline status.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Adults with CKD and persistent invisible haematuria should be offered a renal ultrasound scan.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Ultrasound is also recommended if eGFR is under 30, with obstruction, PKD history, or biopsy.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Investigate for urinary tract malignancy if in an appropriate age group.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Follow up annually with repeat haematuria, ACR, GFR and BP testing while haematuria persists.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 1, 1, 0, 0]
+  },
+  {
+    "id": "R030",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 advises offering dietary potassium intake advice appropriate to CKD severity.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Advise limiting bioavailable potassium foods in CKD G3-G5 with hyperkalemia history or risk.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Emergent hyperkalemia warrants an individualized approach with dietary and pharmacologic interventions.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For CKD G3-G5 with hyperkalaemia history, limit foods rich in bioavailable potassium like processed foods.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Without hyperkalaemia or in earlier stages, no routine restriction is needed.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Give dietary advice on potassium appropriate to CKD severity.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 1, 0, 0, 1, 0]
+  }
+]

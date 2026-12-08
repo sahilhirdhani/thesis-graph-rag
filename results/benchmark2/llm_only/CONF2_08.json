@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_08",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "How often should haemoglobin be monitored in a person with anaemia of CKD who is on ESA therapy?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, haemoglobin should be monitored at least every 4 weeks during the initial phase of erythropoiesis-stimulating agent (ESA) therapy, and then every 8 weeks once the target haemoglobin level is achieved and maintained. However, the KDIGO 2024 guideline does not provide specific recommendations on the frequency of haemoglobin monitoring for ESA therapy, focusing more on the overall management of anaemia in CKD. Therefore, the NICE guideline is the primary source for this recommendation.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 16.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer gives a clear monitoring schedule that captures the induction frequency (up to 4 weeks) but states maintenance monitoring as every 8 weeks rather than 1 to 3 months and omits post-adjustment monitoring.",
+   "item": "J201"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific intervals for the maintenance phase and mentions KDIGO guidelines, which are not relevant to the question."
+ }
+}

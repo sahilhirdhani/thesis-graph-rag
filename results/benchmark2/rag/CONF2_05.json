@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_05",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD stage 4 has hyperphosphataemia despite dietary measures. Which phosphate binder should be offered first?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The passages do not provide specific recommendations for the first phosphate binder to be offered to an adult with CKD stage 4 and hyperphosphataemia despite dietary measures. The guidelines suggest optimizing diet and dialysis before starting phosphate binders, but do not specify which type of phosphate binder to use first.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.11.5, p.59",
+  "NICE NG203 rationale, p.63",
+  "NICE NG203 1.11.16, p.61",
+  "NICE NG203 1.11.17, p.62",
+  "NICE NG203 1.11.8, p.60",
+  "NICE NG203 1.11.11, p.60"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.11.5",
+  "nice_ng203:c0031",
+  "nice_ng203:1.11.16",
+  "nice_ng203:1.11.17",
+  "nice_ng203:1.11.8",
+  "nice_ng203:1.11.11"
+ ],
+ "seconds": 9.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer declines to provide a recommendation, failing to identify calcium acetate or sevelamer carbonate based on calcium and PTH levels.",
+   "item": "J262"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer does not provide a specific recommendation for the first phosphate binder to use, which is a key point from the reference."
+ }
+}

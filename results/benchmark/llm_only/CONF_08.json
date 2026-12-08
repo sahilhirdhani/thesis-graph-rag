@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer provides the KDIGO 2024 monitoring timeframe of 2-4 weeks, which is accurate, but omits the ADA 2025 (7-14 days) and NICE NG203 (1-2 weeks) recommendations.",
-   "item": "J130"
+   "specific": 1,
+   "reason": "Correctly gives the KDIGO 2–4 week window, but omits the ADA (7–14 days) and NICE (1–2 weeks) timeframes.",
+   "item": "J170"
   }
  },
  "judge": {

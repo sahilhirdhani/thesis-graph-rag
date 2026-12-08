@@ -1,0 +1,202 @@
+[
+  {
+    "id": "R061",
+    "answer_claims": [
+      {
+        "claim": "Vadadustat is recommended for symptomatic anaemia from CKD in adults on maintenance dialysis.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Androgens are not recommended to treat anaemia of CKD.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Roxadustat is an option for CKD stage 3–5 not on dialysis without iron deficiency.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Vadadustat is an option for adults on maintenance dialysis.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 0]
+  },
+  {
+    "id": "R062",
+    "answer_claims": [
+      {
+        "claim": "Maintain aspirational Hb range between 100 and 120 g/litre for people aged 2 and over.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "If haemoglobin is <105 g/L, investigate the cause and adjust ESA dose and frequency.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Because haemoglobin is <110 g/L, the <105 g/L adjustment recommendation does not apply.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Agree the route of ESA administration considering preferences, efficacy, and cost.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Test to diagnose iron deficiency and iron therapy responsiveness every 3 months on haemodialysis.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Monitor iron status using serum ferritin, percentage hypochromic red blood cells, or reticulocyte Hb.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "If eGFR is unknown, further monitoring and testing may depend on actual eGFR.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "This is classified as ESA resistance.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "ESA resistance means aspirational Hb not achieved despite >=300 IU/kg/week subcutaneous epoetin, other causes excluded.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Consider referring to a haematology service because an underlying haematological disorder is suspected.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R063",
+    "answer_claims": [
+      {
+        "claim": "Kidney biopsy is suggested as an acceptable, safe diagnostic test to evaluate CKD cause.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Kidney biopsy helps guide treatment decisions when clinically appropriate.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Guidelines emphasize considering potential benefits and harms, including low complication risk.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Pursuing biopsy should be a shared decision based on diagnostic and prognostic utility.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "KDIGO suggests kidney biopsy as an acceptable, safe diagnostic test to evaluate CKD cause.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Kidney biopsy guides treatment decisions when clinically appropriate (2D).",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 0, 1, 1, 1, 1]
+  },
+  {
+    "id": "R064",
+    "answer_claims": [
+      {
+        "claim": "ESAs need not be given if comorbidities or prognosis likely negate benefits.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "A trial of anaemia correction is suggested when uncertainty exists about prognosis negating benefit.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The clinician's prognosis assessment negates the trial recommendation, so ESA treatment should not be given.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "ESAs need not be administered.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+  },
+  {
+    "id": "R065",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 recommends NOACs over warfarin in CKD and atrial fibrillation.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "NOACs have more predictable pharmacokinetics and lower intracranial hemorrhage risk.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "The choice should consider patient GFR and specific NOAC dosing requirements.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Careful dose adjustment is needed for NOACs.",
+        "ctx": null,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "In CKD G1–G4, use a NOAC in preference to warfarin.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Adjust NOAC dose for GFR and use extra caution at G4.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "At CKD G5 / dialysis, there is no preference recommendation for NOACs.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "At G5, any NOAC requires GFR-based dose adjustment with caution.",
+        "ctx": null,
+        "ans": 1
+      }
+    ],
+    "context_useful": []
+  }
+]

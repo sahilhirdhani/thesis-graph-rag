@@ -1,0 +1,76 @@
+[
+  {
+    "id": "R201",
+    "answer_claims": [
+      {"claim": "NICE NG203 1.10.3 recommends monitoring Hb every 2 to 4 weeks in induction phase.", "ctx": 1, "ref": 1},
+      {"claim": "NICE NG203 1.10.3 recommends monitoring Hb every 1 to 3 months in maintenance phase.", "ctx": 1, "ref": 0},
+      {"claim": "If on ESA therapy, monitor Hb every 2 to 4 weeks in induction phase.", "ctx": 1, "ref": 1},
+      {"claim": "If on ESA therapy, monitor Hb every 1 to 3 months in maintenance phase.", "ctx": 1, "ref": 0},
+      {"claim": "Monitor Hb more frequently after an ESA dose adjustment.", "ctx": 1, "ref": 0},
+      {"claim": "If ESA trial carried out, assess effectiveness and continuation after an agreed interval.", "ctx": 1, "ref": 0},
+      {"claim": "If the patient is not on ESA therapy, the recommendation does not apply.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Monitor haemoglobin every 2 to 4 weeks per NICE 1.10.3.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R202",
+    "answer_claims": [
+      {"claim": "The evidence lacks specific recommendations for offering bisphosphonates to adults with CKD and eGFR < 30.", "ctx": 0, "ref": 1},
+      {"claim": "NICE NG203 1.12.3 suggests bisphosphonates for osteoporosis in adults with GFR >= 30.", "ctx": 0, "ref": 1},
+      {"claim": "NICE NG203 1.12.3 does not apply to this patient.", "ctx": 0, "ref": 1},
+      {"claim": "KDIGO 2024 R3.15.1.2 recommends statins for adults >= 50 with CKD and eGFR >= 60.", "ctx": 0, "ref": 0},
+      {"claim": "Given eGFR below 30, clinicians should consider bone mineral density and fracture risk.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "NICE NG203's bisphosphonate recommendation covers only GFR 30 or above.", "ctx": 0, "ans": 1},
+      {"claim": "NICE NG203 does not recommend bisphosphonates at CKD G4 to G5.", "ctx": 0, "ans": 1},
+      {"claim": "Seek specialist advice regarding bisphosphonates at G4 to G5.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R203",
+    "answer_claims": [
+      {"claim": "NICE NG203 1.12.4 advises against routinely offering vitamin D supplementation for CKD-MBD in CKD G3b.", "ctx": 1, "ref": 1},
+      {"claim": "The patient is not deficient in vitamin D and has unstated eGFR.", "ctx": 1, "ref": 0},
+      {"claim": "The patient does not meet criteria for other vitamin D guidelines.", "ctx": 1, "ref": 0},
+      {"claim": "Vitamin D supplements are not recommended for this patient.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Do not routinely offer vitamin D supplementation to manage or prevent CKD-MBD per NICE 1.12.4.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 0, 0, 0]
+  },
+  {
+    "id": "R204",
+    "answer_claims": [
+      {"claim": "Insufficient evidence exists to determine if anaemia of CKD should be assumed.", "ctx": 0, "ref": 0},
+      {"claim": "Insufficient evidence exists to determine if erythropoietin levels should be measured.", "ctx": 0, "ref": 0},
+      {"claim": "The patient's haemoglobin level and need for ESA therapy are not specified.", "ctx": 0, "ref": 0},
+      {"claim": "NICE NG203 recommends monitoring iron stores every 1 to 3 months using serum ferritin.", "ctx": 1, "ref": 0},
+      {"claim": "If the patient is on haemodialysis, % HRC or CHr should be used instead.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Anaemia of CKD should not be assumed.", "ctx": 1, "ans": 0},
+      {"claim": "With eGFR above 60, anaemia is unlikely caused by CKD, so investigate other causes.", "ctx": 1, "ans": 0},
+      {"claim": "Do not routinely measure erythropoietin levels for diagnosing or managing anaemia of CKD.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+  },
+  {
+    "id": "R205",
+    "answer_claims": [
+      {"claim": "NICE NG203 1.1.8 recommends repeating eGFR within 2 weeks to confirm eGFR < 60 in untested adults.", "ctx": 1, "ref": 1},
+      {"claim": "If the patient has not been previously tested, this recommendation applies.", "ctx": 1, "ref": 1},
+      {"claim": "If already tested, repeating the test does not apply and other monitoring strategies apply.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Repeat the eGFR test within 2 weeks to confirm it.", "ctx": 1, "ans": 1},
+      {"claim": "Allow for about ±5% biological and analytical variability of serum creatinine.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  }
+]

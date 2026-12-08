@@ -1,0 +1,48 @@
+{
+ "case_id": "GRAPH2_01",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 58-year-old had stage 3 acute kidney injury 6 months ago; his eGFR has returned to baseline. According to NICE NG203, does he need follow-up for CKD, for how long, and with which tests?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence is provided to determine the specific follow-up requirements for the patient. According to [NICE NG203 1.1.25], the patient should be monitored for at least 3 years after acute kidney injury stage 3. However, the guidelines do not specify the exact tests or frequency of follow-up for a patient whose eGFR has returned to baseline.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.1.25, p.15",
+  "KDIGO 2024 rationale, p.87",
+  "NICE NG203 1.5.5, p.25",
+  "NICE NG203 1.3.5, p.21",
+  "NICE NG203 1.1.8, p.8",
+  "KDIGO 2024 PP2.1.3, p.40"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.1.25",
+  "kdigo_2024:c0144",
+  "nice_ng203:1.5.5",
+  "nice_ng203:1.3.5",
+  "nice_ng203:1.1.8",
+  "kdigo_2024:PP2.1.3"
+ ],
+ "seconds": 12.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "Correctly notes monitoring for at least 3 years after stage 3 AKI, but fails to specify monitoring longer than 3 years or testing with eGFRcreatinine and ACR.",
+   "item": "J052"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific mention of CKD testing with eGFRcreatinine and ACR."
+ }
+}

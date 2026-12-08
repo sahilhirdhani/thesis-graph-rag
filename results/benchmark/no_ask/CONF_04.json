@@ -127,8 +127,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly states that ADA 2025 and KDIGO 2024 require a uACR >= 25 mg/mmol to initiate an SGLT2 inhibitor in patients with type 2 diabetes.",
-   "item": "J138"
+   "specific": 0,
+   "reason": "The answer incorrectly claims that ADA 2025 and KDIGO 2024 require a uACR of 25 mg/mmol or more in patients with T2D (they recommend SGLT2i for T2D with CKD regardless of albuminuria when eGFR >=20), and leaves the decision conditional.",
+   "item": "J061"
   }
  },
  "judge": {

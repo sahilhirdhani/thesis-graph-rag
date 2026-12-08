@@ -1,0 +1,48 @@
+{
+ "case_id": "GRAPH2_05",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 34-year-old woman with type 2 diabetes and CKD (eGFR 50, uACR 40 mg/mmol) is about to start an SGLT2 inhibitor. According to UKKA 2023, what counselling should she receive about genital infections and pregnancy?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specifically address the counselling points about genital infections and pregnancy for a patient with type 2 diabetes and CKD who is starting an SGLT2 inhibitor. The guidelines focus on the indications for starting SGLT2 inhibitors in patients with type 2 diabetes and CKD but do not provide detailed advice on counselling regarding genital infections or pregnancy.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 11.5b, p.2",
+  "ADA 2025 11.5a, p.2",
+  "ADA 2024 11.5a, p.2",
+  "ADA 2024 rationale, p.6",
+  "ADA 2025 rationale, p.7",
+  "UKKA 2023 use.people_with_type_2_dm.1, p.3"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:11.5b",
+  "ada_2025:11.5a",
+  "ada_2024:11.5a",
+  "ada_2024:c0027",
+  "ada_2025:c0028",
+  "ukka_2023:use.people_with_type_2_dm.1"
+ ],
+ "seconds": 11.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Fails to answer the question and falsely claims the UKKA 2023 guidelines do not address genital infection and pregnancy counselling.",
+   "item": "J106"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by stating that the guidelines do not address the counselling points, when in fact they do provide specific advice."
+ }
+}

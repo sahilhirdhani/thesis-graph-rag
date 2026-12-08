@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer misstates KDIGO 2024's systolic blood pressure target as <130/80 mmHg instead of <120 mmHg and omits the ACR-dependent targets and frailty considerations.",
-   "item": "J042"
+   "specific": 1,
+   "reason": "Misstates both NICE (ignores ACR and frailty stratification) and KDIGO (cites <130/80 mmHg instead of <120 mmHg systolic) targets.",
+   "item": "J015"
   }
  },
  "judge": {

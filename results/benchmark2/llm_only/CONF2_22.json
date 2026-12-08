@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_22",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient taking an SGLT2 inhibitor develops a mycotic genital infection. Should the SGLT2 inhibitor be stopped?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UK Kidney Association 2023 SGLT2 inhibitor guideline, mycotic genital infections are not a specific reason to discontinue SGLT2 inhibitors. However, KDIGO 2024 and NICE NG203 do not provide specific recommendations on discontinuing SGLT2 inhibitors due to mycotic infections. Therefore, the decision should be based on clinical judgment and the severity of the infection.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 13.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "Correctly notes mycotic genital infections are not a reason to stop the SGLT2 inhibitor per UKKA, but misses the specific guidance for first vs. recurrent episodes (antifungal treatment and 6-month prophylactic review) and leaves the decision open.",
+   "item": "J185"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key points about handling first episodes and recurrent infections as outlined in the reference."
+ }
+}

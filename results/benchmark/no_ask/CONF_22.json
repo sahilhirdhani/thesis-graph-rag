@@ -85,9 +85,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "Accurately covers both KDIGO and NICE recommendations for low-dose aspirin/antiplatelet therapy in CKD with established cardiovascular disease, including bleeding risk.",
-   "item": "J028"
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer correctly supports low-dose aspirin for established ischemic cardiovascular disease and notes bleeding risk, but omits the distinction when established ischemic CVD is not present.",
+   "item": "J045"
   }
  },
  "judge": {

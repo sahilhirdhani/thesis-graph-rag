@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately states the 800 micrograms/litre upper limit of serum ferritin under NICE NG203.",
-   "item": "J160"
+   "specific": 1,
+   "reason": "Accurately identifies the 800 micrograms/litre upper limit of serum ferritin from NICE NG203 with a clear directive.",
+   "item": "J127"
   }
  },
  "judge": {

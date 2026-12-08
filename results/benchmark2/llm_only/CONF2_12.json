@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_12",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD has osteoporosis. Can a bisphosphonate be offered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence from the provided guidelines addresses the specific interaction between bisphosphonate use in adults with CKD and osteoporosis. Guidelines for CKD management, such as KDIGO 2024 and NICE NG203, do not provide specific recommendations on bisphosphonate use in this context.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly states NICE NG203 lacks recommendations on bisphosphonates in CKD rather than distinguishing eGFR >= 30 (offer bisphosphonates) versus eGFR < 30 (seek specialist advice).",
+   "item": "J148"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific eGFR threshold recommendations but does not contradict the reference."
+ }
+}

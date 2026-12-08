@@ -189,8 +189,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly states that an ACEi or ARB should not be started for primary prevention of CKD at a uACR below the 30 mg/g (3 mg/mmol) threshold when blood pressure and eGFR are normal.",
-   "item": "J001"
+   "specific": 1,
+   "reason": "The answer accurately concludes that the patient should not be started on an ACE inhibitor or ARB for primary prevention given their normal BP, eGFR, and uACR <30 mg/g.",
+   "item": "J026"
   }
  },
  "judge": {

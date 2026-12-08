@@ -1,0 +1,17 @@
+[
+  {"id": "J031", "score": 0, "specific": 0, "reason": "It wrongly claims the guidelines do not specify a blood pressure target for a 10-year-old and omits the NICE ACR-dependent target."},
+  {"id": "J032", "score": 1, "specific": 1, "reason": "It correctly advises continuing the ACE inhibitor at eGFR < 30 per KDIGO, though it fabricates a baseline eGFR change calculation and misses the hyperkalaemia condition."},
+  {"id": "J033", "score": 1, "specific": 1, "reason": "It correctly states that NICE NG203 does not recommend androgens, but completely misses the key recommendation to treat clinically relevant secondary hyperparathyroidism."},
+  {"id": "J034", "score": 1, "specific": 1, "reason": "It correctly notes that androgens are not recommended for anaemia of CKD, but falsely claims NICE lacks specific guidance and omits treating secondary hyperparathyroidism."},
+  {"id": "J035", "score": 1, "specific": 0, "reason": "It correctly states bisphosphonates can be offered if GFR >= 30, but omits guidance for eGFR < 30 (not recommended in G4-G5, seek specialist advice)."},
+  {"id": "J036", "score": 0, "specific": 1, "reason": "It falsely states that the decline does not meet NICE's criteria for accelerated progression and ignores the increased risk of end-stage renal disease."},
+  {"id": "J037", "score": 0, "specific": 0, "reason": "It incorrectly claims the supplements may be considered in certain cases and that guidelines lack clear recommendations, contradicting NICE's explicit recommendation against prescribing them."},
+  {"id": "J038", "score": 1, "specific": 1, "reason": "It correctly identifies intravenous iron as the preferred route, but misses the specific high-dose, low-frequency regimen recommended for non-haemodialysis patients."},
+  {"id": "J039", "score": 0, "specific": 0, "reason": "It falsely states KDIGO 2024 does not apply to CKD G3b and completely misses the recommendation to follow radiology societies' consensus statements for GFR < 60."},
+  {"id": "J040", "score": 0, "specific": 0, "reason": "It completely fails to answer whether anaemia of CKD should be assumed at eGFR 70 or whether erythropoietin levels should be measured."},
+  {"id": "J041", "score": 0, "specific": 0, "reason": "It fails to identify ESA resistance and omits considering referral to a haematology service."},
+  {"id": "J042", "score": 2, "specific": 1, "reason": "It covers offering alfacalcidol or calcitriol when symptoms persist despite corrected vitamin D deficiency at GFR < 30 and monitoring serum calcium and phosphate."},
+  {"id": "J043", "score": 0, "specific": 0, "reason": "It falsely states NICE NG203 has no specific follow-up recommendation after AKI recovery, missing the mandatory >= 3-year monitoring with eGFR and ACR."},
+  {"id": "J044", "score": 2, "specific": 1, "reason": "It correctly states that NICE NG203 does not recommend using age, ethnicity, or obesity alone as reasons to test for CKD."},
+  {"id": "J045", "score": 1, "specific": 1, "reason": "It correctly states the guidelines say not to prescribe these supplements as adjuvants, though it is unnecessarily contradictory in its opening phrasing."}
+]

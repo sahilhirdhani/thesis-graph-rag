@@ -106,8 +106,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Gives a general 1–4 times per year range from ADA 11.1b rather than specifying the 3 visits/year recommendation for stable G3a A3.",
-   "item": "J275"
+   "specific": 0,
+   "reason": "Gives a vague range of 1–4 times per year rather than the specific ADA recommendation of 3 visits per year for stable G3a A3 CKD.",
+   "item": "J133"
   }
  },
  "judge": {

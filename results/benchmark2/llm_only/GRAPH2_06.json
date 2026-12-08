@@ -1,0 +1,33 @@
+{
+ "case_id": "GRAPH2_06",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A haemodialysis patient with anaemia of CKD has not reached the aspirational Hb range despite 320 IU/kg per week of subcutaneous epoetin; intercurrent illness and blood loss have been excluded, and a haematological disorder is suspected. Per NICE NG203, how is this classified and what should be considered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203 (2023), this scenario would classify the patient's anaemia as refractory or unresponsive to standard therapy. The guideline recommends considering additional factors such as iron status, vitamin B12 and folate levels, and the presence of chronic inflammation. Further investigation and management, including possible adjustments in epoetin dose or the addition of intravenous iron, should be considered.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer misclassifies the condition instead of identifying it as ESA resistance and omits considering a referral to a haematology service.",
+   "item": "J029"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific classification of ESA resistance and the recommendation to refer to a haematology service."
+ }
+}

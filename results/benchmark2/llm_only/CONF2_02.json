@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_02",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD be screened for malnutrition, and how often, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024 (Recommendation 2.2.1), patients with CKD should be screened for malnutrition. Screening should be performed at least annually, or more frequently if there are clinical indications of malnutrition.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "The answer incorrectly recommends annual screening for all CKD patients rather than twice-yearly screening specifically for high-risk groups (G4–G5, age > 65, or symptoms of malnutrition).",
+   "item": "J018"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific conditions and frequency for CKD G4–G5, age > 65, or weight loss/frailty/poor appetite."
+ }
+}

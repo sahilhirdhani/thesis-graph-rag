@@ -34,9 +34,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "The answer correctly states the NICE NG203 threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD, despite a slightly contradictory second sentence.",
-   "item": "J128"
+   "score": 1,
+   "specific": 1,
+   "reason": "Identifies the 110 g/litre threshold for adults, though it omits the pediatric threshold and falsely claims the guideline lacks a specific threshold.",
+   "item": "J168"
   }
  },
  "judge": {

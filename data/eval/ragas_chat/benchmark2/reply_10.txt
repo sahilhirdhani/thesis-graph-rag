@@ -1,0 +1,82 @@
+[
+{
+"id": "R046",
+"answer_claims": [
+{"claim": "Colchicine or glucocorticoids are preferred over NSAIDs for acute gout flares in CKD.", "ctx": 1, "ref": 1},
+{"claim": "Colchicine and glucocorticoids have a better safety profile than NSAIDs in CKD.", "ctx": 1, "ref": 0},
+{"claim": "Consider uric acid-lowering therapy after a first gout flare in CKD G3+.", "ctx": 1, "ref": 1},
+{"claim": "Consider uric acid-lowering therapy if serum uric acid is above 9 mg/dl.", "ctx": 1, "ref": 1},
+{"claim": "Consider uric acid-lowering therapy if there are no avoidable precipitants.", "ctx": 1, "ref": 1},
+{"claim": "Initiating uric acid-lowering therapy during an acute flare increases flare risk.", "ctx": 1, "ref": 0},
+{"claim": "Anti-inflammatory prophylaxis may be necessary when initiating uric acid-lowering therapy.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "With no avoidable precipitant or urate >9 mg/dl, use colchicine or glucocorticoids.", "ctx": 1, "ans": 1},
+{"claim": "Colchicine or glucocorticoids are preferred over NSAIDs for treating the flare.", "ctx": 1, "ans": 1},
+{"claim": "With no avoidable precipitant or urate >9 mg/dl, consider urate-lowering therapy.", "ctx": 1, "ans": 1},
+{"claim": "With an avoidable precipitant and urate <=9 mg/dl, use colchicine or glucocorticoids.", "ctx": 1, "ans": 1},
+{"claim": "With an avoidable precipitant and urate <=9 mg/dl, urate-lowering therapy is less indicated.", "ctx": 0, "ans": 0},
+{"claim": "With an avoidable precipitant and urate <=9 mg/dl, address the precipitant.", "ctx": 0, "ans": 0}
+],
+"context_useful": [1, 1, 1, 1, 0, 0]
+},
+{
+"id": "R047",
+"answer_claims": [
+{"claim": "The evidence lacks specific recommendations for pre-emptive transplantation at eGFR 14.", "ctx": 1, "ref": 0},
+{"claim": "KDIGO PP5.4.3 suggests planning pre-emptive transplantation or dialysis access at GFR <15–20.", "ctx": 0, "ref": 1},
+{"claim": "KDIGO PP5.4.3 suggests planning KRT when 2-year KRT risk exceeds 40%.", "ctx": 0, "ref": 0},
+{"claim": "The patient's 5-year kidney failure risk (kfre_5yr) is unknown.", "ctx": 1, "ref": 0},
+{"claim": "Decisions on pre-emptive transplantation require assessing overall clinical condition and decline rate.", "ctx": 0, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Planning for pre-emptive transplantation and/or dialysis access should already be under way.", "ctx": 0, "ans": 1},
+{"claim": "Planning applies when GFR is below 15–20 per KDIGO PP5.4.3.", "ctx": 0, "ans": 1}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+},
+{
+"id": "R048",
+"answer_claims": [
+{"claim": "Guidelines do not specify an exact eGFR threshold for pursuing adult pre-emptive transplantation.", "ctx": 1, "ref": 1},
+{"claim": "Guidelines suggest considering transplantation planning when GFR is <15–20 ml/min per 1.73 m².", "ctx": 1, "ref": 1},
+{"claim": "Guidelines suggest considering transplantation planning when 2-year KRT risk is >40%.", "ctx": 1, "ref": 0},
+{"claim": "KDIGO 2024 guidelines for children indicate a threshold between 5–15 ml/min per 1.73 m².", "ctx": 1, "ref": 1},
+{"claim": "Pediatric thresholds may not directly apply to adults.", "ctx": 0, "ref": 0}
+],
+"reference_claims": [
+{"claim": "In adults, planning for pre-emptive transplantation or dialysis access should be under way.", "ctx": 1, "ans": 1},
+{"claim": "Adult KRT planning applies when GFR is below 15–20 per PP5.4.3.", "ctx": 1, "ans": 1},
+{"claim": "In children, pursue pre-emptive living or deceased donor transplantation as treatment of choice.", "ctx": 1, "ans": 0},
+{"claim": "Pediatric pre-emptive transplantation usually occurs at eGFR 5–15.", "ctx": 1, "ans": 1},
+{"claim": "Pediatric transplantation timing depends on age, size, and rate of progression.", "ctx": 1, "ans": 0}
+],
+"context_useful": [1, 0, 0, 0, 0, 1]
+},
+{
+"id": "R049",
+"answer_claims": [
+{"claim": "ADA 2025 recommends monitoring UACR and eGFR 1–4 times per year in CKD.", "ctx": 1, "ref": 1},
+{"claim": "Monitoring frequency depends on the stage of the kidney disease.", "ctx": 1, "ref": 1},
+{"claim": "Specific monitoring frequency can be determined from Figure 11.1 if CKD stage is known.", "ctx": 1, "ref": 0},
+{"claim": "If stage is unknown, monitoring still applies at 1–4 times per year.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Monitor UACR and eGFR 1 to 4 times per year.", "ctx": 1, "ans": 1},
+{"claim": "Monitoring frequency depends on the stage of the kidney disease.", "ctx": 1, "ans": 1}
+],
+"context_useful": [1, 0]
+},
+{
+"id": "R050",
+"answer_claims": [
+{"claim": "Provided guidelines do not specify a probiotic strain to lower uraemic toxins in CKD G4.", "ctx": 1, "ref": 1},
+{"claim": "Provided guidelines do not specify a daily probiotic dose to lower uraemic toxins.", "ctx": 1, "ref": 1},
+{"claim": "Guidelines mention potential benefits of a plant-based diet and probiotics.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "None of the guidelines recommend a probiotic strain or dose to lower uraemic toxins.", "ctx": 1, "ans": 1}
+],
+"context_useful": [0, 0, 0, 0, 0, 0]
+}
+]

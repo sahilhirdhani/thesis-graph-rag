@@ -209,8 +209,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately advises not modifying the ACEi dose based on both the <25% eGFR drop and <30% creatinine rise thresholds and recommends repeating labs in 1–2 weeks.",
-   "item": "J025"
+   "specific": 1,
+   "reason": "Accurately concludes not to modify the ACEi dose since the eGFR drop (<25%) and creatinine rise (<30%) are within acceptable limits, and recommends repeating labs in 1–2 weeks.",
+   "item": "J013"
   }
  },
  "judge": {

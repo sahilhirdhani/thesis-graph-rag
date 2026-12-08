@@ -125,8 +125,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly recommends initiating an SGLT2 inhibitor across both diabetes and non-diabetes scenarios and accurately cites the relevant KDIGO, UKKA, and ADA guidelines.",
-   "item": "J121"
+   "specific": 1,
+   "reason": "The answer recommends initiating an SGLT2 inhibitor while accurately covering the guideline positions for both patients with type 2 diabetes and those without diabetes.",
+   "item": "J042"
   }
  },
  "judge": {

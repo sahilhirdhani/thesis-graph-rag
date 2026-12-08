@@ -86,8 +86,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly notes that both KDIGO and NICE support low-dose aspirin/antiplatelet therapy for secondary prevention in CKD with established ischemic CVD while noting the increased bleeding risk.",
-   "item": "J059"
+   "specific": 1,
+   "reason": "The answer accurately confirms that both KDIGO and NICE support low-dose aspirin/antiplatelet therapy for secondary prevention in established ischemic CVD while noting the increased bleeding risk.",
+   "item": "J111"
   }
  },
  "judge": {

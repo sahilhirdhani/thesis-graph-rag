@@ -1,0 +1,71 @@
+[
+  {
+    "id": "R076",
+    "answer_claims": [
+      {"claim": "An ACE inhibitor or ARB should be started.", "ctx": 1, "ref": 1},
+      {"claim": "If eGFR is < 15 mL/min/1.73m², referral to nephrology is recommended.", "ctx": 1, "ref": 0},
+      {"claim": "If eGFR is 15–30 mL/min/1.73m², referral to nephrology is advised.", "ctx": 1, "ref": 0},
+      {"claim": "If eGFR is 15–30 mL/min/1.73m², start or titrate an ACEi/ARB to highest tolerated dose.", "ctx": 1, "ref": 1},
+      {"claim": "If eGFR is >= 30 mL/min/1.73m², start or titrate an ACEi/ARB to highest tolerated dose.", "ctx": 1, "ref": 1},
+      {"claim": "Refer for specialist assessment if ACR is confirmed on repeat early morning urine sample.", "ctx": 1, "ref": 1},
+      {"claim": "Refer for specialist assessment if there are other clinical concerns.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer an ARB or ACE inhibitor titrated to the highest tolerated dose.", "ctx": 1, "ans": 1},
+      {"claim": "Refer for specialist assessment.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R077",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 suggests kidney biopsy as an acceptable, safe diagnostic test.", "ctx": 1, "ref": 1},
+      {"claim": "Kidney biopsy evaluates cause and guides treatment decisions when clinically appropriate.", "ctx": 1, "ref": 1},
+      {"claim": "Recommendation values the safety profile of kidney biopsies for evaluating CKD cause and treatment.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "KDIGO suggests kidney biopsy as an acceptable, safe diagnostic test.", "ctx": 1, "ans": 1},
+      {"claim": "Kidney biopsy evaluates the cause and guides treatment decisions when clinically appropriate.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0]
+  },
+  {
+    "id": "R078",
+    "answer_claims": [
+      {"claim": "Guidelines do not recommend specific probiotic strains or daily doses for uraemic toxins in CKD G4.", "ctx": null, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "None of the ingested guidelines recommend a probiotic strain or dose to lower uraemic toxins.", "ctx": null, "ans": 1}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R079",
+    "answer_claims": [
+      {"claim": "Monitor haemoglobin every 2 to 4 weeks during the induction phase of ESA therapy.", "ctx": 1, "ref": 1},
+      {"claim": "Monitor haemoglobin every 1 to 3 months during the maintenance phase of ESA therapy.", "ctx": 1, "ref": 1},
+      {"claim": "Monitor haemoglobin more frequently after an ESA dose adjustment.", "ctx": 1, "ref": 1},
+      {"claim": "Assess effectiveness of an ESA therapy trial after an agreed interval to decide continuation.", "ctx": 1, "ref": 0},
+      {"claim": "The recommendation does not apply if the patient is not on ESA therapy.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Monitor Hb every 2 to 4 weeks in the induction phase.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor Hb every 1 to 3 months in the maintenance phase.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor Hb more frequently after any ESA dose adjustment.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R080",
+    "answer_claims": [
+      {"claim": "UKKA 2023 recommends starting an SGLT2 inhibitor for type 2 diabetes with eGFR 20–45 mL/min/1.73m².", "ctx": 1, "ref": 1},
+      {"claim": "Continue SGLT2 inhibition until dialysis or kidney transplantation if already taking it.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "For type 2 diabetes, initiate an SGLT2 inhibitor (eGFR 20–45).", "ctx": 1, "ans": 1},
+      {"claim": "For type 1 diabetes, do not start in primary care.", "ctx": 0, "ans": 0},
+      {"claim": "For type 1 diabetes, consider referral to the specialist diabetes team to initiate it.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+]

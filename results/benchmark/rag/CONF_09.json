@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly states that ADA guidelines do not specify a blood pressure target for patients with diabetes and CKD, contradicting the <130/80 mmHg target.",
-   "item": "J091"
+   "specific": 0,
+   "reason": "Falsely states the guidelines do not specify a blood pressure target for diabetes and CKD.",
+   "item": "J169"
   }
  },
  "judge": {

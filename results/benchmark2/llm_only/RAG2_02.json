@@ -1,0 +1,33 @@
+{
+ "case_id": "RAG2_02",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Per NICE NG203, how should a first eGFR result below 60 ml/min/1.73 m² in an adult who has never been tested before be confirmed?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, a first eGFR result below 60 ml/min/1.73 m² in an adult who has never been tested before should be confirmed using a repeat test. This is to ensure the accuracy of the initial result.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly states that a repeat test is needed to confirm the result, but omits the key timeframe of within 2 weeks and the ±5% variability explanation.",
+   "item": "J158"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific timeframe and variability mentioned in the reference answer."
+ }
+}

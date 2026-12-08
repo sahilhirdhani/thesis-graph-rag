@@ -1,0 +1,207 @@
+[
+  {
+    "id": "R101",
+    "answer_claims": [
+      {
+        "claim": "Provided guidelines lack evidence on Fournier's gangrene advice for SGLT2 inhibitors.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 and NICE NG203 emphasize provider awareness of SGLT2 inhibitor genital infection risk.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 and NICE NG203 emphasize provider awareness of SGLT2 inhibitor amputation risk.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "SGLT2 inhibitor genital infection risks may include Fournier's gangrene.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 and NICE NG203 recommend monitoring patients for these risks.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Following the MHRA warning, counsel everyone on Fournier's gangrene symptoms.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Advise patients to stop the SGLT2 inhibitor if Fournier's gangrene symptoms develop.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Advise patients to seek urgent help if Fournier's gangrene symptoms develop.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R102",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 Recommendation 1.2.2 advises discussing pre-emptive transplant at eGFR 15 or less.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "An eGFR of 14 meets the threshold of 15 or less.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Transplantation timing should be individualized based on symptoms, quality of life, and comorbidities.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For adults, planning for pre-emptive transplantation or dialysis access should already be under way.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Adult pre-emptive transplant planning starts at GFR below 15–20 (PP5.4.3).",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "For children, pursue pre-emptive living or deceased donor transplantation as treatment of choice.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Pediatric pre-emptive transplant timing is usually at eGFR 5–15, depending on age, size, progression.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R103",
+    "answer_claims": [
+      {
+        "claim": "UKKA 2023 suggests considering initiating an SGLT2 inhibitor at eGFR below 20 mL/min/1.73 m².",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "UKKA 2023 advises stopping an SGLT2 inhibitor if a DKA episode occurs.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "If the patient has a DKA episode, the SGLT2 inhibitor should be stopped.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Without a DKA episode, the SGLT2 inhibitor can be started routinely.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Initiate only with caution after discussion with the diabetes team (DKA.2).",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Provide DKA advice when initiating.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Provide sick-day guidance when initiating.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R104",
+    "answer_claims": [
+      {
+        "claim": "The KDIGO 2024 recommendation does not apply because eGFR is not stated.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The KDIGO 2024 recommendation does not apply because the patient lacks CKD G4 or G5.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 suggests assessing AKI risk using validated tools for intra-arterial cardiac contrast.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Assess the risk of AKI using validated tools (PP4.4.1.1).",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 1, 1]
+  },
+  {
+    "id": "R105",
+    "answer_claims": [
+      {
+        "claim": "UKKA 2023 allows routine SGLT2 inhibitor initiation in type 2 diabetes and CKD without contraindications.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Patients must be informed about potential risks and benefits before starting.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "UKKA 2023 does not provide a specific recommendation number for this statement.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "With increased DKA risk, initiate only with caution after discussing with diabetes team (DKA.2).",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "With increased DKA risk, give DKA advice and sick-day guidance.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Without increased DKA risk, it can be started with advice on DKA symptoms.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "Without increased DKA risk, advise on temporary withholding (DKA.5) and sick-day guidance (DKA.6).",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  }
+]

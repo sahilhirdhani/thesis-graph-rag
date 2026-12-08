@@ -19,9 +19,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "Accurately states that primary care can initiate an ACEi/ARB while addressing nephrology referral guidance under NICE and KDIGO.",
-   "item": "J153"
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer correctly notes starting an ACEi/ARB and considering referral, but inaccurately states the referral ACR threshold as >30 mg/g rather than distinguishing NICE's mandatory referral for ACR >=70 mg/mmol from KDIGO's eGFR/KFRE criteria.",
+   "item": "J036"
   }
  },
  "judge": {

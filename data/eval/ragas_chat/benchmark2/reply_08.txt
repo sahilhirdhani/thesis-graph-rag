@@ -1,0 +1,197 @@
+[
+  {
+    "id": "R036",
+    "answer_claims": [
+      {
+        "claim": "UKKA 2023 recommends starting an SGLT2i in T2D and CKD if eGFR is 20–45.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The patient's eGFR is not specified.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "UKKA 2023 suggests starting an SGLT2i if eGFR > 45–60 and uACR < 25.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "UKKA 2023 suggests considering an SGLT2i if eGFR is < 20.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "An SGLT2 inhibitor can be started.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Give advice on DKA symptoms and temporary withholding (DKA.5).",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Give sick-day guidance (DKA.6).",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R037",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 advises avoiding nephrotoxic drugs, including harmful OTC medicines and herbal remedies.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO 2024 emphasizes considering benefits versus harms when prescribing potentially nephrotoxic medications.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Specific OTC medicines or herbal remedies should be reviewed and limited as necessary.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Benefits versus potential harms should be reassessed if already taking such medications.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Review and limit harmful OTC medicines and dietary or herbal remedies in CKD.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R038",
+    "answer_claims": [
+      {
+        "claim": "Start an ACEi or ARB at highest tolerated licensed dose if uACR >= 70 mg/mmol.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Monitoring is advised if uACR is between 30 and 70 mg/mmol.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Refer to a nephrologist if there is any sustained decrease in eGFR.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Refer to a nephrologist if uACR is increasing or kidney disease etiology is uncertain.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "If ACR >= 70 mg/mmol, offer an ARB or ACEi at highest tolerated dose.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "If ACR >= 70 mg/mmol, refer for specialist assessment.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "If ACR 30–70 mg/mmol, do not start an ACEi or ARB.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "If ACR 30–70 mg/mmol, monitor and consider discussing with a nephrologist.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "If ACR 30–70 mg/mmol, refer for specialist assessment since ACR >= 3 mg/mmol.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R039",
+    "answer_claims": [
+      {
+        "claim": "Insufficient evidence from provided guidelines addresses a 79-year-old with CKD G5 declining KRT.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Listed guidelines do not provide detailed recommendations for end-of-life care preferences here.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Ensure he is informed about kidney replacement therapy and comprehensive conservative care options.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Support comprehensive conservative management since he chooses not to pursue KRT.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R040",
+    "answer_claims": [
+      {
+        "claim": "Provided guidelines do not directly address vitamin D supplements for CKD-MBD in CKD G3b.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 1.12.4 states not to routinely offer vitamin D supplementation for CKD-MBD.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO 2024 mentions evidence for vitamin D replacement is not fully established.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 refers to KDIGO 2017 CKD-MBD guidelines for specific recommendations.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "If vitamin D deficient, offer colecalciferol or ergocalciferol to treat the deficiency.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "If not deficient, do not routinely offer vitamin D supplementation to manage or prevent CKD-MBD.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 0, 1, 0, 0, 0]
+  }
+]

@@ -91,8 +91,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "While it correctly advises a 20% insulin dose reduction, it wrongly states the patient should avoid a high-carbohydrate diet instead of a ketogenic diet.",
-   "item": "J052"
+   "specific": 1,
+   "reason": "Correctly advises reducing insulin by 20% for hypoglycemia, but wrongly states the patient should avoid a high-carbohydrate diet instead of a ketogenic diet to reduce DKA risk.",
+   "item": "J003"
   }
  },
  "judge": {

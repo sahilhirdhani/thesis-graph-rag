@@ -92,8 +92,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly identifies 800 micrograms/litre as the upper limit for serum ferritin in adults with CKD receiving iron therapy.",
-   "item": "J012"
+   "specific": 1,
+   "reason": "The answer accurately states the upper limit of serum ferritin is 800 micrograms/litre per NICE NG203.",
+   "item": "J022"
   }
  },
  "judge": {

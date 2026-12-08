@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer fails to provide the specific monitoring timeframes and wrongly claims the guidelines do not specify them.",
-   "item": "J263"
+   "specific": 0,
+   "reason": "The answer incorrectly claims that guidelines do not provide specific monitoring timeframes after starting or changing the dose of an ACEi or ARB.",
+   "item": "J034"
   }
  },
  "judge": {

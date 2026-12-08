@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_24",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD has persistent invisible haematuria. What follow-up does NICE NG203 recommend?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203 (2023, recommendation 1.1.11), adults with CKD who have persistent invisible haematuria should be referred to a urologist for further investigation to rule out serious conditions such as bladder cancer or kidney cancer.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly mentions urological investigation for malignancy in appropriate patients, but omits the annual follow-up testing pathway when there is no proteinuria.",
+   "item": "J002"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific follow-up recommendations for both proteinuria and no proteinuria scenarios."
+ }
+}

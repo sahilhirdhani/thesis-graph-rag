@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly states that NICE NG203 does not recommend initiating SGLT2 inhibitors in this scenario and claims the evidence is not strong enough for a definitive recommendation.",
-   "item": "J023"
+   "specific": 0,
+   "reason": "The answer falsely states that NICE NG203 does not recommend initiating SGLT2 inhibitors here and misses the strong recommendation for patients with T2D.",
+   "item": "J068"
   }
  },
  "judge": {

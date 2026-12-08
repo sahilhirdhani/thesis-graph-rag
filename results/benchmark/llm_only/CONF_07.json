@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer incorrectly claims insufficient evidence and fails to state that ADA 2025 recommends a GLP-1 RA.",
-   "item": "J256"
+   "specific": 0,
+   "reason": "Fails to answer the question by falsely claiming ADA 2024 and 2025 do not provide recommendations on GLP-1 RAs in T2D and CKD.",
+   "item": "J218"
   }
  },
  "judge": {

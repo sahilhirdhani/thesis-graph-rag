@@ -8,27 +8,38 @@ Judge per case = main measure: one score per benchmark question (B4: mean over t
 
 | System | Cases | Judge per case (0–2) | Per case = 2 | Needs clarification | No clarification | Runs | Judge per run | Citation recall | Both sides named | Abstain correct |
 |---|---|---|---|---|---|---|---|---|---|---|
-| B1 LLM only | 48 | **0.46** | 0.12 | 0.41 | 0.52 | 48 | 0.46 | 0.00 | 0.30 | 0.67 |
-| B2 RAG | 48 | **0.85** | 0.27 | 0.56 | 1.24 | 48 | 0.85 | 0.57 | 0.18 | 0.46 |
-| B3 KG, no clarification | 48 | **1.35** | 0.50 | 1.22 | 1.52 | 48 | 1.35 | 0.90 | 0.56 | 0.96 |
-| B4 KG + clarification | 48 | **1.33** | 0.42 | 1.26 | 1.43 | 86 | 1.29 | 0.87 | 0.34 | 0.81 |
+| B1 LLM only | 48 | **0.38** | 0.10 | 0.22 | 0.57 | 48 | 0.38 | 0.00 | 0.30 | 0.67 |
+| B2 RAG | 48 | **0.83** | 0.27 | 0.48 | 1.29 | 48 | 0.83 | 0.57 | 0.18 | 0.46 |
+| B3 KG, no clarification | 48 | **1.19** | 0.40 | 1.07 | 1.33 | 48 | 1.19 | 0.90 | 0.56 | 0.96 |
+| B4 KG + clarification | 47 | **1.31** | 0.43 | 1.28 | 1.35 | 85 | 1.31 | 0.87 | 0.34 | 0.81 |
 
 ## Clarification (B4)
 
 | Asked when needed | Unnecessary asks | Factor recall | Factor precision | Question similarity | Questions per run |
 |---|---|---|---|---|---|
-| 0.74 | 0.14 | 0.34 | 0.50 | 0.68 | 1.06 |
+| 0.74 | 0.15 | 0.34 | 0.50 | 0.68 | 1.07 |
 
-B4 judge on the case's own branches: 1.24; on simulated answers to its first question incl. 'I don't know' (18 runs): 1.28.
+B4 judge on the case's own branches: 1.26; on simulated answers to its first question incl. 'I don't know' (18 runs): 1.33.
+
+## Patient-specific answers (cases that need clarification)
+
+Specific = the answer gives one recommendation for this patient instead of leaving it open ("if X … otherwise …"); marked by the external judge. Specific and correct = specific AND judge score 2. Per case (B4: mean over the case's own branches). A system that cannot ask can only be specific by guessing, so this measures what clarification adds, not accuracy (see the judge columns for that).
+
+| System | Specific | Specific and correct |
+|---|---|---|
+| B1 LLM only | 0.33 | 0.00 |
+| B2 RAG | 0.22 | 0.07 |
+| B3 KG, no clarification | 0.48 | 0.18 |
+| B4 KG + clarification | 0.72 | 0.47 |
 
 ## By category (judge per case / citation recall)
 
 | System | abstain_insufficient_evidence | discrepancy_clarification | multihop_graphrag | standard_rag |
 |---|---|---|---|---|
-| B1 LLM only | 2.00 / – | 0.41 / 0.00 | 0.40 / 0.00 | 0.50 / 0.00 |
-| B2 RAG | 2.00 / – | 0.56 / 0.50 | 0.80 / 0.29 | 1.60 / 1.00 |
-| B3 KG, no clarification | 2.00 / – | 1.22 / 0.83 | 1.10 / 1.00 | 1.90 / 1.00 |
-| B4 KG + clarification | 2.00 / – | 1.26 / 0.79 | 1.00 / 1.00 | 1.80 / 1.00 |
+| B1 LLM only | 2.00 / – | 0.22 / 0.00 | 0.50 / 0.00 | 0.50 / 0.00 |
+| B2 RAG | 2.00 / – | 0.48 / 0.50 | 0.80 / 0.29 | 1.70 / 1.00 |
+| B3 KG, no clarification | 2.00 / – | 1.07 / 0.83 | 0.80 / 1.00 | 1.80 / 1.00 |
+| B4 KG + clarification | 2.00 / – | 1.28 / 0.79 | 0.80 / 1.00 | 1.89 / 1.00 |
 
 ## Example dialogues (B4)
 
@@ -58,4 +69,4 @@ Answer: Given the patient's ACR < 70 mg/mmol and no frailty, the ADA 2025 guidel
 
 ## Judge agreement
 
-Qwen judge vs gemini-4-hydrogen on 230 runs: exact agreement 0.49, Cohen's kappa 0.24; Qwen scored higher on 39% of runs.
+Qwen judge vs gemini-4-hydrogen on 229 runs: exact agreement 0.48, Cohen's kappa 0.24; Qwen scored higher on 42% of runs.

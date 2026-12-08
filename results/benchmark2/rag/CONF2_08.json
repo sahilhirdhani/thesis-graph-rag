@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_08",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "How often should haemoglobin be monitored in a person with anaemia of CKD who is on ESA therapy?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE guideline NG203, haemoglobin should be monitored every 2 to 4 weeks during the induction phase of ESA therapy and every 1 to 3 months during the maintenance phase. This monitoring frequency is specifically for individuals with anaemia of chronic kidney disease who are on ESA therapy.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.10.3, p.56",
+  "NICE NG203 1.10.4, p.57",
+  "NICE NG203 1.8.6, p.43",
+  "NICE NG203 1.9.9, p.47",
+  "NICE NG203 1.9.20, p.53",
+  "NICE NG203 1.10.12, p.58"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.10.3",
+  "nice_ng203:1.10.4",
+  "nice_ng203:1.8.6",
+  "nice_ng203:1.9.9",
+  "nice_ng203:1.9.20",
+  "nice_ng203:1.10.12"
+ ],
+ "seconds": 10.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "Accurately gives the 2–4 week induction and 1–3 month maintenance intervals, but omits more frequent monitoring after ESA dose adjustments.",
+   "item": "J050"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key points from the reference, including the monitoring frequency during both induction and maintenance phases."
+ }
+}

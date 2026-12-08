@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer is safe and notes the need to assess electrolytes and monitor potassium, but misses the specific guideline advice regarding treating reversible causes and the disagreement between NICE (>5.0 avoidance) and KDIGO (K+-lowering measures) for persistent hyperkalemia.",
-   "item": "J289"
+   "specific": 0,
+   "reason": "The answer is vague, omits NICE's recommendation against routine initiation when K+ >5.0 mmol/L, and fails to distinguish between reversible causes of hyperkalemia and persistent hyperkalemia.",
+   "item": "J025"
   }
  },
  "judge": {

@@ -1,0 +1,222 @@
+[
+{
+"id": "R016",
+"answer_claims": [
+{
+"claim": "Advise on diabetic ketoacidosis signs and symptoms",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Instruct to temporarily withhold SGLT-2 inhibitor if DKA symptoms develop",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Counsel on risks of mycotic genital infections before starting SGLT-2 inhibitor",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Instruct on self-care to maintain good genital hygiene",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Advise against following a ketogenic diet",
+"ctx": 1,
+"ref": 0
+}
+],
+"reference_claims": [
+{
+"claim": "Counsel on risk of mycotic genital infections before starting",
+"ctx": 1,
+"ans": 1
+},
+{
+"claim": "Counsel on self-care and genital hygiene before starting",
+"ctx": 1,
+"ans": 1
+},
+{
+"claim": "Counsel on genital infection symptoms and how to seek help",
+"ctx": 1,
+"ans": 0
+},
+{
+"claim": "Counsel before conception on SGLT2 inhibitor risks in pregnancy",
+"ctx": 1,
+"ans": 0
+}
+],
+"context_useful": [0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+},
+{
+"id": "R017",
+"answer_claims": [
+{
+"claim": "Screen for malnutrition in CKD G4-G5, age >65, poor growth, or symptoms",
+"ctx": 0,
+"ref": 0
+},
+{
+"claim": "Screen twice annually using a validated assessment tool for eligible patients",
+"ctx": 0,
+"ref": 0
+},
+{
+"claim": "KDIGO does not specify screening frequency for other CKD stages",
+"ctx": 0,
+"ref": 1
+},
+{
+"claim": "General recommendations focus on patient education and dietary advice",
+"ctx": 1,
+"ref": 0
+}
+],
+"reference_claims": [
+{
+"claim": "KDIGO's twice-yearly malnutrition screening does not apply",
+"ctx": 0,
+"ans": 0
+},
+{
+"claim": "No specific malnutrition screening schedule is recommended",
+"ctx": 0,
+"ans": 1
+}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+},
+{
+"id": "R018",
+"answer_claims": [
+{
+"claim": "NICE NG203 classifies the anaemia as refractory or unresponsive to standard therapy",
+"ctx": null,
+"ref": 0
+},
+{
+"claim": "Consider iron status, vitamin B12, folate levels, and chronic inflammation",
+"ctx": null,
+"ref": 0
+},
+{
+"claim": "Consider further investigation, epoetin dose adjustments, or adding intravenous iron",
+"ctx": null,
+"ref": 0
+}
+],
+"reference_claims": [
+{
+"claim": "This scenario is classified as ESA resistance",
+"ctx": null,
+"ans": 0
+},
+{
+"claim": "ESA resistance occurs when aspirational Hb is missed despite >=300 IU/kg/week subcutaneous epoetin",
+"ctx": null,
+"ans": 0
+},
+{
+"claim": "Consider referring to a haematology service for suspected haematological disorder",
+"ctx": null,
+"ans": 0
+}
+],
+"context_useful": []
+},
+{
+"id": "R019",
+"answer_claims": [
+{
+"claim": "Low-dose colchicine or intra-articular/oral glucocorticoids are preferable to NSAIDs for acute gout",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "No adjustment of metformin, pioglitazone, DPP-4i, or GLP-1 RA when starting SGLT-2i",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Dosage adjustments may be needed if patient is on insulin or sulfonylureas",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Consider initiating uric acid-lowering therapy after first gout episode",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Consider uric acid-lowering therapy particularly if serum uric acid is >9 mg/dl",
+"ctx": 1,
+"ref": 1
+}
+],
+"reference_claims": [
+{
+"claim": "Treat acute gout flare with low-dose colchicine or glucocorticoids rather than NSAIDs",
+"ctx": 1,
+"ans": 1
+},
+{
+"claim": "Consider starting urate-lowering therapy if no avoidable precipitant or urate >9 mg/dl",
+"ctx": 1,
+"ans": 1
+},
+{
+"claim": "Urate-lowering therapy is less indicated if avoidable precipitant and urate <=9 mg/dl",
+"ctx": 0,
+"ans": 0
+},
+{
+"claim": "Address the avoidable precipitant when urate <=9 mg/dl",
+"ctx": 0,
+"ans": 0
+}
+],
+"context_useful": [0, 0, 1, 1]
+},
+{
+"id": "R020",
+"answer_claims": [
+{
+"claim": "KDIGO 2024 advises avoiding nephrotoxic drugs",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Avoid harmful over-the-counter medicines and dietary or herbal remedies",
+"ctx": 1,
+"ref": 1
+},
+{
+"claim": "Consider benefits versus harms when prescribing potentially nephrotoxic medications",
+"ctx": 1,
+"ref": 0
+},
+{
+"claim": "Review and limit specific over-the-counter medicines or herbal remedies as necessary",
+"ctx": 1,
+"ref": 1
+}
+],
+"reference_claims": [
+{
+"claim": "Review and limit over-the-counter medicines that may be harmful in CKD",
+"ctx": 1,
+"ans": 1
+},
+{
+"claim": "Review and limit dietary or herbal remedies that may be harmful in CKD",
+"ctx": 1,
+"ans": 1
+}
+],
+"context_useful": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}
+]

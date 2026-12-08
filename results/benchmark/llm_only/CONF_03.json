@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "It falsely claims the guidelines provide insufficient evidence and do not address eGFR 18, whereas UKKA 2023 specifically addresses initiating SGLT2i at eGFR <20 and other guidelines set an eGFR >=20 threshold.",
-   "item": "J056"
+   "specific": 0,
+   "reason": "Incorrectly claims that guidelines including UKKA do not address initiating SGLT2 inhibitors at an eGFR of 18 mL/min/1.73m2.",
+   "item": "J206"
   }
  },
  "judge": {

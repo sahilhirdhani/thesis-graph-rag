@@ -82,8 +82,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly identifies the <130/80 mmHg target in ADA 2025 and notes that it updates the ADA 2024 guidance.",
-   "item": "J276"
+   "specific": 1,
+   "reason": "The answer accurately identifies the ADA 2025 blood pressure target of <130/80 mmHg and notes that it supersedes the unspecified target in ADA 2024.",
+   "item": "J058"
   }
  },
  "judge": {

@@ -213,8 +213,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly advises not modifying the ACEi dose since the eGFR drop is under 25% and repeating labs in 1–2 weeks.",
-   "item": "J036"
+   "specific": 1,
+   "reason": "Accurately states not to modify the ACEi dose as the eGFR drop is <25% and to repeat labs in 1 to 2 weeks per NICE NG203.",
+   "item": "J077"
   }
  },
  "judge": {

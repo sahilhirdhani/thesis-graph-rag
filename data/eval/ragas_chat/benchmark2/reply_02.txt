@@ -1,0 +1,79 @@
+[
+{
+"id": "R006",
+"answer_claims": [
+{"claim": "KDIGO recommends creatinine-based eGFR for drug dosing in most people and settings.", "ctx": 1, "ref": 1},
+{"claim": "KDIGO suggests SCr and an estimating equation for initial GFR assessment.", "ctx": 1, "ref": 0},
+{"claim": "eGFRcr may be inaccurate with non-GFR determinants like muscle mass or creatinine secretion.", "ctx": 1, "ref": 1},
+{"claim": "Unexplained eGFR changes greater than 20% warrant evaluation.", "ctx": 1, "ref": 0},
+{"claim": "Inconsistencies exist between eGFRcr and drug dosing guidelines.", "ctx": 1, "ref": 0},
+{"claim": "Repeat reduced GFR within 2 weeks to exclude acute deterioration.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Validated creatinine-based eGFR is appropriate for dosing ordinary drugs when eGFRcr is reliable.", "ctx": 1, "ans": 1},
+{"claim": "Use creatinine plus cystatin C or measured GFR if narrow therapeutic range or unreliable eGFRcr.", "ctx": 1, "ans": 0}
+],
+"context_useful": [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+},
+{
+"id": "R007",
+"answer_claims": [
+{"claim": "Consider pre-emptive kidney transplantation for children with progressive, irreversible CKD.", "ctx": 1, "ref": 1},
+{"claim": "Pre-emptive transplantation is usually undertaken at eGFR between 5 and 15 ml/min/1.73 m².", "ctx": 1, "ref": 1},
+{"claim": "Pre-emptive transplantation is appropriate for this patient with an eGFR of 14.", "ctx": 1, "ref": 1},
+{"claim": "Exact timing depends on the child's age, size, and kidney failure progression rate.", "ctx": 1, "ref": 1},
+{"claim": "Consider a kidney biopsy if 5-year kidney failure risk is under 3%.", "ctx": 1, "ref": 0},
+{"claim": "Pursue nephrology referral and consider biopsy if 5-year kidney failure risk is 3% or more.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "Pursue pre-emptive living or deceased donor transplantation as the treatment of choice.", "ctx": 1, "ans": 1},
+{"claim": "Timing is usually at eGFR 5 to 15 depending on age, size, and progression.", "ctx": 1, "ans": 1}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+},
+{
+"id": "R008",
+"answer_claims": [
+{"claim": "Evidence lacks specific gadolinium agent recommendations for CKD patients undergoing MRI.", "ctx": 0, "ref": 0},
+{"claim": "Guidelines prefer certain gadolinium agents for patients with GFR below 30 ml/min/1.73 m².", "ctx": 1, "ref": 1},
+{"claim": "The GFR below 30 condition does not apply to this patient.", "ctx": 0, "ref": 0},
+{"claim": "There is insufficient evidence to determine a preferred gadolinium agent for this patient.", "ctx": 0, "ref": 0}
+],
+"reference_claims": [
+{"claim": "KDIGO states no specific gadolinium agent preference above GFR 30.", "ctx": 1, "ans": 0}
+],
+"context_useful": [0, 1, 0]
+},
+{
+"id": "R009",
+"answer_claims": [
+{"claim": "General CKD kidney-failure risk equation can be relied on for this 30-year-old's prognosis.", "ctx": 0, "ref": 0},
+{"claim": "Guidelines support validated risk equations for estimating kidney failure risk in CKD G3–G5.", "ctx": 1, "ref": 1},
+{"claim": "Risk equations may be inaccurate for earlier CKD stages (G1–G2) with low 5-year failure risk.", "ctx": 1, "ref": 1}
+],
+"reference_claims": [
+{"claim": "The general CKD risk equation cannot be relied on reliably for his prognosis.", "ctx": 1, "ans": 0},
+{"claim": "Risk equations for CKD G3–G5 may be invalid in CKD G1–G2.", "ctx": 1, "ans": 1},
+{"claim": "KDIGO advises disease-specific, externally validated prediction equations for IgA nephropathy.", "ctx": 0, "ans": 0}
+],
+"context_useful": [1, 1, 0, 1, 0, 0]
+},
+{
+"id": "R010",
+"answer_claims": [
+{"claim": "Not reaching target Hb despite 320 IU/kg/week subcutaneous epoetin suggests ESA resistance.", "ctx": 0, "ref": 1},
+{"claim": "Monitor iron status every 1 to 3 months using serum ferritin.", "ctx": 1, "ref": 0},
+{"claim": "Guidelines for reducing ESA dose do not apply when haemoglobin is below 110 g/L.", "ctx": 1, "ref": 0},
+{"claim": "Consider increasing ESA therapy if an ACE inhibitor or ARB is used.", "ctx": 1, "ref": 0},
+{"claim": "Assess serum phosphate control at every routine clinical review.", "ctx": 1, "ref": 0},
+{"claim": "Offer colecalciferol or ergocalciferol to treat vitamin D deficiency in people with CKD.", "ctx": 1, "ref": 0},
+{"claim": "Investigate non-binder causes if serum calcium approaches or exceeds the upper normal limit.", "ctx": 1, "ref": 0}
+],
+"reference_claims": [
+{"claim": "This is classified as ESA resistance.", "ctx": 1, "ans": 1},
+{"claim": "ESA resistance means target Hb is unmet despite >=300 IU/kg/week subcutaneous epoetin.", "ctx": 0, "ans": 1},
+{"claim": "Consider referring to a haematology service because a haematological disorder is suspected.", "ctx": 0, "ans": 0}
+],
+"context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+}
+]

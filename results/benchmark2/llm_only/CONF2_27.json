@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_27",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "How much physical activity should a person with CKD G3 be encouraged to do, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024 (Recommendation 10.2.1), adults with CKD G3 should engage in at least 150 minutes of moderate-intensity aerobic physical activity throughout the week. This recommendation aims to improve cardiovascular health and reduce the risk of complications.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Misses the child vs. adult distinction and cites an incorrect recommendation (150 minutes/week instead of PP3.2.1's compatibility with cardiovascular health, tolerance, and frailty).",
+   "item": "J080"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the mention of children and provides only adult guidelines."
+ }
+}

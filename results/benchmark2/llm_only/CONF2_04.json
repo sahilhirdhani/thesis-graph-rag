@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_04",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 12-year-old with CKD and no diabetes. Should an ACE inhibitor or ARB be started, and does the child need specialist referral?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "For a 12-year-old with CKD and no diabetes, the guidelines do not provide specific recommendations on whether to start an ACE inhibitor or ARB. Additionally, there is no clear guidance on the need for specialist referral in this scenario. However, in general, ACE inhibitors or ARBs may be considered to slow the progression of CKD, but this should be decided on a case-by-case basis with input from a nephrologist.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 11.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly claims guidelines provide no specific recommendations on ACEi/ARB initiation or specialist referral for a child with CKD and no diabetes.",
+   "item": "J194"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific ACR thresholds and recommendations for starting ARB or ACE inhibitor, and does not directly address the need for referral based on ACR levels."
+ }
+}

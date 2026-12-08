@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_23",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD be advised to limit potassium-rich foods?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "For patients with CKD stages G3–G5 who have a history of hyperkalemia or are at risk, limiting the intake of foods rich in bioavailable potassium, such as processed foods, is advised. However, for individuals in early stages of CKD, high intake of naturally potassium-rich foods like fruits and vegetables may be protective and not recommended to be restricted. The focus should be on limiting highly processed foods rather than unprocessed plant-based foods, which may have lower bioavailable potassium.",
+ "insufficient_evidence": false,
+ "sources": [
+  "KDIGO 2024 PP3.11.5.2, p.46",
+  "KDIGO 2024 rationale, p.111",
+  "KDIGO 2024 rationale, p.111",
+  "KDIGO 2024 rationale, p.111",
+  "ADA 2025 rationale, p.5",
+  "KDIGO 2024 rationale, p.113"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP3.11.5.2",
+  "kdigo_2024:c0234",
+  "kdigo_2024:c0229",
+  "kdigo_2024:c0233",
+  "ada_2025:c0012",
+  "kdigo_2024:c0237"
+ ],
+ "seconds": 14.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "Covers both CKD G3–G5 with hyperkalaemia (limit bioavailable potassium like processed foods) and earlier stages without restriction.",
+   "item": "J047"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly addresses the key points for both stages of CKD with and without a history of hyperkalemia, aligning with the reference answer."
+ }
+}

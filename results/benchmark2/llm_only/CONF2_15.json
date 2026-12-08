@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_15",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD has an eGFR 25% lower than on the previous test. Does this need evaluation, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to KDIGO 2024 (Recommendation 2.2.1), a change in eGFR of 25% or more from the previous measurement should be evaluated, as it may indicate a decline in kidney function that requires further investigation.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer correctly notes that a 25% eGFR drop generally exceeds expected variability and warrants evaluation, but misses the key exception for patients who recently started RASi or SGLT2i therapy where drops up to 30% are expected.",
+   "item": "J168"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the distinction between haemodynamically active therapy and the specific threshold for RASi or SGLT2i."
+ }
+}

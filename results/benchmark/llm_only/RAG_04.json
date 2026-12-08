@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer falsely claims that KDIGO 2024 does not specify a weekly duration, contradicting the guideline's explicit recommendation of at least 150 minutes per week.",
-   "item": "J288"
+   "specific": 0,
+   "reason": "Falsely states that KDIGO 2024 does not specify a weekly duration of moderate-intensity physical activity (which is at least 150 minutes/week).",
+   "item": "J161"
   }
  },
  "judge": {

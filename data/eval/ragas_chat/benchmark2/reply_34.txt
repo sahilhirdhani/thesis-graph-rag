@@ -1,0 +1,207 @@
+[
+  {
+    "id": "R166",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 1.12.4 advises against routinely measuring calcium, phosphate, and PTH without specific indications.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 1.12.2 recommends measuring these levels in adults with eGFR < 30 mL/min/1.73m² and G4/G5.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Tests should be measured if eGFR is < 30 mL/min/1.73m² and CKD is G4/G5.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Tests are not routinely recommended if eGFR is >= 30 mL/min/1.73m².",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The decision should consider patient preferences and clinical circumstances.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For eGFR >= 30, do not routinely measure calcium, phosphate, PTH or vitamin D.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "For eGFR < 30, measure serum calcium, phosphate and PTH.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Set later testing frequency by measured results and clinical circumstances.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Seek specialist opinion if in doubt about testing frequency.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0]
+  },
+  {
+    "id": "R167",
+    "answer_claims": [
+      {
+        "claim": "Creatinine-based eGFR is adequate for dosing a renally cleared drug in CKD G3a.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "This recommendation applies to everyone with CKD.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Validated eGFR equations using serum creatinine are appropriate for drug dosing in most clinical settings.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "There is no disagreement among the guidelines on this point.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "A validated creatinine-based eGFR is appropriate for drug dosing.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R168",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 lacks specific recommendations on routine kidney biopsy for evaluating CKD cause.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Kidney biopsy should be considered when diagnosis is uncertain or clinical course is atypical.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Kidney biopsy should be considered when needed to guide management.",
+        "ctx": null,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "KDIGO suggests kidney biopsy as an acceptable, safe diagnostic test.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Kidney biopsy is used to evaluate CKD cause and guide treatment when clinically appropriate.",
+        "ctx": null,
+        "ans": 1
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R169",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 lacks a specific recommendation on limiting potassium-rich foods for all CKD patients.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO 2024 recommends individualized dietary advice including limiting potassium for advanced CKD with hyperkalemia risk.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Limiting potassium-rich foods depends on the patient's specific CKD stage and clinical condition.",
+        "ctx": null,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "In CKD G3–G5 with hyperkalaemia history, advise limiting foods rich in bioavailable potassium.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "Processed foods are examples of foods rich in bioavailable potassium.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Without hyperkalaemia or in earlier stages, no routine potassium restriction is needed.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "Give dietary advice on potassium appropriate to CKD severity.",
+        "ctx": null,
+        "ans": 1
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R170",
+    "answer_claims": [
+      {
+        "claim": "Guidelines do not address closer kidney monitoring when starting a new long-term medicine in G2.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Guidelines mention monitoring in chronic NSAID use and other CKD progression risk factors.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Guidelines lack a clear recommendation for all new long-term medications in CKD G2 patients.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For calcineurin inhibitors, lithium, or long-term NSAIDs, monitor GFR at least annually.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Monitor electrolytes and drug levels where indicated for those medications.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "For medicines without nephrotoxicity or narrow therapeutic windows, no extra monitoring is required.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Continue routine CKD monitoring for non-nephrotoxic medicines without narrow therapeutic windows.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [1, 0, 1, 0, 1, 0]
+  }
+]

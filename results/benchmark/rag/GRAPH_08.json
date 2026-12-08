@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly claims the guidelines do not specify whether ESA therapy can be started immediately in iron deficiency or which iron tests should not be requested alone.",
-   "item": "J186"
+   "specific": 0,
+   "reason": "Declines to answer due to claimed insufficient evidence and fails to identify that TSAT or serum ferritin should not be requested alone.",
+   "item": "J129"
   }
  },
  "judge": {

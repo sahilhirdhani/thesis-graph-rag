@@ -202,8 +202,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly states that serum creatinine and potassium should be monitored within 2–4 weeks of initiating or increasing the dose of an ACEi or ARB per KDIGO 2024.",
-   "item": "J066"
+   "specific": 1,
+   "reason": "The answer directly provides the KDIGO 2024 monitoring timeframe of 2–4 weeks after initiation or dose increase for serum creatinine and potassium.",
+   "item": "J037"
   }
  },
  "judge": {

@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "It dangerously recommends considering dual ACEi+ARB therapy, directly contradicting guidelines that forbid this combination.",
-   "item": "J058"
+   "specific": 0,
+   "reason": "Incorrectly recommends considering dual ACEi+ARB therapy, contradicting guidelines that forbid this combination.",
+   "item": "J171"
   }
  },
  "judge": {

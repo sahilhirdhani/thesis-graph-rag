@@ -1,0 +1,17 @@
+[
+  {"id": "J241", "score": 1, "specific": 1, "reason": "It correctly recommends using a NOAC over warfarin in CKD G1–G4, though it falsely claims dose adjustment guidelines do not apply when initiating therapy."},
+  {"id": "J242", "score": 0, "specific": 1, "reason": "It gives an adult target (<130/80 mmHg) rather than the pediatric percentile targets for 24-hour ABPM MAP or clinic systolic BP."},
+  {"id": "J243", "score": 1, "specific": 0, "reason": "It correctly states not to routinely offer vitamin D to prevent CKD-MBD, but misses offering colecalciferol or ergocalciferol if the patient is vitamin D deficient."},
+  {"id": "J244", "score": 2, "specific": 1, "reason": "It accurately concludes that routine measurement of serum calcium, phosphate, and PTH is not recommended for adults with an eGFR of 30 or above."},
+  {"id": "J245", "score": 0, "specific": 0, "reason": "It fails to identify ESA resistance and omits considering referral to a haematology service."},
+  {"id": "J246", "score": 0, "specific": 0, "reason": "It incorrectly prioritizes continuing maintenance iron and dismisses high-dose low-frequency IV iron as a secondary option rather than offering it as the primary regimen."},
+  {"id": "J247", "score": 2, "specific": 1, "reason": "It directly states that age, ethnicity, or obesity alone should not be used as reasons to test for CKD per NICE NG203."},
+  {"id": "J248", "score": 0, "specific": 0, "reason": "It inaccurately claims KDIGO 2024 lacks guidance for IgA nephropathy instead of explaining that general risk equations are unreliable in G1–G2 and disease-specific validated equations should be used."},
+  {"id": "J249", "score": 0, "specific": 0, "reason": "It contradicts the reference by failing to recommend offering colecalciferol or ergocalciferol to treat the patient's confirmed vitamin D deficiency."},
+  {"id": "J250", "score": 1, "specific": 1, "reason": "It correctly classifies the condition as ESA resistance based on the >300 IU/kg/week threshold, though it mentions generic investigation rather than specifically considering referral to a haematology service."},
+  {"id": "J251", "score": 1, "specific": 1, "reason": "It correctly advises against using androgens for anaemia of CKD, though it misses the recommendation to treat the clinically relevant secondary hyperparathyroidism."},
+  {"id": "J252", "score": 0, "specific": 1, "reason": "It contradicts the NICE guidance for a child with ACR 30–70 mg/mmol by recommending starting an ACE inhibitor/ARB instead of withholding and discussing with a nephrologist, and fabricates an eGFR <30 criterion."},
+  {"id": "J253", "score": 0, "specific": 0, "reason": "It directly contradicts the reference and its own logic by concluding that an ESA should not be started because the patient is iron replete."},
+  {"id": "J254", "score": 1, "specific": 1, "reason": "It captures the routine initiation advice with general risk counseling, but omits the crucial distinction for patients at increased DKA risk and specific sick-day/temporary withholding guidance."},
+  {"id": "J255", "score": 0, "specific": 0, "reason": "It falsely states that NICE NG203 does not recommend specific HIF prolyl hydroxylase inhibitors, omitting roxadustat for non-dialysis CKD 3–5 and vadadustat for maintenance dialysis."}
+]

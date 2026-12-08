@@ -1,0 +1,95 @@
+{
+ "case_id": "RAG2_08",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to UKKA 2023, what should people taking an SGLT2 inhibitor be told about Fournier's gangrene?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "The evidence provided does not contain specific recommendations regarding Fournier's gangrene for people taking SGLT2 inhibitors. The guidelines focus on diabetic ketoacidosis and sick-day guidance, but do not address Fournier's gangrene directly. Therefore, there is insufficient evidence to provide a specific recommendation on Fournier's gangrene for this patient.",
+ "insufficient_evidence": true,
+ "sources": [
+  "UKKA 2023 implementation.diabetic_ketoacidosis.5 (1C), p.4",
+  "UKKA 2023 implementation.diabetic_ketoacidosis.6 (1C), p.4",
+  "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5, p.5",
+  "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.1, p.5"
+ ],
+ "trace": "• advise on: sick-day guidance (advise on signs and symptoms of DKA and instruct to temporarily withhold SGLT-2i and seek immediate medical advice if symptoms develop) — UKKA 2023 implementation.diabetic_ketoacidosis.5 (1C), p.4\n    only if starting_sglt2i = True (not known yet)\n• advise on: sick-day guidance (offer advice on sick day guidance when initiating SGLT2i) — UKKA 2023 implementation.diabetic_ketoacidosis.6 (1C), p.4\n    only if starting_sglt2i = True (not known yet)\n• advise on: sick-day guidance (remind of sick day guidance at every medication review) — UKKA 2023 implementation.diabetic_ketoacidosis.6 (1C), p.4\n    only if at medication review (not checkable from the facts)",
+ "turns": [],
+ "facts": {
+  "guideline": "UKKA_2023",
+  "on_sglt2i": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "According to UKKA 2023, what should people taking an SGLT2 inhibitor be told about Fournier's gangrene?",
+   "facts": {
+    "guideline": "UKKA_2023",
+    "on_sglt2i": true
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "sick_day_guidance"
+   ],
+   "problems": [],
+   "seconds": 12.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ukka_2023"
+   ],
+   "seeds": [
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.5",
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.1",
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.2",
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.3",
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.4",
+    "ukka_2023:implementation.mycotic_genital_infections_and_fournier_s_gangrene.6",
+    "ukka_2023:implementation.kidney_transplant_recipients.2",
+    "ukka_2023:implementation.people_with_or_without_dm_excluding_type_1.4",
+    "ukka_2023:implementation.diabetic_ketoacidosis.3",
+    "ukka_2023:implementation.diabetic_ketoacidosis.7"
+   ],
+   "targets": [
+    "sick_day_guidance"
+   ],
+   "focus_rules": 3,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "starting_sglt2i: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "The evidence provided does not contain specific recommendations regarding Fournier's gangrene for people taking SGLT2 inhibitors. The guidelines focus on diabetic ketoacidosis and sick-day guidance, but do not address Fournier's gangrene directly. Therefore, there is insufficient evidence to provide a specific recommendation on Fournier's gangrene for this patient.",
+   "insufficient_evidence": true,
+   "unknown": [],
+   "trace": "• advise on: sick-day guidance (advise on signs and symptoms of DKA and instruct to temporarily withhold SGLT-2i and seek immediate medical advice if symptoms develop) — UKKA 2023 implementation.diabetic_ketoacidosis.5 (1C), p.4\n    only if starting_sglt2i = True (not known yet)\n• advise on: sick-day guidance (offer advice on sick day guidance when initiating SGLT2i) — UKKA 2023 implementation.diabetic_ketoacidosis.6 (1C), p.4\n    only if starting_sglt2i = True (not known yet)\n• advise on: sick-day guidance (remind of sick day guidance at every medication review) — UKKA 2023 implementation.diabetic_ketoacidosis.6 (1C), p.4\n    only if at medication review (not checkable from the facts)",
+   "sources": [
+    "UKKA 2023 implementation.diabetic_ketoacidosis.5 (1C), p.4",
+    "UKKA 2023 implementation.diabetic_ketoacidosis.6 (1C), p.4",
+    "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5, p.5",
+    "UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.1, p.5"
+   ],
+   "evidence": "\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[UKKA 2023 implementation.diabetic_ketoacidosis.5] grade 1C, p.4: advise on: sick-day guidance (advise on signs and symptoms of DKA and instruct to temporarily withhold SGLT-2i and seek immediate medical advice if symptoms develop)\n  met: applies to everyone with CKD\n  text: When initiating SGLT-2 inhibitors, we suggest that individuals should be advised on the signs and symptoms of DKA and be instructed to temporarily withhold SGLT-2 inhibitors and to seek immediate medical advice if symptoms develop\n  applies only if: starting_sglt2i = True (not known for this patient)\n[UKKA 2023 implementation.diabetic_ketoacidosis.6] grade 1C, p.4: advise on: sick-day guidance (offer advice on sick day guidance when initiating SGLT2i)\n  met: applies to everyone with CKD\n  text: We recommend always offering advice on sick day guidance when initiating SGLT-2 inhibitors and reminding them of this at every medication review\n  applies only if: starting_sglt2i = True (not known for this patient)\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[UKKA 2023 implementation.diabetic_ketoacidosis.6] grade 1C, p.4: advise on: sick-day guidance (remind of sick day guidance at every medication review)\n  met: on_sglt2i = True ✓\n  text: We recommend always offering advice on sick day guidance when initiating SGLT-2 inhibitors and reminding them of this at every medication review\n  only if: at medication review\n\nWHY (guideline rationale):\n[UKKA 2023 rationale, p.13] The evidence from the studies reviewed indicates that diabetic ketoacidosis (DKA) is a recognised complication in people treated with SGLT-2 inhibitors and that it is more commonly found in conjunction with dehydration or infection [1–4]. DKA is also likely to occur more frequently in people who are insulin deficient which would include people with type 1 DM, people with type 2 DM with a relative insulin deficient phenotype, and situations where people on insulin have their insulin dose reduced substantially [41]. These Recommendations will allow clinicians to use SGLT-2 inhibitors in those who are likely to benefit from this treatment and yet also minimise the risk of the complication of DK\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.5, p.5] We suggest that SGLT-2 inhibitor therapy can be continued during the treatment of mycotic genital infections\n[UKKA 2023 implementation.mycotic_genital_infections_and_fournier_s_gangrene.1, p.5] We recommend that all people are counselled on the risks of mycotic genital infections prior to initiation of SGLT-2 inhibitors",
+   "seconds": 11.2
+  }
+ ],
+ "seconds": 23.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Fails to answer the question by falsely claiming the evidence lacks recommendations on Fournier's gangrene.",
+   "item": "J215"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by failing to address the specific recommendation for Fournier's gangrene and instead provides an unfounded statement about insufficient evidence."
+ }
+}

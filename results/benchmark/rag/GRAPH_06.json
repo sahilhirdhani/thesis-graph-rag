@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly notes the 20% insulin dose reduction rule for HbA1c <58 mmol/mol and eGFR >45, though it unnecessarily hedges on applying it to the exact values and omits avoiding a ketogenic diet.",
-   "item": "J011"
+   "specific": 0,
+   "reason": "Correctly states the 20% insulin dose reduction rule for HbA1c <58 and eGFR >45, but fails to apply it to the patient's exact numbers and omits the advice against a ketogenic diet.",
+   "item": "J213"
   }
  },
  "judge": {

@@ -1,0 +1,48 @@
+{
+ "case_id": "GRAPH2_04",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 79-year-old with CKD G5 (eGFR 11) tells you he does not want dialysis or a transplant. What does KDIGO 2024 advise?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not address the specific scenario of a 79-year-old with CKD G5 (eGFR 11) who does not want dialysis or a transplant. The guidelines focus on statin and SGLT2 inhibitor use in different CKD stages and for individuals with type 2 diabetes, but do not provide recommendations for patients who have declined dialysis or transplantation.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 R3.15.1.1, p.47",
+  "KDIGO 2024 rationale, p.99",
+  "KDIGO 2024 R3.15.1.2, p.47",
+  "KDIGO 2024 rationale, p.83",
+  "UKKA 2023 rationale, p.12",
+  "ADA 2025 11.5a, p.2"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:R3.15.1.1",
+  "kdigo_2024:c0186",
+  "kdigo_2024:R3.15.1.2",
+  "kdigo_2024:c0127",
+  "ukka_2023:c0014",
+  "ada_2025:11.5a"
+ ],
+ "seconds": 12.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer declines to answer and fails to mention informing the patient of options and supporting comprehensive conservative management.",
+   "item": "J263"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by not addressing the specific scenario and patient preference."
+ }
+}

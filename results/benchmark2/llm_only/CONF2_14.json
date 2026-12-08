@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_14",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD and atrial fibrillation needs anticoagulation. Should a NOAC or warfarin be used?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "For patients with chronic kidney disease (CKD) and atrial fibrillation, the National Institute for Health and Care Excellence (NICE) NG203 (2023) recommends using non-vitamin K oral anticoagulants (NOACs) over warfarin due to their more predictable pharmacokinetics and lower risk of intracranial hemorrhage. However, the choice should be made considering the patient's GFR and the specific NOAC's dosing requirements, as both guidelines acknowledge the need for careful dose adjustment.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 16.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Recommends NOACs with GFR-based dose adjustment, but omits the KDIGO distinction between CKD G1–G4 and G5/dialysis.",
+   "item": "J211"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies the preference for NOACs over warfarin, mentions the need for dose adjustment, and references a relevant guideline."
+ }
+}

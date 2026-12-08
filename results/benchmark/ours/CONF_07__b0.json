@@ -88,8 +88,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly identifies that ADA 2025 (11.5b) upgrades the recommendation to a Grade A 'recommended' status, superseding the 2024 'consider' guidance.",
-   "item": "J085"
+   "specific": 1,
+   "reason": "The answer correctly identifies that ADA 2025 upgrades the recommendation to a Grade A recommendation to offer/start a GLP-1 receptor agonist rather than merely considering it.",
+   "item": "J038"
   }
  },
  "judge": {

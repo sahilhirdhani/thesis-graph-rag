@@ -172,8 +172,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Provides a general 1–4 times/year range from ADA 2025 rather than the specific 3 visits/year recommended by ADA Fig 11.1 for G3a A3.",
-   "item": "J041"
+   "specific": 1,
+   "reason": "The answer gives a general range of 1–2 times per year rather than the specific ADA recommendation of 3 visits per year for stable G3a A3 CKD.",
+   "item": "J044"
   }
  },
  "judge": {

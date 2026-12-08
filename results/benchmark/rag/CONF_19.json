@@ -34,9 +34,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer notes the UKKA guidance to consider withholding SGLT2 inhibitors during fasting, but it omits the recommendation against ketogenic/low-carb diets due to DKA risk and checking ketones if unwell.",
-   "item": "J041"
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer fails to advise against a ketogenic diet due to DKA risk and falsely states that UKKA lacks a clear recommendation for CKD during intermittent fasting.",
+   "item": "J109"
   }
  },
  "judge": {

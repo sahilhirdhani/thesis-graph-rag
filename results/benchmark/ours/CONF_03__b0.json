@@ -278,8 +278,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly states that both UKKA 2023 and KDIGO 2024 support continuing an existing SGLT2 inhibitor until dialysis or kidney transplantation is initiated.",
-   "item": "J020"
+   "specific": 1,
+   "reason": "Correctly recommends continuing the SGLT2 inhibitor until dialysis or kidney transplantation according to both UKKA 2023 and KDIGO 2024 guidelines.",
+   "item": "J123"
   }
  },
  "judge": {

@@ -1,0 +1,48 @@
+{
+ "case_id": "GRAPH2_06",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A haemodialysis patient with anaemia of CKD has not reached the aspirational Hb range despite 320 IU/kg per week of subcutaneous epoetin; intercurrent illness and blood loss have been excluded, and a haematological disorder is suspected. Per NICE NG203, how is this classified and what should be considered?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Based on NICE NG203, the patient's anaemia is classified as resistant to ESAs since the aspirational Hb range has not been achieved despite 320 IU/kg per week of subcutaneous epoetin, which is above the threshold of 300 IU/kg per week. Given that a haematological disorder is suspected, further investigation and management should be considered, as per NICE NG203 1.7.1. The aspirational Hb range for adults is typically between 100 and 120 g/litre, and since the patient has not reached this range, the ESA dose may need to be adjusted or other causes of anaemia should be explored.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.10.4, p.57",
+  "NICE NG203 1.9.10, p.48",
+  "NICE NG203 1.9.12, p.49",
+  "NICE NG203 1.9.11, p.48",
+  "NICE NG203 1.7.1, p.39",
+  "NICE NG203 rationale, p.49"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.10.4",
+  "nice_ng203:1.9.10",
+  "nice_ng203:1.9.12",
+  "nice_ng203:1.9.11",
+  "nice_ng203:1.7.1",
+  "nice_ng203:c0023"
+ ],
+ "seconds": 19.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "It correctly classifies the condition as ESA resistance based on the >300 IU/kg/week threshold, though it mentions generic investigation rather than specifically considering referral to a haematology service.",
+   "item": "J250"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly identifies ESA resistance and the need for further investigation, aligning with the reference answer."
+ }
+}

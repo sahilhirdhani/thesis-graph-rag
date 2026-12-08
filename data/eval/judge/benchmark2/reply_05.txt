@@ -1,0 +1,92 @@
+[
+  {
+    "id": "J061",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly identifies ESA resistance from the 320 IU/kg/week dose, but omits recommending referral to a haematology service and includes irrelevant management advice."
+  },
+  {
+    "id": "J062",
+    "score": 2,
+    "specific": 1,
+    "reason": "Correctly advises continuing the SGLT2 inhibitor while treating the mycotic genital infection per UKKA guidelines."
+  },
+  {
+    "id": "J063",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly recommends offering intravenous iron over oral iron, but misses the specific recommendation for high-dose, low-frequency IV iron in non-haemodialysis patients."
+  },
+  {
+    "id": "J064",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly identifies accelerated progression and higher risk of kidney function loss, though it omits the specific >25% drop and GFR category change criteria."
+  },
+  {
+    "id": "J065",
+    "score": 2,
+    "specific": 1,
+    "reason": "Accurately captures KDIGO 2024's suggestion of kidney biopsy as an acceptable, safe diagnostic test to evaluate cause and guide treatment when clinically appropriate."
+  },
+  {
+    "id": "J066",
+    "score": 1,
+    "specific": 0,
+    "reason": "Mentions considering ESAs for anaemia, but misses the key distinction of offering iron therapy first in iron deficiency before discussing ESA therapy."
+  },
+  {
+    "id": "J067",
+    "score": 1,
+    "specific": 0,
+    "reason": "Correctly addresses acute gout treatment and urate-lowering therapy considerations for urate >9 mg/dl, though it omits the avoidable precipitant nuance and includes unrelated SGLT2 advice."
+  },
+  {
+    "id": "J068",
+    "score": 1,
+    "specific": 0,
+    "reason": "Correctly covers the ACR >= 70 mg/mmol threshold for starting an ACEi/ARB and monitoring at 30-70 mg/mmol, but misses the NICE criterion to refer any child with ACR >= 3 mg/mmol."
+  },
+  {
+    "id": "J069",
+    "score": 0,
+    "specific": 0,
+    "reason": "Recommends NSAIDs for a gout flare in CKD G3a, which directly contradicts KDIGO guidelines advising low-dose colchicine or glucocorticoids rather than NSAIDs."
+  },
+  {
+    "id": "J070",
+    "score": 1,
+    "specific": 0,
+    "reason": "Correctly states that bisphosphonates are offered for GFR >= 30, but is vague regarding lower GFRs and omits advising specialist input."
+  },
+  {
+    "id": "J071",
+    "score": 1,
+    "specific": 0,
+    "reason": "Indicates that an SGLT2 inhibitor can be started depending on eGFR, but misses the key UKKA advice on DKA symptoms, temporary withholding, and sick-day guidance."
+  },
+  {
+    "id": "J072",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly recommends routine CKD monitoring, though it does not explicitly state that no extra monitoring is needed for the non-nephrotoxic medication."
+  },
+  {
+    "id": "J073",
+    "score": 0,
+    "specific": 0,
+    "reason": "Fails to answer whether anaemia of CKD should be assumed with eGFR 70 or whether erythropoietin levels should be measured, instead discussing iron and ESA target ranges."
+  },
+  {
+    "id": "J074",
+    "score": 1,
+    "specific": 0,
+    "reason": "Identifies assessing AKI risk with validated tools for intra-arterial cardiac procedures, but hedges unnecessarily by claiming the guideline does not apply due to unstated eGFR."
+  },
+  {
+    "id": "J075",
+    "score": 1,
+    "specific": 1,
+    "reason": "Mentions considering alfacalcidol or calcitriol and monitoring calcium/phosphate, though it frames active vitamin D hesitantly rather than clearly offering it as indicated."
+  }
+]

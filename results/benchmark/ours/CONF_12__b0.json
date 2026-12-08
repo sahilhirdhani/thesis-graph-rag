@@ -157,8 +157,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately cites KDIGO 2024 R3.15.1.1 recommending treatment with a statin or statin/ezetimibe for adults aged ≥50 years with CKD and an eGFR <60 mL/min/1.73m².",
-   "item": "J029"
+   "specific": 1,
+   "reason": "The answer correctly recommends initiating a statin or statin/ezetimibe combination per KDIGO 2024 3.15.1.1 for this patient aged 50 or older with non-dialysis CKD and eGFR <60.",
+   "item": "J182"
   }
  },
  "judge": {

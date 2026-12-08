@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly notes that SGLT2 inhibitors should be discontinued during DKA, though it inaccurately claims UKKA 2023 lacks a specific recommendation.",
-   "item": "J179"
+   "specific": 1,
+   "reason": "Although it correctly notes that SGLT2 inhibitors should be discontinued during DKA, it wrongly claims there is insufficient evidence in the UKKA 2023 guideline for this recommendation.",
+   "item": "J104"
   }
  },
  "judge": {

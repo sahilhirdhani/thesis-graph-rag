@@ -1,0 +1,279 @@
+[
+  {
+    "id": "R211",
+    "answer_claims": [
+      {
+        "claim": "Adults with CKD G4 and persistent mineral-bone symptoms should be referred to a nephrologist.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "The nephrologist should assess the need for phosphate binders.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "The nephrologist should consider calcitriol or calcimimetics if necessary.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Regular monitoring of calcium, phosphorus, and parathyroid hormone levels is recommended.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer alfacalcidol or calcitriol when GFR is below 30, deficiency is corrected, and symptoms persist.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Monitor serum calcium and phosphate while the person takes alfacalcidol or calcitriol.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R212",
+    "answer_claims": [
+      {
+        "claim": "The patient's anaemia is classified as resistant to ESAs.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Aspirational Hb was not achieved despite 320 IU/kg/week subcutaneous epoetin, exceeding 300 IU/kg/week.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Further investigation and management should be considered because a haematological disorder is suspected.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The aspirational Hb range for adults is typically between 100 and 120 g/litre.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Since the patient has not reached this range, the ESA dose may need adjustment.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Other causes of anaemia should be explored.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "This is ESA resistance.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Aspirational Hb was not achieved despite at least 300 IU/kg/week subcutaneous epoetin after excluding other causes.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Consider referring to a haematology service, particularly because an underlying haematological disorder is suspected.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "R213",
+    "answer_claims": [
+      {
+        "claim": "People taking an SGLT2 inhibitor should be counselled on the symptoms of Fournier's gangrene.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "People should be advised to stop SGLT2 inhibitors and seek urgent help if symptoms develop.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "All people should be counselled on mycotic genital infection risks prior to starting SGLT2 inhibitors.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Fournier's gangrene is a rare condition associated with the risk of mycotic genital infections.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "There is an MHRA warning regarding Fournier's gangrene.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Counsel everyone on the symptoms of Fournier's gangrene.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Advise them to stop the SGLT2 inhibitor if Fournier's gangrene symptoms develop.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Advise them to seek urgent help if Fournier's gangrene symptoms develop.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ]
+  },
+  {
+    "id": "R214",
+    "answer_claims": [
+      {
+        "claim": "The evidence provided does not contain specific recommendations regarding Fournier's gangrene for SGLT2 inhibitor users.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The guidelines focus on diabetic ketoacidosis and sick-day guidance.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The provided guidelines do not address Fournier's gangrene directly.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "There is insufficient evidence to provide a specific recommendation on Fournier's gangrene.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "There is an MHRA warning regarding Fournier's gangrene.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Counsel everyone on the symptoms of Fournier's gangrene.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Advise them to stop the SGLT2 inhibitor if Fournier's gangrene symptoms develop.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Advise them to seek urgent help if Fournier's gangrene symptoms develop.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "R215",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 does not recommend using age, ethnicity, or obesity alone to test for CKD.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Testing is recommended if the patient has multisystem diseases with potential kidney involvement or incidental proteinuria.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Testing is recommended if the patient has hypertension.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Repeating GFR within 2 weeks is recommended for a new finding of reduced GFR.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Testing is recommended if unexplained proteinuria is an incidental finding on a reagent strip.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Age, gender, ethnicity, and obesity alone should not be used to indicate CKD testing.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Obesity is not an indicator for CKD testing without metabolic syndrome, diabetes, or hypertension.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  }
+]

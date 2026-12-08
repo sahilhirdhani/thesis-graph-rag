@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly claims there is insufficient evidence and that UKKA does not provide guidance on active foot ulcers, whereas UKKA advises avoiding initiation until the foot complication resolves.",
-   "item": "J201"
+   "specific": 0,
+   "reason": "Incorrectly states that UKKA 2023 provides no guidance on active foot ulcers, whereas UKKA (2B) advises avoiding initiation and withholding until resolved.",
+   "item": "J140"
   }
  },
  "judge": {

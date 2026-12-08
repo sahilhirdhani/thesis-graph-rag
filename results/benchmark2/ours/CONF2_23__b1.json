@@ -1,0 +1,90 @@
+{
+ "case_id": "CONF2_23",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD be advised to limit potassium-rich foods?",
+ "branch": "No hyperkalaemia / earlier stage",
+ "branch_source": "case",
+ "simulated_reply": "The patient has no hyperkalaemia and is at an earlier stage of CKD.",
+ "answer": "[NICE NG203 1.4.7] advises offering dietary advice about potassium intake appropriate to the severity of CKD. If the patient has CKD G3a, G3b, G4, or G5 and a history of hyperkalemia or is during a disease period where hyperkalemia risk is a concern, [KDIGO 2024 PP3.11.5.2] recommends advising on limiting the intake of foods rich in bioavailable potassium, such as processed foods. If the patient has emergent hyperkalemia, [KDIGO 2024 PP3.11.5.1] suggests an individualized approach including dietary and pharmacologic interventions. Otherwise, the general recommendation is to offer dietary advice appropriate to the severity of CKD.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.4.7 ([2008, amended 2014]), p.24",
+  "KDIGO 2024 PP3.11.5.2, p.46",
+  "KDIGO 2024 PP3.3.1, p.42"
+ ],
+ "trace": "• advise on: dietary potassium intake (appropriate to severity of CKD) — NICE NG203 1.4.7 ([2008, amended 2014]), p.24\n    because (applies to everyone)\n• advise on: dietary potassium intake (advise limiting intake of foods rich in bioavailable potassium (e.g., processed foods)) — KDIGO 2024 PP3.11.5.2, p.46\n    only if history of hyperkalemia or during disease periods where hyperkalemia risk is a concern (not checkable from the facts)\n• advise on: dietary potassium intake (individualized dietary and pharmacologic approach with assessment and education through a renal dietitian or accredited nutrition provider) — KDIGO 2024 PP3.11.5.1, p.46\n    only if emergent hyperkalemia (not checkable from the facts)",
+ "turns": [],
+ "facts": {
+  "primary_kidney_disease": "other",
+  "eGFR": 30.0
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "Should a patient with CKD be advised to limit potassium-rich foods?",
+   "facts": {
+    "primary_kidney_disease": "other",
+    "eGFR": 30.0
+   },
+   "question_type": "case",
+   "interventions": [
+    "dietary_potassium"
+   ],
+   "problems": [],
+   "seconds": 13.7
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "kdigo_2024:PP3.11.5.2",
+    "kdigo_2024:PP3.11.5.1",
+    "ada_2025:11.8",
+    "kdigo_2024:PP3.3.1",
+    "nice_ng203:1.4.7",
+    "kdigo_2024:PP3.10.1"
+   ],
+   "targets": [
+    "dietary_potassium"
+   ],
+   "focus_rules": 3,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[NICE NG203 1.4.7] advises offering dietary advice about potassium intake appropriate to the severity of CKD. If the patient has CKD G3a, G3b, G4, or G5 and a history of hyperkalemia or is during a disease period where hyperkalemia risk is a concern, [KDIGO 2024 PP3.11.5.2] recommends advising on limiting the intake of foods rich in bioavailable potassium, such as processed foods. If the patient has emergent hyperkalemia, [KDIGO 2024 PP3.11.5.1] suggests an individualized approach including dietary and pharmacologic interventions. Otherwise, the general recommendation is to offer dietary advice appropriate to the severity of CKD.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• advise on: dietary potassium intake (appropriate to severity of CKD) — NICE NG203 1.4.7 ([2008, amended 2014]), p.24\n    because (applies to everyone)\n• advise on: dietary potassium intake (advise limiting intake of foods rich in bioavailable potassium (e.g., processed foods)) — KDIGO 2024 PP3.11.5.2, p.46\n    only if history of hyperkalemia or during disease periods where hyperkalemia risk is a concern (not checkable from the facts)\n• advise on: dietary potassium intake (individualized dietary and pharmacologic approach with assessment and education through a renal dietitian or accredited nutrition provider) — KDIGO 2024 PP3.11.5.1, p.46\n    only if emergent hyperkalemia (not checkable from the facts)",
+   "sources": [
+    "NICE NG203 1.4.7 ([2008, amended 2014]), p.24",
+    "KDIGO 2024 PP3.11.5.2, p.46",
+    "KDIGO 2024 PP3.3.1, p.42"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.4.7] grade [2008, amended 2014], p.24: advise on: dietary potassium intake (appropriate to severity of CKD)\n  met: applies to everyone with CKD\n  text: Offer dietary advice about potassium, phosphate, calorie and salt intake appropriate to the severity of CKD.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP3.11.5.2] grade n/a, p.46: advise on: dietary potassium intake (advise limiting intake of foods rich in bioavailable potassium (e.g., processed foods))\n  met: ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n  text: Provide advice to limit the intake of foods rich in bioavailable potassium (e.g., processed foods) for people with CKD G3–G5 who have a history of hyperkalemia or as a prevention strategy during disease periods in which hyperkalemia risk may be a concern.\n  only if: history of hyperkalemia or during disease periods where hyperkalemia risk is a concern\n[KDIGO 2024 PP3.11.5.1] grade n/a, p.46: advise on: dietary potassium intake (individualized dietary and pharmacologic approach with assessment and education through a renal dietitian or accredited nutrition provider)\n  met: ckd_g_category in ['G3a', 'G3b', 'G4', 'G5'] ✓\n  text: Implement an individualized approach in people with CKD G3–G5 and emergent hyperkalemia that includes dietary and pharmacologic interventions and takes into consideration associated comorbidities and quality of life (QoL). Assessment and education through a renal dietitian or an accredited nutrition provider are advised.\n  only if: emergent hyperkalemia\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.28] Black people were underrepresented in the study and, although there was a sizeable proportion of people of Asian family origin, the location of the study suggests that people of east Asian family origin were likely to be under-represented. Therefore, the committee agreed to make a recommendation for research for validation of the risk equation. The committee agreed that it is important to discuss with a person with CKD what risk means. They added additional recommendations on providing information about risk, using jargon-free language, allowing enough time for discussions and documenting any decisions made. Full details of the evidence and the committee's discussion are in evidence review F\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP3.11.5.2, p.46] Provide advice to limit the intake of foods rich in bioavailable potassium (e.g., processed foods) for people with CKD G3–G5 who have a history of hyperkalemia or as a prevention strategy during disease periods in which hyperkalemia risk may be a concern.\n[KDIGO 2024 PP3.3.1, p.42] Advise people with CKD to adopt healthy and diverse diets with a higher consumption of plant-based foods compared to animal-based foods and a lower consumption of ultraprocessed foods.",
+   "seconds": 28.5
+  }
+ ],
+ "seconds": 47.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly advises giving dietary advice on potassium appropriate to CKD severity, though it does not explicitly state that routine restriction is not advised.",
+   "item": "J193"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the fact that the patient has no hyperkalaemia and is at an earlier stage of CKD."
+ }
+}

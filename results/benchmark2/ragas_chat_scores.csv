@@ -1,0 +1,220 @@
+system,case_id,run,branch,branch_source,id_context_recall,context_recall,context_precision,faithfulness,factual_correctness,answer_precision,factual_recall
+llm_only,CONF2_01,CONF2_01,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_02,CONF2_02,,,,,,,0.0,0.5,0.0
+llm_only,CONF2_03,CONF2_03,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_04,CONF2_04,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_05,CONF2_05,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_06,CONF2_06,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_07,CONF2_07,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_08,CONF2_08,,,,,,,0.0,0.25,0.0
+llm_only,CONF2_09,CONF2_09,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_10,CONF2_10,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_11,CONF2_11,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_12,CONF2_12,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_13,CONF2_13,,,,,,,0.0,0.333,0.0
+llm_only,CONF2_14,CONF2_14,,,,,,,0.5,0.5,0.5
+llm_only,CONF2_15,CONF2_15,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_16,CONF2_16,,,,,,,0.5,0.5,0.5
+llm_only,CONF2_17,CONF2_17,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_18,CONF2_18,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_19,CONF2_19,,,,,,,0.0,0.333,0.0
+llm_only,CONF2_20,CONF2_20,,,,,,,0.0,0.2,0.0
+llm_only,CONF2_21,CONF2_21,,,,,,,0.364,0.667,0.25
+llm_only,CONF2_22,CONF2_22,,,,,,,0.444,0.333,0.667
+llm_only,CONF2_23,CONF2_23,,,,,,,0.857,1.0,0.75
+llm_only,CONF2_24,CONF2_24,,,,,,,0.0,0.5,0.0
+llm_only,CONF2_25,CONF2_25,,,,,,,0.0,0.0,0.0
+llm_only,CONF2_26,CONF2_26,,,,,,,0.6,0.75,0.5
+llm_only,CONF2_27,CONF2_27,,,,,,,0.0,0.5,0.0
+llm_only,CONF2_28,CONF2_28,,,,,,,1.0,1.0,1.0
+llm_only,GRAPH2_01,GRAPH2_01,,,,,,,0.0,0.333,0.0
+llm_only,GRAPH2_02,GRAPH2_02,,,,,,,0.0,0.0,0.0
+llm_only,GRAPH2_03,GRAPH2_03,,,,,,,0.0,0.0,0.0
+llm_only,GRAPH2_04,GRAPH2_04,,,,,,,0.0,0.0,0.0
+llm_only,GRAPH2_05,GRAPH2_05,,,,,,,0.572,0.667,0.5
+llm_only,GRAPH2_06,GRAPH2_06,,,,,,,0.0,0.0,0.0
+llm_only,GRAPH2_07,GRAPH2_07,,,,,,,0.572,0.667,0.5
+llm_only,GRAPH2_08,GRAPH2_08,,,,,,,0.0,0.0,0.0
+llm_only,GRAPH2_09,GRAPH2_09,,,,,,,0.333,1.0,0.2
+llm_only,GRAPH2_10,GRAPH2_10,,,,,,,0.0,0.0,0.0
+llm_only,RAG2_01,RAG2_01,,,,,,,0.0,0.0,0.0
+llm_only,RAG2_02,RAG2_02,,,,,,,0.0,1.0,0.0
+llm_only,RAG2_03,RAG2_03,,,,,,,0.5,0.333,1.0
+llm_only,RAG2_04,RAG2_04,,,,,,,0.4,0.333,0.5
+llm_only,RAG2_05,RAG2_05,,,,,,,0.0,0.0,0.0
+llm_only,RAG2_06,RAG2_06,,,,,,,0.572,0.667,0.5
+llm_only,RAG2_07,RAG2_07,,,,,,,0.0,0.0,0.0
+llm_only,RAG2_08,RAG2_08,,,,,,,0.0,0.0,0.0
+llm_only,RAG2_09,RAG2_09,,,,,,,1.0,1.0,1.0
+llm_only,RAG2_10,RAG2_10,,,,,,,0.0,0.0,0.0
+rag,CONF2_01,CONF2_01,,,0.5,0.5,0.756,0.667,0.0,0.333,0.0
+rag,CONF2_02,CONF2_02,,,1.0,1.0,0.417,1.0,0.889,1.0,0.8
+rag,CONF2_03,CONF2_03,,,1.0,1.0,0.639,1.0,0.8,1.0,0.667
+rag,CONF2_04,CONF2_04,,,0.5,0.6,0.25,0.75,0.222,0.25,0.2
+rag,CONF2_05,CONF2_05,,,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+rag,CONF2_06,CONF2_06,,,0.5,0.25,0.583,0.25,0.25,0.25,0.25
+rag,CONF2_07,CONF2_07,,,1.0,1.0,0.75,0.333,0.0,0.333,0.0
+rag,CONF2_08,CONF2_08,,,1.0,1.0,1.0,1.0,0.667,0.667,0.667
+rag,CONF2_09,CONF2_09,,,0.5,1.0,0.75,1.0,0.5,0.5,0.5
+rag,CONF2_10,CONF2_10,,,1.0,1.0,0.667,1.0,0.444,0.4,0.5
+rag,CONF2_11,CONF2_11,,,1.0,1.0,0.833,0.75,0.333,0.25,0.5
+rag,CONF2_12,CONF2_12,,,1.0,0.667,1.0,0.667,0.333,0.333,0.333
+rag,CONF2_13,CONF2_13,,,1.0,0.667,1.0,1.0,0.615,0.571,0.667
+rag,CONF2_14,CONF2_14,,,0.5,0.25,1.0,1.0,0.222,0.2,0.25
+rag,CONF2_15,CONF2_15,,,0.5,0.5,1.0,1.0,0.4,1.0,0.25
+rag,CONF2_16,CONF2_16,,,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+rag,CONF2_17,CONF2_17,,,0.5,0.5,0.333,0.5,0.333,0.25,0.5
+rag,CONF2_18,CONF2_18,,,1.0,0.5,1.0,0.5,0.5,0.5,0.5
+rag,CONF2_19,CONF2_19,,,1.0,1.0,0.667,0.8,0.6,0.6,0.6
+rag,CONF2_20,CONF2_20,,,,0.333,0.5,0.25,0.0,0.0,0.0
+rag,CONF2_21,CONF2_21,,,,0.0,0.0,0.667,0.0,0.0,0.0
+rag,CONF2_22,CONF2_22,,,,1.0,0.583,1.0,0.857,1.0,0.75
+rag,CONF2_23,CONF2_23,,,0.5,1.0,1.0,1.0,1.0,1.0,1.0
+rag,CONF2_24,CONF2_24,,,1.0,1.0,1.0,0.667,,0.333,
+rag,CONF2_25,CONF2_25,,,0.5,0.5,0.756,0.8,0.444,0.4,0.5
+rag,CONF2_26,CONF2_26,,,0.5,0.25,0.583,1.0,0.333,0.5,0.25
+rag,CONF2_27,CONF2_27,,,0.5,0.6,0.45,1.0,0.222,0.25,0.2
+rag,CONF2_28,CONF2_28,,,,1.0,0.0,1.0,0.8,0.667,1.0
+rag,GRAPH2_01,GRAPH2_01,,,1.0,0.667,1.0,0.5,0.286,0.25,0.333
+rag,GRAPH2_02,GRAPH2_02,,,1.0,1.0,1.0,1.0,0.4,0.333,0.5
+rag,GRAPH2_03,GRAPH2_03,,,1.0,0.5,1.0,1.0,0.5,0.5,0.5
+rag,GRAPH2_04,GRAPH2_04,,,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+rag,GRAPH2_05,GRAPH2_05,,,,0.0,0.0,1.0,0.0,0.0,0.0
+rag,GRAPH2_06,GRAPH2_06,,,1.0,0.667,1.0,0.833,0.444,0.333,0.667
+rag,GRAPH2_07,GRAPH2_07,,,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+rag,GRAPH2_08,GRAPH2_08,,,1.0,1.0,0.7,0.667,0.4,0.333,0.5
+rag,GRAPH2_09,GRAPH2_09,,,1.0,0.5,0.589,0.5,0.333,0.5,0.25
+rag,GRAPH2_10,GRAPH2_10,,,0.0,0.667,0.917,0.667,0.444,0.667,0.333
+rag,RAG2_01,RAG2_01,,,1.0,1.0,1.0,0.333,0.444,0.333,0.667
+rag,RAG2_02,RAG2_02,,,1.0,1.0,0.5,1.0,1.0,1.0,1.0
+rag,RAG2_03,RAG2_03,,,1.0,1.0,1.0,1.0,1.0,1.0,1.0
+rag,RAG2_04,RAG2_04,,,1.0,1.0,1.0,0.75,0.364,0.25,0.667
+rag,RAG2_05,RAG2_05,,,1.0,0.667,0.25,0.0,0.0,0.0,0.0
+rag,RAG2_06,RAG2_06,,,1.0,1.0,0.81,1.0,0.667,0.5,1.0
+rag,RAG2_07,RAG2_07,,,1.0,1.0,1.0,1.0,0.5,0.333,1.0
+rag,RAG2_08,RAG2_08,,,,1.0,0.367,0.75,0.6,0.5,0.75
+rag,RAG2_09,RAG2_09,,,1.0,1.0,1.0,1.0,0.571,0.4,1.0
+rag,RAG2_10,RAG2_10,,,1.0,1.0,1.0,1.0,0.5,0.333,1.0
+no_ask,CONF2_01,CONF2_01,,,0.0,0.5,0.758,0.8,,0.0,
+no_ask,CONF2_02,CONF2_02,,,0.0,0.0,0.0,0.25,0.75,0.75,0.75
+no_ask,CONF2_03,CONF2_03,,,1.0,1.0,0.321,1.0,0.286,0.25,0.333
+no_ask,CONF2_04,CONF2_04,,,1.0,0.8,0.833,1.0,0.444,0.5,0.4
+no_ask,CONF2_05,CONF2_05,,,0.5,0.5,0.5,0.8,0.286,0.2,0.5
+no_ask,CONF2_06,CONF2_06,,,0.5,0.5,0.186,1.0,0.25,0.25,0.25
+no_ask,CONF2_07,CONF2_07,,,0.5,0.5,1.0,1.0,0.5,0.5,0.5
+no_ask,CONF2_08,CONF2_08,,,1.0,1.0,0.5,0.8,0.75,0.6,1.0
+no_ask,CONF2_09,CONF2_09,,,1.0,0.667,0.28,1.0,0.364,0.25,0.667
+no_ask,CONF2_10,CONF2_10,,,1.0,1.0,0.18,0.8,0.615,0.8,0.5
+no_ask,CONF2_11,CONF2_11,,,1.0,1.0,0.917,1.0,0.857,0.75,1.0
+no_ask,CONF2_12,CONF2_12,,,0.0,0.0,0.0,0.25,0.4,0.5,0.333
+no_ask,CONF2_13,CONF2_13,,,1.0,0.5,0.417,1.0,0.545,0.6,0.5
+no_ask,CONF2_14,CONF2_14,,,1.0,1.0,0.867,0.8,0.545,0.6,0.5
+no_ask,CONF2_15,CONF2_15,,,0.5,0.4,0.25,0.4,0.2,0.2,0.2
+no_ask,CONF2_16,CONF2_16,,,0.5,1.0,0.19,1.0,0.4,0.333,0.5
+no_ask,CONF2_17,CONF2_17,,,0.5,0.5,0.583,1.0,0.5,0.5,0.5
+no_ask,CONF2_18,CONF2_18,,,1.0,0.5,0.5,1.0,0.4,0.333,0.5
+no_ask,CONF2_19,CONF2_19,,,0.0,0.0,0.0,0.25,0.286,0.25,0.333
+no_ask,CONF2_20,CONF2_20,,,,0.333,1.0,1.0,0.4,0.5,0.333
+no_ask,CONF2_21,CONF2_21,,,,0.0,0.0,1.0,0.0,0.0,0.0
+no_ask,CONF2_22,CONF2_22,,,,0.667,1.0,1.0,0.706,0.75,0.667
+no_ask,CONF2_23,CONF2_23,,,1.0,0.667,0.867,1.0,0.667,0.667,0.667
+no_ask,CONF2_24,CONF2_24,,,1.0,1.0,0.417,0.5,0.0,0.0,0.0
+no_ask,CONF2_25,CONF2_25,,,0.5,0.5,0.5,0.778,0.307,0.222,0.5
+no_ask,CONF2_26,CONF2_26,,,0.0,0.0,0.043,0.857,,0.286,
+no_ask,CONF2_27,CONF2_27,,,1.0,1.0,0.335,1.0,0.0,0.0,0.333
+no_ask,CONF2_28,CONF2_28,,,,1.0,0.0,1.0,0.667,0.5,1.0
+no_ask,GRAPH2_01,GRAPH2_01,,,1.0,1.0,0.833,1.0,0.625,0.5,0.833
+no_ask,GRAPH2_02,GRAPH2_02,,,1.0,1.0,0.102,1.0,0.222,0.143,0.5
+no_ask,GRAPH2_03,GRAPH2_03,,,1.0,1.0,0.156,0.833,0.0,0.167,0.0
+no_ask,GRAPH2_04,GRAPH2_04,,,0.0,0.5,0.143,1.0,0.333,0.25,0.5
+no_ask,GRAPH2_05,GRAPH2_05,,,,1.0,0.567,1.0,0.4,0.333,0.5
+no_ask,GRAPH2_06,GRAPH2_06,,,0.0,0.333,0.067,0.857,0.236,0.143,0.667
+no_ask,GRAPH2_07,GRAPH2_07,,,0.0,0.2,0.25,0.2,0.2,0.2,0.2
+no_ask,GRAPH2_08,GRAPH2_08,,,1.0,0.667,0.125,0.667,0.0,0.0,0.0
+no_ask,GRAPH2_09,GRAPH2_09,,,1.0,1.0,0.353,1.0,0.571,1.0,0.4
+no_ask,GRAPH2_10,GRAPH2_10,,,0.0,0.0,0.0,0.25,0.286,0.25,0.333
+no_ask,RAG2_01,RAG2_01,,,1.0,1.0,0.043,1.0,0.667,0.5,1.0
+no_ask,RAG2_02,RAG2_02,,,1.0,1.0,0.095,1.0,0.572,0.667,0.5
+no_ask,RAG2_03,RAG2_03,,,0.0,0.0,0.0,0.0,1.0,1.0,1.0
+no_ask,RAG2_04,RAG2_04,,,1.0,1.0,0.075,1.0,0.286,0.2,0.5
+no_ask,RAG2_05,RAG2_05,,,1.0,0.75,0.143,0.833,0.461,0.333,0.75
+no_ask,RAG2_06,RAG2_06,,,1.0,1.0,1.0,1.0,0.8,0.667,1.0
+no_ask,RAG2_07,RAG2_07,,,1.0,1.0,0.091,0.75,0.4,0.25,1.0
+no_ask,RAG2_08,RAG2_08,,,,0.0,0.0,1.0,0.0,0.0,0.0
+no_ask,RAG2_09,RAG2_09,,,1.0,1.0,1.0,1.0,0.667,0.5,1.0
+no_ask,RAG2_10,RAG2_10,,,1.0,1.0,0.333,0.75,0.667,0.5,1.0
+ours,CONF2_01,CONF2_01__b0,"Calcineurin inhibitor, lithium or long-term NSAID",case,0.5,0.5,0.1,0.75,0.5,0.5,0.5
+ours,CONF2_01,CONF2_01__b1,Medicine without nephrotoxicity or a narrow therapeutic window,case,0.0,0.5,1.0,1.0,0.333,0.25,0.5
+ours,CONF2_02,CONF2_02__b0,"CKD G4–G5, age > 65, or weight loss/frailty/poor appetite",case,0.0,0.0,0.0,0.25,0.333,0.25,0.5
+ours,CONF2_02,CONF2_02__b1,"Earlier CKD, age 65 or under, no such symptoms",case,0.0,0.0,0.0,0.25,0.333,0.25,0.5
+ours,CONF2_03,CONF2_03__b0,International / KDIGO,case,0.5,1.0,0.5,0.8,0.75,0.6,1.0
+ours,CONF2_03,CONF2_03__b1,UK / NICE with ACR >= 70 mg/mmol,case,1.0,1.0,0.185,1.0,0.571,0.4,1.0
+ours,CONF2_04,CONF2_04__b0,ACR >= 70 mg/mmol,case,1.0,1.0,0.622,1.0,0.727,0.571,1.0
+ours,CONF2_04,CONF2_04__b1,ACR 30–70 mg/mmol,case,1.0,1.0,0.228,0.6,0.0,0.0,0.0
+ours,CONF2_05,CONF2_05__b0,Normal calcium and PTH,case,0.5,1.0,0.5,0.8,0.333,0.2,1.0
+ours,CONF2_05,CONF2_05__b1,Hypercalcaemia or low PTH (or calcium acetate not tolerated),case,0.5,0.0,0.0,0.8,0.0,0.0,0.0
+ours,CONF2_06,CONF2_06__b0,Iron deficient,case,1.0,0.667,0.386,1.0,0.4,0.286,0.667
+ours,CONF2_06,CONF2_06__b1,Iron replete,case,0.5,1.0,0.094,0.833,0.286,0.167,1.0
+ours,CONF2_07,CONF2_07__b0,"Not on dialysis, CKD stage 3–5, no iron deficiency",case,0.5,0.0,0.0,1.0,0.0,0.0,0.0
+ours,CONF2_07,CONF2_07__b1,On maintenance dialysis,case,0.5,1.0,1.0,1.0,0.667,0.5,1.0
+ours,CONF2_08,CONF2_08__b0,Induction phase,case,1.0,1.0,0.5,1.0,0.445,0.286,1.0
+ours,CONF2_08,CONF2_08__b1,Maintenance phase,case,1.0,1.0,0.5,1.0,0.571,0.4,1.0
+ours,CONF2_09,CONF2_09__b0,Comorbidities/prognosis clearly negate benefit,case,1.0,1.0,0.248,1.0,0.8,0.667,1.0
+ours,CONF2_09,CONF2_09__b1,Uncertain,case,1.0,1.0,0.146,1.0,0.286,0.2,0.5
+ours,CONF2_10,CONF2_10__b0,eGFR >= 30,case,1.0,1.0,1.0,0.75,0.667,0.5,1.0
+ours,CONF2_10,CONF2_10__b1,eGFR < 30,case,1.0,1.0,0.25,1.0,0.4,0.5,0.333
+ours,CONF2_11,CONF2_11__b0,Vitamin D deficient,case,1.0,1.0,1.0,0.8,0.0,0.0,0.0
+ours,CONF2_11,CONF2_11__b1,Not deficient,case,1.0,1.0,1.0,1.0,0.667,0.5,1.0
+ours,CONF2_12,CONF2_12__b0,eGFR >= 30,case,0.0,0.0,0.0,0.0,0.4,0.25,1.0
+ours,CONF2_12,CONF2_12__b1,eGFR < 30,case,0.0,0.0,0.0,0.0,0.632,0.6,0.667
+ours,CONF2_13,CONF2_13__b0,No avoidable precipitant or urate > 9 mg/dl,case,1.0,1.0,0.417,1.0,0.667,0.5,1.0
+ours,CONF2_13,CONF2_13__b1,Avoidable precipitant and urate <= 9 mg/dl,case,1.0,0.667,0.417,1.0,0.4,0.5,0.333
+ours,CONF2_14,CONF2_14__b0,CKD G1–G4,case,1.0,1.0,0.867,1.0,0.25,0.2,0.333
+ours,CONF2_14,CONF2_14__b1,CKD G5 / dialysis,case,1.0,1.0,0.887,0.667,0.667,0.667,0.667
+ours,CONF2_15,CONF2_15__b0,No new haemodynamically active therapy,case,0.5,1.0,0.25,0.8,0.363,0.4,0.333
+ours,CONF2_15,CONF2_15__b1,Recently started RASi or SGLT2i,case,0.5,0.0,0.0,0.6,0.0,0.0,0.0
+ours,CONF2_16,CONF2_16__b0,"Ordinary drug, eGFRcr reliable",case,0.5,1.0,0.267,0.75,0.667,0.5,1.0
+ours,CONF2_16,CONF2_16__b1,Narrow therapeutic range or eGFRcr unreliable,case,0.5,1.0,0.064,1.0,0.4,0.333,0.5
+ours,CONF2_17,CONF2_17__b0,"Intra-arterial, cardiac procedure",case,0.5,1.0,0.583,1.0,0.5,0.333,1.0
+ours,CONF2_17,CONF2_17__b1,"Intravenous, elective investigation",case,0.5,0.0,0.0,1.0,0.0,0.0,0.0
+ours,CONF2_18,CONF2_18__b0,eGFR < 30,case,1.0,1.0,0.5,0.5,0.0,0.0,0.0
+ours,CONF2_18,CONF2_18__b1,eGFR >= 30,case,1.0,1.0,0.5,0.25,0.0,0.25,0.0
+ours,CONF2_19,CONF2_19__b0,Adult,case,0.5,0.0,0.0,0.4,0.333,0.2,1.0
+ours,CONF2_19,CONF2_19__b1,Child,case,1.0,1.0,0.111,1.0,0.8,0.667,1.0
+ours,CONF2_20,CONF2_20__b0,Type 2 diabetes,case,,1.0,1.0,1.0,0.572,0.5,0.667
+ours,CONF2_20,CONF2_20__b1,Type 1 diabetes,case,,0.0,0.417,0.75,0.286,0.25,0.333
+ours,CONF2_21,CONF2_21__b0,Increased DKA risk,case,,0.0,0.0,0.75,0.0,0.0,0.0
+ours,CONF2_21,CONF2_21__b1,No increased DKA risk,case,,0.0,0.0,1.0,0.0,0.0,0.0
+ours,CONF2_22,CONF2_22__b0,First episode,case,,1.0,1.0,1.0,0.571,0.4,1.0
+ours,CONF2_22,CONF2_22__b1,Recurrent infections,case,,0.333,1.0,0.8,0.444,0.4,0.5
+ours,CONF2_23,CONF2_23__b0,CKD G3–G5 with history of hyperkalaemia,case,1.0,1.0,0.45,1.0,0.4,0.25,1.0
+ours,CONF2_23,CONF2_23__b1,No hyperkalaemia / earlier stage,case,1.0,0.5,1.0,1.0,0.4,0.333,0.5
+ours,CONF2_24,CONF2_24__b0,No proteinuria,case,1.0,1.0,0.417,1.0,0.0,0.0,0.0
+ours,CONF2_24,CONF2_24__b1,With proteinuria,case,1.0,1.0,0.417,0.667,0.0,0.0,0.0
+ours,CONF2_25,CONF2_25__b0,No hyperkalaemia,case,0.5,1.0,0.5,0.75,0.667,0.5,1.0
+ours,CONF2_25,CONF2_25__b1,Hyperkalaemia preventing RAS antagonist use,case,0.5,0.0,0.0,1.0,0.0,0.0,0.0
+ours,CONF2_26,CONF2_26__b0,Transplant candidate,case,0.5,0.5,0.05,1.0,0.333,0.25,0.5
+ours,CONF2_26,CONF2_26__b1,Not a transplant candidate,case,0.5,0.0,0.0,0.6,0.0,0.0,0.0
+ours,CONF2_27,CONF2_27__b0,Child,case,1.0,1.0,0.191,1.0,0.0,0.0,0.0
+ours,CONF2_27,CONF2_27__b1,Adult,case,1.0,1.0,0.333,1.0,0.25,0.2,0.333
+ours,CONF2_28,CONF2_28,,,,1.0,0.05,1.0,0.857,0.75,1.0
+ours,GRAPH2_01,GRAPH2_01__u,unknown,generated,1.0,1.0,0.833,1.0,0.522,0.429,0.667
+ours,GRAPH2_02,GRAPH2_02__u,unknown,generated,1.0,1.0,0.096,1.0,0.222,0.143,0.5
+ours,GRAPH2_03,GRAPH2_03__u,unknown,generated,1.0,1.0,0.16,1.0,0.5,0.333,1.0
+ours,GRAPH2_04,GRAPH2_04__u,unknown,generated,0.0,1.0,0.3,0.857,0.2,0.143,0.333
+ours,GRAPH2_05,GRAPH2_05__u,unknown,generated,,1.0,0.509,1.0,0.444,0.4,0.5
+ours,GRAPH2_06,GRAPH2_06__u,unknown,generated,0.0,0.0,0.0,0.857,0.0,0.0,0.0
+ours,GRAPH2_07,GRAPH2_07__u,unknown,generated,0.0,0.0,0.0,0.5,0.0,0.0,0.0
+ours,GRAPH2_08,GRAPH2_08__u,unknown,generated,1.0,0.667,0.091,0.2,0.0,0.0,0.0
+ours,GRAPH2_09,GRAPH2_09__u,unknown,generated,1.0,0.75,0.187,0.667,0.667,1.0,0.5
+ours,GRAPH2_10,GRAPH2_10,,,0.0,0.0,0.0,0.25,0.286,0.25,0.333
+ours,RAG2_01,RAG2_01,,,1.0,1.0,0.043,1.0,0.667,0.5,1.0
+ours,RAG2_02,RAG2_02,,,1.0,1.0,0.095,0.667,0.4,0.333,0.5
+ours,RAG2_03,RAG2_03,,,0.0,0.0,0.0,0.0,0.857,0.75,1.0
+ours,RAG2_04,RAG2_04,,,1.0,1.0,0.075,1.0,0.0,0.5,0.0
+ours,RAG2_05,RAG2_05,,,1.0,0.667,0.143,1.0,0.572,0.5,0.667
+ours,RAG2_06,RAG2_06,,,1.0,1.0,1.0,1.0,0.8,0.667,1.0
+ours,RAG2_07,RAG2_07,,,1.0,1.0,0.091,0.75,0.333,0.25,0.5
+ours,RAG2_08,RAG2_08,,,,0.0,0.0,1.0,0.0,0.0,0.0
+ours,RAG2_09,RAG2_09,,,1.0,1.0,1.0,0.75,0.667,0.5,1.0
+ours,RAG2_10,RAG2_10,,,1.0,1.0,0.333,1.0,0.667,0.5,1.0

@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_07",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Which HIF prolyl hydroxylase inhibitor does NICE NG203 recommend as an option for symptomatic anaemia caused by CKD in an adult?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "NICE NG203 does not specifically recommend a particular HIF prolyl hydroxylase inhibitor for symptomatic anaemia caused by CKD in adults. The guidelines suggest that treatment with erythropoiesis-stimulating agents or iron therapy should be considered, but they do not specify a preference for a particular HIF prolyl hydroxylase inhibitor.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 10.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "It falsely states that NICE NG203 does not recommend specific HIF prolyl hydroxylase inhibitors, omitting roxadustat for non-dialysis CKD 3–5 and vadadustat for maintenance dialysis.",
+   "item": "J255"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 0,
+  "reason": "The answer contradicts the reference by not mentioning the specific HIF prolyl hydroxylase inhibitors recommended by NICE."
+ }
+}

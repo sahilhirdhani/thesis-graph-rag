@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_24",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD has persistent invisible haematuria. What follow-up does NICE NG203 recommend?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, an adult with CKD who has persistent invisible haematuria should be followed up annually with repeat testing for haematuria, proteinuria or albuminuria, GFR, and blood pressure monitoring as long as the haematuria persists. Additionally, a renal ultrasound scan should be offered to this patient due to the presence of haematuria.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.1.18, p.13",
+  "NICE NG203 1.1.19, p.13",
+  "NICE NG203 1.1.17, p.13",
+  "NICE NG203 1.2.5, p.17",
+  "NICE NG203 1.1.16, p.11",
+  "NICE NG203 1.2.2, p.16"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.1.18",
+  "nice_ng203:1.1.19",
+  "nice_ng203:1.1.17",
+  "nice_ng203:1.2.5",
+  "nice_ng203:1.1.16",
+  "nice_ng203:1.2.2"
+ ],
+ "seconds": 11.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Covers the annual follow-up testing when haematuria persists, but misses urinary tract malignancy investigation and the distinction between presence and absence of proteinuria.",
+   "item": "J217"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific mention of investigating for urinary tract malignancy in the appropriate age group and the distinction between cases with and without proteinuria."
+ }
+}

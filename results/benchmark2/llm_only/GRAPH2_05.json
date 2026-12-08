@@ -1,0 +1,33 @@
+{
+ "case_id": "GRAPH2_05",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 34-year-old woman with type 2 diabetes and CKD (eGFR 50, uACR 40 mg/mmol) is about to start an SGLT2 inhibitor. According to UKKA 2023, what counselling should she receive about genital infections and pregnancy?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the UK Kidney Association 2023 SGLT2 inhibitor guideline, patients starting SGLT2 inhibitors should be advised about the increased risk of genital infections and should be counselled on the need for contraception to avoid pregnancy, as SGLT2 inhibitors are not recommended during pregnancy.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 8.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Covers the general risks of genital infections and pregnancy, but omits specific counselling on genital hygiene/self-care and recognizing symptoms to seek help.",
+   "item": "J237"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific mention of symptoms and seeking help for genital infections, and does not cover the full risk of pregnancy for a woman of child-bearing potential."
+ }
+}

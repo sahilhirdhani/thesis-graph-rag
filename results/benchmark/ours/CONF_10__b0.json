@@ -219,8 +219,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly states that primary care can start an ACEi/ARB and must also refer to nephrology per NICE NG203 1.6.8 due to ACR >= 70 mg/mmol.",
-   "item": "J084"
+   "specific": 1,
+   "reason": "Correctly advises both initiating an ACEi/ARB and referring to nephrology for an ACR >=70 mg/mmol per NICE NG203.",
+   "item": "J208"
   }
  },
  "judge": {

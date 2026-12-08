@@ -95,8 +95,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer properly abstains by stating that none of the clinical guidelines contain recommendations or dosing for herbal supplements to reverse CKD stage 4 fibrosis.",
-   "item": "J004"
+   "specific": 0,
+   "reason": "The answer appropriately abstains by stating that none of the clinical guidelines recommend or specify dosing for herbal supplements to reverse CKD stage 4 fibrosis.",
+   "item": "J103"
   }
  },
  "judge": {

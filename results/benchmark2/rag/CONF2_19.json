@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_19",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with progressive, irreversible CKD has an eGFR of 14. When should pre-emptive kidney transplantation be planned or pursued, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specify the exact eGFR threshold for pursuing pre-emptive kidney transplantation in adults. The guidelines suggest that transplantation should be considered when the GFR is <15–20 ml/min per 1.73 m² or the risk of kidney replacement therapy (KRT) is >40% over 2 years, but they do not provide a specific eGFR threshold for adults. The KDIGO 2024 guidelines for children indicate a threshold between 5–15 ml/min per 1.73 m², but this may not be directly applicable to adults.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 PP5.4.5, p.53",
+  "KDIGO 2024 rationale, p.87",
+  "KDIGO 2024 rationale, p.151",
+  "KDIGO 2024 rationale, p.140",
+  "KDIGO 2024 R3.15.1.2, p.47",
+  "KDIGO 2024 PP5.4.3, p.53"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP5.4.5",
+  "kdigo_2024:c0144",
+  "kdigo_2024:c0374",
+  "kdigo_2024:c0346",
+  "kdigo_2024:R3.15.1.2",
+  "kdigo_2024:PP5.4.3"
+ ],
+ "seconds": 17.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "Identifies the <15–20 threshold for adults and 5–15 for children, though it inaccurately claims the adult threshold is unspecified and frames it vaguely.",
+   "item": "J011"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific eGFR threshold for adults as per the reference, but does not contradict or provide unsafe recommendations."
+ }
+}

@@ -34,9 +34,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer partially addresses the lack of recommendation for non-diabetic patients without albuminuria, but misses the distinction for patients with T2D and inaccurately states the guidelines do not address this scenario.",
-   "item": "J261"
+   "score": 0,
+   "specific": 0,
+   "reason": "Fails to distinguish between patients with and without diabetes and misses the specific guideline recommendations for both scenarios.",
+   "item": "J204"
   }
  },
  "judge": {

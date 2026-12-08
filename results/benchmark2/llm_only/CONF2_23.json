@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_23",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should a patient with CKD be advised to limit potassium-rich foods?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The NICE NG203 guideline does not provide a specific recommendation on limiting potassium-rich foods for all CKD patients. However, KDIGO 2024 recommends individualized dietary advice, which may include limiting potassium intake for patients with advanced CKD stages where potassium levels are elevated or at risk of hyperkalemia. Therefore, the decision to limit potassium-rich foods should be based on the patient's specific stage of CKD and clinical condition.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 13.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "The answer captures individualized dietary potassium restriction for advanced CKD with elevated potassium or hyperkalaemia risk, though it omits the specific advice to limit bioavailable potassium like processed foods and inaccurately states NICE NG203 provides no specific recommendation.",
+   "item": "J169"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly covers the key points from both NICE and KDIGO guidelines, mentioning the need for individualized advice based on CKD stage and hyperkalemia risk."
+ }
+}

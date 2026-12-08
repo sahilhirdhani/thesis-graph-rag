@@ -19,9 +19,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "It correctly suggests the 22% rise does not warrant stopping the ACEi, but misses the specific <30% threshold, potassium/volume depletion conditions, and NICE NG203's clear guidance.",
-   "item": "J059"
+   "score": 0,
+   "specific": 0,
+   "reason": "Falsely claims NICE NG203 lacks guidance on this scenario and leaves the decision open rather than clearly advising continuation of the ACEi.",
+   "item": "J084"
   }
  },
  "judge": {

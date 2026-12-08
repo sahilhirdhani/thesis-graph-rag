@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly claims KDIGO 2024 lacks specific statin recommendations based on eGFR and age, missing the clear recommendation for adults aged >=50 with non-dialysis CKD.",
-   "item": "J191"
+   "specific": 0,
+   "reason": "Incorrectly claims KDIGO 2024 has no specific recommendation based on eGFR and misses the key age >=50 versus 18-49 risk-stratified criteria.",
+   "item": "J132"
   }
  },
  "judge": {

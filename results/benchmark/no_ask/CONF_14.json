@@ -90,8 +90,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately identifies the eGFR <30 threshold for referral as well as KFRE risk and progressive decline/uncertainty criteria for eGFR >=30.",
-   "item": "J003"
+   "specific": 0,
+   "reason": "The answer covers both the eGFR <30 mL/min/1.73m² referral threshold and the KDIGO 5-year KFRE risk and progressive decline criteria for patients with eGFR >= 30.",
+   "item": "J101"
   }
  },
  "judge": {

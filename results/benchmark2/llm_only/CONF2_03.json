@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_03",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 10-year-old with CKD has hypertension. What blood pressure target should be used?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "For a 10-year-old with CKD and hypertension, the target blood pressure should be <130/80 mmHg, according to the KDIGO 2024 guideline (KDIGO 2024, Recommendation 10.2.1). However, the exact target may be adjusted based on the child's specific condition and the presence of other comorbidities.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 12.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "It gives an adult target (<130/80 mmHg) rather than the pediatric percentile targets for 24-hour ABPM MAP or clinic systolic BP.",
+   "item": "J242"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific guidance from the reference, which includes ABPM and NICE guidelines."
+ }
+}

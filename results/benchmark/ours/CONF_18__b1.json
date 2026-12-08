@@ -259,8 +259,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately specifies reducing the sulfonylurea dose by 50% and the insulin dose by 20% when starting an SGLT2 inhibitor under the given clinical parameters.",
-   "item": "J011"
+   "specific": 1,
+   "reason": "Correctly states the 50% sulfonylurea reduction and 20% insulin reduction matching the patient's clinical parameters.",
+   "item": "J226"
   }
  },
  "judge": {

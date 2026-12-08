@@ -199,9 +199,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "The answer correctly concludes that guidelines (ADA, KDIGO, and UKKA across uACR categories) support initiating an SGLT2 inhibitor in a patient with type 2 diabetes and an eGFR of 52 mL/min/1.73m².",
-   "item": "J051"
+   "score": 1,
+   "specific": 0,
+   "reason": "Correctly notes ADA 2025 and KDIGO 2024 recommend SGLT2i for T2D with eGFR 52, but omits NICE NG203 and leaves the final decision open based on unknown uACR.",
+   "item": "J196"
   }
  },
  "judge": {

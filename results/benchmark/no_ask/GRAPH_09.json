@@ -92,9 +92,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "Correctly states that low/very low-protein diets should be avoided in metabolically unstable patients and identifies the >1.3 g/kg/day high-protein threshold to avoid.",
-   "item": "J167"
+   "score": 0,
+   "specific": 0,
+   "reason": "Contradicts itself in the first sentence by claiming an adult with CKD and proteinuria should avoid a low-protein diet, even though it later notes the 1.3 g/kg/day threshold and metabolic instability condition.",
+   "item": "J087"
   }
  },
  "judge": {

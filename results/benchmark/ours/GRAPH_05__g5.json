@@ -264,8 +264,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly states that starting an SGLT2 inhibitor (which the patient is already taking) is the primary recommendation instead of prioritizing a long-acting GLP-1 RA with cardiovascular benefits.",
-   "item": "J035"
+   "specific": 1,
+   "reason": "The answer incorrectly recommends starting an SGLT2 inhibitor as the primary choice when the patient is already taking one, and omits the requirement to prioritize GLP-1 RAs with documented cardiovascular benefits.",
+   "item": "J046"
   }
  },
  "judge": {

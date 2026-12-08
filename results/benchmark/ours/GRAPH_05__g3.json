@@ -260,8 +260,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly recommends adding a long-acting GLP-1 receptor agonist and identifies prioritizing documented cardiovascular benefits (alongside kidney benefits) to guide selection.",
-   "item": "J057"
+   "specific": 1,
+   "reason": "The answer correctly recommends adding a long-acting GLP-1 receptor agonist per KDIGO 2024 R3.9.1, highlights cardiovascular benefits as a guiding selection property, and appropriately notes holding the SGLT2i during planned prolonged fasting.",
+   "item": "J195"
   }
  },
  "judge": {

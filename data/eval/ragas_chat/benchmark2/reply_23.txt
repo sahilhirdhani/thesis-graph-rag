@@ -1,0 +1,202 @@
+[
+  {
+    "id": "R111",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 recommends measuring calcium, phosphate, and PTH in adults with CKD.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Monitoring monitors for secondary hyperparathyroidism common in CKD stages 3 to 5.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "This monitoring is crucial for managing bone and mineral metabolism disorders.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Do not routinely measure calcium, phosphate, PTH or vitamin D if eGFR >= 30.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Measure serum calcium, phosphate and PTH if eGFR < 30.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Set later testing frequency by results and clinical circumstances if eGFR < 30.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Seek specialist opinion if in doubt when setting testing frequency for eGFR < 30.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R112",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 has no specific recommendations on using androgens for anaemia in CKD.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 emphasizes addressing anaemia in CKD typically via ESAs and iron supplementation.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "ESAs and iron are emphasized over androgens as first-line treatment.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Do not use androgens to treat anaemia of CKD.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Treat clinically relevant secondary hyperparathyroidism instead.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "NICE recommends treating secondary hyperparathyroidism to improve anaemia management.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R113",
+    "answer_claims": [
+      {
+        "claim": "Start an ESA if likely to benefit in quality of life and physical function.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Start a trial of anaemia correction if uncertain whether comorbidities or prognosis negate benefit.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "ESAs need not be administered if comorbidities or prognosis likely negate benefits.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "ESA choice and administration should be person-centred, considering lifestyle and preferences.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "If iron deficient, offer iron therapy first before discussing ESA therapy.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Use an oral iron trial first unless the patient is on haemodialysis.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Review iron therapy response and offer an ESA if still needed.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "If iron replete, offer an ESA if likely to benefit QoL and physical function.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1]
+  },
+  {
+    "id": "R114",
+    "answer_claims": [
+      {
+        "claim": "Target blood pressure for a 10-year-old with CKD and hypertension is <130/80 mmHg.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "This target is according to KDIGO 2024 Recommendation 10.2.1.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Exact target may be adjusted based on specific condition and comorbidities.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "KDIGO recommends lowering 24-hour MAP by ABPM to <= 50th percentile.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "If ABPM is unavailable, KDIGO targets office SBP at 50th-75th percentile.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "NICE aims for clinic systolic BP < 50th percentile if ACR >= 70 mg/mmol.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R115",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 provides no specific recommendations on OTC medicines and herbal remedies.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 advises patients with CKD to be cautious using such products.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Patients should consult their healthcare provider due to potential adverse effects and interactions.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Review and limit OTC medicines that may be harmful for people with CKD.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Review and limit dietary or herbal remedies that may be harmful in CKD.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  }
+]

@@ -297,8 +297,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Advises avoiding initiation due to K+ >5.0 mmol/L without addressing the reference's key action to treat the reversible hyperkalemia factors and recheck potassium, nor KDIGO's stance.",
-   "item": "J062"
+   "specific": 1,
+   "reason": "Advises against starting an ACEi/ARB outright rather than recommending to treat the reversible hyperkalemia factors and recheck potassium first.",
+   "item": "J178"
   }
  },
  "judge": {

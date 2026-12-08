@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_18",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD needs a gadolinium-enhanced MRI. Is there a preferred type of gadolinium agent, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The guidelines from KDIGO 2024 recommend using American College of Radiology group II and III gadolinium-based contrast agents for patients with GFR <30 ml/min per 1.73 m². However, the passages do not specify a preferred type of gadolinium agent for patients with CKD G4–G5 who require a gadolinium-enhanced MRI.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 PP4.4.2.1, p.50",
+  "KDIGO 2024 rationale, p.138",
+  "KDIGO 2024 rationale, p.104",
+  "KDIGO 2024 PP3.8.1, p.44",
+  "KDIGO 2024 PP3.8.2, p.45",
+  "KDIGO 2024 rationale, p.137"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP4.4.2.1",
+  "kdigo_2024:c0339",
+  "kdigo_2024:c0205",
+  "kdigo_2024:PP3.8.1",
+  "kdigo_2024:PP3.8.2",
+  "kdigo_2024:c0334"
+ ],
+ "seconds": 11.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer contradicts itself and the reference by first stating ACR group II and III agents are recommended for GFR <30 ml/min per 1.73 m² and then falsely claiming the passages do not specify a preferred agent for CKD G4–G5.",
+   "item": "J166"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about no specific agent preference for eGFR >= 30."
+ }
+}

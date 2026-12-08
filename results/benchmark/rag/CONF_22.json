@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Correctly covers both scenarios, supporting low-dose aspirin for secondary prevention in established ischemic CVD while advising against routine primary prevention when CVD is absent.",
-   "item": "J083"
+   "specific": 0,
+   "reason": "Covers both situations accurately—supporting low-dose aspirin for established ischemic CVD and noting insufficient evidence for primary prevention without established CVD.",
+   "item": "J081"
   }
  },
  "judge": {

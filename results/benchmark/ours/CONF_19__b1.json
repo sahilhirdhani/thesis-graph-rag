@@ -197,8 +197,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly advises temporarily withholding the SGLT2 inhibitor during fasting but misses the key point about checking ketones if the patient becomes unwell.",
-   "item": "J007"
+   "specific": 1,
+   "reason": "Correctly advises temporarily withholding the SGLT2 inhibitor during intermittent fasting, though it omits checking ketones if unwell.",
+   "item": "J134"
   }
  },
  "judge": {

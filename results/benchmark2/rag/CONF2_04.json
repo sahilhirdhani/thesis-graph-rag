@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_04",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 12-year-old with CKD and no diabetes. Should an ACE inhibitor or ARB be started, and does the child need specialist referral?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "Insufficient evidence is provided to definitively recommend the use of ACE inhibitors or ARBs for a 12-year-old with CKD and no diabetes based on the given passages. The guidelines suggest offering these medications if the ACR is 70 mg/mol or more, but the ACR level for this patient is not specified. Additionally, there is no clear guidance on the need for specialist referral in this scenario.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.6.5, p.32",
+  "ADA 2024 11.4c, p.2",
+  "ADA 2025 11.4c, p.2",
+  "NICE NG203 1.6.6, p.32",
+  "ADA 2025 rationale, p.6",
+  "NICE NG203 rationale, p.35"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.6.5",
+  "ada_2024:11.4c",
+  "ada_2025:11.4c",
+  "nice_ng203:1.6.6",
+  "ada_2025:c0014",
+  "nice_ng203:c0018"
+ ],
+ "seconds": 12.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Declines to give a recommendation for specialist referral and fails to outline the conditional management across the relevant ACR thresholds.",
+   "item": "J240"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific ACR levels and corresponding recommendations but does not contradict the reference."
+ }
+}

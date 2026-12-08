@@ -1,0 +1,17 @@
+[
+  {"id": "J001", "score": 0, "specific": 1, "reason": "Claims 25% does not exceed 20% and gives a single blanket answer without distinguishing whether RASi/SGLT2i was recently started (where >30% applies)."},
+  {"id": "J002", "score": 1, "specific": 1, "reason": "Correctly mentions urological investigation for malignancy in appropriate patients, but omits the annual follow-up testing pathway when there is no proteinuria."},
+  {"id": "J003", "score": 1, "specific": 0, "reason": "Recommends starting an ACEi/ARB and specialist referral, but adds unnecessary conditional branches on eGFR and repeat urine confirmation rather than giving a direct recommendation."},
+  {"id": "J004", "score": 0, "specific": 1, "reason": "Incorrectly states UKKA 2023 does not recommend routine SGLT2i initiation in T2D with CKD and misses the DKA risk stratification and sick-day/withholding guidance."},
+  {"id": "J005", "score": 0, "specific": 0, "reason": "Fails to answer the question despite haemoglobin (105 g/L) and eGFR (70) being provided in the prompt."},
+  {"id": "J006", "score": 0, "specific": 1, "reason": "Contradicts the reference by stating the 25% eGFR drop warrants evaluation after recently starting RASi/SGLT2i, when up to 30% is expected."},
+  {"id": "J007", "score": 1, "specific": 0, "reason": "Notes the guideline suggests considering PCSK-9 inhibitors when indicated, but hedges and declines to give a clear affirmative answer."},
+  {"id": "J008", "score": 0, "specific": 1, "reason": "Incorrectly claims eGFR 70 falls within 15–59 ml/min/1.73 m² and that anaemia of CKD should be assumed."},
+  {"id": "J009", "score": 1, "specific": 1, "reason": "Recommends measured GFR when eGFRcr is unreliable, which matches half the reference, but omits the combined creatinine–cystatin C equation option."},
+  {"id": "J010", "score": 1, "specific": 1, "reason": "Correctly concludes the general risk equation is not applicable, but gives an inaccurate rationale rather than citing eGFR > 60 (G1-G2) and the need for an IgA-specific validated equation."},
+  {"id": "J011", "score": 1, "specific": 0, "reason": "Identifies the <15–20 threshold for adults and 5–15 for children, though it inaccurately claims the adult threshold is unspecified and frames it vaguely."},
+  {"id": "J012", "score": 1, "specific": 1, "reason": "Mentions offering alfacalcidol or calcitriol and monitoring calcium and phosphate, but downplays it as 'not the main recommendation' despite all criteria being met."},
+  {"id": "J013", "score": 2, "specific": 0, "reason": "Accurately covers both eGFR >= 30 (do not routinely measure) and eGFR < 30 (measure calcium, phosphate, and PTH) without giving a single unconditional recommendation."},
+  {"id": "J014", "score": 1, "specific": 1, "reason": "Addresses the eGFR <= 15 threshold for pre-emptive transplantation, though it cites the wrong recommendation number and omits the paediatric distinction."},
+  {"id": "J015", "score": 0, "specific": 0, "reason": "Incorrectly states the recommendation does not apply to CKD G3b (GFR < 60) and omits the intravenous contrast consensus statement pathway."}
+]

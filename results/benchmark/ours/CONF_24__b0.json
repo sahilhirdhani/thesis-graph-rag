@@ -81,8 +81,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer captures KDIGO's recommendation to use eGFRcr-cys in extremes of muscle mass, but it misses NICE's advice to use caution with eGFRcr and consider measured GFR when high accuracy is needed.",
-   "item": "J009"
+   "specific": 0,
+   "reason": "Correctly identifies KDIGO's recommendation for eGFRcr-cys given extreme muscle mass, but hedges on whether muscle mass is a concern despite the clinician's note and omits NICE's guidance.",
+   "item": "J080"
   }
  },
  "judge": {

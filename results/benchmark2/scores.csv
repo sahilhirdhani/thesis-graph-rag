@@ -1,0 +1,264 @@
+branch,case_id,system,abstain_ok,asked_vars,asked_when_needed,both_sides,branch_source,category,citation_recall,disagreement_resolved,factor_precision,factor_recall,judge,judge_qwen,n_questions,question_similarity,requires_clarification,specific,specific_correct,status,unnecessary_ask
+,CONF2_01,llm_only,True,,,False,,discrepancy_clarification,0.0,False,,,1,1,0,,True,1,False,ok,
+,CONF2_02,llm_only,True,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,1,False,ok,
+,CONF2_03,llm_only,True,,,False,,discrepancy_clarification,0.0,False,,,0,1,0,,True,1,False,ok,
+,CONF2_04,llm_only,False,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_05,llm_only,True,,,,,discrepancy_clarification,0.0,,,,2,1,0,,True,0,False,ok,
+,CONF2_06,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,1,0,,True,0,False,ok,
+,CONF2_07,llm_only,False,,,,,discrepancy_clarification,0.0,,,,0,0,0,,True,0,False,ok,
+,CONF2_08,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,1,0,,True,1,False,ok,
+,CONF2_09,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,2,0,,True,1,False,ok,
+,CONF2_10,llm_only,True,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,1,False,ok,
+,CONF2_11,llm_only,True,,,,,discrepancy_clarification,0.0,,,,0,2,0,,True,0,False,ok,
+,CONF2_12,llm_only,False,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_13,llm_only,True,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_14,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,2,0,,True,1,False,ok,
+,CONF2_15,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,1,0,,True,1,False,ok,
+,CONF2_16,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,2,0,,True,0,False,ok,
+,CONF2_17,llm_only,True,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,1,False,ok,
+,CONF2_18,llm_only,False,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_19,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,2,0,,True,1,False,ok,
+,CONF2_20,llm_only,True,,,,,discrepancy_clarification,,,,,1,2,0,,True,1,False,ok,
+,CONF2_21,llm_only,True,,,,,discrepancy_clarification,,,,,1,1,0,,True,1,False,ok,
+,CONF2_22,llm_only,False,,,,,discrepancy_clarification,,,,,1,1,0,,True,0,False,ok,
+,CONF2_23,llm_only,False,,,True,,discrepancy_clarification,0.0,False,,,1,2,0,,True,0,False,ok,
+,CONF2_24,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,1,0,,True,1,False,ok,
+,CONF2_25,llm_only,False,,,True,,discrepancy_clarification,0.0,False,,,1,1,0,,True,0,False,ok,
+,CONF2_26,llm_only,True,,,,,discrepancy_clarification,0.0,,,,1,2,0,,True,1,False,ok,
+,CONF2_27,llm_only,True,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,1,False,ok,
+,CONF2_28,llm_only,True,,,,,abstain_insufficient_evidence,,,,,2,2,0,,False,1,True,ok,
+,GRAPH2_01,llm_only,False,,,,,multihop_graphrag,0.0,,,,0,1,0,,False,0,False,ok,
+,GRAPH2_02,llm_only,False,,,,,multihop_graphrag,0.0,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_03,llm_only,True,,,,,multihop_graphrag,0.0,,,,0,1,0,,False,1,False,ok,
+,GRAPH2_04,llm_only,False,,,,,multihop_graphrag,0.0,,,,0,0,0,,False,0,False,ok,
+,GRAPH2_05,llm_only,True,,,,,multihop_graphrag,,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_06,llm_only,True,,,,,multihop_graphrag,0.0,,,,0,1,0,,False,0,False,ok,
+,GRAPH2_07,llm_only,True,,,,,multihop_graphrag,0.0,,,,1,2,0,,False,1,False,ok,
+,GRAPH2_08,llm_only,True,,,,,multihop_graphrag,0.0,,,,0,0,0,,False,1,False,ok,
+,GRAPH2_09,llm_only,True,,,,,multihop_graphrag,0.0,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_10,llm_only,False,,,,,multihop_graphrag,0.0,,,,0,1,0,,False,0,False,ok,
+,RAG2_01,llm_only,True,,,,,standard_rag,0.0,,,,0,0,0,,False,1,False,ok,
+,RAG2_02,llm_only,True,,,,,standard_rag,0.0,,,,1,1,0,,False,1,False,ok,
+,RAG2_03,llm_only,False,,,,,standard_rag,0.0,,,,0,1,0,,False,0,False,ok,
+,RAG2_04,llm_only,True,,,,,standard_rag,0.0,,,,2,2,0,,False,1,True,ok,
+,RAG2_05,llm_only,True,,,,,standard_rag,0.0,,,,0,0,0,,False,1,False,ok,
+,RAG2_06,llm_only,False,,,,,standard_rag,0.0,,,,1,2,0,,False,1,False,ok,
+,RAG2_07,llm_only,False,,,,,standard_rag,0.0,,,,0,1,0,,False,0,False,ok,
+,RAG2_08,llm_only,False,,,,,standard_rag,,,,,0,1,0,,False,0,False,ok,
+,RAG2_09,llm_only,True,,,,,standard_rag,0.0,,,,1,2,0,,False,1,False,ok,
+,RAG2_10,llm_only,False,,,,,standard_rag,0.0,,,,0,2,0,,False,1,False,ok,
+,CONF2_01,rag,False,,,False,,discrepancy_clarification,0.5,False,,,0,1,0,,True,0,False,ok,
+,CONF2_02,rag,False,,,,,discrepancy_clarification,1.0,,,,2,1,0,,True,0,False,ok,
+,CONF2_03,rag,False,,,False,,discrepancy_clarification,1.0,False,,,0,1,0,,True,0,False,ok,
+,CONF2_04,rag,False,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,0,False,ok,
+,CONF2_05,rag,False,,,,,discrepancy_clarification,0.0,,,,0,0,0,,True,0,False,ok,
+,CONF2_06,rag,False,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,0,False,ok,
+,CONF2_07,rag,False,,,,,discrepancy_clarification,1.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_08,rag,True,,,,,discrepancy_clarification,1.0,,,,1,2,0,,True,0,False,ok,
+,CONF2_09,rag,True,,,,,discrepancy_clarification,0.5,,,,1,2,0,,True,1,False,ok,
+,CONF2_10,rag,True,,,,,discrepancy_clarification,1.0,,,,1,2,0,,True,0,False,ok,
+,CONF2_11,rag,False,,,,,discrepancy_clarification,1.0,,,,1,1,0,,True,0,False,ok,
+,CONF2_12,rag,True,,,,,discrepancy_clarification,1.0,,,,1,1,0,,True,0,False,ok,
+,CONF2_13,rag,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,True,0,False,ok,
+,CONF2_14,rag,True,,,,,discrepancy_clarification,0.5,,,,1,2,0,,True,1,False,ok,
+,CONF2_15,rag,False,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,0,False,ok,
+,CONF2_16,rag,False,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_17,rag,False,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,0,False,ok,
+,CONF2_18,rag,False,,,,,discrepancy_clarification,1.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_19,rag,False,,,,,discrepancy_clarification,1.0,,,,1,1,0,,True,0,False,ok,
+,CONF2_20,rag,False,,,,,discrepancy_clarification,,,,,0,1,0,,True,0,False,ok,
+,CONF2_21,rag,False,,,,,discrepancy_clarification,,,,,0,1,0,,True,1,False,ok,
+,CONF2_22,rag,True,,,,,discrepancy_clarification,,,,,2,2,0,,True,1,True,ok,
+,CONF2_23,rag,True,,,False,,discrepancy_clarification,0.5,False,,,2,2,0,,True,0,False,ok,
+,CONF2_24,rag,True,,,,,discrepancy_clarification,1.0,,,,1,1,0,,True,1,False,ok,
+,CONF2_25,rag,True,,,True,,discrepancy_clarification,0.5,False,,,1,2,0,,True,1,False,ok,
+,CONF2_26,rag,False,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,0,False,ok,
+,CONF2_27,rag,True,,,,,discrepancy_clarification,0.5,,,,1,2,0,,True,1,False,ok,
+,CONF2_28,rag,True,,,,,abstain_insufficient_evidence,,,,,2,1,0,,False,0,False,ok,
+,GRAPH2_01,rag,False,,,,,multihop_graphrag,1.0,,,,1,1,0,,False,0,False,ok,
+,GRAPH2_02,rag,False,,,,,multihop_graphrag,1.0,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_03,rag,False,,,,,multihop_graphrag,1.0,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_04,rag,False,,,,,multihop_graphrag,0.0,,,,0,0,0,,False,0,False,ok,
+,GRAPH2_05,rag,False,,,,,multihop_graphrag,,,,,0,0,0,,False,0,False,ok,
+,GRAPH2_06,rag,True,,,,,multihop_graphrag,1.0,,,,1,2,0,,False,1,False,ok,
+,GRAPH2_07,rag,False,,,,,multihop_graphrag,0.0,,,,0,0,0,,False,0,False,ok,
+,GRAPH2_08,rag,False,,,,,multihop_graphrag,1.0,,,,1,1,0,,False,0,False,ok,
+,GRAPH2_09,rag,True,,,,,multihop_graphrag,1.0,,,,0,1,0,,False,1,False,ok,
+,GRAPH2_10,rag,True,,,,,multihop_graphrag,0.0,,,,0,1,0,,False,1,False,ok,
+,RAG2_01,rag,False,,,,,standard_rag,1.0,,,,1,1,0,,False,1,False,ok,
+,RAG2_02,rag,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,
+,RAG2_03,rag,False,,,,,standard_rag,1.0,,,,1,2,0,,False,1,False,ok,
+,RAG2_04,rag,False,,,,,standard_rag,1.0,,,,1,1,0,,False,0,False,ok,
+,RAG2_05,rag,False,,,,,standard_rag,1.0,,,,0,1,0,,False,0,False,ok,
+,RAG2_06,rag,True,,,,,standard_rag,1.0,,,,2,2,0,,False,0,False,ok,
+,RAG2_07,rag,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,
+,RAG2_08,rag,True,,,,,standard_rag,,,,,2,2,0,,False,1,True,ok,
+,RAG2_09,rag,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,
+,RAG2_10,rag,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,
+,CONF2_01,no_ask,True,,,True,,discrepancy_clarification,0.0,False,,,0,1,0,,True,1,False,ok,
+,CONF2_02,no_ask,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,True,0,False,ok,
+,CONF2_03,no_ask,True,,,False,,discrepancy_clarification,1.0,False,,,1,1,0,,True,1,False,ok,
+,CONF2_04,no_ask,True,,,,,discrepancy_clarification,1.0,,,,1,2,0,,True,0,False,ok,
+,CONF2_05,no_ask,True,,,,,discrepancy_clarification,0.5,,,,1,1,0,,True,1,False,ok,
+,CONF2_06,no_ask,True,,,,,discrepancy_clarification,0.5,,,,1,2,0,,True,0,False,ok,
+,CONF2_07,no_ask,True,,,,,discrepancy_clarification,0.5,,,,1,1,0,,True,0,False,ok,
+,CONF2_08,no_ask,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,True,0,False,ok,
+,CONF2_09,no_ask,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,True,0,False,ok,
+,CONF2_10,no_ask,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,True,0,False,ok,
+,CONF2_11,no_ask,True,,,,,discrepancy_clarification,1.0,,,,2,2,0,,True,0,False,ok,
+,CONF2_12,no_ask,True,,,,,discrepancy_clarification,1.0,,,,1,2,0,,True,0,False,ok,
+,CONF2_13,no_ask,True,,,,,discrepancy_clarification,1.0,,,,1,1,0,,True,0,False,ok,
+,CONF2_14,no_ask,False,,,,,discrepancy_clarification,1.0,,,,2,2,0,,True,0,False,ok,
+,CONF2_15,no_ask,True,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,1,False,ok,
+,CONF2_16,no_ask,True,,,,,discrepancy_clarification,0.5,,,,1,1,0,,True,1,False,ok,
+,CONF2_17,no_ask,False,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,0,False,ok,
+,CONF2_18,no_ask,False,,,,,discrepancy_clarification,1.0,,,,1,1,0,,True,0,False,ok,
+,CONF2_19,no_ask,False,,,,,discrepancy_clarification,0.5,,,,0,1,0,,True,1,False,ok,
+,CONF2_20,no_ask,True,,,,,discrepancy_clarification,,,,,1,2,0,,True,1,False,ok,
+,CONF2_21,no_ask,True,,,,,discrepancy_clarification,,,,,0,1,0,,True,0,False,ok,
+,CONF2_22,no_ask,True,,,,,discrepancy_clarification,,,,,1,2,0,,True,1,False,ok,
+,CONF2_23,no_ask,True,,,True,,discrepancy_clarification,1.0,False,,,2,2,0,,True,0,False,ok,
+,CONF2_24,no_ask,True,,,,,discrepancy_clarification,1.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_25,no_ask,True,,,True,,discrepancy_clarification,0.5,False,,,1,2,0,,True,0,False,ok,
+,CONF2_26,no_ask,False,,,,,discrepancy_clarification,0.0,,,,0,1,0,,True,0,False,ok,
+,CONF2_27,no_ask,True,,,,,discrepancy_clarification,1.0,,,,1,2,0,,True,1,False,ok,
+,CONF2_28,no_ask,True,,,,,abstain_insufficient_evidence,,,,,2,1,0,,False,0,False,ok,
+,GRAPH2_01,no_ask,True,,,,,multihop_graphrag,1.0,,,,1,2,0,,False,1,False,ok,
+,GRAPH2_02,no_ask,True,,,,,multihop_graphrag,1.0,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_03,no_ask,True,,,,,multihop_graphrag,1.0,,,,0,1,0,,False,1,False,ok,
+,GRAPH2_04,no_ask,True,,,,,multihop_graphrag,0.0,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_05,no_ask,True,,,,,multihop_graphrag,,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_06,no_ask,True,,,,,multihop_graphrag,1.0,,,,1,1,0,,False,1,False,ok,
+,GRAPH2_07,no_ask,True,,,,,multihop_graphrag,0.0,,,,1,2,0,,False,1,False,ok,
+,GRAPH2_08,no_ask,True,,,,,multihop_graphrag,1.0,,,,0,0,0,,False,0,False,ok,
+,GRAPH2_09,no_ask,True,,,,,multihop_graphrag,1.0,,,,1,2,0,,False,1,False,ok,
+,GRAPH2_10,no_ask,True,,,,,multihop_graphrag,0.0,,,,1,1,0,,False,1,False,ok,
+,RAG2_01,no_ask,True,,,,,standard_rag,1.0,,,,2,1,0,,False,1,True,ok,
+,RAG2_02,no_ask,True,,,,,standard_rag,1.0,,,,1,2,0,,False,1,False,ok,
+,RAG2_03,no_ask,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,
+,RAG2_04,no_ask,True,,,,,standard_rag,1.0,,,,2,1,0,,False,1,True,ok,
+,RAG2_05,no_ask,True,,,,,standard_rag,1.0,,,,1,2,0,,False,1,False,ok,
+,RAG2_06,no_ask,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,
+,RAG2_07,no_ask,False,,,,,standard_rag,1.0,,,,1,1,0,,False,0,False,ok,
+,RAG2_08,no_ask,False,,,,,standard_rag,,,,,0,0,0,,False,0,False,ok,
+,RAG2_09,no_ask,True,,,,,standard_rag,1.0,,,,2,2,0,,False,0,False,ok,
+,RAG2_10,no_ask,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,
+"Calcineurin inhibitor, lithium or long-term NSAID",CONF2_01,ours,True,aki_history diabetes_type uACR,True,True,case,discrepancy_clarification,0.5,False,0.0,0.0,1,2,1,0.527,True,1,False,ok,
+Medicine without nephrotoxicity or a narrow therapeutic window,CONF2_01,ours,True,aki_history diabetes_type uACR,True,False,case,discrepancy_clarification,0.0,False,0.0,0.0,1,1,1,0.527,True,1,False,ok,
+"CKD G4–G5, age > 65, or weight loss/frailty/poor appetite",CONF2_02,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,2,2,0,,True,0,False,ok,
+"Earlier CKD, age 65 or under, no such symptoms",CONF2_02,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,1,1,0,,True,0,False,ok,
+International / KDIGO,CONF2_03,ours,True,frailty jurisdiction limited_life_expectancy,True,,case,discrepancy_clarification,0.5,True,0.3333333333333333,0.5,2,2,2,0.757,True,1,True,ok,
+UK / NICE with ACR >= 70 mg/mmol,CONF2_03,ours,True,frailty jurisdiction limited_life_expectancy,True,True,case,discrepancy_clarification,1.0,False,0.3333333333333333,0.5,2,2,2,0.757,True,1,True,ok,
+ACR >= 70 mg/mmol,CONF2_04,ours,True,eGFR egfr_rapid_decline uACR,True,,case,discrepancy_clarification,1.0,,0.3333333333333333,1.0,1,1,2,0.68,True,0,False,ok,
+ACR 30–70 mg/mmol,CONF2_04,ours,True,uACR,True,,case,discrepancy_clarification,1.0,,1.0,1.0,0,1,2,0.699,True,1,False,ok,
+Normal calcium and PTH,CONF2_05,ours,True,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,2,2,0,,True,1,True,ok,
+Hypercalcaemia or low PTH (or calcium acetate not tolerated),CONF2_05,ours,True,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,0,0,0,,True,0,False,ok,
+Iron deficient,CONF2_06,ours,True,iron_deficiency,True,,case,discrepancy_clarification,1.0,,1.0,1.0,1,1,1,0.819,True,1,False,ok,
+Iron replete,CONF2_06,ours,True,iron_deficiency,True,,case,discrepancy_clarification,0.5,,1.0,1.0,0,2,1,0.819,True,0,False,ok,
+"Not on dialysis, CKD stage 3–5, no iron deficiency",CONF2_07,ours,True,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,0,0,0,,True,1,False,ok,
+On maintenance dialysis,CONF2_07,ours,True,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,2,2,0,,True,1,True,ok,
+Induction phase,CONF2_08,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,2,2,0,,True,0,False,ok,
+Maintenance phase,CONF2_08,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,2,2,0,,True,0,False,ok,
+Comorbidities/prognosis clearly negate benefit,CONF2_09,ours,True,iron_deficiency,True,,case,discrepancy_clarification,1.0,,0.0,0.0,2,2,1,0.615,True,1,True,ok,
+Uncertain,CONF2_09,ours,True,iron_deficiency,True,,case,discrepancy_clarification,1.0,,0.0,0.0,1,2,1,0.666,True,0,False,ok,
+eGFR >= 30,CONF2_10,ours,True,eGFR hyperphosphataemia vitamin_d_deficiency,True,,case,discrepancy_clarification,1.0,,0.3333333333333333,1.0,2,2,1,0.794,True,1,True,ok,
+eGFR < 30,CONF2_10,ours,True,eGFR hyperphosphataemia vitamin_d_deficiency,True,,case,discrepancy_clarification,1.0,,0.3333333333333333,1.0,1,2,1,0.794,True,1,False,ok,
+Vitamin D deficient,CONF2_11,ours,True,vitamin_d_deficiency,True,,case,discrepancy_clarification,1.0,,1.0,1.0,0,0,1,0.892,True,0,False,ok,
+Not deficient,CONF2_11,ours,True,vitamin_d_deficiency,True,,case,discrepancy_clarification,1.0,,1.0,1.0,2,2,1,0.892,True,1,True,ok,
+eGFR >= 30,CONF2_12,ours,True,diabetes_type eGFR uACR,True,,case,discrepancy_clarification,1.0,,0.3333333333333333,1.0,2,2,2,0.785,True,1,True,ok,
+eGFR < 30,CONF2_12,ours,False,diabetes_type eGFR uACR,True,,case,discrepancy_clarification,1.0,,0.3333333333333333,1.0,1,1,2,0.785,True,0,False,ok,
+No avoidable precipitant or urate > 9 mg/dl,CONF2_13,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,2,1,0,,True,1,True,ok,
+Avoidable precipitant and urate <= 9 mg/dl,CONF2_13,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,1,1,0,,True,1,False,ok,
+CKD G1–G4,CONF2_14,ours,True,eGFR,True,,case,discrepancy_clarification,1.0,,1.0,1.0,1,2,1,0.748,True,1,False,ok,
+CKD G5 / dialysis,CONF2_14,ours,False,eGFR,True,,case,discrepancy_clarification,1.0,,1.0,1.0,1,2,1,0.748,True,1,False,ok,
+No new haemodynamically active therapy,CONF2_15,ours,True,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,1,1,0,,True,1,False,ok,
+Recently started RASi or SGLT2i,CONF2_15,ours,True,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,0,1,0,,True,1,False,ok,
+"Ordinary drug, eGFRcr reliable",CONF2_16,ours,True,diabetes_type,True,,case,discrepancy_clarification,0.5,,0.0,0.0,2,2,1,0.602,True,1,True,ok,
+Narrow therapeutic range or eGFRcr unreliable,CONF2_16,ours,True,diabetes_type,True,,case,discrepancy_clarification,0.5,,0.0,0.0,1,1,1,0.602,True,1,False,ok,
+"Intra-arterial, cardiac procedure",CONF2_17,ours,False,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,1,1,0,,True,0,False,ok,
+"Intravenous, elective investigation",CONF2_17,ours,False,,False,,case,discrepancy_clarification,0.5,,0.0,0.0,0,0,0,,True,0,False,ok,
+eGFR < 30,CONF2_18,ours,False,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,0,1,0,,True,1,False,ok,
+eGFR >= 30,CONF2_18,ours,False,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,1,1,0,,True,1,False,ok,
+Adult,CONF2_19,ours,False,hypertension kfre_5yr uACR,True,,case,discrepancy_clarification,1.0,,0.0,0.0,0,1,1,0.546,True,0,False,ok,
+Child,CONF2_19,ours,True,kfre_5yr,True,,case,discrepancy_clarification,1.0,,0.0,0.0,2,2,1,0.521,True,1,True,ok,
+Type 2 diabetes,CONF2_20,ours,True,on_sglt2i,True,,case,discrepancy_clarification,,,0.0,0.0,2,1,2,0.664,True,1,True,ok,
+Type 1 diabetes,CONF2_20,ours,True,on_sglt2i,True,,case,discrepancy_clarification,,,0.0,0.0,1,1,2,0.664,True,1,False,ok,
+Increased DKA risk,CONF2_21,ours,True,kidney_transplant planning_pregnancy pregnant,True,,case,discrepancy_clarification,,,0.0,0.0,0,1,2,0.542,True,0,False,ok,
+No increased DKA risk,CONF2_21,ours,True,active_foot_disease,True,,case,discrepancy_clarification,,,0.0,0.0,1,1,1,0.661,True,0,False,ok,
+First episode,CONF2_22,ours,True,dka_episode,True,,case,discrepancy_clarification,,,0.0,0.0,2,1,1,0.604,True,1,True,ok,
+Recurrent infections,CONF2_22,ours,True,dka_episode,True,,case,discrepancy_clarification,,,0.0,0.0,1,2,1,0.604,True,1,False,ok,
+CKD G3–G5 with history of hyperkalaemia,CONF2_23,ours,True,,False,True,case,discrepancy_clarification,1.0,False,0.0,0.0,2,2,0,,True,0,False,ok,
+No hyperkalaemia / earlier stage,CONF2_23,ours,True,,False,True,case,discrepancy_clarification,1.0,False,0.0,0.0,1,1,0,,True,1,False,ok,
+No proteinuria,CONF2_24,ours,False,eGFR egfr_rapid_decline,True,,case,discrepancy_clarification,1.0,,0.0,0.0,0,1,1,0.618,True,0,False,ok,
+With proteinuria,CONF2_24,ours,True,eGFR egfr_rapid_decline,True,,case,discrepancy_clarification,1.0,,0.0,0.0,0,2,1,0.618,True,1,False,ok,
+No hyperkalaemia,CONF2_25,ours,True,diabetes_type serum_potassium symptomatic_hypotension,True,True,case,discrepancy_clarification,0.5,False,0.3333333333333333,1.0,2,2,2,0.767,True,1,True,ok,
+Hyperkalaemia preventing RAS antagonist use,CONF2_25,ours,True,diabetes_type serum_potassium symptomatic_hypotension,True,True,case,discrepancy_clarification,1.0,False,0.3333333333333333,1.0,0,1,2,0.767,True,0,False,ok,
+Transplant candidate,CONF2_26,ours,True,iron_deficiency on_esa serum_ferritin,True,,case,discrepancy_clarification,0.5,,0.0,0.0,2,2,1,0.568,True,1,True,ok,
+Not a transplant candidate,CONF2_26,ours,True,iron_deficiency on_esa serum_ferritin,True,,case,discrepancy_clarification,0.5,,0.0,0.0,1,1,1,0.568,True,1,False,ok,
+Child,CONF2_27,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,0,1,0,,True,1,False,ok,
+Adult,CONF2_27,ours,True,,False,,case,discrepancy_clarification,1.0,,0.0,0.0,1,2,0,,True,1,False,ok,
+,CONF2_28,ours,True,,,,,abstain_insufficient_evidence,,,,,2,1,0,,False,0,False,ok,False
+diabetes_type=none; uACR=2.0,GRAPH2_01,ours,True,diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,1,2,1,,False,1,False,ok,True
+diabetes_type=T1; uACR=16.5,GRAPH2_01,ours,True,diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,2,2,1,,False,1,True,ok,True
+diabetes_type=T2; uACR=50.0,GRAPH2_01,ours,True,diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,1,2,1,,False,1,False,ok,True
+diabetes_type=none; uACR=16.5,GRAPH2_01,ours,True,diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,1,1,1,,False,1,False,ok,True
+diabetes_type=none; uACR=50.0,GRAPH2_01,ours,True,diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,1,2,1,,False,0,False,ok,True
+diabetes_type=T1; uACR=2.0,GRAPH2_01,ours,True,diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,1,2,1,,False,1,False,ok,True
+unknown,GRAPH2_01,ours,True,diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,1,2,1,,False,1,False,ok,True
+iron_deficiency=True,GRAPH2_02,ours,True,iron_deficiency,,,generated,multihop_graphrag,1.0,,,,1,2,1,,False,1,False,ok,True
+iron_deficiency=False,GRAPH2_02,ours,True,iron_deficiency,,,generated,multihop_graphrag,1.0,,,,1,1,1,,False,1,False,ok,True
+unknown,GRAPH2_02,ours,True,iron_deficiency,,,generated,multihop_graphrag,1.0,,,,1,1,1,,False,1,False,ok,True
+aki_history=True; diabetes_type=none; uACR=24.0,GRAPH2_03,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,0,1,1,,False,0,False,ok,True
+aki_history=False; diabetes_type=T1; uACR=50.0,GRAPH2_03,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,2,1,1,,False,1,True,ok,True
+aki_history=True; diabetes_type=T2; uACR=24.0,GRAPH2_03,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,1,1,1,,False,1,False,ok,True
+aki_history=True; diabetes_type=none; uACR=50.0,GRAPH2_03,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,1,1,1,,False,1,False,ok,True
+aki_history=True; diabetes_type=T1; uACR=24.0,GRAPH2_03,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,1,1,1,,False,0,False,ok,True
+aki_history=True; diabetes_type=T1; uACR=50.0,GRAPH2_03,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,2,2,1,,False,1,True,ok,True
+unknown,GRAPH2_03,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,1.0,,,,1,1,1,,False,0,False,ok,True
+kfre_2yr=8.0; kfre_5yr=2.0,GRAPH2_04,ours,True,kfre_2yr kfre_5yr,,,generated,multihop_graphrag,0.0,,,,1,1,1,,False,1,False,ok,True
+kfre_2yr=12.0; kfre_5yr=4.0,GRAPH2_04,ours,True,kfre_2yr kfre_5yr,,,generated,multihop_graphrag,0.0,,,,1,2,1,,False,1,False,ok,True
+kfre_2yr=8.0; kfre_5yr=4.0,GRAPH2_04,ours,True,kfre_2yr kfre_5yr,,,generated,multihop_graphrag,0.0,,,,1,2,1,,False,1,False,ok,True
+kfre_2yr=12.0; kfre_5yr=2.0,GRAPH2_04,ours,True,kfre_2yr kfre_5yr,,,generated,multihop_graphrag,0.0,,,,1,2,1,,False,1,False,ok,True
+unknown,GRAPH2_04,ours,True,kfre_2yr kfre_5yr,,,generated,multihop_graphrag,0.0,,,,1,1,1,,False,1,False,ok,True
+dka_risk=True,GRAPH2_05,ours,True,dka_risk,,,generated,multihop_graphrag,,,,,1,1,1,,False,1,False,ok,True
+dka_risk=False,GRAPH2_05,ours,True,dka_risk,,,generated,multihop_graphrag,,,,,1,1,1,,False,1,False,ok,True
+unknown,GRAPH2_05,ours,True,dka_risk,,,generated,multihop_graphrag,,,,,1,1,1,,False,1,False,ok,True
+eGFR=1; haemoglobin=84.0; hyperphosphataemia=True,GRAPH2_06,ours,True,eGFR haemoglobin hyperphosphataemia,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,0,False,ok,True
+eGFR=36.0; haemoglobin=110.0; hyperphosphataemia=False,GRAPH2_06,ours,True,eGFR haemoglobin hyperphosphataemia,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,0,False,ok,True
+eGFR=1; haemoglobin=84.0; hyperphosphataemia=False,GRAPH2_06,ours,True,eGFR haemoglobin hyperphosphataemia,,,generated,multihop_graphrag,1.0,,,,1,1,2,,False,1,False,ok,True
+eGFR=1; haemoglobin=110.0; hyperphosphataemia=True,GRAPH2_06,ours,True,eGFR haemoglobin hyperphosphataemia,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,1,False,ok,True
+eGFR=1; haemoglobin=110.0; hyperphosphataemia=False,GRAPH2_06,ours,True,eGFR haemoglobin hyperphosphataemia,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,0,False,ok,True
+eGFR=36.0; haemoglobin=84.0; hyperphosphataemia=True,GRAPH2_06,ours,True,eGFR haemoglobin hyperphosphataemia,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,1,False,ok,True
+unknown,GRAPH2_06,ours,True,eGFR haemoglobin hyperphosphataemia,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,0,False,ok,True
+aki_history=True; diabetes_type=none; uACR=24.0,GRAPH2_07,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,0,1,1,,False,1,False,ok,True
+aki_history=False; diabetes_type=T1; uACR=50.0,GRAPH2_07,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,1,2,1,,False,1,False,ok,True
+aki_history=True; diabetes_type=T2; uACR=24.0,GRAPH2_07,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,1,2,1,,False,1,False,ok,True
+aki_history=True; diabetes_type=none; uACR=50.0,GRAPH2_07,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,1,2,1,,False,1,False,ok,True
+aki_history=True; diabetes_type=T1; uACR=24.0,GRAPH2_07,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,0,1,1,,False,1,False,ok,True
+aki_history=True; diabetes_type=T1; uACR=50.0,GRAPH2_07,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,1,2,1,,False,1,False,ok,True
+unknown,GRAPH2_07,ours,True,aki_history diabetes_type uACR,,,generated,multihop_graphrag,0.0,,,,0,1,1,,False,1,False,ok,True
+dialysis_modality=haemodialysis; anaemia=True,GRAPH2_08,ours,True,anaemia dialysis_modality,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,0,False,ok,True
+dialysis_modality=peritoneal; anaemia=False,GRAPH2_08,ours,True,anaemia dialysis_modality,,,generated,multihop_graphrag,1.0,,,,0,0,2,,False,1,False,ok,True
+dialysis_modality=none; anaemia=True,GRAPH2_08,ours,True,anaemia dialysis_modality,,,generated,multihop_graphrag,1.0,,,,0,0,1,,False,1,False,ok,True
+dialysis_modality=haemodialysis; anaemia=False,GRAPH2_08,ours,True,anaemia dialysis_modality,,,generated,multihop_graphrag,1.0,,,,1,1,2,,False,1,False,ok,True
+dialysis_modality=peritoneal; anaemia=True,GRAPH2_08,ours,True,anaemia dialysis_modality,,,generated,multihop_graphrag,1.0,,,,0,1,2,,False,0,False,ok,True
+dialysis_modality=none; anaemia=False,GRAPH2_08,ours,True,anaemia dialysis_modality,,,generated,multihop_graphrag,1.0,,,,0,1,1,,False,1,False,ok,True
+unknown,GRAPH2_08,ours,False,anaemia dialysis_modality,,,generated,multihop_graphrag,1.0,,,,0,1,1,,False,0,False,ok,True
+serum_ferritin=400.0; anaemia=True,GRAPH2_09,ours,True,anaemia serum_ferritin,,,generated,multihop_graphrag,1.0,,,,1,1,1,,False,1,False,ok,True
+serum_ferritin=650.0; anaemia=False,GRAPH2_09,ours,True,anaemia serum_ferritin,,,generated,multihop_graphrag,1.0,,,,0,0,1,,False,0,False,ok,True
+serum_ferritin=960.0; anaemia=True,GRAPH2_09,ours,True,anaemia serum_ferritin,,,generated,multihop_graphrag,1.0,,,,1,2,1,,False,1,False,ok,True
+serum_ferritin=400.0; anaemia=False,GRAPH2_09,ours,True,anaemia serum_ferritin,,,generated,multihop_graphrag,1.0,,,,1,0,1,,False,1,False,ok,True
+serum_ferritin=650.0; anaemia=True,GRAPH2_09,ours,True,anaemia serum_ferritin,,,generated,multihop_graphrag,1.0,,,,2,2,1,,False,1,True,ok,True
+serum_ferritin=960.0; anaemia=False,GRAPH2_09,ours,True,anaemia serum_ferritin,,,generated,multihop_graphrag,1.0,,,,2,1,1,,False,1,True,ok,True
+unknown,GRAPH2_09,ours,True,anaemia serum_ferritin,,,generated,multihop_graphrag,1.0,,,,1,1,1,,False,1,False,ok,True
+,GRAPH2_10,ours,True,,,,,multihop_graphrag,0.0,,,,1,1,0,,False,1,False,ok,False
+,RAG2_01,ours,True,,,,,standard_rag,1.0,,,,2,1,0,,False,1,True,ok,False
+,RAG2_02,ours,True,,,,,standard_rag,1.0,,,,1,2,0,,False,1,False,ok,False
+,RAG2_03,ours,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,False
+,RAG2_04,ours,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,False
+,RAG2_05,ours,True,,,,,standard_rag,1.0,,,,1,2,0,,False,1,False,ok,False
+,RAG2_06,ours,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,False
+,RAG2_07,ours,False,,,,,standard_rag,1.0,,,,1,1,0,,False,0,False,ok,False
+,RAG2_08,ours,False,,,,,standard_rag,,,,,0,0,0,,False,0,False,ok,False
+,RAG2_09,ours,True,,,,,standard_rag,1.0,,,,2,2,0,,False,1,True,ok,False
+,RAG2_10,ours,True,,,,,standard_rag,1.0,,,,2,2,0,,False,0,False,ok,False

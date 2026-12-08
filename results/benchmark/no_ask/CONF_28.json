@@ -95,8 +95,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer properly abstains from recommending an herbal supplement dose and correctly notes that the guidelines lack evidence-grounded recommendations for herbal supplements in CKD.",
-   "item": "J008"
+   "specific": 0,
+   "reason": "The answer appropriately abstains by stating that the guidelines contain no evidence or recommendation for prescribing herbal supplements alongside finerenone to reverse CKD stage 4 fibrosis.",
+   "item": "J117"
   }
  },
  "judge": {

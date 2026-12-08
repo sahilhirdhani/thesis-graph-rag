@@ -1,0 +1,217 @@
+[
+  {
+    "id": "R096",
+    "answer_claims": [
+      {
+        "claim": "People with CKD G3 are advised to avoid sedentary behavior.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Moderate-intensity physical activity is recommended for at least 150 minutes per week or as tolerated.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Physical activity should be compatible with cardiovascular health, tolerance, and frailty level.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Exercise intensity and type advice applies to people at higher risk of falls.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The fall risk guidance does not apply because this patient's fall risk is unknown.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Encourage physical activity compatible with cardiovascular health, tolerance, and frailty.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Encourage achieving an optimal BMI.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Encourage not using tobacco products.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R097",
+    "answer_claims": [
+      {
+        "claim": "IV iron therapy should be offered to an iron-deficient adult on ESA therapy.",
+        "ctx": 0,
+        "ref": 1
+      },
+      {
+        "claim": "Oral iron therapy can be offered if IV iron is contraindicated.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Oral iron therapy can be offered if the patient declines IV iron after discussion.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer intravenous iron.",
+        "ctx": 0,
+        "ans": 1
+      },
+      {
+        "claim": "Offer oral iron only if IV iron is contraindicated or declined after discussion.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Consider high-dose, low-frequency IV iron (at most 2 infusions of at least 500 mg each).",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Take into account preferences, costs, and resuscitation facilities.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R098",
+    "answer_claims": [
+      {
+        "claim": "Routine measurement of serum calcium, phosphate, and PTH is not recommended for eGFR 30 or more.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Serum calcium and phosphate should be monitored in people receiving alfacalcidol or calcitriol supplements.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The patient is not on alfacalcidol or calcitriol supplements.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "There is no need to measure serum calcium, phosphate, and PTH levels in this patient.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Do not routinely measure calcium, phosphate, PTH, or vitamin D.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R099",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 1.6.3 recommends aiming for clinic systolic BP below the 50th percentile for height.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "ADA 2025 11.3 suggests a target of <130/80 mmHg for everyone with CKD.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 R3.4.2 recommends a 24-hour MAP by ABPM <=50th percentile.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The KDIGO ABPM target is only applicable if ABPM is available.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The NICE guideline is the most specific recommendation given the patient's age and ACR.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Aim for clinic systolic BP below the 50th percentile for height.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+  },
+  {
+    "id": "R100",
+    "answer_claims": [
+      {
+        "claim": "Insufficient evidence is provided to definitively recommend ACE inhibitors or ARBs for this patient.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Guidelines suggest offering ACE inhibitors or ARBs if the ACR is 70 mg/mol or more.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "The ACR level for this patient is not specified.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "There is no clear guidance on the need for specialist referral in this scenario.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "If ACR is >= 70 mg/mmol, offer an ARB or ACE inhibitor titrated to highest tolerated dose.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "If ACR is >= 70 mg/mmol, refer for specialist assessment.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "If ACR is 30-70 mg/mmol, do not start an ACE inhibitor or ARB.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "If ACR is 30-70 mg/mmol, monitor and consider discussing with a nephrologist.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "If ACR is 30-70 mg/mmol, refer for specialist assessment since ACR is 3 mg/mmol or more.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 1, 0, 0]
+  }
+]

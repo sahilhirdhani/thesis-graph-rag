@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly states the 6.0 mmol/litre threshold for stopping the RAS antagonist but omits the key condition that other hyperkalemia-promoting medicines should be discontinued first.",
-   "item": "J085"
+   "specific": 1,
+   "reason": "The answer correctly identifies the 6.0 mmol/litre serum potassium threshold but omits the key condition that other hyperkalemia-promoting medicines must have been discontinued first.",
+   "item": "J118"
   }
  },
  "judge": {

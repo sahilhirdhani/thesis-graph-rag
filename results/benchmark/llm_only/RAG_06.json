@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly claims NICE NG203 specifies no serum potassium threshold for stopping RAS antagonists, missing the 6.0 mmol/litre cutoff.",
-   "item": "J171"
+   "specific": 0,
+   "reason": "Falsely states NICE NG203 has no specific serum potassium threshold for stopping a RAS antagonist (which is >= 6.0 mmol/L).",
+   "item": "J172"
   }
  },
  "judge": {

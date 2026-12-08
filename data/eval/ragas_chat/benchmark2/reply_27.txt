@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R131",
+    "answer_claims": [
+      {"claim": "Advise at least 150 minutes weekly of moderate-intensity physical activity for CKD G3.", "ctx": 1, "ref": 0},
+      {"claim": "Physical activity can match cardiovascular and physical tolerance.", "ctx": 1, "ref": 1},
+      {"claim": "People with CKD should avoid sedentary behavior.", "ctx": 1, "ref": 0},
+      {"claim": "Weight management should be considered for people with CKD.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Encourage children with CKD to do at least 60 minutes daily physical activity.", "ctx": 1, "ans": 0},
+      {"claim": "Encourage children with CKD to achieve a healthy weight.", "ctx": 1, "ans": 0},
+      {"claim": "Encourage adults to do physical activity compatible with cardiovascular health, tolerance, and frailty.", "ctx": 1, "ans": 1},
+      {"claim": "Encourage adults to maintain an optimal BMI.", "ctx": 0, "ans": 0},
+      {"claim": "Encourage adults not to use tobacco.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 1, 0, 0, 1, 0]
+  },
+  {
+    "id": "R132",
+    "answer_claims": [
+      {"claim": "Measure serum calcium, phosphate, and PTH in adults with GFR below 30.", "ctx": 1, "ref": 0},
+      {"claim": "Monitor serum phosphate control at every routine clinical review.", "ctx": 1, "ref": 0},
+      {"claim": "Do not routinely offer vitamin D supplements for CKD-mineral and bone disorders.", "ctx": 1, "ref": 0},
+      {"claim": "NICE NG203 1.12.6 suggests offering alfacalcidol or calcitriol if deficiency corrected and symptoms persist.", "ctx": 1, "ref": 1},
+      {"claim": "Alfacalcidol or calcitriol does not apply to this patient.", "ctx": 0, "ref": 0},
+      {"claim": "Monitoring and assessing bone-mineral status is recommended.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer alfacalcidol or calcitriol when GFR is below 30, deficiency corrected, symptoms persist.", "ctx": 1, "ans": 0},
+      {"claim": "Monitor serum calcium and phosphate while taking alfacalcidol or calcitriol.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0]
+  },
+  {
+    "id": "R133",
+    "answer_claims": [
+      {"claim": "Consider initiating an SGLT2 inhibitor to slow progression when eGFR is below 20.", "ctx": 1, "ref": 0},
+      {"claim": "The eGFR below 20 recommendation applies to this patient.", "ctx": 1, "ref": 0},
+      {"claim": "Established coronary disease supports starting an SGLT2 inhibitor.", "ctx": 1, "ref": 0},
+      {"claim": "Continue an SGLT2 inhibitor until dialysis or kidney transplantation is needed.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "With increased DKA risk, initiate cautiously after diabetes team discussion.", "ctx": 0, "ans": 0},
+      {"claim": "With increased DKA risk, provide DKA advice and sick-day guidance.", "ctx": 0, "ans": 0},
+      {"claim": "Without increased DKA risk, SGLT2 inhibitors can be started.", "ctx": 0, "ans": 0},
+      {"claim": "Advise on DKA symptoms, temporary withholding, and sick-day guidance when starting.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R134",
+    "answer_claims": [
+      {"claim": "Advise on DKA signs and symptoms.", "ctx": 1, "ref": 0},
+      {"claim": "Instruct to temporarily withhold SGLT2i and seek immediate advice if DKA symptoms develop.", "ctx": 1, "ref": 0},
+      {"claim": "Counsel on risks of mycotic genital infections prior to SGLT2i initiation.", "ctx": 1, "ref": 1},
+      {"claim": "Advise on self-care to maintain good genital hygiene.", "ctx": 1, "ref": 1},
+      {"claim": "Inform about Fournier's gangrene symptoms and advise stopping SGLT2i for urgent help.", "ctx": 1, "ref": 0},
+      {"claim": "Advise against following a ketogenic diet.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Counsel on risk of mycotic genital infections before starting.", "ctx": 1, "ans": 1},
+      {"claim": "Counsel on self-care and genital hygiene before starting.", "ctx": 1, "ans": 1},
+      {"claim": "Counsel on symptoms of mycotic genital infections and how to seek help.", "ctx": 1, "ans": 0},
+      {"claim": "Counsel before conception on risks of SGLT2 inhibitors in pregnancy.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R135",
+    "answer_claims": [
+      {"claim": "The SGLT2 inhibitor should continue to be used.", "ctx": 1, "ref": 1},
+      {"claim": "SGLT2 inhibitors can be continued during treatment of mycotic genital infections.", "ctx": 1, "ref": 1},
+      {"claim": "KDIGO 2024 suggests continuing SGLT2i unless not tolerated or KRT is initiated.", "ctx": 1, "ref": 0},
+      {"claim": "No evidence shows the mycotic genital infection requires stopping the SGLT2 inhibitor.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "For a first episode, do not stop; continue SGLT2i while treating the infection.", "ctx": 1, "ans": 1},
+      {"claim": "For recurrent infections, continue the SGLT2 inhibitor.", "ctx": 1, "ans": 1},
+      {"claim": "For recurrent infections, consider prophylactic antifungal treatment reviewed at 6 months or earlier.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+]

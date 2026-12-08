@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R081",
+    "answer_claims": [
+      {
+        "claim": "Mycotic genital infections are not a specific reason to discontinue SGLT2 inhibitors.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO 2024 and NICE NG203 lack specific recommendations on stopping SGLT2 inhibitors for mycotic infections.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Discontinuation decisions should be based on clinical judgment and infection severity.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For a first episode, continue the SGLT2 inhibitor while treating the infection.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "For recurrent infections, continue the SGLT2 inhibitor.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "For recurrent infections, consider prophylactic antifungal treatment reviewed after 6 months or earlier.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R082",
+    "answer_claims": [
+      {
+        "claim": "Monitor BP annually with ABPM and every 3-6 months with standardized auscultatory office BP.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Aim for a 24-hour MAP by ABPM at or below the 50th percentile.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Target BP below 130/80 mmHg to reduce variability and risk per ADA 2025.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Consider less intensive BP-lowering therapy if the patient has symptoms of hypotension.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "KDIGO advises lowering 24-hour MAP by ABPM to the 50th percentile or below.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "KDIGO advises targeting office SBP at the 50th-75th percentile if ABPM is unavailable.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "NICE advises aiming for clinic SBP below the 50th percentile if ACR is >=70 mg/mmol.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0]
+  },
+  {
+    "id": "R083",
+    "answer_claims": [
+      {
+        "claim": "Repeat the eGFR test within 2 weeks to confirm a result below 60 in untested adults.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Obtain at least 3 GFR estimations over >=90 days to identify CKD progression rate.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Obtaining 3 GFR estimations over 90 days may not be necessary for an initial test.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Repeat the test within 2 weeks to confirm the eGFR result.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Allow for about ±5% biological and analytical variability of serum creatinine.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R084",
+    "answer_claims": [
+      {
+        "claim": "Refer the patient to multidisciplinary care including psychologists, dietitians, pharmacists, therapy, and smoking cessation.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Encourage compatible physical activity, optimal BMI, and avoiding tobacco products.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Support comprehensive conservative management as an option since the patient declines dialysis and transplant.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Enable medical nutrition therapy under renal dietitians if the patient has signs of malnutrition.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Ensure the patient is informed about kidney replacement therapy and comprehensive conservative care options.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Support comprehensive conservative management since the patient chooses not to pursue KRT.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R085",
+    "answer_claims": [
+      {
+        "claim": "ESA treatment need not be administered given comorbidities and likely poor prognosis.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "A treatment plan should be agreed upon to ensure therapy is clinically effective, consistent, and safe.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "ESAs need not be administered if comorbidities or prognosis clearly negate the benefit.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "If benefit is uncertain, start an ESA trial and assess effectiveness after an agreed interval.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [1, 0, 0, 1, 0, 0]
+  }
+]

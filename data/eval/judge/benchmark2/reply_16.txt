@@ -1,0 +1,92 @@
+[
+  {
+    "id": "J226",
+    "score": 2,
+    "specific": 1,
+    "reason": "Correctly states that NICE NG203 1.12.4 advises against routine vitamin D supplementation for CKD-MBD in this non-deficient patient."
+  },
+  {
+    "id": "J227",
+    "score": 0,
+    "specific": 0,
+    "reason": "Falsely claims guidelines do not address red cell transfusions and misses the critical distinction between transplant candidates (avoid if possible) and non-candidates."
+  },
+  {
+    "id": "J228",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly identifies the minimum 3-year follow-up and uACR testing even after eGFR recovery, but misses monitoring longer due to stage 3 AKI and checking eGFR."
+  },
+  {
+    "id": "J229",
+    "score": 0,
+    "specific": 1,
+    "reason": "Incorrectly recommends vadadustat for dialysis patients instead of roxadustat for a patient not on dialysis."
+  },
+  {
+    "id": "J230",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly notes IV iron over oral iron unless contraindicated/declined, but omits the recommended high-dose, low-frequency IV iron regimen for patients not on haemodialysis."
+  },
+  {
+    "id": "J231",
+    "score": 2,
+    "specific": 1,
+    "reason": "Correctly recommends starting calcium acetate first per NICE NG203 1.11.12 for this patient."
+  },
+  {
+    "id": "J232",
+    "score": 1,
+    "specific": 1,
+    "reason": "Covers genital infection risks and hygiene (plus DKA counselling), but completely omits counselling on pregnancy risks."
+  },
+  {
+    "id": "J233",
+    "score": 0,
+    "specific": 1,
+    "reason": "Fails to address the impact of starting a new long-term medicine (nephrotoxic/narrow therapeutic index vs. others) and only gives general routine CKD monitoring frequencies."
+  },
+  {
+    "id": "J234",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly recommends a NOAC over warfarin in CKD G1–G4, but omits GFR-based dose adjustment/caution at G4 and the lack of preference at G5/dialysis."
+  },
+  {
+    "id": "J235",
+    "score": 2,
+    "specific": 1,
+    "reason": "Accurately states the ADA 2025 recommendation to monitor UACR and eGFR 1 to 4 times per year depending on CKD stage."
+  },
+  {
+    "id": "J236",
+    "score": 0,
+    "specific": 0,
+    "reason": "Incorrectly claims insufficient evidence and fails to outline offering iron first if iron-deficient or an ESA for quality of life/function if iron-replete."
+  },
+  {
+    "id": "J237",
+    "score": 1,
+    "specific": 1,
+    "reason": "Covers the general risks of genital infections and pregnancy, but omits specific counselling on genital hygiene/self-care and recognizing symptoms to seek help."
+  },
+  {
+    "id": "J238",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly notes that creatinine-based eGFR is generally appropriate and mentions non-GFR determinants, but misses using combined creatinine-cystatin C or measured GFR for narrow therapeutic range drugs or unreliable eGFRcr."
+  },
+  {
+    "id": "J239",
+    "score": 2,
+    "specific": 0,
+    "reason": "Covers all reference points including monitoring every 2–4 weeks in induction, every 1–3 months in maintenance, and more frequently after ESA dose adjustments."
+  },
+  {
+    "id": "J240",
+    "score": 0,
+    "specific": 0,
+    "reason": "Declines to give a recommendation for specialist referral and fails to outline the conditional management across the relevant ACR thresholds."
+  }
+]

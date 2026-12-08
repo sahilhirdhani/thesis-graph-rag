@@ -154,8 +154,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly recommends starting finerenone and explicitly notes support from ADA 2025 alongside other applicable guidelines.",
-   "item": "J079"
+   "specific": 1,
+   "reason": "Correctly concludes that finerenone should be started now based on ADA 2025, KDIGO, and UKKA given the patient is on an SGLT2i with normal potassium.",
+   "item": "J153"
   }
  },
  "judge": {

@@ -157,8 +157,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly identifies that ADA 2025 and KDIGO 2024 allow starting finerenone now, but it misses the key disagreement that NICE NG203 requires adding an SGLT2 inhibitor first.",
-   "item": "J002"
+   "specific": 1,
+   "reason": "Correctly notes ADA and KDIGO support starting finerenone directly, but misses the key guideline disagreement where NICE NG203 requires adding an SGLT2i first.",
+   "item": "J216"
   }
  },
  "judge": {

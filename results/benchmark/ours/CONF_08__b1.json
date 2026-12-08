@@ -243,8 +243,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately states that serum creatinine and potassium should be monitored 1–2 weeks after starting the medication and after each dose increase per NICE NG203.",
-   "item": "J063"
+   "specific": 1,
+   "reason": "The answer accurately states that NICE NG203 recommends monitoring serum creatinine and potassium 1–2 weeks after starting an ACEi/ARB and after each dose increase.",
+   "item": "J184"
   }
  },
  "judge": {

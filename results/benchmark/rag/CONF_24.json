@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Identifies low muscle mass as a reason to measure cystatin C, but omits whether clinical decision-making is affected and incorrectly suggests eGFRcr-cys as an initial test in the absence of modifying factors.",
-   "item": "J168"
+   "specific": 0,
+   "reason": "The answer correctly notes that KDIGO advises measuring cystatin C when creatinine-based eGFR may be inaccurate due to extremes of muscle mass, but omits NICE's guidance on measured GFR and inaccurately suggests eGFRcr-cys is a routine initial test in the absence of such factors.",
+   "item": "J185"
   }
  },
  "judge": {

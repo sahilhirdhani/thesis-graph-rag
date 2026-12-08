@@ -431,8 +431,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Fails to answer the question by claiming insufficient evidence and never states that dual ACEi+ARB therapy is forbidden or recommends adding an SGLT2i/ns-MRA instead.",
-   "item": "J039"
+   "specific": 0,
+   "reason": "The answer fails to state that dual ACEi and ARB therapy is forbidden and instead declines to answer due to missing eGFR/creatinine data while listing irrelevant titration rules.",
+   "item": "J024"
   }
  },
  "judge": {

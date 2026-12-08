@@ -1,0 +1,151 @@
+{
+ "case_id": "CONF2_11",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Should an adult with CKD G3b be given vitamin D supplements to protect against CKD–mineral and bone disorder?",
+ "branch": "Not deficient",
+ "branch_source": "case",
+ "simulated_reply": "The patient is not deficient in vitamin D.",
+ "answer": "[NICE NG203 1.12.4] advises against routinely offering vitamin D supplementation to manage or prevent CKD-mineral and bone disorders in adults with CKD G3b. Since the patient is not deficient in vitamin D and has an eGFR not stated, which does not meet the criteria for the other guidelines, vitamin D supplements are not recommended for this patient.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.12.4 ([2014]), p.66",
+  "NICE NG203 1.12.6 ([2014]), p.66",
+  "NICE NG203 1.12.5 ([2014]), p.66",
+  "NICE NG203 1.12.6, p.66",
+  "NICE NG203 1.12.5, p.66"
+ ],
+ "trace": "• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• Does NOT apply: start / offer: vitamin D supplements (alfacalcidol or calcitriol) — NICE NG203 1.12.6 ([2014]), p.66\n    because it needs eGFR < 30.0 mL/min/1.73m², patient has eGFR not stated; needs ckd_g_category in ['G4', 'G5'], patient has eGFR not stated\n• Does NOT apply: start / offer: vitamin D supplements (colecalciferol or ergocalciferol) — NICE NG203 1.12.5 ([2014]), p.66\n    because it needs vitamin_d_deficiency = True, patient has vitamin_d_deficiency = no",
+ "turns": [
+  {
+   "question": "Does the patient have vitamin D deficiency (25-hydroxyvitamin D level < 20 ng/mL)?",
+   "asked_vars": [
+    "vitamin_d_deficiency"
+   ],
+   "reply": "The patient is not deficient in vitamin D."
+  }
+ ],
+ "facts": {
+  "age_group": "adult",
+  "ckd_g_category": "G3b",
+  "vitamin_d_deficiency": false
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "Should an adult with CKD G3b be given vitamin D supplements to protect against CKD–mineral and bone disorder?",
+   "facts": {
+    "age_group": "adult",
+    "ckd_g_category": "G3b"
+   },
+   "question_type": "case",
+   "interventions": [
+    "vitamin_D"
+   ],
+   "problems": [],
+   "seconds": 15.8
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.12.4",
+    "nice_ng203:1.12.6",
+    "nice_ng203:1.12.5",
+    "kdigo_2024:PP3.11.5.1",
+    "kdigo_2024:PP3.11.5.2",
+    "kdigo_2024:R3.3.1.1",
+    "ukka_2023:implementation.fracture_risk.1",
+    "kdigo_2024:PP3.3.1.2",
+    "kdigo_2024:PP3.3.1.1"
+   ],
+   "targets": [
+    "vitamin_D"
+   ],
+   "focus_rules": 3,
+   "plan": "ask",
+   "ask": [
+    "vitamin_d_deficiency"
+   ],
+   "reasons": [
+    "vitamin_d_deficiency: ASK — the only open exception on the asked treatment"
+   ],
+   "question": "Does the patient have vitamin D deficiency (25-hydroxyvitamin D level < 20 ng/mL)?",
+   "seconds": 5.3
+  },
+  {
+   "event": "reply",
+   "text": "The patient is not deficient in vitamin D.",
+   "facts": {
+    "vitamin_d_deficiency": false
+   },
+   "dialogue_facts_added": {},
+   "unknown": [],
+   "problems": [],
+   "seconds": 26.2
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.12.4",
+    "nice_ng203:1.12.6",
+    "nice_ng203:1.12.5",
+    "kdigo_2024:PP3.3.1.2",
+    "kdigo_2024:PP3.11.5.1",
+    "kdigo_2024:PP3.11.5.2",
+    "kdigo_2024:R3.3.1.1",
+    "nice_ng203:1.4.9",
+    "kdigo_2024:PP3.3.1.1",
+    "kdigo_2024:PP3.3.1.5"
+   ],
+   "targets": [
+    "vitamin_D"
+   ],
+   "focus_rules": 3,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[NICE NG203 1.12.4] advises against routinely offering vitamin D supplementation to manage or prevent CKD-mineral and bone disorders in adults with CKD G3b. Since the patient is not deficient in vitamin D and has an eGFR not stated, which does not meet the criteria for the other guidelines, vitamin D supplements are not recommended for this patient.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• Does NOT apply: start / offer: vitamin D supplements (alfacalcidol or calcitriol) — NICE NG203 1.12.6 ([2014]), p.66\n    because it needs eGFR < 30.0 mL/min/1.73m², patient has eGFR not stated; needs ckd_g_category in ['G4', 'G5'], patient has eGFR not stated\n• Does NOT apply: start / offer: vitamin D supplements (colecalciferol or ergocalciferol) — NICE NG203 1.12.5 ([2014]), p.66\n    because it needs vitamin_d_deficiency = True, patient has vitamin_d_deficiency = no",
+   "sources": [
+    "NICE NG203 1.12.4 ([2014]), p.66",
+    "NICE NG203 1.12.6 ([2014]), p.66",
+    "NICE NG203 1.12.5 ([2014]), p.66",
+    "NICE NG203 1.12.6, p.66",
+    "NICE NG203 1.12.5, p.66"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.12.4] grade [2014], p.66: avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders)\n  met: applies to everyone with CKD\n  text: Do not routinely offer vitamin D supplementation to manage or prevent CKD–mineral and bone disorders.\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.12.6] p.66: start / offer: vitamin D supplements (alfacalcidol or calcitriol)\n  does not apply because: requires eGFR < 30.0 mL/min/1.73m², but the patient has eGFR not stated; requires ckd_g_category in ['G4', 'G5'], but the patient has eGFR not stated\n  text: If vitamin D deficiency has been corrected and symptoms of CKD–mineral and bone disorders persist, offer alfacalcidol (1-alpha-hydroxycholecalciferol) or calcitriol (1-25-dihydroxycholecalciferol) to people with a GFR of less than 30 ml/ min/1.73 m² (GFR category G4 or G5).\n[NICE NG203 1.12.5] p.66: start / offer: vitamin D supplements (colecalciferol or ergocalciferol)\n  does not apply because: requires vitamin_d_deficiency = True, but the patient has vitamin_d_deficiency = no\n  text: Offer colecalciferol or ergocalciferol to treat vitamin D deficiency in people with CKD and vitamin D deficiency.\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.12.6, p.66] If vitamin D deficiency has been corrected and symptoms of CKD–mineral and bone disorders persist, offer alfacalcidol (1-alpha-hydroxycholecalciferol) or calcitriol (1-25-dihydroxycholecalciferol) to people with a GFR of less than 30 ml/ min/1.73 m² (GFR category G4 or G5).\n[NICE NG203 1.12.5, p.66] Offer colecalciferol or ergocalciferol to treat vitamin D deficiency in people with CKD and vitamin D deficiency.",
+   "seconds": 12.4
+  }
+ ],
+ "seconds": 63.7,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 1,
+   "reason": "Correctly states that NICE NG203 1.12.4 advises against routine vitamin D supplementation for CKD-MBD in this non-deficient patient.",
+   "item": "J226"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly addresses the patient's vitamin D status and aligns with the reference, covering the key point about not routinely offering vitamin D supplementation."
+ }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "R136",
+    "answer_claims": [
+      {"claim": "Monitor kidney function in CKD G2 per ADA and KDIGO guidelines.", "ctx": 1, "ref": 1},
+      {"claim": "Monitor UACR and eGFR 1–4 times yearly depending on CKD stage.", "ctx": 1, "ref": 0},
+      {"claim": "Assess albuminuria and GFR at least annually in people with CKD.", "ctx": 1, "ref": 0},
+      {"claim": "Consider additional eGFR and ACR monitoring if type 1 diabetes duration is ≥5 years.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "No extra monitoring is required because of the medicine.", "ctx": 0, "ans": 0},
+      {"claim": "Continue routine CKD monitoring.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R137",
+    "answer_claims": [
+      {"claim": "An ESA should not be started due to the patient's iron repletion status.", "ctx": 0, "ref": 0},
+      {"claim": "NICE NG203 1.8.1 advises against starting ESA in absolute iron deficiency without managing it.", "ctx": 1, "ref": 0},
+      {"claim": "The patient does not have absolute iron deficiency.", "ctx": 1, "ref": 0},
+      {"claim": "Consider a trial of anaemia correction if comorbidities or prognosis impact is uncertain.", "ctx": 1, "ref": 0},
+      {"claim": "Offer ESA therapy if likely to benefit quality of life and physical function.", "ctx": 1, "ref": 1},
+      {"claim": "Discuss ESA choice and route with the patient considering preferences and other factors.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Offer an ESA if likely to benefit quality of life and physical function.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R138",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 says PCSK-9 inhibitors can be considered for CKD patients with an indication.", "ctx": 1, "ref": 1},
+      {"claim": "Safety profile and efficacy of PCSK-9 inhibitors are similar with and without CKD.", "ctx": 1, "ref": 0},
+      {"claim": "PCSK-9 inhibitors can be added to maximal tolerated statin regimens at high coronary risk.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Yes, consider prescribing PCSK-9 inhibitors to people with CKD who have an indication.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R139",
+    "answer_claims": [
+      {"claim": "The passages provide no positive recommendations for vitamin C, folic acid, or carnitine.", "ctx": 1, "ref": 1},
+      {"claim": "Guidelines state not to prescribe these supplements as adjuvants for anaemia of CKD.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "NICE says not to prescribe vitamin C, folic acid, or carnitine as adjuvants.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R140",
+    "answer_claims": [
+      {"claim": "The provided evidence lacks specific probiotic strains and doses for lowering uraemic toxins.", "ctx": 1, "ref": 1},
+      {"claim": "The guidelines focus on dietary advice, patient education, and other management strategies.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "None of the ingested guidelines recommend a probiotic strain or dose for uraemic toxins.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  }
+]

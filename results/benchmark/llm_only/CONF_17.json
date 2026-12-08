@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer falsely claims that UKKA 2023 does not specify timing within 2 weeks, missing both the recommendation against routine early checks in low-risk monotherapy and the 1–2 week check advised for high hypovolemia risk or concurrent RASi initiation.",
-   "item": "J245"
+   "specific": 0,
+   "reason": "Incorrectly claims UKKA does not specify 2-week timing and misses that routine early lab checks are not required for low-risk SGLT2i monotherapy.",
+   "item": "J162"
   }
  },
  "judge": {

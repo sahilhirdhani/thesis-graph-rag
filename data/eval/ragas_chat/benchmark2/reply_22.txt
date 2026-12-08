@@ -1,0 +1,192 @@
+[
+  {
+    "id": "R106",
+    "answer_claims": [
+      {
+        "claim": "The recommendation does not apply because the patient is in CKD G5 or on dialysis.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO 2024 recommends NOACs over vitamin K antagonists for atrial fibrillation in CKD G1–G4.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "NOACs are not indicated in CKD G5 according to the guideline.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "KDIGO's preference for NOACs is limited to CKD G1–G4.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "At CKD G5 there is no recommendation preferring NOACs.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Any NOAC needs GFR-based dose adjustment with caution at G4–G5.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [1, 1, 0, 1, 1]
+  },
+  {
+    "id": "R107",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 1.2.5 recommends a renal ultrasound for adults with CKD and persistent invisible haematuria.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "If haematuria is not persistent, NICE suggests annual follow-up with haematuria, proteinuria, GFR, and BP monitoring.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Without proteinuria, investigate for urinary tract malignancy in appropriate age groups.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Without proteinuria, follow up annually with haematuria, ACR, GFR, and BP while haematuria persists.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "With proteinuria, investigate for urinary tract malignancy in appropriate age groups.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "With proteinuria, the annual haematuria-only follow-up pathway does not apply.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 1, 1]
+  },
+  {
+    "id": "R108",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 suggests vitamin C, folic acid, or carnitine are not routinely recommended for CKD anaemia.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Specific treatment should be tailored and these supplements may be considered in certain cases.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 guidelines do not provide clear recommendations on their use.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "NICE says not to prescribe vitamin C, folic acid, or carnitine specifically for CKD anaemia.",
+        "ctx": null,
+        "ans": 1
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R109",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 PP2.1.1 recommends monitoring eGFR and ACR annually in adults with CKD.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "The general CKD kidney-failure risk equation is not directly applicable based on the provided information.",
+        "ctx": 0,
+        "ref": 1
+      },
+      {
+        "claim": "The patient's eGFR of 85 and ACR of 60 mg/mmol do not indicate high kidney failure risk.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Neither the 2-year risk >10% nor 5-year risk 3%–5% is indicated for this patient.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "The general CKD kidney-failure risk equation cannot be relied on for his prognosis.",
+        "ctx": 0,
+        "ans": 1
+      },
+      {
+        "claim": "Risk equations developed for CKD G3–G5 may not be valid in G1–G2.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "For IgA nephropathy, KDIGO advises using disease-specific, externally validated prediction equations.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0]
+  },
+  {
+    "id": "R110",
+    "answer_claims": [
+      {
+        "claim": "Patients with CKD G3–G5 and hyperkalemia history or risk should limit bioavailable potassium-rich foods.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Processed foods are examples of foods rich in bioavailable potassium to limit.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "In early CKD, high intake of naturally potassium-rich foods may be protective and not restricted.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Focus should be on limiting highly processed foods rather than unprocessed plant-based foods.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "In CKD G3–G5 with hyperkalaemia history, advise limiting bioavailable potassium-rich foods like processed foods.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "With no hyperkalaemia or earlier stage CKD, routine potassium restriction is not advised.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Give dietary advice on potassium appropriate to CKD severity.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 1, 1, 1, 1, 0]
+  }
+]

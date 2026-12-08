@@ -1,0 +1,76 @@
+[
+  {
+    "id": "R021",
+    "answer_claims": [
+      {"claim": "Measure serum creatinine 24-48 hours before the procedure.", "ctx": null, "ref": 0},
+      {"claim": "Measure serum creatinine 24-72 hours after the procedure.", "ctx": null, "ref": 0},
+      {"claim": "Consider non-iodinated contrast or non-contrast imaging if eGFR is under 30.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Assess AKI risk using validated tools for intra-arterial cardiac procedures.", "ctx": null, "ans": 0},
+      {"claim": "Follow radiology consensus statements for elective intravenous investigations when GFR is under 60.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R022",
+    "answer_claims": [
+      {"claim": "NICE NG203 does not recommend androgens to treat anaemia in CKD.", "ctx": 1, "ref": 1},
+      {"claim": "NICE NG203 advises using ESAs to manage anaemia.", "ctx": 1, "ref": 0},
+      {"claim": "Discuss ESA choice considering dialysis status, route, and local availability.", "ctx": 1, "ref": 0},
+      {"claim": "ESA treatment plans should be person-centred, considering lifestyle and preferences.", "ctx": 1, "ref": 0},
+      {"claim": "Adjust ESA dose and frequency for Hb increase of 10-20 g/litre/month.", "ctx": 1, "ref": 0},
+      {"claim": "Start an anaemia correction trial if comorbidities make ESA benefit uncertain.", "ctx": 1, "ref": 0},
+      {"claim": "Do not administer ESAs if comorbidities or prognosis negate benefits.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Do not use androgens to treat anaemia of CKD.", "ctx": 1, "ans": 1},
+      {"claim": "Treat clinically relevant secondary hyperparathyroidism to improve anaemia management.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1]
+  },
+  {
+    "id": "R023",
+    "answer_claims": [
+      {"claim": "Base blood pressure targets for a 10-year-old with CKD on ABPM.", "ctx": 1, "ref": 1},
+      {"claim": "Target 24-hour MAP by ABPM at or below 50th percentile.", "ctx": 1, "ref": 1},
+      {"claim": "If ABPM is unavailable, target manual auscultatory office SBP at 50th-75th percentile.", "ctx": 1, "ref": 1},
+      {"claim": "Avoid lower office SBP targets if limited by hypotension symptoms.", "ctx": 1, "ref": 0},
+      {"claim": "ABPM is the preferred method for monitoring blood pressure when available.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Lower 24-hour MAP by ABPM to at or below 50th percentile.", "ctx": 1, "ans": 1},
+      {"claim": "If ABPM is unavailable, target office SBP at 50th-75th percentile.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 1, 0, 1, 0, 1, 0, 1]
+  },
+  {
+    "id": "R024",
+    "answer_claims": [
+      {"claim": "The provided evidence does not directly address PCSK-9 inhibitors in CKD.", "ctx": 0, "ref": 0},
+      {"claim": "Guideline text suggests considering PCSK-9 inhibitors when an indication exists.", "ctx": 1, "ref": 1},
+      {"claim": "The guideline does not provide specific recommendations for initiating PCSK-9 inhibitors.", "ctx": 1, "ref": 0},
+      {"claim": "The guidelines focus more on statin therapy than PCSK-9 inhibitors.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "KDIGO 2024 supports PCSK-9 inhibitors in CKD.", "ctx": 1, "ans": 0},
+      {"claim": "Consider prescribing PCSK-9 inhibitors to CKD patients with an indication.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+  },
+  {
+    "id": "R025",
+    "answer_claims": [
+      {"claim": "The ACE inhibitor should not be stopped in this case.", "ctx": 1, "ref": 1},
+      {"claim": "KDIGO 2024 recommends continuing ACEi or ARB when eGFR falls below 30.", "ctx": 1, "ref": 1},
+      {"claim": "NICE NG203 suggests not modifying RAS antagonists if eGFR decrease is under 25%.", "ctx": 1, "ref": 0},
+      {"claim": "The patient's eGFR decreased by 24%, below NICE's 25% threshold.", "ctx": 0, "ref": 0},
+      {"claim": "The patient should be monitored for signs of hypotension or hyperkalemia.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Continue the ACE inhibitor despite eGFR below 30 if no hyperkalaemia.", "ctx": 1, "ans": 1},
+      {"claim": "If hyperkalaemia prevents RAS antagonist use, treat hyperkalaemia causes and recheck potassium.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 1, 0, 1, 0]
+  }
+]

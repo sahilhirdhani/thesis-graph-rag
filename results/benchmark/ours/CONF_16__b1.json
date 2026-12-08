@@ -328,9 +328,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 0,
-   "reason": "The answer states the ACE inhibitor should not be stopped based solely on the <30% creatinine rise, failing to advise addressing the volume depletion or reconsidering/holding RASi therapy in its presence.",
-   "item": "J054"
+   "score": 1,
+   "specific": 1,
+   "reason": "Although it mentions volume depletion as a concern, the answer recommends not stopping the ACE inhibitor rather than addressing the volume depletion and reconsidering the RASi.",
+   "item": "J040"
   }
  },
  "judge": {

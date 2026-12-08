@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly identifies the recommendation as strong, but cites ADA 2024 instead of the superseding ADA 2025 Grade A recommendation.",
-   "item": "J282"
+   "specific": 1,
+   "reason": "Correctly notes the strong recommendation for an SGLT2 inhibitor, but cites outdated ADA 2024 rather than ADA 2025 and omits the explicit Grade A rating.",
+   "item": "J012"
   }
  },
  "judge": {

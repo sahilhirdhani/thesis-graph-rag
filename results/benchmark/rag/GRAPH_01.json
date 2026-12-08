@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly states that a UACR of 450 mg/g (above 30 mg/g) may limit the recommendation, when UACR >=30 mg/g is actually an eligibility requirement, and omits that serum potassium must be normal at baseline.",
-   "item": "J076"
+   "specific": 1,
+   "reason": "Incorrectly states that UACR >30 mg/g limits the recommendation when UACR >=30 mg/g is actually an inclusion criterion for finerenone.",
+   "item": "J220"
   }
  },
  "judge": {

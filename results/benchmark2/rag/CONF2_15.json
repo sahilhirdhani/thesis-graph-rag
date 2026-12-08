@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_15",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD has an eGFR 25% lower than on the previous test. Does this need evaluation, according to KDIGO 2024?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The passages do not provide specific guidance on evaluating a change in eGFR of 25% in a patient with CKD. The KDIGO 2024 guidelines suggest evaluating a change of >20%, but this is not exactly the 25% change mentioned in the question. There is no direct recommendation for a 25% decline in eGFR.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 PP2.1.3, p.40",
+  "KDIGO 2024 rationale, p.120",
+  "KDIGO 2024 rationale, p.87",
+  "KDIGO 2024 rationale, p.84",
+  "KDIGO 2024 R3.15.1.2, p.47",
+  "KDIGO 2024 PP2.2.2, p.41"
+ ],
+ "trace": "",
+ "retrieved": [
+  "kdigo_2024:PP2.1.3",
+  "kdigo_2024:c0264",
+  "kdigo_2024:c0144",
+  "kdigo_2024:c0133",
+  "kdigo_2024:R3.15.1.2",
+  "kdigo_2024:PP2.2.2"
+ ],
+ "seconds": 12.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly claims KDIGO 2024 gives no direct recommendation for a 25% eGFR decline (despite noting the >20% threshold) and misses the distinction regarding recently started RASi or SGLT2i therapy.",
+   "item": "J163"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific guidance for a 25% decline in eGFR and the context of recently started RASi or SGLT2i."
+ }
+}

@@ -82,8 +82,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly states the ADA 2025 blood pressure target of <130/80 mmHg for a patient with diabetes and CKD.",
-   "item": "J048"
+   "specific": 1,
+   "reason": "The answer accurately identifies the <130/80 mmHg blood pressure target specified by ADA 2025 for a patient with diabetes and CKD.",
+   "item": "J115"
   }
  },
  "judge": {

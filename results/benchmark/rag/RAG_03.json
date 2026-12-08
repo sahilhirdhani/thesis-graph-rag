@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day of dietary protein for patients on dialysis.",
-   "item": "J107"
+   "specific": 1,
+   "reason": "Accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day dietary protein intake for patients on dialysis.",
+   "item": "J086"
   }
  },
  "judge": {

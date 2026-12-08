@@ -117,9 +117,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "Covers both situations accurately, stating RASi is not recommended for primary CKD prevention at low uACR without hypertension, while noting it may be indicated if hypertension is present.",
-   "item": "J096"
+   "score": 1,
+   "specific": 0,
+   "reason": "The answer correctly covers ADA 2025 against primary prevention and KDIGO for hypertension, though it misses NICE and HFrEF indications and incorrectly claims ADA 2025 11.4a recommends RASi for hypertension with eGFR <60 regardless of albuminuria.",
+   "item": "J056"
   }
  },
  "judge": {

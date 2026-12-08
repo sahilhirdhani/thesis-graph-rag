@@ -1,0 +1,48 @@
+{
+ "case_id": "CONF2_16",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Is a creatinine-based eGFR adequate for dosing a renally cleared drug in a patient with CKD G3a?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "The provided guidelines do not specifically address the adequacy of using a creatinine-based eGFR for dosing a renally cleared drug in a patient with CKD G3a. The guidelines focus on the use of eGFR in managing diabetes and kidney disease, but do not provide detailed recommendations for drug dosing in CKD stages.",
+ "insufficient_evidence": true,
+ "sources": [
+  "ADA 2024 11.5b, p.2",
+  "ADA 2025 11.5c, p.2",
+  "ADA 2024 rationale, p.6",
+  "ADA 2025 rationale, p.7",
+  "KDIGO 2024 R1.1.2.1, p.34",
+  "NICE NG203 1.1.6, p.8"
+ ],
+ "trace": "",
+ "retrieved": [
+  "ada_2024:11.5b",
+  "ada_2025:11.5c",
+  "ada_2024:c0021",
+  "ada_2025:c0022",
+  "kdigo_2024:R1.1.2.1",
+  "nice_ng203:1.1.6"
+ ],
+ "seconds": 11.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "Incorrectly states that the guidelines do not address the adequacy of creatinine-based eGFR for drug dosing in CKD G3a.",
+   "item": "J094"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point about the appropriateness of using a creatinine-based eGFR for dosing in CKD G3a, but does not contradict the reference or provide unsafe recommendations."
+ }
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "R031",
+    "answer_claims": [
+      {"claim": "Measuring calcium, phosphate, and PTH applies only if eGFR is under 30.", "ctx": 1, "ref": 0},
+      {"claim": "NICE 1.12.2 says to measure these in adults with GFR under 30.", "ctx": 1, "ref": 1},
+      {"claim": "NICE 1.12.1 advises against routine measurement with GFR 30 or more.", "ctx": 1, "ref": 0},
+      {"claim": "Serum calcium, phosphate, and parathyroid hormone should be measured.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Measure serum calcium, phosphate and PTH.", "ctx": 1, "ans": 1},
+      {"claim": "Set later frequency by the results and clinical circumstances.", "ctx": 1, "ans": 0},
+      {"claim": "Seek specialist opinion if in doubt.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R032",
+    "answer_claims": [
+      {"claim": "A single abnormal eGFR or ACR result does not diagnose CKD.", "ctx": 1, "ref": 1},
+      {"claim": "Monitor albuminuria and GFR at least annually in adults with CKD.", "ctx": 1, "ref": 0},
+      {"claim": "Worsening albuminuria or GFR could reflect kidney health deterioration.", "ctx": 1, "ref": 0},
+      {"claim": "Overinterpreting small changes may lead to unnecessary clinical management changes.", "ctx": 1, "ref": 0},
+      {"claim": "A single abnormal result should be evaluated.", "ctx": 0, "ref": 0},
+      {"claim": "A single abnormal eGFR or ACR could reflect AKI or AKD.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "CKD cannot be diagnosed from a single abnormal eGFR or ACR.", "ctx": 1, "ans": 1},
+      {"claim": "Do not assume chronicity from a single abnormal eGFR or ACR.", "ctx": 1, "ans": 1},
+      {"claim": "A single abnormal result may reflect recent AKI or acute kidney disease.", "ctx": 1, "ans": 1},
+      {"claim": "Chronicity requires at least 3 months.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R033",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 guidelines suggest evaluating an eGFR change greater than 20%.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Without new haemodynamically active therapy, a >20% eGFR change warrants evaluation.", "ctx": 1, "ans": 1},
+      {"claim": "A >20% eGFR change exceeds expected variability.", "ctx": 1, "ans": 0},
+      {"claim": "After starting RASi or SGLT2i, a 25% fall is expected.", "ctx": 0, "ans": 0},
+      {"claim": "After starting RASi or SGLT2i, evaluation is warranted above 30%.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R034",
+    "answer_claims": [
+      {"claim": "KDIGO suggests lowering 24-hour MAP to the 50th percentile for age, sex, and height.", "ctx": 1, "ref": 1},
+      {"claim": "KDIGO suggests office SBP between 50th and 75th percentile for age, sex, and height.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "KDIGO suggests lowering 24-hour MAP by ABPM to ≤50th percentile for age, sex, height.", "ctx": 1, "ans": 1},
+      {"claim": "Without ABPM, KDIGO suggests targeting office SBP at the 50th–75th percentile.", "ctx": 1, "ans": 1},
+      {"claim": "NICE recommends clinic systolic BP below 50th percentile for height if ACR ≥70 mg/mmol.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 1, 1, 1, 0, 0]
+  },
+  {
+    "id": "R035",
+    "answer_claims": [
+      {"claim": "NICE NG203 assumes anaemia of CKD in adults with eGFR 15-59 ml/min/1.73 m².", "ctx": null, "ref": 0},
+      {"claim": "An eGFR of 70 ml/min/1.73 m² falls within 15-59 ml/min/1.73 m².", "ctx": null, "ref": 0},
+      {"claim": "Anaemia of CKD should be assumed in this scenario.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Anaemia of CKD should not be assumed and erythropoietin should not be measured.", "ctx": null, "ans": 0},
+      {"claim": "With eGFR above 60, anaemia is unlikely caused by CKD.", "ctx": null, "ans": 0},
+      {"claim": "Investigate other causes of anaemia when eGFR is above 60.", "ctx": null, "ans": 0},
+      {"claim": "Do not routinely measure erythropoietin levels for diagnosing or managing anaemia of CKD.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  }
+]

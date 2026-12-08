@@ -1,0 +1,88 @@
+{
+ "case_id": "CONF2_17",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with CKD G3b needs a procedure with iodinated contrast. How should the contrast-associated AKI risk be handled, according to KDIGO 2024?",
+ "branch": "Intra-arterial, cardiac procedure",
+ "branch_source": "case",
+ "simulated_reply": "The procedure is intra-arterial and cardiac.",
+ "answer": "The recommendation from KDIGO 2024 does not apply to this patient because their eGFR is not stated and they do not have CKD G4 or G5. However, if the patient is receiving intra-arterial contrast for cardiac procedures, the guideline suggests assessing the risk for AKI using validated tools.",
+ "insufficient_evidence": true,
+ "sources": [
+  "KDIGO 2024 PP4.4.2.1, p.50",
+  "KDIGO 2024 PP4.4.1.1, p.50"
+ ],
+ "trace": "• test with: contrast media (assess risk for AKI using validated tools when receiving intra-arterial contrast for cardiac procedures) — KDIGO 2024 PP4.4.1.1, p.50\n    only if receiving intra-arterial contrast for cardiac procedures (not checkable from the facts)\n• Does NOT apply: start / offer: contrast media (preferentially offer American College of Radiology group II and III gadolinium-based contrast agents) — KDIGO 2024 PP4.4.2.1, p.50\n    because it needs eGFR < 30.0 mL/min/1.73m², patient has eGFR not stated; needs ckd_g_category in ['G4', 'G5'], patient has eGFR not stated",
+ "turns": [],
+ "facts": {
+  "guideline": "KDIGO_2024",
+  "ckd_g_category": "G3b",
+  "contrast_procedure": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A patient with CKD G3b needs a procedure with iodinated contrast. How should the contrast-associated AKI risk be handled, according to KDIGO 2024?",
+   "facts": {
+    "guideline": "KDIGO_2024",
+    "ckd_g_category": "G3b",
+    "contrast_procedure": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "contrast_media"
+   ],
+   "problems": [],
+   "seconds": 15.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "kdigo_2024"
+   ],
+   "seeds": [
+    "kdigo_2024:PP4.4.1",
+    "kdigo_2024:PP4.4.1.1",
+    "kdigo_2024:PP4.4.2.1",
+    "kdigo_2024:PP1.1.1.1",
+    "kdigo_2024:PP2.2.2",
+    "kdigo_2024:PP3.1.1",
+    "kdigo_2024:R2.2.1"
+   ],
+   "targets": [
+    "contrast_media"
+   ],
+   "focus_rules": 4,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "The recommendation from KDIGO 2024 does not apply to this patient because their eGFR is not stated and they do not have CKD G4 or G5. However, if the patient is receiving intra-arterial contrast for cardiac procedures, the guideline suggests assessing the risk for AKI using validated tools.",
+   "insufficient_evidence": true,
+   "unknown": [],
+   "trace": "• test with: contrast media (assess risk for AKI using validated tools when receiving intra-arterial contrast for cardiac procedures) — KDIGO 2024 PP4.4.1.1, p.50\n    only if receiving intra-arterial contrast for cardiac procedures (not checkable from the facts)\n• Does NOT apply: start / offer: contrast media (preferentially offer American College of Radiology group II and III gadolinium-based contrast agents) — KDIGO 2024 PP4.4.2.1, p.50\n    because it needs eGFR < 30.0 mL/min/1.73m², patient has eGFR not stated; needs ckd_g_category in ['G4', 'G5'], patient has eGFR not stated",
+   "sources": [
+    "KDIGO 2024 PP4.4.2.1, p.50",
+    "KDIGO 2024 PP4.4.1.1, p.50"
+   ],
+   "evidence": "\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[KDIGO 2024 PP4.4.2.1] p.50: start / offer: contrast media (preferentially offer American College of Radiology group II and III gadolinium-based contrast agents)\n  does not apply because: requires eGFR < 30.0 mL/min/1.73m², but the patient has eGFR not stated; requires ckd_g_category in ['G4', 'G5'], but the patient has eGFR not stated\n  text: For people with GFR <30 ml/min per 1.73 m² (CKD G4–G5) who require gadolinium-containing contrast media, preferentially offer them American College of Radiology group II and III gadolinium-based contrast agents.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[KDIGO 2024 PP4.4.1.1] grade n/a, p.50: test with: contrast media (assess risk for AKI using validated tools when receiving intra-arterial contrast for cardiac procedures)\n  met: contrast_procedure = True ✓\n  text: Assess the risk for AKI in people with CKD receiving intra-arterial contrast for cardiac procedures using validated tools.\n  only if: receiving intra-arterial contrast for cardiac procedures\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[KDIGO 2024 PP4.4.1.1, p.50] Assess the risk for AKI in people with CKD receiving intra-arterial contrast for cardiac procedures using validated tools.",
+   "seconds": 11.0
+  }
+ ],
+ "seconds": 29.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 0,
+   "reason": "Identifies assessing AKI risk with validated tools for intra-arterial cardiac procedures, but hedges unnecessarily by claiming the guideline does not apply due to unstated eGFR.",
+   "item": "J074"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of assessing AKI risk using validated tools for the given situation."
+ }
+}

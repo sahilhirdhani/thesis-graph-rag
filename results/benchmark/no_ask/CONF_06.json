@@ -86,8 +86,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "Accurately states that ADA 2025 (11.5a) provides a Grade A recommendation for an SGLT2 inhibitor in this patient.",
-   "item": "J199"
+   "specific": 1,
+   "reason": "Correctly identifies Grade A recommendation under ADA 2025 (and notes it replaces ADA 2024) for a patient with eGFR 45 and UACR 80 mg/g.",
+   "item": "J139"
   }
  },
  "judge": {

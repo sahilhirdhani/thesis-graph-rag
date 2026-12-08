@@ -1,0 +1,79 @@
+[
+  {
+    "id": "R171",
+    "answer_claims": [
+      {"claim": "The SGLT2 inhibitor should be continued.", "ctx": 1, "ref": 1},
+      {"claim": "UKKA 2023 suggests continuing SGLT2 inhibitors during mycotic genital infection treatment.", "ctx": 1, "ref": 1},
+      {"claim": "KDIGO 2024 recommends continuing SGLT2 inhibitors unless not tolerated or KRT starts.", "ctx": 1, "ref": 0},
+      {"claim": "Temporarily withhold SGLT2 inhibitors if the patient is planning surgery.", "ctx": 1, "ref": 0},
+      {"claim": "Temporarily withhold SGLT2 inhibitors if the patient experiences acute illness.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Do not stop the SGLT2 inhibitor.", "ctx": 1, "ans": 1},
+      {"claim": "Continue the SGLT2 inhibitor while treating the infection per UKKA.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R172",
+    "answer_claims": [
+      {"claim": "NICE NG203 recommends monitoring Hb every 2 to 4 weeks during ESA induction.", "ctx": 1, "ref": 1},
+      {"claim": "NICE NG203 recommends monitoring Hb every 1 to 3 months during ESA maintenance.", "ctx": 1, "ref": 1},
+      {"claim": "This monitoring frequency applies to people with CKD anaemia on ESA therapy.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Monitor Hb every 2 to 4 weeks in the induction phase per NICE.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor Hb every 1 to 3 months in the maintenance phase per NICE.", "ctx": 1, "ans": 1},
+      {"claim": "Monitor Hb more frequently after any ESA dose adjustment per NICE.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R173",
+    "answer_claims": [
+      {"claim": "Insufficient evidence is provided on dietary advice before an eGFRcreatinine blood test.", "ctx": 0, "ref": 0},
+      {"claim": "NICE NG203 advises against eating meat in the 12 hours before testing.", "ctx": 1, "ref": 1},
+      {"claim": "KDIGO suggests waiting up to 12 hours after meat or fish intake.", "ctx": 0, "ref": 0},
+      {"claim": "Passages lack clear guidance on fasting beyond avoiding meat.", "ctx": 0, "ref": 0},
+      {"claim": "Passages do not specify how quickly the sample should reach the laboratory.", "ctx": 0, "ref": 0},
+      {"claim": "Sample should be processed within 12 hours of venepuncture.", "ctx": 1, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Advise not eating meat in the 12 hours before the test.", "ctx": 1, "ans": 1},
+      {"claim": "Ensure the sample is received by the laboratory within 12 hours of venepuncture.", "ctx": 1, "ans": 0},
+      {"claim": "Ensure the sample is processed by the laboratory within 12 hours of venepuncture.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R174",
+    "answer_claims": [
+      {"claim": "KDIGO 2024 recommends creatinine-based eGFR for drug dosing in most settings.", "ctx": 1, "ref": 0},
+      {"claim": "KDIGO 2024 supports SCr and estimating equations for initial GFR assessment.", "ctx": 1, "ref": 0},
+      {"claim": "KDIGO 2024 rationale notes measuring GFR using exogenous markers if eGFRcr-cys is inaccurate.", "ctx": 1, "ref": 1},
+      {"claim": "Consider a more accurate GFR assessment if eGFRcr is unreliable.", "ctx": 1, "ref": 1},
+      {"claim": "NICE NG203 recommends repeating a newly reduced eGFR within 2 weeks.", "ctx": 1, "ref": 0},
+      {"claim": "NICE NG203 suggests offering CKD testing for incidental unexplained proteinuria.", "ctx": 1, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Use an equation combining creatinine and cystatin C.", "ctx": 1, "ans": 0},
+      {"claim": "Alternatively, use measured GFR.", "ctx": 1, "ans": 1}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1]
+  },
+  {
+    "id": "R175",
+    "answer_claims": [
+      {"claim": "NICE NG203 recommends monitoring Hb at least every 4 weeks initially on ESA.", "ctx": null, "ref": 0},
+      {"claim": "NICE NG203 recommends monitoring Hb every 8 weeks once target Hb is maintained.", "ctx": null, "ref": 0},
+      {"claim": "KDIGO 2024 lacks specific recommendations on Hb monitoring frequency during ESA therapy.", "ctx": null, "ref": 0},
+      {"claim": "NICE NG203 is the primary source for this recommendation.", "ctx": null, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "Monitor Hb every 2 to 4 weeks in the induction phase per NICE.", "ctx": null, "ans": 0},
+      {"claim": "Monitor Hb every 1 to 3 months in the maintenance phase per NICE.", "ctx": null, "ans": 0},
+      {"claim": "Monitor Hb more frequently after any ESA dose adjustment per NICE.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  }
+]

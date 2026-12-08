@@ -1,0 +1,91 @@
+{
+ "case_id": "RAG2_09",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to ADA 2025, how often should UACR and eGFR be monitored in people with established CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "answer": "[ADA 2025 11.1b] According to the ADA 2025 guidelines, UACR and eGFR should be monitored 1–4 times per year in people with established chronic kidney disease. This monitoring frequency depends on the stage of the kidney disease. If the patient's CKD stage is known, the specific monitoring frequency can be determined based on Figure 11.1 in the guidelines. If the stage is not known, the recommendation applies regardless of the stage, with a frequency of 1–4 times per year.",
+ "insufficient_evidence": false,
+ "sources": [
+  "ADA 2025 11.1b, p.1",
+  "ADA 2025 11.1a, p.1"
+ ],
+ "trace": "• No guideline rule applied to this case.",
+ "turns": [],
+ "facts": {
+  "guideline": "ADA_2025"
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "According to ADA 2025, how often should UACR and eGFR be monitored in people with established CKD?",
+   "facts": {
+    "guideline": "ADA_2025"
+   },
+   "question_type": "lookup",
+   "interventions": [
+    "eGFR_creatinine",
+    "uACR_test"
+   ],
+   "problems": [],
+   "seconds": 11.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025"
+   ],
+   "seeds": [
+    "ada_2025:11.1b",
+    "ada_2025:11.4b",
+    "ada_2025:11.5c",
+    "ada_2025:11.7",
+    "ada_2025:11.1a",
+    "ada_2025:11.9",
+    "ada_2025:11.10",
+    "ada_2025:11.4c",
+    "ada_2025:11.3",
+    "ada_2025:11.4a",
+    "ada_2025:11.4d",
+    "ada_2025:11.6"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "uACR_test"
+   ],
+   "focus_rules": 83,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[ADA 2025 11.1b] According to the ADA 2025 guidelines, UACR and eGFR should be monitored 1–4 times per year in people with established chronic kidney disease. This monitoring frequency depends on the stage of the kidney disease. If the patient's CKD stage is known, the specific monitoring frequency can be determined based on Figure 11.1 in the guidelines. If the stage is not known, the recommendation applies regardless of the stage, with a frequency of 1–4 times per year.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• No guideline rule applied to this case.",
+   "sources": [
+    "ADA 2025 11.1b, p.1",
+    "ADA 2025 11.1a, p.1"
+   ],
+   "evidence": "\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[ADA 2025 11.1b, p.1] In people with established chronic kidney disease (CKD), monitor urinary albumin (e.g., spot UACR) and eGFR 1–4 times per year depending on the stage of the kidney disease (Fig. 11.1).\n[ADA 2025 11.1a, p.1] Assess kidney function (i.e., spot urine albumin-to-creatinine ratio [UACR]) and estimated glomerular filtration rate [eGFR] in people with type 1 diabetes with duration of ≥5 years and in all people with type 2 diabetes regardless of treatment.",
+   "seconds": 15.0
+  }
+ ],
+ "seconds": 26.1,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 1,
+   "reason": "Accurately states the ADA 2025 recommendation to monitor UACR and eGFR 1 to 4 times per year depending on CKD stage.",
+   "item": "J235"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the monitoring frequency and acknowledges that the frequency depends on the stage of the kidney disease, matching the reference answer."
+ }
+}

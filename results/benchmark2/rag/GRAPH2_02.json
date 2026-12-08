@@ -1,0 +1,48 @@
+{
+ "case_id": "GRAPH2_02",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A patient with anaemia of CKD also has clinically relevant secondary hyperparathyroidism. The team is considering an androgen to raise haemoglobin. What does NICE NG203 advise?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "NICE NG203 advises against using androgens to treat anaemia in people with anaemia of CKD. However, the guideline does not provide specific advice on the use of androgens for managing secondary hyperparathyroidism in this context. The passages focus on treating secondary hyperparathyroidism and anaemia management but do not directly address the use of androgens for both conditions simultaneously.",
+ "insufficient_evidence": true,
+ "sources": [
+  "NICE NG203 1.8.12, p.43",
+  "NICE NG203 1.8.11, p.43",
+  "NICE NG203 1.8.14, p.44",
+  "NICE NG203 1.9.3, p.45",
+  "NICE NG203 1.8.9, p.43",
+  "NICE NG203 1.8.13, p.43"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.8.12",
+  "nice_ng203:1.8.11",
+  "nice_ng203:1.8.14",
+  "nice_ng203:1.9.3",
+  "nice_ng203:1.8.9",
+  "nice_ng203:1.8.13"
+ ],
+ "seconds": 11.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly states that NICE NG203 advises against androgens for anaemia of CKD, but misses the recommendation to treat clinically relevant secondary hyperparathyroidism to improve anaemia management.",
+   "item": "J081"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point that NICE NG203 advises against using androgens for anaemia in CKD."
+ }
+}

@@ -1,0 +1,212 @@
+{
+ "case_id": "GRAPH2_01",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 58-year-old had stage 3 acute kidney injury 6 months ago; his eGFR has returned to baseline. According to NICE NG203, does he need follow-up for CKD, for how long, and with which tests?",
+ "branch": "diabetes_type=none; uACR=16.5",
+ "branch_source": "generated",
+ "simulated_reply": "The patient does not have diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 16.5 mg/mmol.",
+ "answer": "[NICE NG203 1.1.21] grade [2021], p.13: The patient should undergo follow-up for CKD, as he has a history of acute kidney injury. [NICE NG203 1.3.4] grade [2008, amended 2014], p.21: A minimum of 3 GFR estimations should be obtained over a period of not less than 90 days to identify the rate of CKD progression. [NICE NG203 1.3.2] grade [2021], p.18: The frequency of eGFR monitoring should be tailored according to the underlying cause, rate of eGFR decline, comorbidities, and treatment changes. [NICE NG203 1.3.6] grade [2008, amended 2014], p.21: The current rate of GFR decline should be extrapolated to assess CKD progression and plan interventions. If the patient's eGFR has returned to baseline, the follow-up period for CKD should be for at least 3 years after the acute kidney injury, even if the eGFR has returned to baseline. If the patient's muscle mass is extreme, [NICE NG203 1.1.3] grade [2008], p.8: the eGFR should be interpreted with caution, as muscle mass can overestimate or underestimate the GFR.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.1.21 ([2021]), p.13",
+  "NICE NG203 1.1.12 ([2021]), p.9",
+  "NICE NG203 1.3.4 ([2008, amended 2014]), p.21",
+  "NICE NG203 1.1.3 ([2008]), p.8",
+  "NICE NG203 1.1.25 ([2021]), p.15",
+  "NICE NG203 1.3.2 ([2021]), p.18",
+  "NICE NG203 1.3.6 ([2008, amended 2014]), p.21",
+  "NICE NG203 1.6.8 ([2021]), p.33",
+  "NICE NG203 1.6.6 ([2021]), p.32",
+  "NICE NG203 1.1.8 ([2008]), p.8",
+  "NICE NG203 1.1.22 ([2021]), p.14",
+  "NICE NG203 1.1.23 ([2021]), p.14",
+  "NICE NG203 1.1.14, p.9",
+  "NICE NG203 1.5.5, p.25"
+ ],
+ "trace": "• test with: a urine ACR test (repeat in a subsequent early morning sample to confirm) — NICE NG203 1.1.12 ([2021]), p.9\n    because uACR between 3.0–70.0 mg/mmol ✓\n• test with: a urine ACR test (offer testing for CKD) — NICE NG203 1.1.21 ([2021]), p.13\n    because age_group = adult ✓ AND aki_history = True ✓\n• monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    because aki_history = True ✓\n• monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) — NICE NG203 1.3.2 ([2021]), p.18\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) — NICE NG203 1.3.6 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR) — NICE NG203 1.1.3 ([2008]), p.8\n    only if muscle_mass_extreme = True (not known yet)\n• avoid / do not use: a urine ACR test (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD) — NICE NG203 1.1.24 ([2021]), p.14\n    only if the only reason for testing is age, gender, ethnicity or obesity alone (not checkable from the facts)\n• test with: a urine ACR test (measure proteinuria with urine ACR if strong suspicion of CKD) — NICE NG203 1.1.14 ([2021]), p.9\n    only if strong suspicion of CKD (not checkable from the facts)\n• test with: a urine ACR test (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria) — NICE NG203 1.1.21 ([2021]), p.13\n    only if multisystem diseases with potential kidney involvement or incidental proteinuria (not checkable from the facts)\n• test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist)) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    only if new finding of reduced GFR (not checkable from the facts)\n• test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip) — NICE NG203 1.1.15 ([2021]), p.11\n    only if unexplained proteinuria is an incidental finding on a reagent strip (not checkable from the facts)\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    because it needs uACR > 30.0 mg/mmol, patient has uACR = 16.5 mg/mmol\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age = 58 years; needs uACR > 30.0 mg/mmol, patient has uACR = 16.5 mg/mmol\n• Does NOT apply: test with: creatinine-based eGFR (repeat within 2 weeks in an adult not previously tested; allow for ±5% serum creatinine variability) — NICE NG203 1.1.8 ([2008]), p.8\n    because it needs eGFR < 60.0 mL/min/1.73m², patient has eGFR = 60 mL/min/1.73m²\n• Does NOT apply: test with: a urine ACR test (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age = 58 years\n• Does NOT apply: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age = 58 years\n• Does NOT apply: test with: a urine ACR test (consider testing for CKD) — NICE NG203 1.1.23 ([2021]), p.14\n    because it needs age_group = child, patient has age = 58 years",
+ "turns": [
+  {
+   "question": "Does the patient have diabetes, and if so which type; and what is the patient's urine albumin-to-creatinine ratio (ACR)?",
+   "asked_vars": [
+    "diabetes_type",
+    "uACR"
+   ],
+   "reply": "The patient does not have diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 16.5 mg/mmol."
+  }
+ ],
+ "facts": {
+  "age": 58.0,
+  "guideline": "NICE_NG203",
+  "eGFR": 60.0,
+  "egfr_rapid_decline": false,
+  "aki_history": true,
+  "diabetes_type": "none",
+  "uACR": 16.5
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A 58-year-old had stage 3 acute kidney injury 6 months ago; his eGFR has returned to baseline. According to NICE NG203, does he need follow-up for CKD, for how long, and with which tests?",
+   "facts": {
+    "age": 58.0,
+    "guideline": "NICE_NG203",
+    "eGFR": 60.0,
+    "egfr_rapid_decline": false,
+    "aki_history": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "eGFR_creatinine",
+    "eGFR_cystatin",
+    "eGFR_uACR_monitoring",
+    "uACR_test"
+   ],
+   "problems": [
+    "dropped ckd_g_category='G3a' (derived from eGFR)"
+   ],
+   "seconds": 29.9
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.1.25",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.1.8",
+    "nice_ng203:1.1.22",
+    "nice_ng203:1.3.4",
+    "nice_ng203:1.1.21",
+    "nice_ng203:1.3.7",
+    "nice_ng203:1.6.20"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "eGFR_cystatin",
+    "eGFR_uACR_monitoring",
+    "uACR_test"
+   ],
+   "focus_rules": 98,
+   "plan": "ask",
+   "ask": [
+    "diabetes_type",
+    "uACR"
+   ],
+   "reasons": [
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "gout: not asked — no value of it changes which guidelines recommend what",
+    "on_nsaid: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "urinary_outflow_obstruction: not asked — no value of it changes which guidelines recommend what",
+    "family_history_kidney_disease: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — no value of it changes which guidelines recommend what",
+    "muscle_mass_extreme: not asked — no value of it changes which guidelines recommend what",
+    "ischemic_cvd: not asked — no value of it changes which guidelines recommend what",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "on_lithium_or_cni: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "uACR: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Does the patient have diabetes, and if so which type; and what is the patient's urine albumin-to-creatinine ratio (ACR)?",
+   "seconds": 7.0
+  },
+  {
+   "event": "reply",
+   "text": "The patient does not have diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 16.5 mg/mmol.",
+   "facts": {
+    "diabetes_type": "none",
+    "uACR": 16.5
+   },
+   "dialogue_facts_added": {
+    "has_diabetes": false
+   },
+   "unknown": [],
+   "problems": [
+    "dropped ckd_g_category='G3a' (derived from eGFR)"
+   ],
+   "seconds": 40.9
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.1.14",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.1.3",
+    "nice_ng203:1.1.4",
+    "nice_ng203:1.1.8",
+    "nice_ng203:1.1.9",
+    "nice_ng203:1.1.10",
+    "nice_ng203:1.1.11",
+    "nice_ng203:1.1.12",
+    "nice_ng203:1.6.8",
+    "nice_ng203:1.1.25",
+    "nice_ng203:1.5.6",
+    "nice_ng203:1.6.6"
+   ],
+   "targets": [
+    "eGFR_creatinine",
+    "eGFR_cystatin",
+    "eGFR_uACR_monitoring",
+    "uACR_test"
+   ],
+   "focus_rules": 98,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [
+    "hypertension: not asked — no value of it changes which guidelines recommend what",
+    "gout: not asked — no value of it changes which guidelines recommend what",
+    "on_nsaid: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "urinary_outflow_obstruction: not asked — no value of it changes which guidelines recommend what",
+    "family_history_kidney_disease: not asked — no value of it changes which guidelines recommend what",
+    "heart_failure: not asked — no value of it changes which guidelines recommend what",
+    "muscle_mass_extreme: not asked — no value of it changes which guidelines recommend what",
+    "ischemic_cvd: not asked — no value of it changes which guidelines recommend what",
+    "haematuria: not asked — no value of it changes which guidelines recommend what",
+    "on_lithium_or_cni: not asked — only needed by rules about a situation nobody mentioned (dormant)"
+   ],
+   "answer": "[NICE NG203 1.1.21] grade [2021], p.13: The patient should undergo follow-up for CKD, as he has a history of acute kidney injury. [NICE NG203 1.3.4] grade [2008, amended 2014], p.21: A minimum of 3 GFR estimations should be obtained over a period of not less than 90 days to identify the rate of CKD progression. [NICE NG203 1.3.2] grade [2021], p.18: The frequency of eGFR monitoring should be tailored according to the underlying cause, rate of eGFR decline, comorbidities, and treatment changes. [NICE NG203 1.3.6] grade [2008, amended 2014], p.21: The current rate of GFR decline should be extrapolated to assess CKD progression and plan interventions. If the patient's eGFR has returned to baseline, the follow-up period for CKD should be for at least 3 years after the acute kidney injury, even if the eGFR has returned to baseline. If the patient's muscle mass is extreme, [NICE NG203 1.1.3] grade [2008], p.8: the eGFR should be interpreted with caution, as muscle mass can overestimate or underestimate the GFR.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• test with: a urine ACR test (repeat in a subsequent early morning sample to confirm) — NICE NG203 1.1.12 ([2021]), p.9\n    because uACR between 3.0–70.0 mg/mmol ✓\n• test with: a urine ACR test (offer testing for CKD) — NICE NG203 1.1.21 ([2021]), p.13\n    because age_group = adult ✓ AND aki_history = True ✓\n• monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    because aki_history = True ✓\n• monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management) — NICE NG203 1.3.2 ([2021]), p.18\n    because (applies to everyone)\n• monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed) — NICE NG203 1.3.6 ([2008, amended 2014]), p.21\n    because (applies to everyone)\n• test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR) — NICE NG203 1.1.3 ([2008]), p.8\n    only if muscle_mass_extreme = True (not known yet)\n• avoid / do not use: a urine ACR test (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD) — NICE NG203 1.1.24 ([2021]), p.14\n    only if the only reason for testing is age, gender, ethnicity or obesity alone (not checkable from the facts)\n• test with: a urine ACR test (measure proteinuria with urine ACR if strong suspicion of CKD) — NICE NG203 1.1.14 ([2021]), p.9\n    only if strong suspicion of CKD (not checkable from the facts)\n• test with: a urine ACR test (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria) — NICE NG203 1.1.21 ([2021]), p.13\n    only if multisystem diseases with potential kidney involvement or incidental proteinuria (not checkable from the facts)\n• test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist)) — NICE NG203 1.3.4 ([2008, amended 2014]), p.21\n    only if new finding of reduced GFR (not checkable from the facts)\n• test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip) — NICE NG203 1.1.15 ([2021]), p.11\n    only if unexplained proteinuria is an incidental finding on a reagent strip (not checkable from the facts)\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    because it needs uACR > 30.0 mg/mmol, patient has uACR = 16.5 mg/mmol\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age = 58 years; needs uACR > 30.0 mg/mmol, patient has uACR = 16.5 mg/mmol\n• Does NOT apply: test with: creatinine-based eGFR (repeat within 2 weeks in an adult not previously tested; allow for ±5% serum creatinine variability) — NICE NG203 1.1.8 ([2008]), p.8\n    because it needs eGFR < 60.0 mL/min/1.73m², patient has eGFR = 60 mL/min/1.73m²\n• Does NOT apply: test with: a urine ACR test (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age = 58 years\n• Does NOT apply: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney)) — NICE NG203 1.1.22 ([2021]), p.14\n    because it needs age_group = child, patient has age = 58 years\n• Does NOT apply: test with: a urine ACR test (consider testing for CKD) — NICE NG203 1.1.23 ([2021]), p.14\n    because it needs age_group = child, patient has age = 58 years",
+   "sources": [
+    "NICE NG203 1.1.21 ([2021]), p.13",
+    "NICE NG203 1.1.12 ([2021]), p.9",
+    "NICE NG203 1.3.4 ([2008, amended 2014]), p.21",
+    "NICE NG203 1.1.3 ([2008]), p.8",
+    "NICE NG203 1.1.25 ([2021]), p.15",
+    "NICE NG203 1.3.2 ([2021]), p.18",
+    "NICE NG203 1.3.6 ([2008, amended 2014]), p.21",
+    "NICE NG203 1.6.8 ([2021]), p.33",
+    "NICE NG203 1.6.6 ([2021]), p.32",
+    "NICE NG203 1.1.8 ([2008]), p.8",
+    "NICE NG203 1.1.22 ([2021]), p.14",
+    "NICE NG203 1.1.23 ([2021]), p.14",
+    "NICE NG203 1.1.14, p.9",
+    "NICE NG203 1.5.5, p.25"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.1.12] grade [2021], p.9: test with: a urine ACR test (repeat in a subsequent early morning sample to confirm)\n  met: uACR between 3.0–70.0 mg/mmol ✓\n  text: For the initial detection of proteinuria in adults, children and young people: • use urine ACR rather than protein:creatinine ratio (PCR) because of the greater sensitivity for low levels of proteinuria • check an ACR between 3 mg/mmol and 70 mg/mmol in a subsequent early morning sample to confirm the result. A repeat sample is not needed if the initial ACR is 70 mg/mmol or more.\n[NICE NG203 1.1.21] grade [2021], p.13: test with: a urine ACR test (offer testing for CKD)\n  met: age_group = adult ✓; aki_history = True ✓\n  text: Offer testing for CKD using eGFRcreatinine and ACR to adults with any of the following risk factors: • diabetes • hypertension • previous episode of acute kidney injury • cardiovascular disease (ischaemic heart disease, chronic heart failure, peripheral vascular disease or cerebral vascular disease) • structural renal tract disease, recurrent renal calculi or prostatic hypertrophy • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • gout • family \n[NICE NG203 1.3.4] grade [2008, amended 2014], p.21: monitor: creatinine-based eGFR (obtain a minimum of 3 GFR estimations over a period of not less than 90 days to identify rate of CKD progression)\n  met: applies to everyone with CKD\n  text: Take the following steps to identify the rate of progression of CKD: • Obtain a minimum of 3 GFR estimations over a period of not less than 90 days. • In adults with a new finding of reduced GFR, repeat the GFR within 2 weeks to exclude causes of acute deterioration of GFR. For example, acute kidney injury or starting renin–angiotensin system antagonist therapy.\n[NICE NG203 1.1.25] grade [2021], p.15: monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline)\n  met: aki_history = True ✓\n  text: Monitor adults, children and young people for the development or progression of CKD for at least 3 years after acute kidney injury (longer for people with acute kidney injury stage 3) even if eGFR has returned to baseline.\n[NICE NG203 1.3.2] grade [2021], p.18: monitor: creatinine-based eGFR (use table 2 minimum frequency, tailored by underlying cause, rate of eGFR decline or ACR rise, comorbidities, treatment changes, intercurrent illness, or conservative management)\n  met: applies to everyone with CKD\n  text: Use table 2 to guide the minimum frequency of eGFRcreatinine monitoring, but tailor it according to: • the underlying cause of CKD • the rate of decline in eGFR or increase in ACR (but be aware that CKD progression is often non-linear) • other risk factors, including heart failure, diabetes and hypertension • changes to their treatment (such as renin–angiotensin–aldosterone system [RAAS] antagonists, NSAIDs and diuretics) • intercurrent illness (for example acute kidney injury) • whether they ha\n[NICE NG203 1.3.6] grade [2008, amended 2014], p.21: monitor: creatinine-based eGFR (extrapolate current rate of GFR decline when assessing progression and planning interventions, particularly if lifetime KRT may be needed)\n  met: applies to everyone with CKD\n  text: When assessing CKD progression, extrapolate the current rate of decline of GFR and take this into account when planning intervention strategies, particularly if it suggests that the person might need renal replacement therapy in their lifetime.\n\nWOULD APPLY DEPENDING ON UNKNOWN FACTS:\n[NICE NG203 1.1.3] grade [2008], p.8: test with: creatinine-based eGFR (interpret eGFRcreatinine with caution: reduced muscle mass overestimates, increased muscle mass underestimates GFR)\n  met: age_group = adult ✓\n  text: Interpret eGFRcreatinine with caution in adults with extremes of muscle mass, for example, in bodybuilders, people who have had an amputation or people with muscle wasting disorders. (Reduced muscle mass will lead to overestimation and increased muscle mass to underestimation of the GFR.)\n  applies only if: muscle_mass_extreme = True (not known for this patient)\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.6.8] p.33: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  does not apply because: requires uACR > 30.0 mg/mmol, but the patient has uACR = 16.5 mg/mmol\n  text: For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[NICE NG203 1.6.6] p.32: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  does not apply because: requires age_group = child, but the patient has age = 58 years; requires uACR > 30.0 mg/mmol, but the patient has uACR = 16.5 mg/mmol\n  text: For children and young people with CKD but without diabetes: • offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate) if ACR is 70 mg/mol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 mg/ mmol but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[NICE NG203 1.1.8] p.8: test with: creatinine-based eGFR (repeat within 2 weeks in an adult not previously tested; allow for ±5% serum creatinine variability)\n  does not apply because: requires eGFR < 60.0 mL/min/1.73m², but the patient has eGFR = 60 mL/min/1.73m²\n  text: Confirm an eGFR result of less than 60 ml/min/1.73 m² in an adult not previously tested by repeating the test within 2 weeks. Allow for biological and analytical variability of serum creatinine (±5%) when interpreting changes in eGFR.\n[NICE NG203 1.1.22] p.14: test with: a urine ACR test (offer testing for CKD (also applies to solitary functioning kidney))\n  does not apply because: requires age_group = child, but the patient has age = 58 years\n  text: Offer testing for CKD using eGFRcreatinine and ACR to children and young people with any of the following risk factors: • previous episode of acute kidney injury • solitary functioning kidney.\n[NICE NG203 1.1.22] p.14: test with: creatinine-based eGFR (offer testing for CKD (also applies to solitary functioning kidney))\n  does not apply because: requires age_group = child, but the patient has age = 58 years\n  text: Offer testing for CKD using eGFRcreatinine and ACR to children and young people with any of the following risk factors: • previous episode of acute kidney injury • solitary functioning kidney.\n[NICE NG203 1.1.23] p.14: test with: a urine ACR test (consider testing for CKD)\n  does not apply because: requires age_group = child, but the patient has age = 58 years\n  text: Consider testing for CKD using eGFRcreatinine and ACR in children and young people with any of the following risk factors: • low birth weight (2,500 g or lower) • diabetes • hypertension • cardiac disease • structural renal tract disease or recurrent renal calculi • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • family history of end-stage renal\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.1.24] grade [2021], p.14: avoid / do not use: a urine ACR test (do not use age, gender, ethnicity, or obesity (without metabolic syndrome, diabetes, or hypertension) as risk factors indicating testing for CKD)\n  met: applies to everyone with CKD\n  text: Do not use any of the following as risk factors indicating testing for CKD in adults, children and young people: • age • gender • ethnicity • obesity in the absence of metabolic syndrome, diabetes or hypertension.\n  only if: the only reason for testing is age, gender, ethnicity or obesity alone\n[NICE NG203 1.1.14] grade [2021], p.9: test with: a urine ACR test (measure proteinuria with urine ACR if strong suspicion of CKD)\n  met: age_group = adult ✓; eGFR ≥ 60.0 mL/min/1.73m² ✓\n  text: Measure proteinuria with urine ACR in the following groups: • adults, children and young people with diabetes (type 1 or type 2) • adults with an eGFR of less than 60 ml/min/1.73 m² • adults with an eGFR of 60 ml/min/1.73 m² or more if there is a strong suspicion of CKD • children and young people without diabetes and with creatinine above the upper limit of the age-appropriate reference range. When ACR is 70 mg/mmol or more, PCR can be used as an alternative to ACR.\n  only if: strong suspicion of CKD\n[NICE NG203 1.1.21] grade [2021], p.13: test with: a urine ACR test (offer testing for CKD in adults with multisystem diseases with potential kidney involvement (e.g. SLE) or incidental proteinuria)\n  met: age_group = adult ✓\n  text: Offer testing for CKD using eGFRcreatinine and ACR to adults with any of the following risk factors: • diabetes • hypertension • previous episode of acute kidney injury • cardiovascular disease (ischaemic heart disease, chronic heart failure, peripheral vascular disease or cerebral vascular disease) • structural renal tract disease, recurrent renal calculi or prostatic hypertrophy • multisystem diseases with potential kidney involvement, for example, systemic lupus erythematosus • gout • family \n  only if: multisystem diseases with potential kidney involvement or incidental proteinuria\n[NICE NG203 1.3.4] grade [2008, amended 2014], p.21: test with: creatinine-based eGFR (repeat GFR within 2 weeks in adults with a new finding of reduced GFR to exclude acute deterioration (e.g. AKI or starting RAS antagonist))\n  met: age_group = adult ✓\n  text: Take the following steps to identify the rate of progression of CKD: • Obtain a minimum of 3 GFR estimations over a period of not less than 90 days. • In adults with a new finding of reduced GFR, repeat the GFR within 2 weeks to exclude causes of acute deterioration of GFR. For example, acute kidney injury or starting renin–angiotensin system antagonist therapy.\n  only if: new finding of reduced GFR\n[NICE NG203 1.1.15] grade [2021], p.11: test with: creatinine-based eGFR (offer testing if unexplained proteinuria is an incidental finding on a reagent strip)\n  met: applies to everyone with CKD\n  text: If unexplained proteinuria is an incidental finding on a reagent strip, offer testing for CKD using eGFRcreatinine and ACR.\n  only if: unexplained proteinuria is an incidental finding on a reagent strip\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.10] For children and young people with CKD, there was no evidence for the accuracy of measuring albumin:creatinine ratio (ACR) compared with protein:creatinine ratio (PCR) to quantify proteinuria. The committee discussed the recommendations for adults and agreed that, overall, these fit well with current practice and can be recommended for children and young people as well. The committee discussed the eGFR threshold recommended for quantifying urinary albumin or urinary protein loss in adults without diabetes. They agreed that this threshold is not appropriate for children and young people because any reduction in GFR in this population would prompt measuring proteinuria. Therefore, for children\n[NICE NG203 rationale, p.20] Most of the evidence showed that with eGFR decline, the risk of kidney disease progression and mortality increases, and this risk increases with the rate of eGFR decline. The committee agreed this is observed in clinical practice and any person presenting with an increase in eGFR decline would be monitored more frequently. The committee reviewed the recommendations and agreed that they are consistent with the evidence and clinical practice. They agreed to clarify monitoring by stating that repeat assessment is to be agreed with each person with or at risk of CKD. The committee agreed that the frequency of monitoring they recommended was a minimum level and that more frequent monitoring would\n[NICE NG203 rationale, p.29] If the 4-variable Kidney Failure Risk Equation can be built into laboratory computer systems, as part of how eGFR and ACR results are returned to GPs, there should be no difficulty in implementing the recommendations. Because the calculation requires both an eGFR and ACR value, it can only be produced if the GP requests both those measurements. These recommendations are intended to provide additional information to supplement eGFR and ACR values, rather than changing how often these values are requested by GPs. There may be particular difficulties for laboratories that store eGFR and ACR values on separate systems that cannot automatically communicate. In this situation, calculations may hav\n[NICE NG203 rationale, p.28] New evidence found a UK validation of the 4-variable Kidney Failure Risk Equation for adults, which can be used as one of the referral criteria (5-year risk of needing renal replacement therapy greater than 5%). The results of both the validation study and cost-effectiveness modelling undertaken for the guideline showed using this equation and threshold as a referral criteria (rather than an eGFR threshold) was likely to be both more sensitive and more specific than the criteria in the 2014 NICE guideline, meaning people who will progress to needing renal replacement therapy are identified earlier, and there are fewer unnecessary referrals to secondary care. The benefits of this approach ove\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.1.14, p.9] Measure proteinuria with urine ACR in the following groups: • adults, children and young people with diabetes (type 1 or type 2) • adults with an eGFR of less than 60 ml/min/1.73 m² • adults with an eGFR of 60 ml/min/1.73 m² or more if there is a strong suspicion of CKD • children and young people without diabetes and with creatinine above the upper limit of the age-appropriate reference range. Wh\n[NICE NG203 1.5.5, p.25] Refer adults with CKD for specialist assessment (taking into account their wishes and comorbidities) if they have any of the following: • a 5-year risk of needing renal replacement therapy of greater than 5% (measured using the 4-variable Kidney Failure Risk Equation) • an ACR of 70 mg/mmol or more, unless known to be caused by diabetes and already appropriately treated (see recommendations 1.6.7 ",
+   "seconds": 54.6
+  }
+ ],
+ "seconds": 95.5,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly states that follow-up for CKD should continue for at least 3 years after AKI, but omits extending it beyond 3 years for stage 3 AKI and specifying ACR testing alongside eGFR.",
+   "item": "J134"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific ACR test mentioned in the reference answer."
+ }
+}

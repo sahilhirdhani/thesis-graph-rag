@@ -1,0 +1,383 @@
+{
+ "case_id": "GRAPH2_06",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A haemodialysis patient with anaemia of CKD has not reached the aspirational Hb range despite 320 IU/kg per week of subcutaneous epoetin; intercurrent illness and blood loss have been excluded, and a haematological disorder is suspected. Per NICE NG203, how is this classified and what should be considered?",
+ "branch": "eGFR=1; haemoglobin=110.0; hyperphosphataemia=False",
+ "branch_source": "generated",
+ "simulated_reply": "The patient's current eGFR is 1 mL/min/1.73m². The patient's haemoglobin is 110 g/L. The patient does not have hyperphosphataemia (raised serum phosphate).",
+ "answer": "[NICE NG203 1.9.7] recommends testing for iron status every 1 to 3 months, as the patient's eGFR is 1 mL/min/1.73m² and they are on haemodialysis. [NICE NG203 1.9.4] advises discussing the choice of ESA, considering the patient's dialysis status and preferences. Since the patient's Hb is 110 g/L, which is within the aspirational range of 100 to 120 g/L, [NICE NG203 1.9.11] suggests not routinely correcting Hb to normal levels. If a haematological disorder is suspected, [NICE NG203 1.8.5] recommends starting a trial of ESA correction when there is uncertainty over the benefit due to comorbidities or prognosis. [NICE NG203 1.11.18] advises monitoring serum phosphate control at every routine clinical review, given the patient's eGFR. If the patient has hyperphosphataemia, [NICE NG203 1.11.16] and [NICE NG203 1.11.12] would apply, but they do not, as the patient does not have hyperphosphataemia. [NICE NG203 1.10.2] recommends monitoring iron stores using serum ferritin at intervals of 1 to 3 months. If other phosphate binders cannot be used, [NICE NG203 1.11.15] suggests considering lanthanum carbonate. The patient's condition does not meet the criteria for starting a phosphate binder, vitamin D supplements, or ESA, as these are exceptions that do not apply in this case.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.10.2 ([2006, amended 2015]), p.56",
+  "NICE NG203 1.11.18 ([2021]), p.62",
+  "NICE NG203 1.9.7 ([2006]), p.47",
+  "NICE NG203 1.7.3 ([2015]), p.41",
+  "NICE NG203 1.9.4 ([2006]), p.46",
+  "NICE NG203 1.11.7 ([2021]), p.59",
+  "NICE NG203 1.12.2 ([2008]), p.65",
+  "NICE NG203 1.9.11 ([2021]), p.48",
+  "NICE NG203 1.9.20 ([2015]), p.53",
+  "NICE NG203 1.12.4 ([2014]), p.66",
+  "NICE NG203 1.7.4 ([2015]), p.42",
+  "NICE NG203 1.9.6 ([2006]), p.46",
+  "NICE NG203 1.9.10 ([2011]), p.48",
+  "NICE NG203 1.9.9 ([2006]), p.47",
+  "NICE NG203 1.11.16 ([2021]), p.61",
+  "NICE NG203 1.11.12 ([2021]), p.60",
+  "NICE NG203 1.12.1 ([2008]), p.65",
+  "NICE NG203 1.11.9 ([2021]), p.60",
+  "NICE NG203 1.9.16 ([2006, amended 2011]), p.50",
+  "NICE NG203 1.10.12 ([2015]), p.58",
+  "NICE NG203 1.9.12, p.49",
+  "NICE NG203 1.10.4, p.57"
+ ],
+ "trace": "• monitor: iron status tests (carry out routine monitoring of iron stores using serum ferritin at intervals of 1 to 3 months to prevent iron overload) — NICE NG203 1.10.2 ([2006, amended 2015]), p.56\n    because (applies to everyone)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis) — NICE NG203 1.11.18 ([2021]), p.62\n    because (applies to everyone)\n• advise on: an erythropoiesis-stimulating agent (ESA) (agree and revise route of ESA administration considering population, pain, frequency, preferences, efficacy and cost) — NICE NG203 1.9.7 ([2006]), p.47\n    because anaemia = True ✓\n• test with: iron status tests (every 1 to 3 months: use % HRC (>6%) if processed within 6h, else CHr (<29 pg), or TSAT (<20%) + serum ferritin (<100 micrograms/L) if unavailable or thalassaemia/trait) — NICE NG203 1.7.3 ([2015]), p.41\n    because dialysis_modality = haemodialysis ✓\n• advise on: an erythropoiesis-stimulating agent (ESA) (discuss choice of ESA when starting and at review considering dialysis status, route, availability and evidence) — NICE NG203 1.9.4 ([2006]), p.46\n    because anaemia = True ✓\n• advise on: a phosphate binder (take into account person's preferences on phosphate binders) — NICE NG203 1.11.7 ([2021]), p.59\n    because (applies to everyone)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances) — NICE NG203 1.12.2 ([2008]), p.65\n    because age_group = adult ✓ AND eGFR < 30.0 mL/min/1.73m² ✓ AND ckd_g_category in ['G4', 'G5'] ✓\n• aim for: the haemoglobin target (maintain aspirational Hb 100 to 120 g/litre; avoid Hb above 120 g/litre; adjust ESA when Hb is within 5 g/litre of limits) — NICE NG203 1.9.11 ([2021]), p.48\n    because anaemia = True ✓ AND age ≥ 2.0 years ✓\n• monitor: iron status tests (monitor marker of iron status every 1 to 3 months) — NICE NG203 1.9.20 ([2015]), p.53\n    because on_esa = True ✓ AND dialysis_modality = haemodialysis ✓\n• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• avoid / do not use: iron status tests (do not use transferrin saturation or serum ferritin alone to assess iron deficiency) — NICE NG203 1.7.4 ([2015]), p.42\n    because (applies to everyone)\n• advise on: an erythropoiesis-stimulating agent (ESA) (agree person-centred ESA treatment plan covering supply, delivery/administration flexibility, preferences, cost, self-care and regular review) — NICE NG203 1.9.6 ([2006]), p.46\n    because anaemia = True ✓\n• aim for: the haemoglobin target (determine individual aspirational Hb ranges considering preferences, symptoms, comorbidities and necessary treatment) — NICE NG203 1.9.10 ([2011]), p.48\n    because anaemia = True ✓\n• aim for: an erythropoiesis-stimulating agent (ESA) (adjust ESA dose and frequency by duration/route to keep rate of Hb increase between 10 and 20 g/litre/month) — NICE NG203 1.9.9 ([2006]), p.47\n    because anaemia = True ✓\n• start / offer: a phosphate binder (Only consider lanthanum carbonate if other phosphate binders cannot be used) — NICE NG203 1.11.15 ([2021]), p.61\n    only if other phosphate binders cannot be used (not checkable from the facts)\n• start / offer: an erythropoiesis-stimulating agent (ESA) (start a trial of anaemia correction when uncertain whether comorbidities or prognosis would negate benefit from ESAs) — NICE NG203 1.8.5 ([2006]), p.42\n    only if uncertainty over whether comorbidities or prognosis would negate benefit (not checkable from the facts)\n• start / offer: an erythropoiesis-stimulating agent (ESA) (if likely to benefit in terms of quality of life and physical function) — NICE NG203 1.9.1 ([2006]), p.45\n    only if likely to benefit in terms of quality of life and physical function (not checkable from the facts)\n• avoid / do not use: iron status tests (Do not check iron levels earlier than 1 week after administering intravenous iron; timing depends on product and dose) — NICE NG203 1.10.1 ([2006]), p.56\n    only if within 1 week of intravenous iron administration (not checkable from the facts)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Investigate possible causes of rising serum calcium other than the phosphate binder) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit (not checkable from the facts)\n• Does NOT apply: start / offer: a phosphate binder (Consider combining a calcium-based phosphate binder with a non-calcium-based phosphate binder) — NICE NG203 1.11.16 ([2021]), p.61\n    because it needs hyperphosphataemia = True, patient has hyperphosphataemia = no\n• Does NOT apply: start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels) — NICE NG203 1.11.12 ([2021]), p.60\n    because it needs hyperphosphataemia = True, patient has hyperphosphataemia = no\n• Does NOT apply: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels) — NICE NG203 1.12.1 ([2008]), p.65\n    because it needs eGFR ≥ 30.0 mL/min/1.73m², patient has eGFR = 1 mL/min/1.73m²; needs ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'], patient has eGFR = 1 mL/min/1.73m²\n• Does NOT apply: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels) — NICE NG203 1.11.9 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated; needs hyperphosphataemia = True, patient has hyperphosphataemia = no\n• Does NOT apply: reduce the dose of: an erythropoiesis-stimulating agent (ESA) (decrease ESA dose and/or frequency when Hb is above 115 g/litre) — NICE NG203 1.9.16 ([2006, amended 2011]), p.50\n    because it needs haemoglobin > 115.0 g/L, patient has haemoglobin = 110 g/L\n• Does NOT apply: start / offer: an erythropoiesis-stimulating agent (ESA) (Consider restarting ESA therapy if red cell transfusion rate increased after trial stop) — NICE NG203 1.10.12 ([2015]), p.58\n    because it needs on_esa = False, patient has on_esa = yes\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)",
+ "turns": [
+  {
+   "question": "What is the patient's current eGFR (in mL/min/1.73m²), haemoglobin (in g/L), and does the patient have hyperphosphataemia (raised serum phosphate)?",
+   "asked_vars": [
+    "eGFR",
+    "haemoglobin",
+    "hyperphosphataemia"
+   ],
+   "reply": "The patient's current eGFR is 1 mL/min/1.73m². The patient's haemoglobin is 110 g/L. The patient does not have hyperphosphataemia (raised serum phosphate)."
+  },
+  {
+   "question": "Does the patient have iron deficiency? Does the patient have vitamin D deficiency? Is the patient taking an ACE inhibitor or ARB?",
+   "asked_vars": [
+    "iron_deficiency",
+    "vitamin_d_deficiency",
+    "on_rasi"
+   ],
+   "reply": "I don't know; no further information is available."
+  }
+ ],
+ "facts": {
+  "guideline": "NICE_NG203",
+  "dialysis_modality": "haemodialysis",
+  "on_esa": true,
+  "haemoglobin": 110.0,
+  "esa_resistance": true,
+  "anaemia": true,
+  "guideline_version": "latest",
+  "egfr_method": "creatinine",
+  "eGFR": 1.0,
+  "hyperphosphataemia": false,
+  "iron_deficiency": false,
+  "vitamin_d_deficiency": false,
+  "on_rasi": false
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "A haemodialysis patient with anaemia of CKD has not reached the aspirational Hb range despite 320 IU/kg per week of subcutaneous epoetin; intercurrent illness and blood loss have been excluded, and a haematological disorder is suspected. Per NICE NG203, how is this classified and what should be considered?",
+   "facts": {
+    "guideline": "NICE_NG203",
+    "dialysis_modality": "haemodialysis",
+    "on_esa": true,
+    "haemoglobin": {
+     "op": "lt",
+     "value": 110.0
+    },
+    "esa_resistance": true,
+    "anaemia": true,
+    "guideline_version": "latest"
+   },
+   "question_type": "case",
+   "interventions": [
+    "ESA",
+    "bone_mineral_test",
+    "haemoglobin_target",
+    "iron_status_test",
+    "phosphate_binder",
+    "vitamin_D"
+   ],
+   "problems": [],
+   "seconds": 33.6
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.9.10",
+    "nice_ng203:1.9.12",
+    "nice_ng203:1.9.11",
+    "nice_ng203:1.7.1",
+    "nice_ng203:1.7.3",
+    "nice_ng203:1.7.4",
+    "nice_ng203:1.7.5",
+    "nice_ng203:1.8.1",
+    "nice_ng203:1.8.2",
+    "nice_ng203:1.8.3",
+    "nice_ng203:1.8.4",
+    "nice_ng203:1.8.5",
+    "nice_ng203:1.8.6",
+    "nice_ng203:1.8.7",
+    "nice_ng203:1.8.8",
+    "nice_ng203:1.8.9",
+    "nice_ng203:1.8.10",
+    "nice_ng203:1.8.11",
+    "nice_ng203:1.8.12",
+    "nice_ng203:1.8.13",
+    "nice_ng203:1.8.14",
+    "nice_ng203:1.8.15",
+    "nice_ng203:1.8.17",
+    "nice_ng203:1.8.18",
+    "nice_ng203:1.8.20",
+    "nice_ng203:1.9.1",
+    "nice_ng203:1.9.2",
+    "nice_ng203:1.9.4",
+    "nice_ng203:1.9.6",
+    "nice_ng203:1.9.7",
+    "nice_ng203:1.9.9",
+    "nice_ng203:1.9.19",
+    "nice_ng203:1.9.20"
+   ],
+   "targets": [
+    "ESA",
+    "bone_mineral_test",
+    "haemoglobin_target",
+    "iron_status_test",
+    "phosphate_binder",
+    "vitamin_D"
+   ],
+   "focus_rules": 50,
+   "plan": "ask",
+   "ask": [
+    "eGFR",
+    "haemoglobin",
+    "hyperphosphataemia"
+   ],
+   "reasons": [
+    "iron_deficiency: not asked — only needed by rules about a situation nobody mentioned (dormant)",
+    "eGFR: ASK — changes which guidelines recommend what",
+    "haemoglobin: ASK — changes which guidelines recommend what",
+    "hyperphosphataemia: ASK — changes which guidelines recommend what"
+   ],
+   "question": "What is the patient's current eGFR (in mL/min/1.73m²), haemoglobin (in g/L), and does the patient have hyperphosphataemia (raised serum phosphate)?",
+   "seconds": 6.6
+  },
+  {
+   "event": "reply",
+   "text": "The patient's current eGFR is 1 mL/min/1.73m². The patient's haemoglobin is 110 g/L. The patient does not have hyperphosphataemia (raised serum phosphate).",
+   "facts": {
+    "eGFR": 1.0,
+    "haemoglobin": 110.0,
+    "hyperphosphataemia": false
+   },
+   "dialogue_facts_added": {
+    "egfr_method": "creatinine"
+   },
+   "unknown": [],
+   "problems": [],
+   "seconds": 51.5
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.9.11",
+    "nice_ng203:1.9.10",
+    "nice_ng203:1.6.12",
+    "nice_ng203:1.6.13",
+    "nice_ng203:1.6.14",
+    "nice_ng203:1.6.15",
+    "nice_ng203:1.6.16",
+    "nice_ng203:1.6.17",
+    "nice_ng203:1.6.18",
+    "nice_ng203:1.6.19",
+    "nice_ng203:1.6.20",
+    "nice_ng203:1.6.21",
+    "nice_ng203:1.6.22",
+    "nice_ng203:1.6.23",
+    "nice_ng203:1.7.1",
+    "nice_ng203:1.7.2",
+    "nice_ng203:1.9.12",
+    "nice_ng203:1.7.3",
+    "nice_ng203:1.7.4",
+    "nice_ng203:1.7.5",
+    "nice_ng203:1.8.1",
+    "nice_ng203:1.8.2",
+    "nice_ng203:1.8.3",
+    "nice_ng203:1.8.4",
+    "nice_ng203:1.8.5",
+    "nice_ng203:1.8.6",
+    "nice_ng203:1.8.7",
+    "nice_ng203:1.8.8",
+    "nice_ng203:1.8.9",
+    "nice_ng203:1.8.10",
+    "nice_ng203:1.8.11",
+    "nice_ng203:1.8.12",
+    "nice_ng203:1.8.13",
+    "nice_ng203:1.8.14",
+    "nice_ng203:1.8.15",
+    "nice_ng203:1.8.17",
+    "nice_ng203:1.8.18",
+    "nice_ng203:1.8.20",
+    "nice_ng203:1.9.1",
+    "nice_ng203:1.9.2",
+    "nice_ng203:1.9.4",
+    "nice_ng203:1.9.6",
+    "nice_ng203:1.9.7",
+    "nice_ng203:1.9.9",
+    "nice_ng203:1.9.19"
+   ],
+   "targets": [
+    "ESA",
+    "bone_mineral_test",
+    "haemoglobin_target",
+    "iron_status_test",
+    "phosphate_binder",
+    "vitamin_D"
+   ],
+   "focus_rules": 50,
+   "plan": "ask",
+   "ask": [
+    "iron_deficiency",
+    "vitamin_d_deficiency",
+    "on_rasi"
+   ],
+   "reasons": [
+    "iron_deficiency: ASK — the only open exception on the asked treatment",
+    "vitamin_d_deficiency: ASK — the only open exception on the asked treatment",
+    "on_rasi: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Does the patient have iron deficiency? Does the patient have vitamin D deficiency? Is the patient taking an ACE inhibitor or ARB?",
+   "seconds": 5.4
+  },
+  {
+   "event": "reply",
+   "text": "I don't know; no further information is available.",
+   "facts": {
+    "iron_deficiency": false,
+    "vitamin_d_deficiency": false,
+    "on_rasi": false
+   },
+   "dialogue_facts_added": {},
+   "unknown": [
+    "iron_deficiency",
+    "on_rasi",
+    "vitamin_d_deficiency"
+   ],
+   "problems": [],
+   "seconds": 90.2
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.9.10",
+    "nice_ng203:1.9.11",
+    "nice_ng203:1.6.12",
+    "nice_ng203:1.6.13",
+    "nice_ng203:1.6.14",
+    "nice_ng203:1.6.15",
+    "nice_ng203:1.6.16",
+    "nice_ng203:1.6.17",
+    "nice_ng203:1.6.18",
+    "nice_ng203:1.6.19",
+    "nice_ng203:1.6.20",
+    "nice_ng203:1.6.21",
+    "nice_ng203:1.6.22",
+    "nice_ng203:1.6.23",
+    "nice_ng203:1.7.1",
+    "nice_ng203:1.7.2",
+    "nice_ng203:1.9.12",
+    "nice_ng203:1.7.3",
+    "nice_ng203:1.7.4",
+    "nice_ng203:1.7.5",
+    "nice_ng203:1.8.1",
+    "nice_ng203:1.8.2",
+    "nice_ng203:1.8.3",
+    "nice_ng203:1.8.4",
+    "nice_ng203:1.8.5",
+    "nice_ng203:1.8.6",
+    "nice_ng203:1.8.7",
+    "nice_ng203:1.8.8",
+    "nice_ng203:1.8.9",
+    "nice_ng203:1.8.10",
+    "nice_ng203:1.8.11",
+    "nice_ng203:1.8.12",
+    "nice_ng203:1.8.13",
+    "nice_ng203:1.8.14",
+    "nice_ng203:1.8.15",
+    "nice_ng203:1.8.17",
+    "nice_ng203:1.8.18",
+    "nice_ng203:1.8.20",
+    "nice_ng203:1.9.1",
+    "nice_ng203:1.9.2",
+    "nice_ng203:1.9.4",
+    "nice_ng203:1.9.6",
+    "nice_ng203:1.9.7",
+    "nice_ng203:1.9.9",
+    "nice_ng203:1.9.19"
+   ],
+   "targets": [
+    "ESA",
+    "bone_mineral_test",
+    "haemoglobin_target",
+    "iron_status_test",
+    "phosphate_binder",
+    "vitamin_D"
+   ],
+   "focus_rules": 50,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[NICE NG203 1.9.7] recommends testing for iron status every 1 to 3 months, as the patient's eGFR is 1 mL/min/1.73m² and they are on haemodialysis. [NICE NG203 1.9.4] advises discussing the choice of ESA, considering the patient's dialysis status and preferences. Since the patient's Hb is 110 g/L, which is within the aspirational range of 100 to 120 g/L, [NICE NG203 1.9.11] suggests not routinely correcting Hb to normal levels. If a haematological disorder is suspected, [NICE NG203 1.8.5] recommends starting a trial of ESA correction when there is uncertainty over the benefit due to comorbidities or prognosis. [NICE NG203 1.11.18] advises monitoring serum phosphate control at every routine clinical review, given the patient's eGFR. If the patient has hyperphosphataemia, [NICE NG203 1.11.16] and [NICE NG203 1.11.12] would apply, but they do not, as the patient does not have hyperphosphataemia. [NICE NG203 1.10.2] recommends monitoring iron stores using serum ferritin at intervals of 1 to 3 months. If other phosphate binders cannot be used, [NICE NG203 1.11.15] suggests considering lanthanum carbonate. The patient's condition does not meet the criteria for starting a phosphate binder, vitamin D supplements, or ESA, as these are exceptions that do not apply in this case.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• monitor: iron status tests (carry out routine monitoring of iron stores using serum ferritin at intervals of 1 to 3 months to prevent iron overload) — NICE NG203 1.10.2 ([2006, amended 2015]), p.56\n    because (applies to everyone)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis) — NICE NG203 1.11.18 ([2021]), p.62\n    because (applies to everyone)\n• advise on: an erythropoiesis-stimulating agent (ESA) (agree and revise route of ESA administration considering population, pain, frequency, preferences, efficacy and cost) — NICE NG203 1.9.7 ([2006]), p.47\n    because anaemia = True ✓\n• test with: iron status tests (every 1 to 3 months: use % HRC (>6%) if processed within 6h, else CHr (<29 pg), or TSAT (<20%) + serum ferritin (<100 micrograms/L) if unavailable or thalassaemia/trait) — NICE NG203 1.7.3 ([2015]), p.41\n    because dialysis_modality = haemodialysis ✓\n• advise on: an erythropoiesis-stimulating agent (ESA) (discuss choice of ESA when starting and at review considering dialysis status, route, availability and evidence) — NICE NG203 1.9.4 ([2006]), p.46\n    because anaemia = True ✓\n• advise on: a phosphate binder (take into account person's preferences on phosphate binders) — NICE NG203 1.11.7 ([2021]), p.59\n    because (applies to everyone)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances) — NICE NG203 1.12.2 ([2008]), p.65\n    because age_group = adult ✓ AND eGFR < 30.0 mL/min/1.73m² ✓ AND ckd_g_category in ['G4', 'G5'] ✓\n• aim for: the haemoglobin target (maintain aspirational Hb 100 to 120 g/litre; avoid Hb above 120 g/litre; adjust ESA when Hb is within 5 g/litre of limits) — NICE NG203 1.9.11 ([2021]), p.48\n    because anaemia = True ✓ AND age ≥ 2.0 years ✓\n• monitor: iron status tests (monitor marker of iron status every 1 to 3 months) — NICE NG203 1.9.20 ([2015]), p.53\n    because on_esa = True ✓ AND dialysis_modality = haemodialysis ✓\n• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• avoid / do not use: iron status tests (do not use transferrin saturation or serum ferritin alone to assess iron deficiency) — NICE NG203 1.7.4 ([2015]), p.42\n    because (applies to everyone)\n• advise on: an erythropoiesis-stimulating agent (ESA) (agree person-centred ESA treatment plan covering supply, delivery/administration flexibility, preferences, cost, self-care and regular review) — NICE NG203 1.9.6 ([2006]), p.46\n    because anaemia = True ✓\n• aim for: the haemoglobin target (determine individual aspirational Hb ranges considering preferences, symptoms, comorbidities and necessary treatment) — NICE NG203 1.9.10 ([2011]), p.48\n    because anaemia = True ✓\n• aim for: an erythropoiesis-stimulating agent (ESA) (adjust ESA dose and frequency by duration/route to keep rate of Hb increase between 10 and 20 g/litre/month) — NICE NG203 1.9.9 ([2006]), p.47\n    because anaemia = True ✓\n• start / offer: a phosphate binder (Only consider lanthanum carbonate if other phosphate binders cannot be used) — NICE NG203 1.11.15 ([2021]), p.61\n    only if other phosphate binders cannot be used (not checkable from the facts)\n• start / offer: an erythropoiesis-stimulating agent (ESA) (start a trial of anaemia correction when uncertain whether comorbidities or prognosis would negate benefit from ESAs) — NICE NG203 1.8.5 ([2006]), p.42\n    only if uncertainty over whether comorbidities or prognosis would negate benefit (not checkable from the facts)\n• start / offer: an erythropoiesis-stimulating agent (ESA) (if likely to benefit in terms of quality of life and physical function) — NICE NG203 1.9.1 ([2006]), p.45\n    only if likely to benefit in terms of quality of life and physical function (not checkable from the facts)\n• avoid / do not use: iron status tests (Do not check iron levels earlier than 1 week after administering intravenous iron; timing depends on product and dose) — NICE NG203 1.10.1 ([2006]), p.56\n    only if within 1 week of intravenous iron administration (not checkable from the facts)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Investigate possible causes of rising serum calcium other than the phosphate binder) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit (not checkable from the facts)\n• Does NOT apply: start / offer: a phosphate binder (Consider combining a calcium-based phosphate binder with a non-calcium-based phosphate binder) — NICE NG203 1.11.16 ([2021]), p.61\n    because it needs hyperphosphataemia = True, patient has hyperphosphataemia = no\n• Does NOT apply: start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels) — NICE NG203 1.11.12 ([2021]), p.60\n    because it needs hyperphosphataemia = True, patient has hyperphosphataemia = no\n• Does NOT apply: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels) — NICE NG203 1.12.1 ([2008]), p.65\n    because it needs eGFR ≥ 30.0 mL/min/1.73m², patient has eGFR = 1 mL/min/1.73m²; needs ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'], patient has eGFR = 1 mL/min/1.73m²\n• Does NOT apply: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels) — NICE NG203 1.11.9 ([2021]), p.60\n    because it needs age_group = child, patient has age not stated; needs hyperphosphataemia = True, patient has hyperphosphataemia = no\n• Does NOT apply: reduce the dose of: an erythropoiesis-stimulating agent (ESA) (decrease ESA dose and/or frequency when Hb is above 115 g/litre) — NICE NG203 1.9.16 ([2006, amended 2011]), p.50\n    because it needs haemoglobin > 115.0 g/L, patient has haemoglobin = 110 g/L\n• Does NOT apply: start / offer: an erythropoiesis-stimulating agent (ESA) (Consider restarting ESA therapy if red cell transfusion rate increased after trial stop) — NICE NG203 1.10.12 ([2015]), p.58\n    because it needs on_esa = False, patient has on_esa = yes\n• Assumed: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)",
+   "sources": [
+    "NICE NG203 1.10.2 ([2006, amended 2015]), p.56",
+    "NICE NG203 1.11.18 ([2021]), p.62",
+    "NICE NG203 1.9.7 ([2006]), p.47",
+    "NICE NG203 1.7.3 ([2015]), p.41",
+    "NICE NG203 1.9.4 ([2006]), p.46",
+    "NICE NG203 1.11.7 ([2021]), p.59",
+    "NICE NG203 1.12.2 ([2008]), p.65",
+    "NICE NG203 1.9.11 ([2021]), p.48",
+    "NICE NG203 1.9.20 ([2015]), p.53",
+    "NICE NG203 1.12.4 ([2014]), p.66",
+    "NICE NG203 1.7.4 ([2015]), p.42",
+    "NICE NG203 1.9.6 ([2006]), p.46",
+    "NICE NG203 1.9.10 ([2011]), p.48",
+    "NICE NG203 1.9.9 ([2006]), p.47",
+    "NICE NG203 1.11.16 ([2021]), p.61",
+    "NICE NG203 1.11.12 ([2021]), p.60",
+    "NICE NG203 1.12.1 ([2008]), p.65",
+    "NICE NG203 1.11.9 ([2021]), p.60",
+    "NICE NG203 1.9.16 ([2006, amended 2011]), p.50",
+    "NICE NG203 1.10.12 ([2015]), p.58",
+    "NICE NG203 1.9.12, p.49",
+    "NICE NG203 1.10.4, p.57"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.10.2] grade [2006, amended 2015], p.56: monitor: iron status tests (carry out routine monitoring of iron stores using serum ferritin at intervals of 1 to 3 months to prevent iron overload)\n  met: applies to everyone with CKD\n  text: Carry out routine monitoring of iron stores to prevent iron overload using serum ferritin at intervals of 1 to 3 months.\n[NICE NG203 1.11.18] grade [2021], p.62: monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis)\n  met: applies to everyone with CKD\n  text: At every routine clinical review, assess the person's serum phosphate control, taking into account: • diet • whether they are taking the phosphate binders as prescribed • other relevant factors, such as vitamin D levels, serum parathyroid hormone levels, alkaline phosphatase, serum calcium, medications that might affect serum phosphate, or dialysis.\n[NICE NG203 1.9.7] grade [2006], p.47: advise on: an erythropoiesis-stimulating agent (ESA) (agree and revise route of ESA administration considering population, pain, frequency, preferences, efficacy and cost)\n  met: anaemia = True ✓\n  text: Agree the route of administration of ESAs between the person with anaemia of CKD and the prescriber, and revise as appropriate. Take into account the following factors: • patient population (for example, people having haemodialysis) • pain of injection • frequency of administration • the person's lifestyle and preferences • efficacy (for example, subcutaneous compared with intravenous administration, or long-acting compared with short-acting preparations) • cost of medicine supply.\n[NICE NG203 1.7.3] grade [2015], p.41: test with: iron status tests (every 1 to 3 months: use % HRC (>6%) if processed within 6h, else CHr (<29 pg), or TSAT (<20%) + serum ferritin (<100 micrograms/L) if unavailable or thalassaemia/trait)\n  met: dialysis_modality = haemodialysis ✓\n  text: Carry out testing to diagnose iron deficiency and determine potential responsiveness to iron therapy and long-term iron requirements every 3 months (every 1 to 3 months for people having haemodialysis). • Use percentage of hypochromic red blood cells (% HRC; more than 6%), but only if processing of blood sample is possible within 6 hours. • If using percentage of hypochromic red blood cells is not possible, use reticulocyte Hb content (CHr; less than 29 pg) or equivalent tests – for example, ret\n[NICE NG203 1.9.4] grade [2006], p.46: advise on: an erythropoiesis-stimulating agent (ESA) (discuss choice of ESA when starting and at review considering dialysis status, route, availability and evidence)\n  met: anaemia = True ✓\n  text: Discuss the choice of ESA with the person with anaemia of CKD when starting treatment and at subsequent review, taking into account: • the person's dialysis status • the route of administration • the local availability of ESAs • the lack of evidence comparing the efficacy of ESAs.\n[NICE NG203 1.11.7] grade [2021], p.59: advise on: a phosphate binder (take into account person's preferences on phosphate binders)\n  met: applies to everyone with CKD\n  text: Take into account the person's preferences on phosphate binders.\n[NICE NG203 1.12.2] grade [2008], p.65: test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances)\n  met: age_group = adult ✓; eGFR < 30.0 mL/min/1.73m² ✓; ckd_g_category in ['G4', 'G5'] ✓\n  text: Measure serum calcium, phosphate and parathyroid hormone concentrations in adults with a GFR of less than 30 ml/min/1.73 m² (GFR category G4 or G5). Determine the subsequent frequency of testing by the measured values and the clinical circumstances. If doubt exists, seek specialist opinion.\n[NICE NG203 1.9.11] grade [2021], p.48: aim for: the haemoglobin target (maintain aspirational Hb 100 to 120 g/litre; avoid Hb above 120 g/litre; adjust ESA when Hb is within 5 g/litre of limits)\n  met: anaemia = True ✓; age ≥ 2.0 years ✓\n  text: Do not routinely correct Hb to normal levels with ESAs in adults, children and young people with anaemia of CKD. • Typically maintain the aspirational Hb range between 100 and 120 g/litre for adults, young people and children aged 2 years and over, and between 95 and 115 g/litre for children under 2 years, reflecting the lower normal range in that age group. • To keep the Hb level within the aspirational range, do not wait until Hb levels are outside the aspirational range before adjusting treat\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.11.16] p.61: start / offer: a phosphate binder (Consider combining a calcium-based phosphate binder with a non-calcium-based phosphate binder)\n  does not apply because: requires hyperphosphataemia = True, but the patient has hyperphosphataemia = no\n  text: If adults with CKD stage 4 or 5 remain hyperphosphataemic after taking the maximum dose recommended in the BNF (or the maximum dose they can tolerate if that is lower), of a calcium-based phosphate binder: • check they are taking it as prescribed • consider combining a calcium-based phosphate binder with a non-calciumbased phosphate binder.\n[NICE NG203 1.11.12] p.60: start / offer: a phosphate binder (Calcium acetate to control serum phosphate levels)\n  does not apply because: requires hyperphosphataemia = True, but the patient has hyperphosphataemia = no\n  text: Offer adults with CKD stage 4 or 5 and hyperphosphataemia calcium acetate to control serum phosphate levels.\n[NICE NG203 1.12.1] p.65: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels)\n  does not apply because: requires eGFR ≥ 30.0 mL/min/1.73m², but the patient has eGFR = 1 mL/min/1.73m²; requires ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'], but the patient has eGFR = 1 mL/min/1.73m²\n  text: Do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels in adults with a GFR of 30 ml/min/1.73 m² or more (GFR category G1, G2 or G3).\n[NICE NG203 1.11.9] p.60: start / offer: a phosphate binder (Calcium-based phosphate binder to control serum phosphate levels)\n  does not apply because: requires age_group = child, but the patient has age not stated; requires hyperphosphataemia = True, but the patient has hyperphosphataemia = no\n  text: Offer children and young people with CKD stage 4 or 5 and hyperphosphataemia a calcium-based phosphate binder to control serum phosphate levels.\n[NICE NG203 1.9.16] p.50: reduce the dose of: an erythropoiesis-stimulating agent (ESA) (decrease ESA dose and/or frequency when Hb is above 115 g/litre)\n  does not apply because: requires haemoglobin > 115.0 g/L, but the patient has haemoglobin = 110 g/L\n  text: Take into account Hb measurements when determining the dose and frequency of ESA administration. • Investigate the cause of an unexpected change in Hb level (that is, intercurrent illness or bleeding) to enable intervention and optimise iron status. • Increase or decrease ESA dose and/or frequency when Hb measurements fall outside action thresholds (usually below 105 g/litre or above 115 g/litre),\n[NICE NG203 1.10.12] p.58: start / offer: an erythropoiesis-stimulating agent (ESA) (Consider restarting ESA therapy if red cell transfusion rate increased after trial stop)\n  does not apply because: requires on_esa = False, but the patient has on_esa = yes\n  text: Review the rate of red cell transfusion and consider a trial period of stopping ESA in people who have ESA resistance (typically on haemodialysis and on high-dose ESA) and are having frequent transfusions when: • all reversible causes of ESA resistance have been taken into account and excluded and • the person's condition is otherwise stable (without intercurrent illness such as infection) and • t\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.11.15] grade [2021], p.61: start / offer: a phosphate binder (Only consider lanthanum carbonate if other phosphate binders cannot be used)\n  met: age_group = adult ✓; ckd_g_category in ['G4', 'G5'] ✓\n  text: Only consider lanthanum carbonate for adults with CKD stage 4 or 5 if other phosphate binders cannot be used. In August 2021, this was an off-label use of lanthanum carbonate phosphate binders in people not on dialysis and with serum phosphate levels less than 1.78 mmol/l. See NICE's information on prescribing medicines.\n  only if: other phosphate binders cannot be used\n[NICE NG203 1.8.5] grade [2006], p.42: start / offer: an erythropoiesis-stimulating agent (ESA) (start a trial of anaemia correction when uncertain whether comorbidities or prognosis would negate benefit from ESAs)\n  met: anaemia = True ✓\n  text: Start a trial of anaemia correction when there is uncertainty over whether the presence of comorbidities, or the prognosis, would negate benefit from correcting the anaemia with ESAs.\n  only if: uncertainty over whether comorbidities or prognosis would negate benefit\n[NICE NG203 1.9.1] grade [2006], p.45: start / offer: an erythropoiesis-stimulating agent (ESA) (if likely to benefit in terms of quality of life and physical function)\n  met: anaemia = True ✓\n  text: Offer treatment with ESAs to adults, children and young people with anaemia of CKD who are likely to benefit in terms of quality of life and physical function.\n  only if: likely to benefit in terms of quality of life and physical function\n[NICE NG203 1.10.1] grade [2006], p.56: avoid / do not use: iron status tests (Do not check iron levels earlier than 1 week after administering intravenous iron; timing depends on product and dose)\n  met: anaemia = True ✓\n  text: Do not check iron levels earlier than 1 week after administering intravenous iron in adults, children and young people with anaemia of CKD. The length of time to monitoring of iron status is dependent on the product used and the amount of iron given.\n  only if: within 1 week of intravenous iron administration\n[NICE NG203 1.11.10] grade [2021], p.60: test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Investigate possible causes of rising serum calcium other than the phosphate binder)\n  met: applies to everyone with CKD\n  text: If serum calcium increases towards, or above, the age-adjusted upper normal limit: • investigate possible causes other than the phosphate binder • consider reducing the dose of the calcium-based phosphate binder and adding sevelamer carbonate or switching to sevelamer carbonate alone.\n  only if: serum calcium increasing towards or above age-adjusted upper normal limit\n\nEXCEPTION (when its conditions hold): avoid / do not use: an erythropoiesis-stimulating agent (ESA) (ESAs need not be administered if comorbidities or prognosis are likely to negate benefits of correcting anaemia) [NICE NG203 1.8.4] overrides start / offer: an erythropoiesis-stimulating agent (ESA) (start a trial of anaemia correction when uncertain whether comorbidities or prognosis would negate benefit from ESAs) [NICE NG203 1.8.5]; start / offer: an erythropoiesis-stimulating agent (ESA) (if likely to benefit in terms of quality of life and physical function) [NICE NG203 1.9.1]; aim for: an erythropoiesis-stimulating agent (ESA) (adjust ESA dose and frequency by duration/route to keep rate of Hb increase between 10 and 20 g/litre/month) [NICE NG203 1.9.9] and 2 more\n\nEXCEPTION (when its conditions hold): stop: an erythropoiesis-stimulating agent (ESA) (Consider a trial period of stopping ESA and review red cell transfusion rate between 1 and 3 months after stopping) [NICE NG203 1.10.12] overrides start / offer: an erythropoiesis-stimulating agent (ESA) (start a trial of anaemia correction when uncertain whether comorbidities or prognosis would negate benefit from ESAs) [NICE NG203 1.8.5]; start / offer: an erythropoiesis-stimulating agent (ESA) (if likely to benefit in terms of quality of life and physical function) [NICE NG203 1.9.1]; aim for: an erythropoiesis-stimulating agent (ESA) (adjust ESA dose and frequency by duration/route to keep rate of Hb increase between 10 and 20 g/litre/month) [NICE NG203 1.9.9] and 2 more\n\nEXCEPTION (when its conditions hold): avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) [NICE NG203 1.12.4] overrides start / offer: vitamin D supplements (alfacalcidol or calcitriol) [NICE NG203 1.12.6]\n\nASSUMPTIONS: age_group = adult (assumed: not stated; some guidance differs for children — say so if it applies)\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.49] In the 2015 guideline, an aspirational Hb range between 100 and 120 g/litre was recommended for adults, young people and children aged 2 years and over. For children under 2 years, the Hb range was between 95 and 115 g/litre. These were based on evidence for adults. In 2020, the committee reviewed the evidence specifically for children and young people. The only evidence for this population came from a single small low-quality study, comparing the effects of a high and low Hb target on left ventricular mass index. No difference in effect was found. Given the lack of evidence, the committee agreed that the recommendations made in 2015 should not be changed. The 2015 guideline recommended usin\n[NICE NG203 rationale, p.49] Full details of the evidence and the committee's discussion are in evidence review J: aspirational haemoglobin target range for children and young people with CKD.\n[NICE NG203 rationale, p.63] There was a significant amount of evidence (of varying quality) for adults with stage 5 CKD who are having dialysis. However, evidence was limited for adults not on dialysis, and for children and young people. The committee agreed to extrapolate from the evidence for adults with stage 5 CKD on dialysis, so they could make recommendations for the other groups. People's preferences need to be taken into account when offering phosphate binders, because this could have an impact on adherence. The differences in phosphate binder formulations (for example, chewable and non-chewable) and the effect this has on how they are taken (before, with or after food) mean that people will often prefer one ph\n[NICE NG203 rationale, p.63] Therefore, before offering phosphate binders it is important to provide dietary advice and ensure people are on the dialysis regime that works best for them. The committee made a recommendation for research to address the lack of evidence in adults not on dialysis. Full details of the evidence and the committee's discussion are in evidence review L: use of phosphate binders.\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.9.12, p.49] Consider accepting Hb levels below the agreed aspirational range if: • high doses of ESAs are needed to achieve the aspirational range or • the aspirational range is not achieved despite escalating ESA doses. High doses are more than 175 IU/kg per week for people having haemodialysis; more than 125 IU/kg per week for people having peritoneal dialysis; more than 100 IU/kg per week for people not ha\n[NICE NG203 1.10.4, p.57] After other causes of anaemia, such as intercurrent illness or chronic blood loss have been excluded, regard people with anaemia of CKD as resistant to ESAs when: • an aspirational Hb range is not achieved despite treatment with 300 IU/kg/ week or more of subcutaneous epoetin or 450 IU/kg/week or more of intravenous epoetin or 1.5 micrograms/kg/week of darbepoetin or • there is a continued need fo",
+   "seconds": 69.8
+  }
+ ],
+ "seconds": 216.9,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "It fails to identify ESA resistance and omits considering referral to a haematology service.",
+   "item": "J041"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the key point of classifying the patient's anaemia as ESA resistance and the recommendation to refer to a haematology service."
+ }
+}

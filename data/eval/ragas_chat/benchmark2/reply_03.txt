@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R011",
+    "answer_claims": [
+      {"claim": "The ACE inhibitor should continue to be administered.", "ctx": 1, "ref": 1},
+      {"claim": "Continue the ACE inhibitor even when eGFR falls below 30 mL/min/1.73 m².", "ctx": 1, "ref": 1},
+      {"claim": "Continue the ACE inhibitor for serum creatinine increases up to 30% without volume depletion.", "ctx": 1, "ref": 0},
+      {"claim": "KDIGO and NICE disagree on managing hyperkalemia with RAS inhibitors.", "ctx": 1, "ref": 0},
+      {"claim": "KDIGO suggests managing hyperkalemia with potassium-lowering measures rather than reducing or stopping the ACE inhibitor.", "ctx": 1, "ref": 0},
+      {"claim": "NICE suggests stopping the ACE inhibitor after stopping other hyperkalemia-promoting medicines.", "ctx": 1, "ref": 0},
+      {"claim": "The patient's serum potassium level is unknown.", "ctx": 1, "ref": 0},
+      {"claim": "NICE recommends stopping the ACE inhibitor if potassium is above 5.0 mmol/L.", "ctx": 0, "ref": 0},
+      {"claim": "KDIGO recommends continuing the ACE inhibitor if potassium is below 5.0 mmol/L.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "If there is no hyperkalaemia, do not stop the ACE inhibitor.", "ctx": 1, "ans": 1},
+      {"claim": "Continue the ACE inhibitor even though eGFR is below 30.", "ctx": 1, "ans": 1},
+      {"claim": "If hyperkalaemia prevents RAS antagonist use, assess and treat other hyperkalaemia-promoting factors.", "ctx": 0, "ans": 0},
+      {"claim": "Recheck serum potassium rather than simply stopping the ACE inhibitor.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R012",
+    "answer_claims": [
+      {"claim": "UKKA 2023 mentions SGLT2 inhibitors in type 2 diabetes and CKD without a blanket routine recommendation.", "ctx": 1, "ref": 0},
+      {"claim": "UKKA 2023 suggests initiating SGLT2 inhibition for specific scenarios like eGFR 20-45 mL/min/1.73 m².", "ctx": 1, "ref": 0},
+      {"claim": "UKKA 2023 suggests initiating SGLT2 inhibition for uACR ≥25 mg/mmol.", "ctx": 1, "ref": 0},
+      {"claim": "ADA 2024 recommends SGLT2 inhibitors for eGFR ≥20 mL/min/1.73 m² to reduce CKD progression and cardiovascular events.", "ctx": 1, "ref": 0},
+      {"claim": "ADA 2024 does not specify routine use without additional criteria.", "ctx": 0, "ref": 0},
+      {"claim": "UKKA 2023 does not provide a clear recommendation for routine SGLT2 inhibitor use here.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "If DKA risk is increased, initiate only with caution after discussing with the diabetes team.", "ctx": 0, "ans": 0},
+      {"claim": "If DKA risk is increased, provide DKA advice and sick-day guidance.", "ctx": 0, "ans": 0},
+      {"claim": "If DKA risk is not increased, it can be started.", "ctx": 0, "ans": 0},
+      {"claim": "Provide advice on DKA symptoms, temporary withholding, and sick-day guidance.", "ctx": 0, "ans": 0}
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R013",
+    "answer_claims": [
+      {"claim": "Adults with CKD G3 should do at least 150 minutes of moderate-intensity aerobic activity weekly.", "ctx": null, "ref": 0},
+      {"claim": "This recommendation aims to improve cardiovascular health and reduce complication risks.", "ctx": null, "ref": 1}
+    ],
+    "reference_claims": [
+      {"claim": "For a child, encourage at least 60 minutes of daily physical activity.", "ctx": null, "ans": 0},
+      {"claim": "For a child, encourage a healthy weight.", "ctx": null, "ans": 0},
+      {"claim": "For an adult, encourage physical activity compatible with cardiovascular health, tolerance, and frailty.", "ctx": null, "ans": 0},
+      {"claim": "For an adult, encourage an optimal BMI and not using tobacco.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R014",
+    "answer_claims": [
+      {"claim": "The evidence only recommends gadolinium agents for patients with GFR <30 ml/min per 1.73 m².", "ctx": 1, "ref": 0},
+      {"claim": "The patient's GFR is not provided.", "ctx": 1, "ref": 0},
+      {"claim": "The recommendation for GFR <30 does not apply to this patient.", "ctx": 0, "ref": 0},
+      {"claim": "There is insufficient evidence to determine a preferred gadolinium agent for this patient.", "ctx": 0, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "Preferentially use American College of Radiology group II or III gadolinium-based contrast agents.", "ctx": 1, "ans": 0}
+    ],
+    "context_useful": [0, 1, 0]
+  },
+  {
+    "id": "R015",
+    "answer_claims": [
+      {"claim": "NICE NG203 does not recommend a particular HIF prolyl hydroxylase inhibitor for CKD anaemia.", "ctx": null, "ref": 0},
+      {"claim": "Guidelines suggest considering erythropoiesis-stimulating agents or iron therapy instead.", "ctx": null, "ref": 0}
+    ],
+    "reference_claims": [
+      {"claim": "For CKD stage 3–5 not on dialysis without iron deficiency, roxadustat is an option.", "ctx": null, "ans": 0},
+      {"claim": "For patients on maintenance dialysis, vadadustat is an option.", "ctx": null, "ans": 0}
+    ],
+    "context_useful": []
+  }
+]

@@ -199,8 +199,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Contradicts the reference answer by recommending initiation of an SGLT2 inhibitor at eGFR 18 instead of excluding/stopping it.",
-   "item": "J040"
+   "specific": 0,
+   "reason": "Incorrectly recommends initiating an SGLT2 inhibitor at eGFR 18 mL/min/1.73m2 and leaves the decision conditional on other factors.",
+   "item": "J128"
   }
  },
  "judge": {

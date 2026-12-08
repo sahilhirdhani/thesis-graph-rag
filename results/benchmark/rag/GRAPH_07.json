@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly states that an ACEi/ARB is not recommended for primary prevention, but fails to provide the annual screening frequency.",
-   "item": "J227"
+   "specific": 0,
+   "reason": "Correctly advises against starting an ACEi/ARB for primary prevention, but fails to state that annual UACR/eGFR screening should continue.",
+   "item": "J155"
   }
  },
  "judge": {

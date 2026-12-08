@@ -1,0 +1,191 @@
+{
+ "case_id": "GRAPH2_03",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G4 (eGFR 22) had vitamin D deficiency, which has now been corrected, but symptoms of CKD–mineral and bone disorder persist. According to NICE NG203, what should be offered and what monitoring is needed?",
+ "branch": "aki_history=True; diabetes_type=T2; uACR=24.0",
+ "branch_source": "generated",
+ "simulated_reply": "The patient has had an episode of acute kidney injury. The patient has type 2 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 24 mg/mmol.",
+ "answer": "According to NICE NG203, bone-mineral tests (calcium, phosphate, PTH, vitamin D) should be tested in this patient due to their CKD G4 status. Monitoring eGFR and ACR is also recommended for at least 3 years after the acute kidney injury. Vitamin D supplements should not be routinely offered to manage or prevent CKD-mineral and bone disorders. If the patient's symptoms of CKD-mineral and bone disorder persist after vitamin D deficiency has been corrected, alfacalcidol or calcitriol may be offered, but this is not the main recommendation given the current evidence. Monitoring serum calcium and phosphate concentrations is necessary if the patient is receiving alfacalcidol or calcitriol supplements.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.12.2 ([2008]), p.65",
+  "NICE NG203 1.12.4 ([2014]), p.66",
+  "NICE NG203 1.1.25 ([2021]), p.15",
+  "NICE NG203 1.11.18 ([2021]), p.62",
+  "NICE NG203 1.6.8 ([2021]), p.33",
+  "NICE NG203 1.6.6 ([2021]), p.32",
+  "NICE NG203 1.12.1 ([2008]), p.65",
+  "NICE NG203 1.12.5 ([2014]), p.66",
+  "NICE NG203 1.1.14, p.9",
+  "NICE NG203 1.5.5, p.25"
+ ],
+ "trace": "• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances) — NICE NG203 1.12.2 ([2008]), p.65\n    because age_group = adult ✓ AND eGFR < 30.0 mL/min/1.73m² ✓ AND ckd_g_category in ['G4', 'G5'] ✓\n• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    because aki_history = True ✓\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis) — NICE NG203 1.11.18 ([2021]), p.62\n    because (applies to everyone)\n• start / offer: vitamin D supplements (alfacalcidol or calcitriol) — NICE NG203 1.12.6 ([2014]), p.66\n    only if vitamin D deficiency corrected; persistent symptoms of CKD-mineral and bone disorders (not checkable from the facts)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Investigate possible causes of rising serum calcium other than the phosphate binder) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit (not checkable from the facts)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (serum calcium and phosphate concentrations) — NICE NG203 1.12.7 ([2014]), p.66\n    only if receiving alfacalcidol or calcitriol supplements (not checkable from the facts)\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    because it needs diabetes_type = none, patient has diabetes_type = T2; needs uACR > 30.0 mg/mmol, patient has uACR = 24 mg/mmol\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated; needs diabetes_type = none, patient has diabetes_type = T2; needs uACR > 30.0 mg/mmol, patient has uACR = 24 mg/mmol\n• Does NOT apply: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels) — NICE NG203 1.12.1 ([2008]), p.65\n    because it needs eGFR ≥ 30.0 mL/min/1.73m², patient has eGFR = 22 mL/min/1.73m²; needs ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'], patient has eGFR = 22 mL/min/1.73m²\n• Does NOT apply: start / offer: vitamin D supplements (colecalciferol or ergocalciferol) — NICE NG203 1.12.5 ([2014]), p.66\n    because it needs vitamin_d_deficiency = True, patient has vitamin_d_deficiency = no",
+ "turns": [
+  {
+   "question": "Has the patient had an episode of acute kidney injury; does the patient have diabetes, and if so which type; and what is the patient's urine albumin-to-creatinine ratio (ACR)?",
+   "asked_vars": [
+    "aki_history",
+    "diabetes_type",
+    "uACR"
+   ],
+   "reply": "The patient has had an episode of acute kidney injury. The patient has type 2 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 24 mg/mmol."
+  }
+ ],
+ "facts": {
+  "guideline": "NICE_NG203",
+  "eGFR": 22.0,
+  "vitamin_d_deficiency": false,
+  "primary_kidney_disease": "other",
+  "age_group": "adult",
+  "egfr_rapid_decline": true,
+  "aki_history": true,
+  "diabetes_type": "T2",
+  "uACR": 24.0
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "An adult with CKD G4 (eGFR 22) had vitamin D deficiency, which has now been corrected, but symptoms of CKD–mineral and bone disorder persist. According to NICE NG203, what should be offered and what monitoring is needed?",
+   "facts": {
+    "guideline": "NICE_NG203",
+    "eGFR": 22.0,
+    "vitamin_d_deficiency": false,
+    "primary_kidney_disease": "other"
+   },
+   "question_type": "case",
+   "interventions": [
+    "bone_mineral_test",
+    "eGFR_uACR_monitoring",
+    "vitamin_D"
+   ],
+   "problems": [
+    "dropped ckd_g_category='G4' (derived from eGFR)",
+    "dropped guideline_version='latest' (not mentioned in the text)"
+   ],
+   "seconds": 27.9
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.12.6",
+    "nice_ng203:1.12.4",
+    "nice_ng203:1.12.5",
+    "nice_ng203:1.12.1",
+    "nice_ng203:1.1.21",
+    "nice_ng203:1.11.12",
+    "nice_ng203:1.3.7",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.1.25"
+   ],
+   "targets": [
+    "bone_mineral_test",
+    "eGFR_uACR_monitoring",
+    "vitamin_D"
+   ],
+   "focus_rules": 20,
+   "plan": "ask",
+   "ask": [
+    "aki_history",
+    "diabetes_type",
+    "uACR"
+   ],
+   "reasons": [
+    "aki_history: ASK — the only open exception on the asked treatment",
+    "diabetes_type: ASK — changes which guidelines recommend what",
+    "uACR: ASK — changes which guidelines recommend what"
+   ],
+   "question": "Has the patient had an episode of acute kidney injury; does the patient have diabetes, and if so which type; and what is the patient's urine albumin-to-creatinine ratio (ACR)?",
+   "seconds": 7.8
+  },
+  {
+   "event": "reply",
+   "text": "The patient has had an episode of acute kidney injury. The patient has type 2 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 24 mg/mmol.",
+   "facts": {
+    "aki_history": true,
+    "diabetes_type": "T2",
+    "uACR": 24.0
+   },
+   "dialogue_facts_added": {
+    "age_group": "adult",
+    "egfr_rapid_decline": true
+   },
+   "unknown": [],
+   "problems": [
+    "dropped ckd_g_category='G4' (derived from eGFR)",
+    "dropped has_diabetes=True (derived from diabetes_type)",
+    "dropped guideline_version='latest' (not mentioned in the text)"
+   ],
+   "seconds": 55.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "nice_ng203"
+   ],
+   "seeds": [
+    "nice_ng203:1.1.14",
+    "nice_ng203:1.5.5",
+    "nice_ng203:1.1.3",
+    "nice_ng203:1.1.4",
+    "nice_ng203:1.1.8",
+    "nice_ng203:1.1.9",
+    "nice_ng203:1.1.10",
+    "nice_ng203:1.1.11",
+    "nice_ng203:1.1.12",
+    "nice_ng203:1.5.6",
+    "nice_ng203:1.6.8",
+    "nice_ng203:1.6.2",
+    "nice_ng203:1.6.7",
+    "nice_ng203:1.6.1"
+   ],
+   "targets": [
+    "bone_mineral_test",
+    "eGFR_uACR_monitoring",
+    "vitamin_D"
+   ],
+   "focus_rules": 20,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "According to NICE NG203, bone-mineral tests (calcium, phosphate, PTH, vitamin D) should be tested in this patient due to their CKD G4 status. Monitoring eGFR and ACR is also recommended for at least 3 years after the acute kidney injury. Vitamin D supplements should not be routinely offered to manage or prevent CKD-mineral and bone disorders. If the patient's symptoms of CKD-mineral and bone disorder persist after vitamin D deficiency has been corrected, alfacalcidol or calcitriol may be offered, but this is not the main recommendation given the current evidence. Monitoring serum calcium and phosphate concentrations is necessary if the patient is receiving alfacalcidol or calcitriol supplements.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances) — NICE NG203 1.12.2 ([2008]), p.65\n    because age_group = adult ✓ AND eGFR < 30.0 mL/min/1.73m² ✓ AND ckd_g_category in ['G4', 'G5'] ✓\n• avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) — NICE NG203 1.12.4 ([2014]), p.66\n    because (applies to everyone)\n• monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline) — NICE NG203 1.1.25 ([2021]), p.15\n    because aki_history = True ✓\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis) — NICE NG203 1.11.18 ([2021]), p.62\n    because (applies to everyone)\n• start / offer: vitamin D supplements (alfacalcidol or calcitriol) — NICE NG203 1.12.6 ([2014]), p.66\n    only if vitamin D deficiency corrected; persistent symptoms of CKD-mineral and bone disorders (not checkable from the facts)\n• test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Investigate possible causes of rising serum calcium other than the phosphate binder) — NICE NG203 1.11.10 ([2021]), p.60\n    only if serum calcium increasing towards or above age-adjusted upper normal limit (not checkable from the facts)\n• monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (serum calcium and phosphate concentrations) — NICE NG203 1.12.7 ([2014]), p.66\n    only if receiving alfacalcidol or calcitriol supplements (not checkable from the facts)\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.8 ([2021]), p.33\n    because it needs diabetes_type = none, patient has diabetes_type = T2; needs uACR > 30.0 mg/mmol, patient has uACR = 24 mg/mmol\n• Does NOT apply: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases) — NICE NG203 1.6.6 ([2021]), p.32\n    because it needs age_group = child, patient has age not stated; needs diabetes_type = none, patient has diabetes_type = T2; needs uACR > 30.0 mg/mmol, patient has uACR = 24 mg/mmol\n• Does NOT apply: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels) — NICE NG203 1.12.1 ([2008]), p.65\n    because it needs eGFR ≥ 30.0 mL/min/1.73m², patient has eGFR = 22 mL/min/1.73m²; needs ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'], patient has eGFR = 22 mL/min/1.73m²\n• Does NOT apply: start / offer: vitamin D supplements (colecalciferol or ergocalciferol) — NICE NG203 1.12.5 ([2014]), p.66\n    because it needs vitamin_d_deficiency = True, patient has vitamin_d_deficiency = no",
+   "sources": [
+    "NICE NG203 1.12.2 ([2008]), p.65",
+    "NICE NG203 1.12.4 ([2014]), p.66",
+    "NICE NG203 1.1.25 ([2021]), p.15",
+    "NICE NG203 1.11.18 ([2021]), p.62",
+    "NICE NG203 1.6.8 ([2021]), p.33",
+    "NICE NG203 1.6.6 ([2021]), p.32",
+    "NICE NG203 1.12.1 ([2008]), p.65",
+    "NICE NG203 1.12.5 ([2014]), p.66",
+    "NICE NG203 1.1.14, p.9",
+    "NICE NG203 1.5.5, p.25"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.12.2] grade [2008], p.65: test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Measure serum calcium, phosphate and parathyroid hormone concentrations; determine subsequent frequency by measured values and clinical circumstances)\n  met: age_group = adult ✓; eGFR < 30.0 mL/min/1.73m² ✓; ckd_g_category in ['G4', 'G5'] ✓\n  text: Measure serum calcium, phosphate and parathyroid hormone concentrations in adults with a GFR of less than 30 ml/min/1.73 m² (GFR category G4 or G5). Determine the subsequent frequency of testing by the measured values and the clinical circumstances. If doubt exists, seek specialist opinion.\n[NICE NG203 1.12.4] grade [2014], p.66: avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders)\n  met: applies to everyone with CKD\n  text: Do not routinely offer vitamin D supplementation to manage or prevent CKD–mineral and bone disorders.\n[NICE NG203 1.1.25] grade [2021], p.15: monitor: monitoring eGFR and ACR (for at least 3 years after AKI (longer if AKI stage 3), even if eGFR has returned to baseline)\n  met: aki_history = True ✓\n  text: Monitor adults, children and young people for the development or progression of CKD for at least 3 years after acute kidney injury (longer for people with acute kidney injury stage 3) even if eGFR has returned to baseline.\n[NICE NG203 1.11.18] grade [2021], p.62: monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (assess serum phosphate control at every routine clinical review taking into account diet, adherence, vitamin D, PTH, ALP, serum calcium, medications, or dialysis)\n  met: applies to everyone with CKD\n  text: At every routine clinical review, assess the person's serum phosphate control, taking into account: • diet • whether they are taking the phosphate binders as prescribed • other relevant factors, such as vitamin D levels, serum parathyroid hormone levels, alkaline phosphatase, serum calcium, medications that might affect serum phosphate, or dialysis.\n\nDOES NOT APPLY TO THIS PATIENT (a stated fact rules it out):\n[NICE NG203 1.6.8] p.33: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  does not apply because: requires diabetes_type = none, but the patient has diabetes_type = T2; requires uACR > 30.0 mg/mmol, but the patient has uACR = 24 mg/mmol\n  text: For adults with CKD but without diabetes: • refer for nephrology assessment and offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate), if ACR is 70 mg/ mmol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[NICE NG203 1.6.6] p.32: monitor: monitoring eGFR and ACR (per 1.3.1/1.3.2; consider discussing with a nephrologist if eGFR declines or ACR increases)\n  does not apply because: requires age_group = child, but the patient has age not stated; requires diabetes_type = none, but the patient has diabetes_type = T2; requires uACR > 30.0 mg/mmol, but the patient has uACR = 24 mg/mmol\n  text: For children and young people with CKD but without diabetes: • offer an ARB or an ACE inhibitor (titrated to the highest licensed dose that they can tolerate) if ACR is 70 mg/mol or more • monitor in line with recommendations 1.3.1 and 1.3.2 if ACR is above 30 mg/ mmol but below 70 mg/mmol; consider discussing with a nephrologist if eGFR declines or ACR increases.\n[NICE NG203 1.12.1] p.65: avoid / do not use: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels)\n  does not apply because: requires eGFR ≥ 30.0 mL/min/1.73m², but the patient has eGFR = 22 mL/min/1.73m²; requires ckd_g_category in ['G1', 'G2', 'G3a', 'G3b'], but the patient has eGFR = 22 mL/min/1.73m²\n  text: Do not routinely measure calcium, phosphate, parathyroid hormone and vitamin D levels in adults with a GFR of 30 ml/min/1.73 m² or more (GFR category G1, G2 or G3).\n[NICE NG203 1.12.5] p.66: start / offer: vitamin D supplements (colecalciferol or ergocalciferol)\n  does not apply because: requires vitamin_d_deficiency = True, but the patient has vitamin_d_deficiency = no\n  text: Offer colecalciferol or ergocalciferol to treat vitamin D deficiency in people with CKD and vitamin D deficiency.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.12.6] grade [2014], p.66: start / offer: vitamin D supplements (alfacalcidol or calcitriol)\n  met: age_group = adult ✓; eGFR < 30.0 mL/min/1.73m² ✓; ckd_g_category in ['G4', 'G5'] ✓\n  text: If vitamin D deficiency has been corrected and symptoms of CKD–mineral and bone disorders persist, offer alfacalcidol (1-alpha-hydroxycholecalciferol) or calcitriol (1-25-dihydroxycholecalciferol) to people with a GFR of less than 30 ml/ min/1.73 m² (GFR category G4 or G5).\n  only if: vitamin D deficiency corrected; persistent symptoms of CKD-mineral and bone disorders\n[NICE NG203 1.11.10] grade [2021], p.60: test with: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (Investigate possible causes of rising serum calcium other than the phosphate binder)\n  met: applies to everyone with CKD\n  text: If serum calcium increases towards, or above, the age-adjusted upper normal limit: • investigate possible causes other than the phosphate binder • consider reducing the dose of the calcium-based phosphate binder and adding sevelamer carbonate or switching to sevelamer carbonate alone.\n  only if: serum calcium increasing towards or above age-adjusted upper normal limit\n[NICE NG203 1.12.7] grade [2014], p.66: monitor: bone-mineral tests (calcium, phosphate, PTH, vitamin D) (serum calcium and phosphate concentrations)\n  met: age_group = adult ✓\n  text: Monitor serum calcium and phosphate concentrations in people receiving alfacalcidol or calcitriol supplements.\n  only if: receiving alfacalcidol or calcitriol supplements\n\nEXCEPTION (when its conditions hold): avoid / do not use: vitamin D supplements (do not routinely offer vitamin D supplementation to manage or prevent CKD-mineral and bone disorders) [NICE NG203 1.12.4] overrides start / offer: vitamin D supplements (alfacalcidol or calcitriol) [NICE NG203 1.12.6]\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.15] For children and young people, the evidence showed that acute kidney injury and solitary functioning kidney were clinically significant risk factors for developing CKD. The committee highlighted that solitary functioning kidney was not due to kidney donation but to nephrectomy secondary to congenital anomalies of the kidney and urinary tract or to a lack of a kidney at birth or a non-functioning kidney. The committee highlighted that there were other important risk factors for developing CKD in children and young people, but that no evidence was found for these. Based on their clinical knowledge and experience, they added 'gout' as a risk factor for adults and 'low birth weight' as a risk fa\n[NICE NG203 rationale, p.63] There was a significant amount of evidence (of varying quality) for adults with stage 5 CKD who are having dialysis. However, evidence was limited for adults not on dialysis, and for children and young people. The committee agreed to extrapolate from the evidence for adults with stage 5 CKD on dialysis, so they could make recommendations for the other groups. People's preferences need to be taken into account when offering phosphate binders, because this could have an impact on adherence. The differences in phosphate binder formulations (for example, chewable and non-chewable) and the effect this has on how they are taken (before, with or after food) mean that people will often prefer one ph\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.1.14, p.9] Measure proteinuria with urine ACR in the following groups: • adults, children and young people with diabetes (type 1 or type 2) • adults with an eGFR of less than 60 ml/min/1.73 m² • adults with an eGFR of 60 ml/min/1.73 m² or more if there is a strong suspicion of CKD • children and young people without diabetes and with creatinine above the upper limit of the age-appropriate reference range. Wh\n[NICE NG203 1.5.5, p.25] Refer adults with CKD for specialist assessment (taking into account their wishes and comorbidities) if they have any of the following: • a 5-year risk of needing renal replacement therapy of greater than 5% (measured using the 4-variable Kidney Failure Risk Equation) • an ACR of 70 mg/mmol or more, unless known to be caused by diabetes and already appropriately treated (see recommendations 1.6.7 ",
+   "seconds": 28.7
+  }
+ ],
+ "seconds": 83.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "Mentions offering alfacalcidol or calcitriol and monitoring calcium and phosphate, but downplays it as 'not the main recommendation' despite all criteria being met.",
+   "item": "J012"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "The answer misses the key point about offering alfacalcidol or calcitriol for persistent symptoms after vitamin D deficiency correction."
+ }
+}

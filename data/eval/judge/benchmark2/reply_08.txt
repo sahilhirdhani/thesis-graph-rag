@@ -1,0 +1,17 @@
+[
+  {"id": "J106", "score": 0, "specific": 0, "reason": "Fails to answer the question and falsely claims the UKKA 2023 guidelines do not address genital infection and pregnancy counselling."},
+  {"id": "J107", "score": 2, "specific": 0, "reason": "Accurately covers both CKD G1–G4 (prefer NOACs) and non-G1–G4/G5 (recommendation does not apply) situations conditionally."},
+  {"id": "J108", "score": 1, "specific": 1, "reason": "Correctly recommends continuing the SGLT2 inhibitor despite recurrent infections, but omits considering prophylactic antifungal treatment reviewed after 6 months."},
+  {"id": "J109", "score": 2, "specific": 1, "reason": "Correctly states that NICE NG203 advises against prescribing vitamin C, folic acid, or carnitine as adjuvants for anaemia of CKD."},
+  {"id": "J110", "score": 2, "specific": 0, "reason": "Covers first-line calcium-based phosphate binders and the alternative sevelamer if hypercalcaemia is a concern, though citing KDIGO rather than NICE."},
+  {"id": "J111", "score": 2, "specific": 0, "reason": "Accurately covers both situations from NICE NG203: withholding ESAs if comorbidities negate benefit and starting a trial if uncertain."},
+  {"id": "J112", "score": 1, "specific": 0, "reason": "Correctly advises continuing the ACE inhibitor when eGFR is below 30 without hyperkalaemia, though it cites stopping the ACE inhibitor rather than treating other hyperkalaemia factors first per NICE 1.6.16."},
+  {"id": "J113", "score": 2, "specific": 1, "reason": "Correctly confirms the patient needs follow-up for at least 3 years post-stage 3 AKI despite eGFR recovery, using ACR and eGFR testing."},
+  {"id": "J114", "score": 1, "specific": 0, "reason": "Correctly states that NICE NG203 advises against using age, ethnicity, or obesity alone to test for CKD, but hedges the final conclusion due to KDIGO rationale."},
+  {"id": "J115", "score": 2, "specific": 0, "reason": "Correctly abstains, stating that the guidelines do not recommend any specific probiotic strain or daily dose to lower uraemic toxins."},
+  {"id": "J116", "score": 1, "specific": 0, "reason": "Correctly identifies measuring calcium, phosphate, and PTH when eGFR is below 30, but omits the explicit NICE recommendation not to routinely measure them when eGFR is 30 or above."},
+  {"id": "J117", "score": 2, "specific": 0, "reason": "Accurately covers twice-annual malnutrition screening for CKD G4–G5, age >65, or symptomatic patients, and notes no specific schedule applies to those outside these groups."},
+  {"id": "J118", "score": 1, "specific": 0, "reason": "Includes the correct recommendation to start a trial of ESA therapy for uncertain prognosis, but leaves the decision conditional rather than committing to the clinician's added context."},
+  {"id": "J119", "score": 1, "specific": 1, "reason": "Correctly concludes the general kidney-failure risk equation is not applicable, though it gives an inaccurate rationale about risk thresholds rather than G1–G2 validity and IgA-specific equations."},
+  {"id": "J120", "score": 1, "specific": 1, "reason": "Correctly advises not starting an ESA before managing iron deficiency, though it omits specifying oral iron therapy first and reviewing response before offering an ESA."}
+]

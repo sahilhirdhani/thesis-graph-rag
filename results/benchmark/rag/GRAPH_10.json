@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly identifies T1DM (with strict diabetes team direction) and kidney transplant exclusions, but misses polycystic kidney disease as the third excluded population.",
-   "item": "J166"
+   "specific": 1,
+   "reason": "The answer correctly identifies type 1 diabetes (with strict diabetes team direction) and kidney transplant recipients, but misses polycystic kidney disease as the third excluded population.",
+   "item": "J107"
   }
  },
  "judge": {

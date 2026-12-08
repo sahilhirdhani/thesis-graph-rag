@@ -34,9 +34,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 0,
-   "reason": "Incorrectly claims NICE NG203 only suggests considering a nephrology referral if eGFR declines or ACR increases, whereas NICE 1.6.8 explicitly requires referring for nephrology assessment when ACR is 70 mg/mmol or more.",
-   "item": "J026"
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer correctly states that primary care can initiate an ACEi/ARB for an ACR of 80 mg/mmol, but misses that NICE NG203 1.6.8 already mandates a nephrology referral at ACR >= 70 mg/mmol without diabetes and omits KDIGO criteria.",
+   "item": "J093"
   }
  },
  "judge": {

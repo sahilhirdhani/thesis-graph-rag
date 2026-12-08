@@ -197,8 +197,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly states that initiating an SGLT2 inhibitor is not supported for a patient without diabetes whose uACR is below the required threshold and who lacks symptomatic heart failure.",
-   "item": "J010"
+   "specific": 1,
+   "reason": "Correctly concludes that initiating an SGLT2 inhibitor is not supported because the patient lacks diabetes and has an ACR below the required threshold.",
+   "item": "J089"
   }
  },
  "judge": {

@@ -89,9 +89,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 2,
-   "reason": "The answer covers both KDIGO 2024's 3–5% 5-year kidney failure risk referral threshold and ADA 2025's criteria based on progressive UACR/eGFR decline or diagnostic uncertainty.",
-   "item": "J015"
+   "score": 1,
+   "specific": 0,
+   "reason": "The answer correctly identifies KDIGO 2024's referral trigger for a 3-5% 5-year kidney failure risk, but fails to note ADA 2025's different criteria and leaves the recommendation open as a conditional list rather than concluding for this patient.",
+   "item": "J050"
   }
  },
  "judge": {

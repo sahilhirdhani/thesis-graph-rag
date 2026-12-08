@@ -211,8 +211,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer accurately confirms not modifying the ACE inhibitor dose because the eGFR drop is <25% (creatinine rise <30%) and recommends repeating labs in 1 to 2 weeks.",
-   "item": "J055"
+   "specific": 1,
+   "reason": "The answer correctly states not to modify the ACEi dose given the <25% eGFR drop and recommends repeating labs in 1 to 2 weeks.",
+   "item": "J043"
   }
  },
  "judge": {

@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly identifies the >40% 2-year risk threshold for KRT modality education and referral, but misses the 3%–5% 5-year risk threshold for nephrology referral and the >10% 2-year risk threshold for multidisciplinary care.",
-   "item": "J297"
+   "specific": 0,
+   "reason": "Accurately identifies the >40% 2-year risk threshold for KRT modality education, but misses the 5-year 3-5% nephrology referral and 2-year >10% multidisciplinary care thresholds.",
+   "item": "J221"
   }
  },
  "judge": {

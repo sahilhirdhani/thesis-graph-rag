@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer falsely claims that ADA guidelines do not recommend SGLT2 inhibitors for UACR 80 mg/g or specify the recommendation strength, contradicting ADA 2025's Grade A recommendation for eGFR >=20 regardless of UACR.",
-   "item": "J040"
+   "specific": 0,
+   "reason": "Incorrectly states that ADA guidelines do not provide a recommendation for SGLT2 inhibitors when UACR is 80 mg/g, failing to recognize the ADA 2025 Grade A recommendation for eGFR >=20 regardless of albuminuria.",
+   "item": "J200"
   }
  },
  "judge": {

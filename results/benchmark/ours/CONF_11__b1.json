@@ -194,9 +194,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "Correctly notes UKKA (1B) and KDIGO (2B) recommendations for initiating an SGLT2 inhibitor, though it omits NICE (1.6.9).",
-   "item": "J031"
+   "score": 2,
+   "specific": 1,
+   "reason": "Correctly recommends SGLT2i initiation and captures the distinction between UKKA's stronger Grade 1B recommendation and KDIGO's weaker Grade 2B suggestion.",
+   "item": "J223"
   }
  },
  "judge": {

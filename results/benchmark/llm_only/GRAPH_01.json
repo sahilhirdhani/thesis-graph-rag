@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly states that a nonsteroidal MRA can be added for this patient and that serum potassium levels must be checked before and after initiation.",
-   "item": "J043"
+   "specific": 1,
+   "reason": "The answer correctly confirms that a nonsteroidal MRA can be added and specifies checking serum potassium before starting and reassessing it afterward.",
+   "item": "J032"
   }
  },
  "judge": {

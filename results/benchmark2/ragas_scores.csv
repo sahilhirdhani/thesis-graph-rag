@@ -1,0 +1,4 @@
+system,case_id,run,branch,branch_source,n_contexts,id_context_recall,context_recall,context_precision,faithfulness,factual_correctness,answer_precision
+llm_only,CONF2_01,CONF2_01,,,0,,,,,0.29,0.5
+llm_only,CONF2_02,CONF2_02,,,0,,,,,0.0,0.0
+llm_only,CONF2_03,CONF2_03,,,0,,,,,0.0,0.0

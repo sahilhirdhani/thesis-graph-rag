@@ -1,0 +1,878 @@
+{
+ "R001": {
+  "file": "results\\benchmark2\\rag\\CONF2_07.json",
+  "n_contexts": 6
+ },
+ "R002": {
+  "file": "results\\benchmark2\\rag\\CONF2_17.json",
+  "n_contexts": 6
+ },
+ "R003": {
+  "file": "results\\benchmark2\\rag\\CONF2_06.json",
+  "n_contexts": 6
+ },
+ "R004": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_25.json",
+  "n_contexts": 0
+ },
+ "R005": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_01.json",
+  "n_contexts": 24
+ },
+ "R006": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_16.json",
+  "n_contexts": 25
+ },
+ "R007": {
+  "file": "results\\benchmark2\\ours\\CONF2_19__b1.json",
+  "n_contexts": 12
+ },
+ "R008": {
+  "file": "results\\benchmark2\\ours\\CONF2_18__b1.json",
+  "n_contexts": 3
+ },
+ "R009": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_10.json",
+  "n_contexts": 6
+ },
+ "R010": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_06.json",
+  "n_contexts": 25
+ },
+ "R011": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_25.json",
+  "n_contexts": 25
+ },
+ "R012": {
+  "file": "results\\benchmark2\\rag\\CONF2_21.json",
+  "n_contexts": 6
+ },
+ "R013": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_27.json",
+  "n_contexts": 0
+ },
+ "R014": {
+  "file": "results\\benchmark2\\ours\\CONF2_18__b0.json",
+  "n_contexts": 3
+ },
+ "R015": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_07.json",
+  "n_contexts": 0
+ },
+ "R016": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_05__u.json",
+  "n_contexts": 23
+ },
+ "R017": {
+  "file": "results\\benchmark2\\ours\\CONF2_02__b1.json",
+  "n_contexts": 25
+ },
+ "R018": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_06.json",
+  "n_contexts": 0
+ },
+ "R019": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_13.json",
+  "n_contexts": 4
+ },
+ "R020": {
+  "file": "results\\benchmark2\\ours\\RAG2_10.json",
+  "n_contexts": 25
+ },
+ "R021": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_17.json",
+  "n_contexts": 0
+ },
+ "R022": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_02.json",
+  "n_contexts": 15
+ },
+ "R023": {
+  "file": "results\\benchmark2\\ours\\CONF2_03__b0.json",
+  "n_contexts": 8
+ },
+ "R024": {
+  "file": "results\\benchmark2\\ours\\RAG2_07.json",
+  "n_contexts": 12
+ },
+ "R025": {
+  "file": "results\\benchmark2\\rag\\CONF2_25.json",
+  "n_contexts": 6
+ },
+ "R026": {
+  "file": "results\\benchmark2\\ours\\CONF2_13__b1.json",
+  "n_contexts": 4
+ },
+ "R027": {
+  "file": "results\\benchmark2\\ours\\RAG2_05.json",
+  "n_contexts": 7
+ },
+ "R028": {
+  "file": "results\\benchmark2\\rag\\RAG2_10.json",
+  "n_contexts": 6
+ },
+ "R029": {
+  "file": "results\\benchmark2\\ours\\CONF2_24__b0.json",
+  "n_contexts": 6
+ },
+ "R030": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_23.json",
+  "n_contexts": 6
+ },
+ "R031": {
+  "file": "results\\benchmark2\\ours\\CONF2_10__b1.json",
+  "n_contexts": 20
+ },
+ "R032": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_05.json",
+  "n_contexts": 7
+ },
+ "R033": {
+  "file": "results\\benchmark2\\rag\\CONF2_15.json",
+  "n_contexts": 6
+ },
+ "R034": {
+  "file": "results\\benchmark2\\rag\\CONF2_03.json",
+  "n_contexts": 6
+ },
+ "R035": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_08.json",
+  "n_contexts": 0
+ },
+ "R036": {
+  "file": "results\\benchmark2\\ours\\CONF2_21__b1.json",
+  "n_contexts": 18
+ },
+ "R037": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_10.json",
+  "n_contexts": 25
+ },
+ "R038": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_04.json",
+  "n_contexts": 25
+ },
+ "R039": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_04.json",
+  "n_contexts": 0
+ },
+ "R040": {
+  "file": "results\\benchmark2\\rag\\CONF2_11.json",
+  "n_contexts": 6
+ },
+ "R041": {
+  "file": "results\\benchmark2\\rag\\RAG2_04.json",
+  "n_contexts": 6
+ },
+ "R042": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_14.json",
+  "n_contexts": 5
+ },
+ "R043": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_13.json",
+  "n_contexts": 0
+ },
+ "R044": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_02.json",
+  "n_contexts": 6
+ },
+ "R045": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_02__u.json",
+  "n_contexts": 16
+ },
+ "R046": {
+  "file": "results\\benchmark2\\rag\\CONF2_13.json",
+  "n_contexts": 6
+ },
+ "R047": {
+  "file": "results\\benchmark2\\ours\\CONF2_19__b0.json",
+  "n_contexts": 25
+ },
+ "R048": {
+  "file": "results\\benchmark2\\rag\\CONF2_19.json",
+  "n_contexts": 6
+ },
+ "R049": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_09.json",
+  "n_contexts": 2
+ },
+ "R050": {
+  "file": "results\\benchmark2\\rag\\CONF2_28.json",
+  "n_contexts": 6
+ },
+ "R051": {
+  "file": "results\\benchmark2\\ours\\RAG2_04.json",
+  "n_contexts": 25
+ },
+ "R052": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_08.json",
+  "n_contexts": 6
+ },
+ "R053": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_08.json",
+  "n_contexts": 9
+ },
+ "R054": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_07.json",
+  "n_contexts": 12
+ },
+ "R055": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_03__u.json",
+  "n_contexts": 17
+ },
+ "R056": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_11.json",
+  "n_contexts": 0
+ },
+ "R057": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_02.json",
+  "n_contexts": 25
+ },
+ "R058": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_01.json",
+  "n_contexts": 0
+ },
+ "R059": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_06.json",
+  "n_contexts": 2
+ },
+ "R060": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_04.json",
+  "n_contexts": 6
+ },
+ "R061": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_07.json",
+  "n_contexts": 2
+ },
+ "R062": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_06__u.json",
+  "n_contexts": 25
+ },
+ "R063": {
+  "file": "results\\benchmark2\\rag\\RAG2_06.json",
+  "n_contexts": 6
+ },
+ "R064": {
+  "file": "results\\benchmark2\\ours\\CONF2_09__b0.json",
+  "n_contexts": 16
+ },
+ "R065": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_14.json",
+  "n_contexts": 0
+ },
+ "R066": {
+  "file": "results\\benchmark2\\ours\\CONF2_26__b0.json",
+  "n_contexts": 21
+ },
+ "R067": {
+  "file": "results\\benchmark2\\ours\\CONF2_15__b1.json",
+  "n_contexts": 5
+ },
+ "R068": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_18.json",
+  "n_contexts": 3
+ },
+ "R069": {
+  "file": "results\\benchmark2\\ours\\CONF2_25__b1.json",
+  "n_contexts": 25
+ },
+ "R070": {
+  "file": "results\\benchmark2\\rag\\RAG2_02.json",
+  "n_contexts": 6
+ },
+ "R071": {
+  "file": "results\\benchmark2\\ours\\CONF2_23__b0.json",
+  "n_contexts": 6
+ },
+ "R072": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_03.json",
+  "n_contexts": 25
+ },
+ "R073": {
+  "file": "results\\benchmark2\\ours\\CONF2_01__b0.json",
+  "n_contexts": 13
+ },
+ "R074": {
+  "file": "results\\benchmark2\\rag\\RAG2_05.json",
+  "n_contexts": 6
+ },
+ "R075": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_03.json",
+  "n_contexts": 6
+ },
+ "R076": {
+  "file": "results\\benchmark2\\ours\\CONF2_04__b0.json",
+  "n_contexts": 25
+ },
+ "R077": {
+  "file": "results\\benchmark2\\ours\\RAG2_06.json",
+  "n_contexts": 2
+ },
+ "R078": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_28.json",
+  "n_contexts": 0
+ },
+ "R079": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_08.json",
+  "n_contexts": 8
+ },
+ "R080": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_20.json",
+  "n_contexts": 15
+ },
+ "R081": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_22.json",
+  "n_contexts": 0
+ },
+ "R082": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_03.json",
+  "n_contexts": 21
+ },
+ "R083": {
+  "file": "results\\benchmark2\\ours\\RAG2_02.json",
+  "n_contexts": 20
+ },
+ "R084": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_04.json",
+  "n_contexts": 15
+ },
+ "R085": {
+  "file": "results\\benchmark2\\rag\\CONF2_09.json",
+  "n_contexts": 6
+ },
+ "R086": {
+  "file": "results\\benchmark2\\rag\\CONF2_26.json",
+  "n_contexts": 6
+ },
+ "R087": {
+  "file": "results\\benchmark2\\ours\\CONF2_07__b0.json",
+  "n_contexts": 2
+ },
+ "R088": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_06.json",
+  "n_contexts": 0
+ },
+ "R089": {
+  "file": "results\\benchmark2\\ours\\CONF2_14__b0.json",
+  "n_contexts": 5
+ },
+ "R090": {
+  "file": "results\\benchmark2\\ours\\CONF2_08__b1.json",
+  "n_contexts": 8
+ },
+ "R091": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_01__u.json",
+  "n_contexts": 25
+ },
+ "R092": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_15.json",
+  "n_contexts": 5
+ },
+ "R093": {
+  "file": "results\\benchmark2\\ours\\RAG2_01.json",
+  "n_contexts": 24
+ },
+ "R094": {
+  "file": "results\\benchmark2\\ours\\CONF2_28.json",
+  "n_contexts": 24
+ },
+ "R095": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_26.json",
+  "n_contexts": 0
+ },
+ "R096": {
+  "file": "results\\benchmark2\\ours\\CONF2_27__b1.json",
+  "n_contexts": 11
+ },
+ "R097": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_09__u.json",
+  "n_contexts": 14
+ },
+ "R098": {
+  "file": "results\\benchmark2\\ours\\CONF2_10__b0.json",
+  "n_contexts": 19
+ },
+ "R099": {
+  "file": "results\\benchmark2\\ours\\CONF2_03__b1.json",
+  "n_contexts": 22
+ },
+ "R100": {
+  "file": "results\\benchmark2\\rag\\CONF2_04.json",
+  "n_contexts": 6
+ },
+ "R101": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_08.json",
+  "n_contexts": 0
+ },
+ "R102": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_19.json",
+  "n_contexts": 0
+ },
+ "R103": {
+  "file": "results\\benchmark2\\ours\\CONF2_21__b0.json",
+  "n_contexts": 13
+ },
+ "R104": {
+  "file": "results\\benchmark2\\ours\\CONF2_17__b0.json",
+  "n_contexts": 3
+ },
+ "R105": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_21.json",
+  "n_contexts": 0
+ },
+ "R106": {
+  "file": "results\\benchmark2\\ours\\CONF2_14__b1.json",
+  "n_contexts": 5
+ },
+ "R107": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_24.json",
+  "n_contexts": 4
+ },
+ "R108": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_03.json",
+  "n_contexts": 0
+ },
+ "R109": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_10.json",
+  "n_contexts": 4
+ },
+ "R110": {
+  "file": "results\\benchmark2\\rag\\CONF2_23.json",
+  "n_contexts": 6
+ },
+ "R111": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_10.json",
+  "n_contexts": 0
+ },
+ "R112": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_02.json",
+  "n_contexts": 0
+ },
+ "R113": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_06.json",
+  "n_contexts": 19
+ },
+ "R114": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_03.json",
+  "n_contexts": 0
+ },
+ "R115": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_10.json",
+  "n_contexts": 0
+ },
+ "R116": {
+  "file": "results\\benchmark2\\rag\\CONF2_14.json",
+  "n_contexts": 6
+ },
+ "R117": {
+  "file": "results\\benchmark2\\ours\\CONF2_12__b0.json",
+  "n_contexts": 25
+ },
+ "R118": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_04.json",
+  "n_contexts": 0
+ },
+ "R119": {
+  "file": "results\\benchmark2\\rag\\CONF2_02.json",
+  "n_contexts": 6
+ },
+ "R120": {
+  "file": "results\\benchmark2\\ours\\CONF2_05__b0.json",
+  "n_contexts": 13
+ },
+ "R121": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_11.json",
+  "n_contexts": 6
+ },
+ "R122": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_01.json",
+  "n_contexts": 0
+ },
+ "R123": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_12.json",
+  "n_contexts": 0
+ },
+ "R124": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_01.json",
+  "n_contexts": 0
+ },
+ "R125": {
+  "file": "results\\benchmark2\\ours\\CONF2_06__b0.json",
+  "n_contexts": 20
+ },
+ "R126": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_26.json",
+  "n_contexts": 23
+ },
+ "R127": {
+  "file": "results\\benchmark2\\ours\\CONF2_20__b0.json",
+  "n_contexts": 14
+ },
+ "R128": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_07.json",
+  "n_contexts": 0
+ },
+ "R129": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_09.json",
+  "n_contexts": 0
+ },
+ "R130": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_04.json",
+  "n_contexts": 0
+ },
+ "R131": {
+  "file": "results\\benchmark2\\rag\\CONF2_27.json",
+  "n_contexts": 6
+ },
+ "R132": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_03.json",
+  "n_contexts": 18
+ },
+ "R133": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_21.json",
+  "n_contexts": 15
+ },
+ "R134": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_05.json",
+  "n_contexts": 23
+ },
+ "R135": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_22.json",
+  "n_contexts": 25
+ },
+ "R136": {
+  "file": "results\\benchmark2\\ours\\CONF2_01__b1.json",
+  "n_contexts": 15
+ },
+ "R137": {
+  "file": "results\\benchmark2\\ours\\CONF2_06__b1.json",
+  "n_contexts": 19
+ },
+ "R138": {
+  "file": "results\\benchmark2\\rag\\RAG2_07.json",
+  "n_contexts": 6
+ },
+ "R139": {
+  "file": "results\\benchmark2\\rag\\RAG2_03.json",
+  "n_contexts": 6
+ },
+ "R140": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_28.json",
+  "n_contexts": 24
+ },
+ "R141": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_09.json",
+  "n_contexts": 0
+ },
+ "R142": {
+  "file": "results\\benchmark2\\rag\\CONF2_10.json",
+  "n_contexts": 6
+ },
+ "R143": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_12.json",
+  "n_contexts": 25
+ },
+ "R144": {
+  "file": "results\\benchmark2\\ours\\CONF2_22__b1.json",
+  "n_contexts": 25
+ },
+ "R145": {
+  "file": "results\\benchmark2\\ours\\CONF2_26__b1.json",
+  "n_contexts": 24
+ },
+ "R146": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_04__u.json",
+  "n_contexts": 19
+ },
+ "R147": {
+  "file": "results\\benchmark2\\ours\\RAG2_09.json",
+  "n_contexts": 2
+ },
+ "R148": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_20.json",
+  "n_contexts": 0
+ },
+ "R149": {
+  "file": "results\\benchmark2\\ours\\CONF2_23__b1.json",
+  "n_contexts": 6
+ },
+ "R150": {
+  "file": "results\\benchmark2\\ours\\CONF2_11__b0.json",
+  "n_contexts": 6
+ },
+ "R151": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_05.json",
+  "n_contexts": 6
+ },
+ "R152": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_05.json",
+  "n_contexts": 0
+ },
+ "R153": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_16.json",
+  "n_contexts": 0
+ },
+ "R154": {
+  "file": "results\\benchmark2\\rag\\CONF2_24.json",
+  "n_contexts": 6
+ },
+ "R155": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_01.json",
+  "n_contexts": 12
+ },
+ "R156": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_10.json",
+  "n_contexts": 0
+ },
+ "R157": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_01.json",
+  "n_contexts": 25
+ },
+ "R158": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_01.json",
+  "n_contexts": 6
+ },
+ "R159": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_08.json",
+  "n_contexts": 6
+ },
+ "R160": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_09.json",
+  "n_contexts": 15
+ },
+ "R161": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_07.json",
+  "n_contexts": 6
+ },
+ "R162": {
+  "file": "results\\benchmark2\\rag\\CONF2_22.json",
+  "n_contexts": 6
+ },
+ "R163": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_02.json",
+  "n_contexts": 0
+ },
+ "R164": {
+  "file": "results\\benchmark2\\rag\\CONF2_16.json",
+  "n_contexts": 6
+ },
+ "R165": {
+  "file": "results\\benchmark2\\rag\\CONF2_18.json",
+  "n_contexts": 6
+ },
+ "R166": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_10.json",
+  "n_contexts": 20
+ },
+ "R167": {
+  "file": "results\\benchmark2\\ours\\CONF2_16__b0.json",
+  "n_contexts": 25
+ },
+ "R168": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_06.json",
+  "n_contexts": 0
+ },
+ "R169": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_23.json",
+  "n_contexts": 0
+ },
+ "R170": {
+  "file": "results\\benchmark2\\rag\\CONF2_01.json",
+  "n_contexts": 6
+ },
+ "R171": {
+  "file": "results\\benchmark2\\ours\\CONF2_22__b0.json",
+  "n_contexts": 25
+ },
+ "R172": {
+  "file": "results\\benchmark2\\rag\\CONF2_08.json",
+  "n_contexts": 6
+ },
+ "R173": {
+  "file": "results\\benchmark2\\rag\\RAG2_01.json",
+  "n_contexts": 6
+ },
+ "R174": {
+  "file": "results\\benchmark2\\ours\\CONF2_16__b1.json",
+  "n_contexts": 25
+ },
+ "R175": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_08.json",
+  "n_contexts": 0
+ },
+ "R176": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_07.json",
+  "n_contexts": 0
+ },
+ "R177": {
+  "file": "results\\benchmark2\\ours\\CONF2_24__b1.json",
+  "n_contexts": 4
+ },
+ "R178": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_02.json",
+  "n_contexts": 0
+ },
+ "R179": {
+  "file": "results\\benchmark2\\ours\\CONF2_13__b0.json",
+  "n_contexts": 4
+ },
+ "R180": {
+  "file": "results\\benchmark2\\ours\\CONF2_27__b0.json",
+  "n_contexts": 11
+ },
+ "R181": {
+  "file": "results\\benchmark2\\ours\\RAG2_03.json",
+  "n_contexts": 25
+ },
+ "R182": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_10.json",
+  "n_contexts": 4
+ },
+ "R183": {
+  "file": "results\\benchmark2\\ours\\CONF2_25__b0.json",
+  "n_contexts": 25
+ },
+ "R184": {
+  "file": "results\\benchmark2\\ours\\CONF2_17__b1.json",
+  "n_contexts": 3
+ },
+ "R185": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_24.json",
+  "n_contexts": 0
+ },
+ "R186": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_09.json",
+  "n_contexts": 6
+ },
+ "R187": {
+  "file": "results\\benchmark2\\ours\\CONF2_20__b1.json",
+  "n_contexts": 11
+ },
+ "R188": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_05.json",
+  "n_contexts": 0
+ },
+ "R189": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_27.json",
+  "n_contexts": 11
+ },
+ "R190": {
+  "file": "results\\benchmark2\\rag\\CONF2_05.json",
+  "n_contexts": 6
+ },
+ "R191": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_07__u.json",
+  "n_contexts": 6
+ },
+ "R192": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_15.json",
+  "n_contexts": 0
+ },
+ "R193": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_18.json",
+  "n_contexts": 0
+ },
+ "R194": {
+  "file": "results\\benchmark2\\rag\\RAG2_09.json",
+  "n_contexts": 6
+ },
+ "R195": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_05.json",
+  "n_contexts": 13
+ },
+ "R196": {
+  "file": "results\\benchmark2\\ours\\CONF2_09__b1.json",
+  "n_contexts": 16
+ },
+ "R197": {
+  "file": "results\\benchmark2\\ours\\CONF2_04__b1.json",
+  "n_contexts": 25
+ },
+ "R198": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_17.json",
+  "n_contexts": 3
+ },
+ "R199": {
+  "file": "results\\benchmark2\\ours\\CONF2_02__b0.json",
+  "n_contexts": 25
+ },
+ "R200": {
+  "file": "results\\benchmark2\\rag\\CONF2_20.json",
+  "n_contexts": 6
+ },
+ "R201": {
+  "file": "results\\benchmark2\\ours\\CONF2_08__b0.json",
+  "n_contexts": 8
+ },
+ "R202": {
+  "file": "results\\benchmark2\\ours\\CONF2_12__b1.json",
+  "n_contexts": 25
+ },
+ "R203": {
+  "file": "results\\benchmark2\\ours\\CONF2_11__b1.json",
+  "n_contexts": 5
+ },
+ "R204": {
+  "file": "results\\benchmark2\\ours\\GRAPH2_08__u.json",
+  "n_contexts": 14
+ },
+ "R205": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_02.json",
+  "n_contexts": 20
+ },
+ "R206": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_09.json",
+  "n_contexts": 16
+ },
+ "R207": {
+  "file": "results\\benchmark2\\ours\\CONF2_05__b1.json",
+  "n_contexts": 13
+ },
+ "R208": {
+  "file": "results\\benchmark2\\rag\\CONF2_12.json",
+  "n_contexts": 6
+ },
+ "R209": {
+  "file": "results\\benchmark2\\no_ask\\CONF2_19.json",
+  "n_contexts": 25
+ },
+ "R210": {
+  "file": "results\\benchmark2\\ours\\CONF2_07__b1.json",
+  "n_contexts": 2
+ },
+ "R211": {
+  "file": "results\\benchmark2\\llm_only\\GRAPH2_03.json",
+  "n_contexts": 0
+ },
+ "R212": {
+  "file": "results\\benchmark2\\rag\\GRAPH2_06.json",
+  "n_contexts": 6
+ },
+ "R213": {
+  "file": "results\\benchmark2\\rag\\RAG2_08.json",
+  "n_contexts": 6
+ },
+ "R214": {
+  "file": "results\\benchmark2\\ours\\RAG2_08.json",
+  "n_contexts": 6
+ },
+ "R215": {
+  "file": "results\\benchmark2\\no_ask\\RAG2_04.json",
+  "n_contexts": 25
+ },
+ "R216": {
+  "file": "results\\benchmark2\\llm_only\\CONF2_09.json",
+  "n_contexts": 0
+ },
+ "R217": {
+  "file": "results\\benchmark2\\ours\\CONF2_15__b0.json",
+  "n_contexts": 5
+ },
+ "R218": {
+  "file": "results\\benchmark2\\llm_only\\RAG2_05.json",
+  "n_contexts": 0
+ },
+ "R219": {
+  "file": "results\\benchmark2\\no_ask\\GRAPH2_07.json",
+  "n_contexts": 7
+ }
+}

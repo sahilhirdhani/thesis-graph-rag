@@ -1,0 +1,192 @@
+[
+  {
+    "id": "R151",
+    "answer_claims": [
+      {
+        "claim": "Provided guidelines do not address genital infection or pregnancy counselling for SGLT2 inhibitors.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Provided guidelines focus on indications for starting SGLT2 inhibitors in T2D and CKD.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Counsel on the risk of mycotic genital infections before starting.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Counsel on self-care and genital hygiene before starting.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Counsel on genital infection symptoms and how to seek help.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Counsel women of child-bearing potential before conception on SGLT2 inhibitor risks in pregnancy.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R152",
+    "answer_claims": [
+      {
+        "claim": "KDIGO 2024 recommends calcium-based phosphate binders as first-line therapy in CKD stage 4.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Sevelamer or lanthanum are alternative first-line options if calcium is limited or hypercalcaemia is a concern.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer calcium acetate if calcium and PTH are normal.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Offer sevelamer carbonate instead if hypercalcaemia, low PTH, or calcium acetate intolerance occurs.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R153",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 allows creatinine-based eGFR for dosing renally cleared drugs in CKD G3a.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "KDIGO 2024 recommends using a more accurate equation like CKD-EPI for precise dosing adjustments.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Validated creatinine-based eGFR is appropriate for dosing ordinary drugs when eGFRcr is reliable.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "Use a combined creatinine-cystatin C equation or measured GFR for narrow therapeutic range or unreliable eGFRcr.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R154",
+    "answer_claims": [
+      {
+        "claim": "Follow up annually with repeat haematuria, proteinuria or albuminuria, GFR, and blood pressure monitoring.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Continue annual follow-up as long as the haematuria persists.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Offer a renal ultrasound scan due to the presence of haematuria.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Without proteinuria, investigate for urinary tract malignancy in appropriate age groups.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Without proteinuria, follow up annually with repeat haematuria, ACR, GFR, and BP testing while haematuria persists.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "With proteinuria, investigate for urinary tract malignancy in appropriate age groups.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "With proteinuria, the annual haematuria-only follow-up pathway does not apply.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "context_useful": [1, 1, 0, 0, 0, 0]
+  },
+  {
+    "id": "R155",
+    "answer_claims": [
+      {
+        "claim": "ADA 2025 and KDIGO 2024 recommend monitoring eGFR and ACR at least annually in CKD.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "In CKD G2, perform monitoring 1 to 4 times per year depending on disease stage.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 1.6.8 and 1.1.25 depend on unknown facts and do not apply.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "NICE NG203 1.6.6 does not apply because the patient is not a child.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Monitoring assesses CKD progression and treatment effectiveness.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For calcineurin inhibitors, lithium, or long-term NSAIDs, monitor GFR at least annually.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Monitor electrolytes and drug levels where indicated for nephrotoxic or narrow-window drugs.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "No extra monitoring is required for medicines without nephrotoxicity or a narrow therapeutic window.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "Continue routine CKD monitoring for non-nephrotoxic medicines.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "context_useful": [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+  }
+]

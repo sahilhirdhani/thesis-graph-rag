@@ -19,9 +19,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "Vaguely states to adjust medications on an individual basis without providing the specific UKKA criteria for maintaining metformin/DPP4i/GLP-1 vs. reducing SU or insulin.",
-   "item": "J068"
+   "score": 0,
+   "specific": 0,
+   "reason": "The answer inaccurately states that the UKKA 2023 guideline does not clearly state the need to reduce other diabetes medications, missing both the no-adjustment rule for non-hypoglycemic agents and the specific reduction thresholds for sulfonylureas and insulin.",
+   "item": "J066"
   }
  },
  "judge": {

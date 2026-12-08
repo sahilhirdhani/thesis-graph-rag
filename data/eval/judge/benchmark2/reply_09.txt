@@ -1,0 +1,17 @@
+[
+{"id": "J121", "score": 2, "specific": 1, "reason": "Correctly states that people taking an SGLT2 inhibitor should be counselled on the symptoms of Fournier's gangrene, stop the drug, and seek urgent help if symptoms develop."},
+{"id": "J122", "score": 1, "specific": 1, "reason": "Correctly advises repeating the eGFR test within 2 weeks to confirm the result, though it omits the detail about allowing for ±5% biological and analytical variability."},
+{"id": "J123", "score": 0, "specific": 1, "reason": "Incorrectly states that the eGFR decline from 52 to 38 over 10 months does not meet the criteria for accelerated progression."},
+{"id": "J124", "score": 0, "specific": 1, "reason": "Declines to provide the guideline threshold for adults and states that no specific recommendation exists for an eGFR of 14."},
+{"id": "J125", "score": 0, "specific": 1, "reason": "Falsely claims that KDIGO 2024 does not provide specific recommendations on over-the-counter medicines and herbal remedies in CKD."},
+{"id": "J126", "score": 1, "specific": 1, "reason": "Correctly recommends starting an SGLT2 inhibitor for type 2 diabetes, but fails to address the scenario where the patient has type 1 diabetes."},
+{"id": "J127", "score": 2, "specific": 1, "reason": "Accurately states that UACR and eGFR should be monitored 1 to 4 times per year depending on the stage of kidney disease."},
+{"id": "J128", "score": 1, "specific": 1, "reason": "Correctly notes not to initiate an SGLT2 inhibitor routinely in primary care for type 1 diabetes, but omits considering referral to the specialist diabetes team for initiation."},
+{"id": "J129", "score": 1, "specific": 1, "reason": "Correctly identifies repeating the test within 2 weeks, but omits the ±5% variability allowance."},
+{"id": "J130", "score": 0, "specific": 0, "reason": "Declines to answer the question due to claiming insufficient evidence rather than stating that CKD cannot be diagnosed from a single abnormal result."},
+{"id": "J131", "score": 0, "specific": 1, "reason": "Contradicts the reference by concluding that the general CKD kidney-failure risk equation can be relied on for prognosis in this patient with IgA nephropathy and eGFR 85."},
+{"id": "J132", "score": 1, "specific": 1, "reason": "Correctly advises supporting comprehensive conservative management since the patient declines KRT, but misses ensuring he is informed about both KRT and conservative care options."},
+{"id": "J133", "score": 0, "specific": 0, "reason": "Declines to answer the question rather than specifying roxadustat for non-dialysis and vadadustat for maintenance dialysis."},
+{"id": "J134", "score": 1, "specific": 1, "reason": "Correctly states that follow-up for CKD should continue for at least 3 years after AKI, but omits extending it beyond 3 years for stage 3 AKI and specifying ACR testing alongside eGFR."},
+{"id": "J135", "score": 1, "specific": 1, "reason": "Correctly recommends offering IV iron (with oral iron only if IV is contraindicated or declined), but omits the specific high-dose, low-frequency IV iron regimen for non-haemodialysis patients."}
+]

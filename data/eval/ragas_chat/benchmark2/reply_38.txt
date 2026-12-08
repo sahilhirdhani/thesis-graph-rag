@@ -1,0 +1,192 @@
+[
+  {
+    "id": "R186",
+    "answer_claims": [
+      {
+        "claim": "Offer intravenous iron to adults on ESA not on haemodialysis if iron deficient.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Offer IV iron if oral iron is not tolerated or target Hb not reached within 3 months.",
+        "ctx": 0,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer intravenous iron.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Offer oral iron only if IV iron is contraindicated or declined after discussion.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "Consider high-dose, low-frequency IV iron (at most 2 infusions of >=500 mg) when not on haemodialysis.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Take into account preferences, costs, and resuscitation facilities.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 1, 1, 0, 1, 0]
+  },
+  {
+    "id": "R187",
+    "answer_claims": [
+      {
+        "claim": "Do not start an SGLT2 inhibitor for this patient with type 1 diabetes and CKD.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Recommendations for initiating SGLT2 inhibition are limited to patients with type 2 diabetes.",
+        "ctx": 0,
+        "ref": 0
+      },
+      {
+        "claim": "These SGLT2 recommendations do not apply because the patient has type 1 diabetes.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "If acute decompensated heart failure developed, starting an SGLT2 inhibitor would be suggested.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Do not start an SGLT2 inhibitor in primary care.",
+        "ctx": 0,
+        "ans": 1
+      },
+      {
+        "claim": "Consider referral to the specialist diabetes team, which alone should initiate it.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Patient has eGFR >= 20 and uACR >= 25 despite maximum ACE inhibitor.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+  },
+  {
+    "id": "R188",
+    "answer_claims": [
+      {
+        "claim": "Patients starting SGLT2 inhibitors should be advised about the increased risk of genital infections.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Patients should be counselled on the need for contraception to avoid pregnancy.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "SGLT2 inhibitors are not recommended during pregnancy.",
+        "ctx": null,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Before starting, counsel her on the risk of mycotic genital infections.",
+        "ctx": null,
+        "ans": 1
+      },
+      {
+        "claim": "Counsel her on self-care and genital hygiene.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Counsel her on symptoms and how to seek help.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Counsel her before conception on the risks of SGLT2 inhibitors in pregnancy.",
+        "ctx": null,
+        "ans": 1
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R189",
+    "answer_claims": [
+      {
+        "claim": "People with CKD G3 should avoid sedentary behavior.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Undertake moderate-intensity physical activity for at least 150 minutes per week, or as tolerated.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "For higher fall risk, providers should advise on activity intensity and exercise types.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For a child, encourage at least 60 minutes of physical activity daily and a healthy weight.",
+        "ctx": 1,
+        "ans": 0
+      },
+      {
+        "claim": "For an adult, encourage physical activity compatible with cardiovascular health, tolerance, and frailty.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "For an adult, encourage an optimal BMI and not using tobacco.",
+        "ctx": 1,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1]
+  },
+  {
+    "id": "R190",
+    "answer_claims": [
+      {
+        "claim": "The passages do not specify which first phosphate binder to offer an adult with CKD stage 4.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "Guidelines suggest optimizing diet and dialysis before starting phosphate binders.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "For normal calcium and PTH, offer calcium acetate.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "For hypercalcaemia, low PTH, or calcium acetate intolerance, offer sevelamer carbonate instead.",
+        "ctx": 0,
+        "ans": 0
+      }
+    ],
+    "context_useful": [0, 0, 0, 0, 0, 0]
+  }
+]

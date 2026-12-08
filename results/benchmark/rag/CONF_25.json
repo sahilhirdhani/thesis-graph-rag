@@ -35,8 +35,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer falsely claims ADA 2024 endorses dipstick screening and fails to distinguish between standard dipsticks (advised against) and ACR-specific reagent strips (permitted in adults by NICE).",
-   "item": "J004"
+   "specific": 0,
+   "reason": "The answer incorrectly claims ADA 2024 permits standard dipsticks and declines to answer, missing that both NICE and ADA advise against standard dipsticks while NICE permits ACR-capable strips.",
+   "item": "J106"
   }
  },
  "judge": {

@@ -183,9 +183,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 0,
-   "reason": "The answer initially gives a dangerous misinterpretation stating 'dietary protein intake should be avoided or not used' rather than stating that protein restriction (low-protein diets) should be avoided.",
-   "item": "J028"
+   "score": 1,
+   "specific": 1,
+   "reason": "Correctly concludes that low-protein diets should be avoided in metabolically unstable patients per KDIGO and NICE, though the opening sentence ambiguously says 'dietary protein intake should be avoided'.",
+   "item": "J145"
   }
  },
  "judge": {

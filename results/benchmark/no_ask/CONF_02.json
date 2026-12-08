@@ -108,8 +108,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Covers the KDIGO <120 mmHg target and frailty consideration, but fails to specify the actual NICE uACR-dependent systolic targets (<140 vs <130 mmHg).",
-   "item": "J224"
+   "specific": 1,
+   "reason": "Recommends <120 mmHg per KDIGO and notes frailty, but misses the specific NICE ACR-based systolic BP thresholds (<140 vs <130 mmHg).",
+   "item": "J152"
   }
  },
  "judge": {

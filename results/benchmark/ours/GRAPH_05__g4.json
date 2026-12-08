@@ -374,8 +374,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly recommends a long-acting GLP-1 RA, but wrongly states that drug selection is guided by ACR and potassium rather than documented cardiovascular benefits.",
-   "item": "J073"
+   "specific": 1,
+   "reason": "The answer correctly recommends adding a long-acting GLP-1 receptor agonist per KDIGO 2024, but fails to identify documented cardiovascular benefits as the key drug class property guiding agent selection.",
+   "item": "J030"
   }
  },
  "judge": {

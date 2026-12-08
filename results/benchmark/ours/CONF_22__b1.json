@@ -86,8 +86,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer recommends low-dose aspirin for secondary prevention without recognizing the clinician's added context that the patient does not have established CVD.",
-   "item": "J082"
+   "specific": 0,
+   "reason": "The answer ignores the clinician's update that the patient does not have established CVD and instead gives recommendations for secondary prevention in patients with CVD.",
+   "item": "J073"
   }
  },
  "judge": {

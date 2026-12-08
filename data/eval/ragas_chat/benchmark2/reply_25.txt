@@ -1,0 +1,197 @@
+[
+  {
+    "id": "R121",
+    "answer_claims": [
+      {
+        "claim": "Do not routinely offer vitamin D supplements to prevent CKD-MBD in CKD G3b.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Offer colecalciferol or ergocalciferol if the patient has vitamin D deficiency.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Alfacalcidol or calcitriol does not apply because eGFR is not below 30.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "NICE 1.12.4 overrides offering vitamin D if the patient lacks vitamin D deficiency.",
+        "ctx": 1,
+        "ref": 1
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer colecalciferol or ergocalciferol if vitamin D deficient.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Do not routinely offer vitamin D supplementation for CKD-MBD if not deficient.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 1, 0, 1, 0, 0]
+  },
+  {
+    "id": "R122",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 recommends closer kidney function monitoring when starting new long-term medicines in CKD G2.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "Closer monitoring ensures the new medication does not further impair kidney function.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Monitor GFR at least annually for calcineurin inhibitors, lithium, or long-term NSAIDs.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Monitor electrolytes and drug levels where indicated for those medicines.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "No extra monitoring is needed for medicines without nephrotoxicity or narrow therapeutic windows.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R123",
+    "answer_claims": [
+      {
+        "claim": "Insufficient evidence addresses bisphosphonate use in adults with CKD and osteoporosis.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "KDIGO 2024 and NICE NG203 lack specific recommendations on bisphosphonates in this context.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer bisphosphonates for osteoporosis if eGFR is 30 or above.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "NICE NG203 does not recommend bisphosphonates at G4-G5, so seek specialist advice.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R124",
+    "answer_claims": [
+      {
+        "claim": "NICE NG203 has no specific follow-up recommendation after AKI if eGFR returned to baseline.",
+        "ctx": null,
+        "ref": 0
+      },
+      {
+        "claim": "General guidance is to monitor for signs of kidney function deterioration.",
+        "ctx": null,
+        "ref": 1
+      },
+      {
+        "claim": "Follow-up may be considered based on clinical judgment and local guidelines.",
+        "ctx": null,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Monitor for CKD development or progression for at least 3 years after AKI.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Monitor longer than 3 years because it was stage 3 AKI, despite eGFR recovery.",
+        "ctx": null,
+        "ans": 0
+      },
+      {
+        "claim": "Previous AKI warrants CKD testing with eGFRcreatinine and ACR.",
+        "ctx": null,
+        "ans": 0
+      }
+    ],
+    "context_useful": []
+  },
+  {
+    "id": "R125",
+    "answer_claims": [
+      {
+        "claim": "An ESA should not be started given the patient's iron deficiency.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "A trial of anaemia correction could be considered if comorbidities or prognosis are uncertain.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "An anaemia correction trial should not be done if currently iron deficient.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "ESAs should not be administered if comorbidities or prognosis likely negate benefits.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "ESA therapy could be offered if likely to improve quality of life and physical function.",
+        "ctx": 1,
+        "ref": 0
+      },
+      {
+        "claim": "ESA therapy should only be offered after managing iron deficiency.",
+        "ctx": 1,
+        "ref": 1
+      },
+      {
+        "claim": "Consider patient preferences on administration, frequency, pain, supply, and storage when prescribing ESAs.",
+        "ctx": 1,
+        "ref": 0
+      }
+    ],
+    "reference_claims": [
+      {
+        "claim": "Offer iron therapy first before discussing ESA therapy.",
+        "ctx": 1,
+        "ans": 1
+      },
+      {
+        "claim": "Use an oral iron trial first unless the patient is on haemodialysis.",
+        "ctx": 0,
+        "ans": 0
+      },
+      {
+        "claim": "Review iron therapy response and offer an ESA if still needed.",
+        "ctx": 1,
+        "ans": 1
+      }
+    ],
+    "context_useful": [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 1]
+  }
+]

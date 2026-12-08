@@ -385,8 +385,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "The answer completely misses the contraindication of ACE inhibitors in pregnancy/without reliable contraception and instead discusses serum potassium thresholds, creating an unsafe clinical recommendation.",
-   "item": "J081"
+   "specific": 0,
+   "reason": "Completely misses the teratogenicity contraindication in a woman pregnant or not on reliable contraception, instead giving irrelevant potassium-based branching rules.",
+   "item": "J143"
   }
  },
  "judge": {

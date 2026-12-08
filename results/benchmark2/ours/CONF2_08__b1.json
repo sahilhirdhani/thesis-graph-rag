@@ -1,0 +1,95 @@
+{
+ "case_id": "CONF2_08",
+ "system": "ours",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "How often should haemoglobin be monitored in a person with anaemia of CKD who is on ESA therapy?",
+ "branch": "Maintenance phase",
+ "branch_source": "case",
+ "simulated_reply": "In the maintenance phase.",
+ "answer": "[NICE NG203 1.10.3] recommends monitoring haemoglobin every 2 to 4 weeks during the induction phase and every 1 to 3 months during the maintenance phase when a person with anaemia of CKD is on ESA therapy. If the patient is already on ESA therapy, [NICE NG203 1.10.3] suggests monitoring more frequently after an ESA dose adjustment. If a trial of ESA therapy has been carried out, [NICE NG203 1.8.6] advises assessing the effectiveness of the trial after an agreed interval, and [NICE NG203 1.8.7] recommends reviewing treatment after an agreed interval to decide whether to continue using ESAs. The exact frequency of monitoring depends on whether the patient is in the induction or maintenance phase, and whether there have been any recent dose adjustments.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.9.11 ([2021]), p.48",
+  "NICE NG203 1.10.3 ([2006]), p.56",
+  "NICE NG203 1.10.4, p.57",
+  "NICE NG203 1.8.6, p.43"
+ ],
+ "trace": "• monitor: haemoglobin monitoring (close monitoring to ensure lowest approved dose of ESA is used for adequate symptom control) — NICE NG203 1.9.11 ([2021]), p.48\n    because anaemia = True ✓\n• monitor: haemoglobin monitoring (Every 2 to 4 weeks in induction phase, every 1 to 3 months in maintenance phase, and more frequently after ESA dose adjustment) — NICE NG203 1.10.3 ([2006]), p.56\n    because anaemia = True ✓ AND on_esa = True ✓\n• monitor: haemoglobin monitoring (assess effectiveness of ESA therapy trial after an agreed interval) — NICE NG203 1.8.6 ([2006]), p.43\n    only if trial of ESA therapy carried out; after an agreed interval (not checkable from the facts)\n• monitor: haemoglobin monitoring (review treatment after an agreed interval to decide whether or not to continue using ESAs) — NICE NG203 1.8.7 ([2006]), p.43\n    only if after an agreed interval (not checkable from the facts)",
+ "turns": [],
+ "facts": {
+  "anaemia": true,
+  "on_esa": true
+ },
+ "branches_shown": [],
+ "log": [
+  {
+   "event": "query",
+   "text": "How often should haemoglobin be monitored in a person with anaemia of CKD who is on ESA therapy?",
+   "facts": {
+    "anaemia": true,
+    "on_esa": true
+   },
+   "question_type": "case",
+   "interventions": [
+    "haemoglobin_monitoring"
+   ],
+   "problems": [],
+   "seconds": 15.1
+  },
+  {
+   "event": "step",
+   "scope": [
+    "ada_2025",
+    "kdigo_2024",
+    "nice_ng203",
+    "ukka_2023"
+   ],
+   "seeds": [
+    "nice_ng203:1.10.3",
+    "nice_ng203:1.8.6",
+    "nice_ng203:1.9.9",
+    "nice_ng203:1.9.20",
+    "nice_ng203:1.10.12",
+    "nice_ng203:1.9.6",
+    "nice_ng203:1.10.6",
+    "nice_ng203:1.9.11",
+    "nice_ng203:1.9.17"
+   ],
+   "targets": [
+    "haemoglobin_monitoring"
+   ],
+   "focus_rules": 4,
+   "plan": "answer",
+   "ask": [],
+   "reasons": [],
+   "answer": "[NICE NG203 1.10.3] recommends monitoring haemoglobin every 2 to 4 weeks during the induction phase and every 1 to 3 months during the maintenance phase when a person with anaemia of CKD is on ESA therapy. If the patient is already on ESA therapy, [NICE NG203 1.10.3] suggests monitoring more frequently after an ESA dose adjustment. If a trial of ESA therapy has been carried out, [NICE NG203 1.8.6] advises assessing the effectiveness of the trial after an agreed interval, and [NICE NG203 1.8.7] recommends reviewing treatment after an agreed interval to decide whether to continue using ESAs. The exact frequency of monitoring depends on whether the patient is in the induction or maintenance phase, and whether there have been any recent dose adjustments.",
+   "insufficient_evidence": false,
+   "unknown": [],
+   "trace": "• monitor: haemoglobin monitoring (close monitoring to ensure lowest approved dose of ESA is used for adequate symptom control) — NICE NG203 1.9.11 ([2021]), p.48\n    because anaemia = True ✓\n• monitor: haemoglobin monitoring (Every 2 to 4 weeks in induction phase, every 1 to 3 months in maintenance phase, and more frequently after ESA dose adjustment) — NICE NG203 1.10.3 ([2006]), p.56\n    because anaemia = True ✓ AND on_esa = True ✓\n• monitor: haemoglobin monitoring (assess effectiveness of ESA therapy trial after an agreed interval) — NICE NG203 1.8.6 ([2006]), p.43\n    only if trial of ESA therapy carried out; after an agreed interval (not checkable from the facts)\n• monitor: haemoglobin monitoring (review treatment after an agreed interval to decide whether or not to continue using ESAs) — NICE NG203 1.8.7 ([2006]), p.43\n    only if after an agreed interval (not checkable from the facts)",
+   "sources": [
+    "NICE NG203 1.9.11 ([2021]), p.48",
+    "NICE NG203 1.10.3 ([2006]), p.56",
+    "NICE NG203 1.10.4, p.57",
+    "NICE NG203 1.8.6, p.43"
+   ],
+   "evidence": "APPLIES TO THIS CASE:\n[NICE NG203 1.9.11] grade [2021], p.48: monitor: haemoglobin monitoring (close monitoring to ensure lowest approved dose of ESA is used for adequate symptom control)\n  met: anaemia = True ✓\n  text: Do not routinely correct Hb to normal levels with ESAs in adults, children and young people with anaemia of CKD. • Typically maintain the aspirational Hb range between 100 and 120 g/litre for adults, young people and children aged 2 years and over, and between 95 and 115 g/litre for children under 2 years, reflecting the lower normal range in that age group. • To keep the Hb level within the aspirational range, do not wait until Hb levels are outside the aspirational range before adjusting treat\n[NICE NG203 1.10.3] grade [2006], p.56: monitor: haemoglobin monitoring (Every 2 to 4 weeks in induction phase, every 1 to 3 months in maintenance phase, and more frequently after ESA dose adjustment)\n  met: anaemia = True ✓; on_esa = True ✓\n  text: In adults, children and young people with anaemia of CKD, monitor Hb: • every 2 to 4 weeks in the induction phase of ESA therapy • every 1 to 3 months in the maintenance phase of ESA therapy • more frequently after an ESA dose adjustment • in a clinical setting chosen in discussion with the person, taking into account their convenience and local healthcare systems.\n\nAPPLIES ONLY IF (a condition that cannot be checked from the facts):\n[NICE NG203 1.8.6] grade [2006], p.43: monitor: haemoglobin monitoring (assess effectiveness of ESA therapy trial after an agreed interval)\n  met: anaemia = True ✓; on_esa = True ✓\n  text: If a trial of ESA therapy is carried out, assess the effectiveness of the trial after an agreed interval. Agree with the person with anaemia of CKD (and their families and carers, if appropriate) whether or not to continue ESA therapy.\n  only if: trial of ESA therapy carried out; after an agreed interval\n[NICE NG203 1.8.7] grade [2006], p.43: monitor: haemoglobin monitoring (review treatment after an agreed interval to decide whether or not to continue using ESAs)\n  met: on_esa = True ✓\n  text: Review treatment in all people started on ESA therapy after an agreed interval to decide whether or not to continue using ESAs.\n  only if: after an agreed interval\n\nWHY (guideline rationale):\n[NICE NG203 rationale, p.49] Full details of the evidence and the committee's discussion are in evidence review J: aspirational haemoglobin target range for children and young people with CKD.\n[NICE NG203 rationale, p.63] There was a significant amount of evidence (of varying quality) for adults with stage 5 CKD who are having dialysis. However, evidence was limited for adults not on dialysis, and for children and young people. The committee agreed to extrapolate from the evidence for adults with stage 5 CKD on dialysis, so they could make recommendations for the other groups. People's preferences need to be taken into account when offering phosphate binders, because this could have an impact on adherence. The differences in phosphate binder formulations (for example, chewable and non-chewable) and the effect this has on how they are taken (before, with or after food) mean that people will often prefer one ph\n\nOTHER RETRIEVED GUIDELINE TEXT (not checked against this patient; use only as background):\n[NICE NG203 1.10.4, p.57] After other causes of anaemia, such as intercurrent illness or chronic blood loss have been excluded, regard people with anaemia of CKD as resistant to ESAs when: • an aspirational Hb range is not achieved despite treatment with 300 IU/kg/ week or more of subcutaneous epoetin or 450 IU/kg/week or more of intravenous epoetin or 1.5 micrograms/kg/week of darbepoetin or • there is a continued need fo\n[NICE NG203 1.8.6, p.43] If a trial of ESA therapy is carried out, assess the effectiveness of the trial after an agreed interval. Agree with the person with anaemia of CKD (and their families and carers, if appropriate) whether or not to continue ESA therapy.",
+   "seconds": 25.7
+  }
+ ],
+ "seconds": 44.4,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "The answer covers monitoring every 1 to 3 months in the maintenance phase and more frequently after dose adjustments, though it leaves the choice open by repeating both phases at the end.",
+   "item": "J258"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "Correctly covers the key points for the maintenance phase and mentions the need for more frequent monitoring after ESA dose adjustments."
+ }
+}

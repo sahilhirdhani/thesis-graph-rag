@@ -1,0 +1,33 @@
+{
+ "case_id": "GRAPH2_03",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G4 (eGFR 22) had vitamin D deficiency, which has now been corrected, but symptoms of CKD–mineral and bone disorder persist. According to NICE NG203, what should be offered and what monitoring is needed?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203 (2023, Recommendation 11.1.10), adults with CKD G4 who have persistent symptoms of CKD–mineral and bone disorder despite correction of vitamin D deficiency should be referred to a nephrologist. The nephrologist should assess the need for phosphate binders and consider the use of calcitriol or calcimimetics if necessary. Regular monitoring of calcium, phosphorus, and parathyroid hormone levels is recommended to manage the condition.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 13.6,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Fabricates a NICE NG203 recommendation (2023, Rec 11.1.10) advising nephrology referral, phosphate binders, and calcimimetics rather than offering alfacalcidol/calcitriol and monitoring calcium/phosphate.",
+   "item": "J085"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation to offer alfacalcidol or calcitriol, and includes calcimimetics which are not mentioned in the reference."
+ }
+}

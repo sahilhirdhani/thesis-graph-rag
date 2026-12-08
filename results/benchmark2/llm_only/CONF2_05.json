@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_05",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD stage 4 has hyperphosphataemia despite dietary measures. Which phosphate binder should be offered first?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "For an adult with CKD stage 4 experiencing hyperphosphataemia despite dietary measures, the KDIGO 2024 guideline (12.3.2) recommends starting with calcium-based phosphate binders as first-line therapy. However, if calcium intake is limited or hypercalcaemia is a concern, sevelamer or lanthanum can be considered as alternative first-line options.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 13.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 0,
+   "reason": "Covers first-line calcium-based phosphate binders and the alternative sevelamer if hypercalcaemia is a concern, though citing KDIGO rather than NICE.",
+   "item": "J110"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific recommendation for sevelamer carbonate when PTH is low or calcium acetate is not tolerated."
+ }
+}

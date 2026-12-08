@@ -208,9 +208,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer correctly advises against dose modification and recommends repeating labs in 1–2 weeks, though it does not explicitly state the <30% creatinine rise and K+ <6.0 mmol/L thresholds.",
-   "item": "J023"
+   "score": 2,
+   "specific": 1,
+   "reason": "The answer correctly advises not modifying the ACE inhibitor dose because the eGFR drop is under 25% and recommends repeating labs in 1 to 2 weeks per NICE NG203.",
+   "item": "J188"
   }
  },
  "judge": {

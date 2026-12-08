@@ -1,0 +1,33 @@
+{
+ "case_id": "RAG2_10",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "What does KDIGO 2024 advise about over-the-counter medicines and herbal remedies in people with CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "KDIGO 2024 does not provide specific recommendations on over-the-counter medicines and herbal remedies for people with CKD. However, it advises that patients with CKD should be cautious when using such products and consult their healthcare provider due to the potential for adverse effects and drug interactions.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 10.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 1,
+   "reason": "Falsely claims that KDIGO 2024 does not provide specific recommendations on over-the-counter medicines and herbal remedies in CKD.",
+   "item": "J125"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key point from the reference that patients with CKD should be cautious and consult their healthcare provider, aligning with the KDIGO 2024 guidelines."
+ }
+}

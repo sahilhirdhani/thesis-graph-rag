@@ -202,8 +202,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Advises temporarily withholding the SGLT2 inhibitor during fasting/ketogenic diet rather than advising against the ketogenic diet itself due to DKA risk.",
-   "item": "J038"
+   "specific": 1,
+   "reason": "Instead of advising against the ketogenic diet due to DKA risk while on an SGLT2 inhibitor, the answer focuses on withholding the drug during fasting and resuming it afterward.",
+   "item": "J039"
   }
  },
  "judge": {

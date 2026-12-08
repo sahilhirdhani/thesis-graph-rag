@@ -1,0 +1,33 @@
+{
+ "case_id": "RAG2_09",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "According to ADA 2025, how often should UACR and eGFR be monitored in people with established CKD?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the ADA Standards of Care 2025 (Section 11), UACR and eGFR should be monitored at least annually in people with established CKD. More frequent monitoring may be necessary based on the stage of CKD and other clinical factors.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.8,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer states monitoring should occur at least annually and more frequently depending on CKD stage, but misses the specific ADA 2025 frequency range of 1 to 4 times per year.",
+   "item": "J177"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly states the frequency and acknowledges variability based on CKD stage, matching the reference."
+ }
+}

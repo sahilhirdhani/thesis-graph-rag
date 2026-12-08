@@ -1,0 +1,33 @@
+{
+ "case_id": "CONF2_01",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "An adult with CKD G2 is starting a new long-term medicine. Does kidney function need closer monitoring because of it?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to the NICE NG203 guideline, for adults with chronic kidney disease (CKD) stage G2, it is recommended to monitor kidney function more closely when starting new long-term medicines. This is to ensure that the medication does not further impair kidney function.",
+ "insufficient_evidence": false,
+ "sources": [],
+ "trace": "",
+ "seconds": 10.0,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 1,
+   "specific": 1,
+   "reason": "The answer vaguely recommends closer kidney function monitoring when starting any new long-term medicine in CKD G2, missing the distinction that extra monitoring is only needed for specific nephrotoxic or narrow-therapeutic-index drugs like calcineurin inhibitors, lithium, or long-term NSAIDs.",
+   "item": "J176"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses specifying which medicines require closer monitoring and the exact frequency."
+ }
+}

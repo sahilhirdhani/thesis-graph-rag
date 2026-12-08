@@ -583,8 +583,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 2,
-   "reason": "The answer correctly advises against using standard dipstick tests for proteinuria/albuminuria screening and recommends quantitative laboratory ACR testing instead.",
-   "item": "J049"
+   "specific": 1,
+   "reason": "Accurately advises against using a standard dipstick test for proteinuria/albuminuria screening and recommends quantitative laboratory ACR measurement instead.",
+   "item": "J004"
   }
  },
  "judge": {

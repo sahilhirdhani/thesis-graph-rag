@@ -5,8 +5,8 @@
   "citation_recall": 0.0,
   "both_sides": 0.296,
   "abstain_ok": 0.667,
-  "judge_mean": 0.458,
-  "judge_correct(2)": 0.125,
+  "judge_mean": 0.375,
+  "judge_correct(2)": 0.104,
   "by_category": {
    "abstain_insufficient_evidence": {
     "runs": 1,
@@ -17,14 +17,14 @@
    "discrepancy_clarification": {
     "runs": 27,
     "citation_recall": 0.0,
-    "judge_mean": 0.407,
-    "judge_per_case": 0.407
+    "judge_mean": 0.222,
+    "judge_per_case": 0.222
    },
    "multihop_graphrag": {
     "runs": 10,
     "citation_recall": 0.0,
-    "judge_mean": 0.4,
-    "judge_per_case": 0.4
+    "judge_mean": 0.5,
+    "judge_per_case": 0.5
    },
    "standard_rag": {
     "runs": 10,
@@ -33,12 +33,12 @@
     "judge_per_case": 0.5
    }
   },
-  "judge_per_case": 0.458,
-  "judge_per_case_correct": 0.125,
-  "judge_per_case_needs_clarification": 0.407,
-  "judge_per_case_no_clarification": 0.524,
+  "judge_per_case": 0.375,
+  "judge_per_case_correct": 0.104,
+  "judge_per_case_needs_clarification": 0.222,
+  "judge_per_case_no_clarification": 0.571,
   "case_scores": {
-   "CONF_01": 1.0,
+   "CONF_01": 0.0,
    "CONF_02": 0.0,
    "CONF_03": 0.0,
    "CONF_04": 0.0,
@@ -47,20 +47,20 @@
    "CONF_07": 0.0,
    "CONF_08": 1.0,
    "CONF_09": 0.0,
-   "CONF_10": 2.0,
+   "CONF_10": 1.0,
    "CONF_11": 0.0,
    "CONF_12": 0.0,
    "CONF_13": 1.0,
    "CONF_14": 0.0,
    "CONF_15": 0.0,
-   "CONF_16": 1.0,
+   "CONF_16": 0.0,
    "CONF_17": 0.0,
-   "CONF_18": 1.0,
+   "CONF_18": 0.0,
    "CONF_19": 0.0,
    "CONF_20": 0.0,
    "CONF_21": 0.0,
    "CONF_22": 1.0,
-   "CONF_23": 1.0,
+   "CONF_23": 0.0,
    "CONF_24": 0.0,
    "CONF_25": 0.0,
    "CONF_26": 0.0,
@@ -70,7 +70,7 @@
    "GRAPH_02": 0.0,
    "GRAPH_03": 0.0,
    "GRAPH_04": 0.0,
-   "GRAPH_05": 0.0,
+   "GRAPH_05": 1.0,
    "GRAPH_06": 0.0,
    "GRAPH_07": 2.0,
    "GRAPH_08": 0.0,
@@ -86,7 +86,9 @@
    "RAG_08": 1.0,
    "RAG_09": 0.0,
    "RAG_10": 0.0
-  }
+  },
+  "specific_needs_clarification": 0.333,
+  "specific_correct_needs_clarification": 0.0
  },
  "rag": {
   "runs": 48,
@@ -94,7 +96,7 @@
   "citation_recall": 0.57,
   "both_sides": 0.185,
   "abstain_ok": 0.458,
-  "judge_mean": 0.854,
+  "judge_mean": 0.833,
   "judge_correct(2)": 0.271,
   "by_category": {
    "abstain_insufficient_evidence": {
@@ -106,8 +108,8 @@
    "discrepancy_clarification": {
     "runs": 27,
     "citation_recall": 0.5,
-    "judge_mean": 0.556,
-    "judge_per_case": 0.556
+    "judge_mean": 0.481,
+    "judge_per_case": 0.481
    },
    "multihop_graphrag": {
     "runs": 10,
@@ -118,34 +120,34 @@
    "standard_rag": {
     "runs": 10,
     "citation_recall": 1.0,
-    "judge_mean": 1.6,
-    "judge_per_case": 1.6
+    "judge_mean": 1.7,
+    "judge_per_case": 1.7
    }
   },
-  "judge_per_case": 0.854,
+  "judge_per_case": 0.833,
   "judge_per_case_correct": 0.271,
-  "judge_per_case_needs_clarification": 0.556,
-  "judge_per_case_no_clarification": 1.238,
+  "judge_per_case_needs_clarification": 0.481,
+  "judge_per_case_no_clarification": 1.286,
   "case_scores": {
    "CONF_01": 1.0,
    "CONF_02": 1.0,
    "CONF_03": 0.0,
-   "CONF_04": 1.0,
+   "CONF_04": 0.0,
    "CONF_05": 0.0,
    "CONF_06": 0.0,
    "CONF_07": 2.0,
    "CONF_08": 0.0,
    "CONF_09": 0.0,
-   "CONF_10": 0.0,
+   "CONF_10": 1.0,
    "CONF_11": 0.0,
    "CONF_12": 0.0,
    "CONF_13": 0.0,
    "CONF_14": 1.0,
-   "CONF_15": 1.0,
+   "CONF_15": 0.0,
    "CONF_16": 2.0,
    "CONF_17": 1.0,
    "CONF_18": 0.0,
-   "CONF_19": 1.0,
+   "CONF_19": 0.0,
    "CONF_20": 0.0,
    "CONF_21": 0.0,
    "CONF_22": 2.0,
@@ -168,14 +170,16 @@
    "RAG_01": 2.0,
    "RAG_02": 2.0,
    "RAG_03": 2.0,
-   "RAG_04": 1.0,
+   "RAG_04": 2.0,
    "RAG_05": 2.0,
    "RAG_06": 1.0,
-   "RAG_07": 2.0,
+   "RAG_07": 1.0,
    "RAG_08": 2.0,
    "RAG_09": 2.0,
-   "RAG_10": 0.0
-  }
+   "RAG_10": 1.0
+  },
+  "specific_needs_clarification": 0.222,
+  "specific_correct_needs_clarification": 0.074
  },
  "no_ask": {
   "runs": 48,
@@ -183,8 +187,8 @@
   "citation_recall": 0.895,
   "both_sides": 0.556,
   "abstain_ok": 0.958,
-  "judge_mean": 1.354,
-  "judge_correct(2)": 0.5,
+  "judge_mean": 1.188,
+  "judge_correct(2)": 0.396,
   "by_category": {
    "abstain_insufficient_evidence": {
     "runs": 1,
@@ -195,32 +199,32 @@
    "discrepancy_clarification": {
     "runs": 27,
     "citation_recall": 0.833,
-    "judge_mean": 1.222,
-    "judge_per_case": 1.222
+    "judge_mean": 1.074,
+    "judge_per_case": 1.074
    },
    "multihop_graphrag": {
     "runs": 10,
     "citation_recall": 1.0,
-    "judge_mean": 1.1,
-    "judge_per_case": 1.1
+    "judge_mean": 0.8,
+    "judge_per_case": 0.8
    },
    "standard_rag": {
     "runs": 10,
     "citation_recall": 1.0,
-    "judge_mean": 1.9,
-    "judge_per_case": 1.9
+    "judge_mean": 1.8,
+    "judge_per_case": 1.8
    }
   },
-  "judge_per_case": 1.354,
-  "judge_per_case_correct": 0.5,
-  "judge_per_case_needs_clarification": 1.222,
-  "judge_per_case_no_clarification": 1.524,
+  "judge_per_case": 1.188,
+  "judge_per_case_correct": 0.396,
+  "judge_per_case_needs_clarification": 1.074,
+  "judge_per_case_no_clarification": 1.333,
   "case_scores": {
    "CONF_01": 1.0,
    "CONF_02": 1.0,
    "CONF_03": 1.0,
    "CONF_04": 0.0,
-   "CONF_05": 2.0,
+   "CONF_05": 1.0,
    "CONF_06": 2.0,
    "CONF_07": 2.0,
    "CONF_08": 0.0,
@@ -230,14 +234,14 @@
    "CONF_12": 2.0,
    "CONF_13": 1.0,
    "CONF_14": 2.0,
-   "CONF_15": 2.0,
-   "CONF_16": 1.0,
+   "CONF_15": 1.0,
+   "CONF_16": 2.0,
    "CONF_17": 1.0,
-   "CONF_18": 2.0,
+   "CONF_18": 1.0,
    "CONF_19": 1.0,
-   "CONF_20": 1.0,
+   "CONF_20": 0.0,
    "CONF_21": 1.0,
-   "CONF_22": 2.0,
+   "CONF_22": 1.0,
    "CONF_23": 1.0,
    "CONF_24": 1.0,
    "CONF_25": 1.0,
@@ -252,8 +256,8 @@
    "GRAPH_06": 0.0,
    "GRAPH_07": 1.0,
    "GRAPH_08": 2.0,
-   "GRAPH_09": 2.0,
-   "GRAPH_10": 1.0,
+   "GRAPH_09": 0.0,
+   "GRAPH_10": 0.0,
    "RAG_01": 1.0,
    "RAG_02": 2.0,
    "RAG_03": 2.0,
@@ -262,18 +266,20 @@
    "RAG_06": 2.0,
    "RAG_07": 2.0,
    "RAG_08": 2.0,
-   "RAG_09": 2.0,
+   "RAG_09": 1.0,
    "RAG_10": 2.0
-  }
+  },
+  "specific_needs_clarification": 0.481,
+  "specific_correct_needs_clarification": 0.185
  },
  "ours": {
-  "runs": 86,
-  "cases": 48,
-  "citation_recall": 0.87,
+  "runs": 85,
+  "cases": 47,
+  "citation_recall": 0.869,
   "both_sides": 0.341,
-  "abstain_ok": 0.814,
-  "judge_mean": 1.291,
-  "judge_correct(2)": 0.5,
+  "abstain_ok": 0.812,
+  "judge_mean": 1.306,
+  "judge_correct(2)": 0.518,
   "by_category": {
    "abstain_insufficient_evidence": {
     "runs": 1,
@@ -284,43 +290,43 @@
    "discrepancy_clarification": {
     "runs": 50,
     "citation_recall": 0.79,
-    "judge_mean": 1.24,
-    "judge_per_case": 1.259
+    "judge_mean": 1.26,
+    "judge_per_case": 1.284
    },
    "multihop_graphrag": {
     "runs": 25,
     "citation_recall": 1.0,
     "judge_mean": 1.16,
-    "judge_per_case": 1.0
+    "judge_per_case": 0.8
    },
    "standard_rag": {
-    "runs": 10,
+    "runs": 9,
     "citation_recall": 1.0,
-    "judge_mean": 1.8,
-    "judge_per_case": 1.8
+    "judge_mean": 1.889,
+    "judge_per_case": 1.889
    }
   },
-  "judge_per_case": 1.333,
-  "judge_per_case_correct": 0.417,
-  "judge_per_case_needs_clarification": 1.259,
-  "judge_per_case_no_clarification": 1.429,
+  "judge_per_case": 1.312,
+  "judge_per_case_correct": 0.426,
+  "judge_per_case_needs_clarification": 1.284,
+  "judge_per_case_no_clarification": 1.35,
   "case_scores": {
-   "CONF_01": 0.5,
-   "CONF_02": 1.0,
+   "CONF_01": 1.0,
+   "CONF_02": 0.667,
    "CONF_03": 1.333,
-   "CONF_04": 2.0,
+   "CONF_04": 1.5,
    "CONF_05": 1.5,
    "CONF_06": 2.0,
    "CONF_07": 2.0,
    "CONF_08": 1.667,
    "CONF_09": 2.0,
    "CONF_10": 1.5,
-   "CONF_11": 1.5,
+   "CONF_11": 2.0,
    "CONF_12": 1.5,
    "CONF_13": 0.5,
-   "CONF_14": 1.5,
+   "CONF_14": 1.0,
    "CONF_15": 2.0,
-   "CONF_16": 0.0,
+   "CONF_16": 0.5,
    "CONF_17": 2.0,
    "CONF_18": 2.0,
    "CONF_19": 0.5,
@@ -329,21 +335,20 @@
    "CONF_22": 1.0,
    "CONF_23": 1.0,
    "CONF_24": 1.0,
-   "CONF_25": 1.0,
+   "CONF_25": 1.5,
    "CONF_26": 0.0,
    "CONF_27": 1.0,
    "CONF_28": 2.0,
    "GRAPH_01": 2.0,
    "GRAPH_02": 0.0,
-   "GRAPH_03": 1.0,
+   "GRAPH_03": 0.0,
    "GRAPH_04": 2.0,
    "GRAPH_05": 1.0,
    "GRAPH_06": 0.0,
    "GRAPH_07": 1.0,
    "GRAPH_08": 2.0,
-   "GRAPH_09": 1.0,
+   "GRAPH_09": 0.0,
    "GRAPH_10": 0.0,
-   "RAG_01": 1.0,
    "RAG_02": 2.0,
    "RAG_03": 2.0,
    "RAG_04": 2.0,
@@ -354,23 +359,25 @@
    "RAG_09": 2.0,
    "RAG_10": 2.0
   },
-  "judge_case_branches": 1.24,
-  "judge_simulated_answers": 1.278,
+  "specific_needs_clarification": 0.716,
+  "specific_correct_needs_clarification": 0.475,
+  "judge_case_branches": 1.26,
+  "judge_simulated_answers": 1.333,
   "runs_simulated_answers": 18,
   "asked_when_needed": 0.741,
-  "unnecessary_ask": 0.143,
+  "unnecessary_ask": 0.15,
   "factor_recall": 0.34,
   "factor_precision": 0.5,
   "question_similarity": 0.682,
-  "mean_questions": 1.058
+  "mean_questions": 1.071
  },
  "_judge": {
   "source": "gemini-4-hydrogen",
   "agreement_with_qwen": {
-   "runs": 230,
-   "exact_agreement": 0.491,
-   "cohen_kappa": 0.241,
-   "qwen_scores_higher": 0.387
+   "runs": 229,
+   "exact_agreement": 0.48,
+   "cohen_kappa": 0.238,
+   "qwen_scores_higher": 0.424
   }
  }
 }

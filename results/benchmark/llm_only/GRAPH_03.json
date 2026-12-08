@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Incorrectly recommends modifying the ACE inhibitor dose and gives the wrong repeat lab timeframe of 2–4 weeks instead of 1–2 weeks.",
-   "item": "J149"
+   "specific": 1,
+   "reason": "The answer contradicts NICE NG203 by recommending dose modification and repeat labs in 2–4 weeks rather than keeping the dose unchanged and rechecking in 1–2 weeks.",
+   "item": "J070"
   }
  },
  "judge": {

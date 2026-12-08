@@ -97,8 +97,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 0,
-   "reason": "Correctly notes the 50% gliclazide dose reduction, but wrongly states that renal function should be re-checked early when routine early reassessment is not required.",
-   "item": "J067"
+   "specific": 1,
+   "reason": "While it correctly recommends reducing gliclazide by 50%, it contradicts UKKA 2023 by stating that renal function should be re-checked early rather than noting routine early reassessment is not required.",
+   "item": "J098"
   }
  },
  "judge": {

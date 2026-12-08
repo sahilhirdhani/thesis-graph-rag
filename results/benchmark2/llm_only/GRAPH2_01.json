@@ -1,0 +1,33 @@
+{
+ "case_id": "GRAPH2_01",
+ "system": "llm_only",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "A 58-year-old had stage 3 acute kidney injury 6 months ago; his eGFR has returned to baseline. According to NICE NG203, does he need follow-up for CKD, for how long, and with which tests?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203, there is no specific recommendation for follow-up of patients with a history of acute kidney injury (AKI) who have returned to baseline eGFR. However, the general guidance is to monitor for any signs of deterioration in kidney function. Follow-up may be considered based on clinical judgment and local guidelines.",
+ "insufficient_evidence": true,
+ "sources": [],
+ "trace": "",
+ "seconds": 9.3,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 0,
+   "specific": 0,
+   "reason": "It falsely states NICE NG203 has no specific follow-up recommendation after AKI recovery, missing the mandatory >= 3-year monitoring with eGFR and ACR.",
+   "item": "J043"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 1,
+  "reason": "Misses the specific follow-up duration and tests recommended by NICE."
+ }
+}

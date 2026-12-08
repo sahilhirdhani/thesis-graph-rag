@@ -1,0 +1,48 @@
+{
+ "case_id": "RAG2_02",
+ "system": "rag",
+ "model": "qwen2.5:7b",
+ "status": "ok",
+ "query": "Per NICE NG203, how should a first eGFR result below 60 ml/min/1.73 m² in an adult who has never been tested before be confirmed?",
+ "branch": null,
+ "branch_source": null,
+ "simulated_reply": null,
+ "turns": [],
+ "facts": {},
+ "log": [],
+ "type": "answer",
+ "answer": "According to NICE NG203 [NICE NG203 1.1.8, p.8], a first eGFR result below 60 ml/min/1.73 m² in an adult who has never been tested before should be confirmed by repeating the test within 2 weeks, allowing for biological and analytical variability of serum creatinine (±5%) when interpreting changes in eGFR.",
+ "insufficient_evidence": false,
+ "sources": [
+  "NICE NG203 1.1.5, p.8",
+  "NICE NG203 1.1.8, p.8",
+  "NICE NG203 1.1.7, p.8",
+  "KDIGO 2024 PP1.2.3.5, p.38",
+  "ADA 2024 rationale, p.8",
+  "KDIGO 2024 rationale, p.68"
+ ],
+ "trace": "",
+ "retrieved": [
+  "nice_ng203:1.1.5",
+  "nice_ng203:1.1.8",
+  "nice_ng203:1.1.7",
+  "kdigo_2024:PP1.2.3.5",
+  "ada_2024:c0030",
+  "kdigo_2024:c0062"
+ ],
+ "seconds": 13.2,
+ "judge_external": {
+  "gemini-4-hydrogen": {
+   "model": "gemini-4-hydrogen",
+   "score": 2,
+   "specific": 1,
+   "reason": "Accurately states that the test should be repeated within 2 weeks while accounting for ±5% biological and analytical variability of serum creatinine.",
+   "item": "J103"
+  }
+ },
+ "judge": {
+  "model": "qwen2.5:7b",
+  "score": 2,
+  "reason": "The answer correctly covers the key points from the reference, including the need for a repeat test within 2 weeks and the consideration of variability."
+ }
+}

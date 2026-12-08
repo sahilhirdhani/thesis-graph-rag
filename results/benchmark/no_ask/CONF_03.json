@@ -125,8 +125,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Covers UKKA considering initiation at eGFR <20 and KDIGO continuing if already initiated, though it omits the dialysis/transplant exclusion and is slightly contradictory at the end.",
-   "item": "J157"
+   "specific": 0,
+   "reason": "The answer partially covers continuation if already on an SGLT2i and UKKA's consideration of initiation at eGFR <20, but fails to clearly distinguish treatment-naive vs. already-treated vs. dialysis/transplant scenarios and inaccurately states no guidelines recommend initiation.",
+   "item": "J021"
   }
  },
  "judge": {

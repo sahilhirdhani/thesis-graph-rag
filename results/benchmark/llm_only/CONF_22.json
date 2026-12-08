@@ -20,8 +20,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "The answer correctly notes that NICE supports low-dose aspirin for secondary prevention in CKD with established cardiovascular disease, but omits KDIGO, bleeding risk monitoring, and the distinction for patients without established CVD.",
-   "item": "J242"
+   "specific": 0,
+   "reason": "Covers the established CVD situation supporting low-dose aspirin, though it omits the non-CVD situation and antiplatelet bleeding risk caveats.",
+   "item": "J219"
   }
  },
  "judge": {

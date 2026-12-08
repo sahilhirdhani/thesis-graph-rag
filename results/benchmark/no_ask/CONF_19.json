@@ -125,8 +125,9 @@
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
    "score": 1,
-   "reason": "Correctly recommends withholding the SGLT2 inhibitor during intermittent fasting in CKD, though it omits the ketogenic diet warning and checking ketones if unwell.",
-   "item": "J101"
+   "specific": 1,
+   "reason": "The answer correctly advises temporarily withholding the SGLT2 inhibitor during fasting, but fails to address the low-carb/ketogenic diet part of the question and the risk of DKA.",
+   "item": "J047"
   }
  },
  "judge": {

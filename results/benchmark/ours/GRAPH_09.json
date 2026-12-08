@@ -92,9 +92,10 @@
  "judge_external": {
   "gemini-4-hydrogen": {
    "model": "gemini-4-hydrogen",
-   "score": 1,
-   "reason": "The answer correctly notes avoiding low- or very low-protein diets in metabolically unstable patients and avoiding protein intake >1.3 g/kg/day, though its opening sentence contradicts itself before clarifying the metabolic instability condition and misses older adults with frailty/sarcopenia.",
-   "item": "J050"
+   "score": 0,
+   "specific": 0,
+   "reason": "Contradicts itself in the opening sentence by stating an adult with CKD and proteinuria should avoid a low-protein diet.",
+   "item": "J160"
   }
  },
  "judge": {
