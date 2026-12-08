@@ -47,8 +47,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src" / d) for d in ("eval", "engine", "ingest", "kg")]
-from run_benchmark import CASE_FILES, SYSTEMS  # type:ignore
-from score_answers import JUDGE_SYSTEM, reference  # type:ignore
+from run_benchmark import CASE_FILES, SYSTEMS  # noqa: E402
+from score_answers import JUDGE_SYSTEM, reference  # noqa: E402
 
 OUT = ROOT / "data" / "eval" / "judge"
 SEED = 20261207
@@ -57,8 +57,14 @@ FORMAT = """
 You will grade {n} answers below, each independently, with the rubric above. The answers come from
 different systems in random order; judge each on its own.
 
+Also mark "specific" for each answer (independent of the score):
+  1 = the answer tells the clinician what to do for THIS patient as one recommendation (it may cite
+      several guidelines that agree, or add a caveat);
+  0 = the answer leaves the decision open: "if the patient has X do A, otherwise B", only lists
+      options or guideline positions without concluding, or declines to answer.
+
 Reply with ONLY a JSON array, one object per item, in the same order:
-[{{"id": "J001", "score": 0|1|2, "reason": "<one sentence>"}}, ...]
+[{{"id": "J001", "score": 0|1|2, "specific": 0|1, "reason": "<one sentence>"}}, ...]
 No text before or after the JSON.
 """
 
@@ -68,7 +74,10 @@ def _runs(cases_name: str) -> list[tuple[Path, dict]]:
     out = []
     for s in SYSTEMS:
         for p in sorted((root / s).glob("*.json")) if (root / s).exists() else []:
-            r = json.loads(p.read_text(encoding="utf-8"))
+            try:
+                r = json.loads(p.read_text(encoding="utf-8"))
+            except (json.JSONDecodeError, OSError):   # being written by a running benchmark: skip for now
+                continue
             if r.get("status") == "ok":
                 out.append((p, r))
     return out
@@ -129,7 +138,9 @@ def do_import(cases_name: str, name: str) -> None:
     for jid, it in got.items():
         p = ROOT / key[jid]
         r = json.loads(p.read_text(encoding="utf-8"))
+        spec = it.get("specific")
         r.setdefault("judge_external", {})[name] = {"model": name, "score": int(it["score"]),
+                                                   "specific": int(spec) if spec in (0, 1, "0", "1") else None,
                                                    "reason": it.get("reason", ""), "item": jid}
         p.write_text(json.dumps(r, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     missing = sorted(set(key) - set(got))

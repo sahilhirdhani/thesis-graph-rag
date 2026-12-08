@@ -14,6 +14,10 @@ Per run (results/<cases>/<system>/*.json):
     citation_recall     share of the case's gold passages cited (guideline name + section number
                         found in the answer or its source list; passages without a section number
                         such as "Table 2 footnote a" are not scored)
+    specific            (external judge) the answer gives one recommendation for this patient rather than
+                        leaving it open; "specific and correct" = specific AND score 2. Reported for cases
+                        that need clarification. Added before benchmark2 was graded (exploratory on the
+                        earlier sets, which had already been scored).
     both_sides          discrepancy cases: both guidelines named in the answer. Not scored for a run
                         whose clarifying dialogue settled the disagreement (the user's reply limited
                         the guidelines to one side, e.g. "UK" -> NICE only): then one side is the
@@ -49,8 +53,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "src" / d) for d in ("eval", "engine", "ingest", "kg")]
-from factor_map import score_factors  # type:ignore
-from run_benchmark import CASE_FILES, SYSTEMS  # type:ignore
+from factor_map import score_factors  # noqa: E402
+from run_benchmark import CASE_FILES, SYSTEMS  # noqa: E402
 
 NAMES = {"KDIGO_2024": ["KDIGO"], "NICE_NG203": ["NICE"], "ADA_2025": ["ADA"], "ADA_2024": ["ADA"],
          "UKKA_2023": ["UKKA", "UK Kidney"]}
@@ -73,7 +77,7 @@ def disagreement_resolved(case: dict, run: dict) -> bool:
     facts = run.get("facts") or {}
     if not (facts.get("guideline") or facts.get("jurisdiction")):
         return False
-    import evaluator as E # type:ignore
+    import evaluator as E
     try:
         scope = E.scope_for(facts)
     except KeyError:
@@ -137,7 +141,7 @@ def judge(llm, case: dict, run: dict) -> dict:
 
 class Embedder:
     def __init__(self):
-        from build_index import Retriever # type:ignore
+        from build_index import Retriever
         self.e = Retriever().embedder
 
     def sim(self, a: str, b: str) -> float:
@@ -186,7 +190,11 @@ def score_run(case: dict, run: dict, emb: Embedder | None) -> dict:
     if JUDGE_SOURCE == "qwen":
         row["judge"] = row["judge_qwen"]
     else:                                          # an external judge (external_judge.py)
-        row["judge"] = ((run.get("judge_external") or {}).get(JUDGE_SOURCE) or {}).get("score")
+        ext = (run.get("judge_external") or {}).get(JUDGE_SOURCE) or {}
+        row["judge"] = ext.get("score")
+        row["specific"] = ext.get("specific")             # patient-specific answer? (external judge only)
+        if row["specific"] is not None and row["judge"] is not None:
+            row["specific_correct"] = row["specific"] == 1 and row["judge"] == 2
     return row
 
 
@@ -205,6 +213,12 @@ def judge_agreement(rows: list[dict]) -> dict | None:
     qwen_higher = sum(a > b for a, b in pairs) / n
     return {"runs": n, "exact_agreement": round(po, 3), "cohen_kappa": round(kappa, 3),
             "qwen_scores_higher": round(qwen_higher, 3)}
+
+
+def case_values(rs: list[dict], key: str) -> dict[str, float]:
+    """Like case_scores, for any per-run value (same choice of runs per case)."""
+    tmp = [{**r, "judge": (None if r.get(key) is None else float(r[key]))} for r in rs]
+    return case_scores(tmp)
 
 
 def case_scores(rs: list[dict]) -> dict[str, float]:
@@ -253,6 +267,10 @@ def aggregate(rows: list[dict]) -> dict:
                  judge_per_case_needs_clarification=mean([v for c, v in cs.items() if needs[c]]),
                  judge_per_case_no_clarification=mean([v for c, v in cs.items() if not needs[c]]),
                  case_scores=cs)
+        spec = case_values([r for r in rs if r["requires_clarification"]], "specific")
+        spec_ok = case_values([r for r in rs if r["requires_clarification"]], "specific_correct")
+        s.update(specific_needs_clarification=mean(list(spec.values())) if spec else None,
+                 specific_correct_needs_clarification=mean(list(spec_ok.values())) if spec_ok else None)
         if system == "ours":
             s.update(judge_case_branches=mean([r["judge"] for r in rs if r["branch_source"] == "case"]),
                      judge_simulated_answers=mean([r["judge"] for r in rs if r["branch_source"] == "generated"]),
@@ -295,6 +313,16 @@ def report(summary: dict, rows: list[dict], cases_name: str, runs: dict) -> str:
               "", f"B4 judge on the case's own branches: {fmt(v['judge_case_branches'])}; on simulated answers to its "
                   f"first question incl. 'I don't know' ({v['runs_simulated_answers']} runs): "
                   f"{fmt(v['judge_simulated_answers'])}."]
+    if any(v.get("specific_needs_clarification") is not None for v in summary.values()):
+        L += ["\n## Patient-specific answers (cases that need clarification)\n",
+              "Specific = the answer gives one recommendation for this patient instead of leaving it open "
+              "(\"if X … otherwise …\"); marked by the external judge. Specific and correct = specific AND judge score 2. "
+              "Per case (B4: mean over the case's own branches). A system that cannot ask can only be specific by "
+              "guessing, so this measures what clarification adds, not accuracy (see the judge columns for that).\n",
+              "| System | Specific | Specific and correct |", "|---|---|---|"]
+        for s_, v in summary.items():
+            L.append(f"| {SYSTEM_LABEL[s_]} | {fmt(v.get('specific_needs_clarification'))} | "
+                     f"{fmt(v.get('specific_correct_needs_clarification'))} |")
     cats = sorted({c for v in summary.values() for c in v["by_category"]})
     L += ["\n## By category (judge per case / citation recall)\n", "| System | " + " | ".join(cats) + " |",
           "|---|" + "---|" * len(cats)]
@@ -343,7 +371,7 @@ def main() -> None:
 
     llm = None
     if args.judge:
-        from llm import Ollama # type:ignore
+        from llm import Ollama
         llm = Ollama(args.judge_model)
     emb = None if args.no_similarity else Embedder()
     rows = []
