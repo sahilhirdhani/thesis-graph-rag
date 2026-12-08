@@ -1,0 +1,10 @@
+# NVIDIA GPU for Ollama (Linux with nvidia-container-toolkit, or Windows Docker Desktop with WSL2).
+services:
+  ollama:
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

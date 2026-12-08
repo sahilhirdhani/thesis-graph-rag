@@ -1,0 +1,9 @@
+# Runtime dependencies of the demo app (Streamlit + pipeline). torch is installed separately (CPU build).
+# Pin these to the versions in your working environment, e.g.:
+#   pip freeze | findstr /i "numpy networkx sentence-transformers transformers streamlit python-dotenv"
+numpy
+networkx
+sentence-transformers
+transformers
+python-dotenv
+streamlit

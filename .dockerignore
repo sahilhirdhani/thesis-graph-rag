@@ -1,0 +1,17 @@
+# keep the image small and free of secrets / copyrighted source PDFs / results
+.git
+.gitignore
+.env
+.venv*
+venv
+**/__pycache__
+**/*.pyc
+*.zip
+results/
+data/guidelines/
+data/eval/
+data/gold/
+data/dev/
+data/benchmark*
+*.md
+!src/**/*.md
