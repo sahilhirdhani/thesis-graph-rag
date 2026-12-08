@@ -364,5 +364,155 @@
   "branch": "Stable G3a A3",
   "reply": "The patient is stable G3a A3.",
   "how": "llm"
+ },
+ "CONF2_01 || Calcineurin inhibitor, lithium or long-term NSAID": {
+  "case_id": "CONF2_01",
+  "branch": "Calcineurin inhibitor, lithium or long-term NSAID",
+  "reply": "Closer monitoring of kidney function is needed due to the use of a calcineurin inhibitor.",
+  "how": "llm"
+ },
+ "CONF2_01 || Medicine without nephrotoxicity or a narrow therapeutic window": {
+  "case_id": "CONF2_01",
+  "branch": "Medicine without nephrotoxicity or a narrow therapeutic window",
+  "reply": "The medicine does not have nephrotoxicity or a narrow therapeutic window.",
+  "how": "llm"
+ },
+ "CONF2_02 || CKD G4–G5, age > 65, or weight loss/frailty/poor appetite": {
+  "case_id": "CONF2_02",
+  "branch": "CKD G4–G5, age > 65, or weight loss/frailty/poor appetite",
+  "reply": "The patient has CKD G4–G5, is older than 65, or has weight loss, frailty, or poor appetite.",
+  "how": "llm"
+ },
+ "CONF2_02 || Earlier CKD, age 65 or under, no such symptoms": {
+  "case_id": "CONF2_02",
+  "branch": "Earlier CKD, age 65 or under, no such symptoms",
+  "reply": "The patient with earlier CKD is 65 or under and has no symptoms of malnutrition.",
+  "how": "llm"
+ },
+ "CONF2_03 || International / KDIGO": {
+  "case_id": "CONF2_03",
+  "branch": "International / KDIGO",
+  "reply": "The blood pressure target is based on international/KDIGO guidelines.",
+  "how": "llm"
+ },
+ "CONF2_03 || UK / NICE with ACR >= 70 mg/mmol": {
+  "case_id": "CONF2_03",
+  "branch": "UK / NICE with ACR >= 70 mg/mmol",
+  "reply": "The patient has an ACR of >= 70 mg/mmol.",
+  "how": "llm"
+ },
+ "CONF2_04 || ACR >= 70 mg/mmol": {
+  "case_id": "CONF2_04",
+  "branch": "ACR >= 70 mg/mmol",
+  "reply": "The ACR is >= 70 mg/mmol.",
+  "how": "llm"
+ },
+ "CONF2_04 || ACR 30–70 mg/mmol": {
+  "case_id": "CONF2_04",
+  "branch": "ACR 30–70 mg/mmol",
+  "reply": "The ACR is 30–70 mg/mmol.",
+  "how": "llm"
+ },
+ "CONF2_05 || Normal calcium and PTH": {
+  "case_id": "CONF2_05",
+  "branch": "Normal calcium and PTH",
+  "reply": "The patient's calcium and PTH levels are normal.",
+  "how": "llm"
+ },
+ "CONF2_05 || Hypercalcaemia or low PTH (or calcium acetate not tolerated)": {
+  "case_id": "CONF2_05",
+  "branch": "Hypercalcaemia or low PTH (or calcium acetate not tolerated)",
+  "reply": "The patient has hypercalcaemia or low PTH.",
+  "how": "llm"
+ },
+ "CONF2_06 || Iron deficient": {
+  "case_id": "CONF2_06",
+  "branch": "Iron deficient",
+  "reply": "The patient is iron deficient.",
+  "how": "llm"
+ },
+ "CONF2_06 || Iron replete": {
+  "case_id": "CONF2_06",
+  "branch": "Iron replete",
+  "reply": "The patient is iron replete.",
+  "how": "llm"
+ },
+ "CONF2_07 || Not on dialysis, CKD stage 3–5, no iron deficiency": {
+  "case_id": "CONF2_07",
+  "branch": "Not on dialysis, CKD stage 3–5, no iron deficiency",
+  "reply": "The patient is not on dialysis, has CKD stage 3–5, and does not have iron deficiency.",
+  "how": "llm"
+ },
+ "CONF2_07 || On maintenance dialysis": {
+  "case_id": "CONF2_07",
+  "branch": "On maintenance dialysis",
+  "reply": "The patient is on maintenance dialysis.",
+  "how": "llm"
+ },
+ "CONF2_08 || Induction phase": {
+  "case_id": "CONF2_08",
+  "branch": "Induction phase",
+  "reply": "During the induction phase.",
+  "how": "llm"
+ },
+ "CONF2_08 || Maintenance phase": {
+  "case_id": "CONF2_08",
+  "branch": "Maintenance phase",
+  "reply": "In the maintenance phase.",
+  "how": "llm"
+ },
+ "CONF2_09 || Comorbidities/prognosis clearly negate benefit": {
+  "case_id": "CONF2_09",
+  "branch": "Comorbidities/prognosis clearly negate benefit",
+  "reply": "Comorbidities/prognosis clearly negate benefit.",
+  "how": "llm"
+ },
+ "CONF2_09 || Uncertain": {
+  "case_id": "CONF2_09",
+  "branch": "Uncertain",
+  "reply": "The condition is uncertain.",
+  "how": "llm"
+ },
+ "CONF2_10 || eGFR >= 30": {
+  "case_id": "CONF2_10",
+  "branch": "eGFR >= 30",
+  "reply": "The patient's eGFR is 30 or above.",
+  "how": "llm"
+ },
+ "CONF2_10 || eGFR < 30": {
+  "case_id": "CONF2_10",
+  "branch": "eGFR < 30",
+  "reply": "If eGFR < 30, then serum calcium, phosphate, and parathyroid hormone should be measured.",
+  "how": "llm"
+ },
+ "CONF2_11 || Vitamin D deficient": {
+  "case_id": "CONF2_11",
+  "branch": "Vitamin D deficient",
+  "reply": "The patient is vitamin D deficient.",
+  "how": "llm"
+ },
+ "CONF2_11 || Not deficient": {
+  "case_id": "CONF2_11",
+  "branch": "Not deficient",
+  "reply": "The patient is not deficient in vitamin D.",
+  "how": "llm"
+ },
+ "CONF2_12 || eGFR >= 30": {
+  "case_id": "CONF2_12",
+  "branch": "eGFR >= 30",
+  "reply": "Her eGFR is 30 or above.",
+  "how": "llm"
+ },
+ "CONF2_12 || eGFR < 30": {
+  "case_id": "CONF2_12",
+  "branch": "eGFR < 30",
+  "reply": "Her eGFR is below 30.",
+  "how": "llm"
+ },
+ "CONF2_13 || No avoidable precipitant or urate > 9 mg/dl": {
+  "case_id": "CONF2_13",
+  "branch": "No avoidable precipitant or urate > 9 mg/dl",
+  "reply": "There is no avoidable precipitant and urate is not greater than 9 mg/dl.",
+  "how": "llm"
  }
 }

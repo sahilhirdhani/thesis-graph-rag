@@ -1,17 +1,92 @@
 [
-  {"id": "J061", "score": 1, "reason": "Mentions starting a GLP-1 receptor agonist for glycemic targets, but omits that it should be long-acting and fails to mention prioritizing agents with documented cardiovascular benefits."},
-  {"id": "J062", "score": 0, "reason": "Advises avoiding initiation due to K+ >5.0 mmol/L without addressing the reference's key action to treat the reversible hyperkalemia factors and recheck potassium, nor KDIGO's stance."},
-  {"id": "J063", "score": 2, "reason": "Accurately states that serum creatinine and potassium should be monitored 1–2 weeks after starting the medication and after each dose increase per NICE NG203."},
-  {"id": "J064", "score": 1, "reason": "Correctly recommends a long-acting GLP-1 RA, but omits prioritizing agents with documented cardiovascular benefits and adds an inappropriate suggestion for finerenone despite an ACR of 0 mg/mmol."},
-  {"id": "J065", "score": 1, "reason": "Gives general referral criteria across guidelines, but fails to directly confirm that eGFR < 30 warrants referral under both ADA 2025 and KDIGO 2024."},
-  {"id": "J066", "score": 2, "reason": "Correctly states that serum creatinine and potassium should be monitored within 2–4 weeks of initiating or increasing the dose of an ACEi or ARB per KDIGO 2024."},
-  {"id": "J067", "score": 0, "reason": "Correctly notes the 50% gliclazide dose reduction, but wrongly states that renal function should be re-checked early when routine early reassessment is not required."},
-  {"id": "J068", "score": 1, "reason": "Correctly confirms finerenone can be added and requires regular post-initiation potassium monitoring, but fails to state that serum potassium must be consistently normal at baseline before starting."},
-  {"id": "J069", "score": 1, "reason": "Accurately reflects NICE's recommendation against routine initiation when K+ > 5.0 mmol/L, but omits KDIGO's approach of using potassium-lowering measures to enable RASi."},
-  {"id": "J070", "score": 1, "reason": "Provides KDIGO's 0.8 g/kg/day recommendation, but fails to mention NICE's conflicting guidance or preserve the uncertainty between the two guidelines."},
-  {"id": "J071", "score": 2, "reason": "Correctly notes that an ACEi or ARB is indicated for hypertension despite the low uACR of 10 mg/g, aligning with KDIGO guidance."},
-  {"id": "J072", "score": 1, "reason": "Correctly states that an ACEi/ARB is not recommended for primary prevention, but is vague on screening frequency by citing 1–4 times/year instead of annual screening."},
-  {"id": "J073", "score": 1, "reason": "Correctly recommends a long-acting GLP-1 RA, but wrongly states that drug selection is guided by ACR and potassium rather than documented cardiovascular benefits."},
-  {"id": "J074", "score": 2, "reason": "Accurately identifies the NICE NG203 threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD."},
-  {"id": "J075", "score": 0, "reason": "Fails to answer that the ACE inhibitor is appropriate given she is not pregnant and uses reliable contraception, claiming insufficient evidence instead."}
+{
+"id": "J061",
+"score": 0,
+"specific": 0,
+"reason": "The answer incorrectly claims that ADA 2025 and KDIGO 2024 require a uACR of 25 mg/mmol or more in patients with T2D (they recommend SGLT2i for T2D with CKD regardless of albuminuria when eGFR >=20), and leaves the decision conditional."
+},
+{
+"id": "J062",
+"score": 0,
+"specific": 1,
+"reason": "The answer gets the guidelines backward—stating KDIGO 2024 does not mention cystatin C while NICE NG203 recommends it for muscle mass variations—whereas KDIGO 1C specifically recommends eGFRcr-cys for extremes of muscle mass."
+},
+{
+"id": "J063",
+"score": 0,
+"specific": 0,
+"reason": "The answer falsely claims the guidelines do not address an 18% eGFR drop and 20% creatinine rise or specify a potassium threshold, and fails to state not to modify the ACEi dose."
+},
+{
+"id": "J064",
+"score": 2,
+"specific": 1,
+"reason": "The answer correctly confirms that a nonsteroidal MRA (finerenone) can be added to RASi + SGLT2i given the eGFR and UACR, and specifies checking serum potassium before and after initiation."
+},
+{
+"id": "J065",
+"score": 2,
+"specific": 1,
+"reason": "The answer correctly recommends initiating an SGLT2 inhibitor based on the patient's symptomatic heart failure indication."
+},
+{
+"id": "J066",
+"score": 0,
+"specific": 0,
+"reason": "The answer inaccurately states that the UKKA 2023 guideline does not clearly state the need to reduce other diabetes medications, missing both the no-adjustment rule for non-hypoglycemic agents and the specific reduction thresholds for sulfonylureas and insulin."
+},
+{
+"id": "J067",
+"score": 2,
+"specific": 1,
+"reason": "The answer accurately states the UKKA 2023 recommendation to stop the SGLT2 inhibitor if the patient develops diabetic ketoacidosis."
+},
+{
+"id": "J068",
+"score": 0,
+"specific": 0,
+"reason": "The answer falsely states that NICE NG203 does not recommend initiating SGLT2 inhibitors here and misses the strong recommendation for patients with T2D."
+},
+{
+"id": "J069",
+"score": 2,
+"specific": 1,
+"reason": "The answer accurately states not to modify the ACE inhibitor dose since the eGFR drop is under 25% and advises repeating labs in 1 to 2 weeks."
+},
+{
+"id": "J070",
+"score": 0,
+"specific": 1,
+"reason": "The answer contradicts NICE NG203 by recommending dose modification and repeat labs in 2–4 weeks rather than keeping the dose unchanged and rechecking in 1–2 weeks."
+},
+{
+"id": "J071",
+"score": 0,
+"specific": 1,
+"reason": "The answer fails to recommend reducing the gliclazide dose by 50%, misstates that eGFR 55 falls within 20–45, and ignores UKKA's specific sulfonylurea adjustment guidance."
+},
+{
+"id": "J072",
+"score": 1,
+"specific": 0,
+"reason": "The answer notes that ADPKD is excluded from standard CKD SGLT2i recommendations and leaves it to clinical judgment, but omits the separate symptomatic heart failure indication."
+},
+{
+"id": "J073",
+"score": 0,
+"specific": 0,
+"reason": "The answer ignores the clinician's update that the patient does not have established CVD and instead gives recommendations for secondary prevention in patients with CVD."
+},
+{
+"id": "J074",
+"score": 1,
+"specific": 1,
+"reason": "The answer correctly states that an ACEi or ARB is not recommended for primary prevention here, though it is vague about the annual screening interval."
+},
+{
+"id": "J075",
+"score": 1,
+"specific": 0,
+"reason": "The answer covers no adjustment for non-hypoglycemic drugs and the 20% insulin reduction when HbA1c < 58 and eGFR > 45, but omits the specific 50% dose reduction and thresholds for sulfonylureas."
+}
 ]

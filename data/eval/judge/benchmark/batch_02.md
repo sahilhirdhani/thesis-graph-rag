@@ -11,121 +11,37 @@ Judge content, not style or length.
 You will grade 15 answers below, each independently, with the rubric above. The answers come from
 different systems in random order; judge each on its own.
 
+Also mark "specific" for each answer (independent of the score):
+  1 = the answer tells the clinician what to do for THIS patient as one recommendation (it may cite
+      several guidelines that agree, or add a caveat);
+  0 = the answer leaves the decision open: "if the patient has X do A, otherwise B", only lists
+      options or guideline positions without concluding, or declines to answer.
+
 Reply with ONLY a JSON array, one object per item, in the same order:
-[{"id": "J001", "score": 0|1|2, "reason": "<one sentence>"}, ...]
+[{"id": "J001", "score": 0|1|2, "specific": 0|1, "reason": "<one sentence>"}, ...]
 No text before or after the JSON.
 
 ---
 
 ### J016
-Question: According to KDIGO 2024, at what serum bicarbonate level should pharmacological/dietary treatment for metabolic acidosis be considered?
+Question: A patient with T2D and CKD starts an SGLT2 inhibitor while taking gliclazide (sulfonylurea), with HbA1c 52 mmol/mol and eGFR 55. According to UKKA 2023, what medication adjustment is needed, and does renal function need early re-checking?
 
-Reference answer: Consider treatment when serum bicarbonate is <18 mmol/l in adults.
+Reference answer: Consider reducing the gliclazide dose by 50% (since HbA1c <58 and eGFR >45) to prevent hypoglycemia, and routine early eGFR/K+ reassessment is not required.
 
-Answer to grade: According to KDIGO 2024, pharmacological or dietary treatment for metabolic acidosis should be considered if the patient's serum bicarbonate level is less than 18.0 mmol/L. If the patient's bicarbonate level is not known, treatment should be considered if it falls below this threshold.
+Answer to grade: According to the UK Kidney Association 2023 SGLT2 inhibitor guideline, no specific medication adjustment is required for gliclazide when starting an SGLT2 inhibitor in this scenario. However, renal function should be rechecked within 3-6 months to monitor for any changes, as recommended by the UKKA 2023.
 
 ---
 
 ### J017
-Question: In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?
-The clinician later added: I don't know; no further information is available.
+Question: How should an SGLT2 inhibitor be used in a patient with CKD who has polycystic kidney disease (ADPKD)?
 
-Reference answer: Do not modify the ACEi dose (eGFR drop <25% and creatinine rise <30%). Measurements are repeated 1–2 weeks after starting/dose increase (and K+ <6.0).
+Reference answer: ADPKD without HF: Excluded from UKKA 1A trial-based recommendation; evidence uncertainty in ADPKD. | ADPKD + symptomatic HF: HF indication applies separately.
 
-Answer to grade: Insufficient evidence is available to determine whether the patient has diabetes or the type of diabetes, which is necessary to decide whether to modify the ACE inhibitor dose. If the patient has diabetes, the recommendation is to not change the ACE inhibitor dose as long as the eGFR drop is less than 25%. If the patient does not have diabetes, the recommendation is to monitor the potassium and eGFR in 1 to 2 weeks. Repeat labs should be checked in 1 to 2 weeks to monitor the eGFR and serum creatinine.
+Answer to grade: The provided guidelines do not specifically address the use of SGLT2 inhibitors in patients with polycystic kidney disease (ADPKD). The guidelines focus on the use of SGLT2 inhibitors in patients with type 2 diabetes and CKD, but do not provide specific recommendations for patients with ADPKD.
 
 ---
 
 ### J018
-Question: A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?
-The clinician later added: I don't know; no further information is available.
-
-Reference answer: Add a long-acting GLP-1 RA (Rec 3.9.1, 1B), prioritizing agents with documented cardiovascular benefits (PP 3.9.1).
-
-Answer to grade: Based on the available evidence, the KDIGO 2024 guideline recommends starting or offering a GLP-1 receptor agonist (long-acting, if the individualized glycemic target is not achieved) [KDIGO 2024 R3.9.1] for this patient. Additionally, the guideline suggests starting or offering an SGLT2 inhibitor [KDIGO 2024 R3.7.1] if the patient's urine albumin-to-creatinine ratio (ACR) is not known to be above 22.62 mg/mmol. However, the patient's ACR is unknown, and the decision on whether to start an SGLT2 inhibitor depends on this value. The guideline does not recommend starting or offering an ACE inhibitor or ARB due to the patient's diabetes status.
-
----
-
-### J019
-Question: According to KDIGO 2024, when should a 5-year vs 2-year kidney failure risk equation threshold trigger nephrology referral vs multidisciplinary care vs KRT modality education?
-
-Reference answer: 5-year risk 3%–5% -> nephrology referral; 2-year risk >10% -> multidisciplinary care; 2-year risk >40% -> KRT modality education, vascular access planning, or transplant referral.
-
-Answer to grade: According to KDIGO 2024, if the 5-year kidney failure risk is 3%–5%, the patient should be referred for nephrology services [KDIGO 2024 PP2.2.1]. If the 2-year kidney failure risk is >10%, multidisciplinary care should be enabled [KDIGO 2024 PP5.3.1]. If the 2-year kidney failure risk is >40%, preparation for kidney replacement therapy, including modality education and timing of KRT preparation, should be considered [KDIGO 2024 PP2.2.2, PP5.4.3, PP5.4.4, PP5.4.5]. If the patient has symptoms or signs attributable to kidney failure, dialysis should be initiated [KDIGO 2024 PP5.4.2].
-
----
-
-### J020
-Question: Should an adult with CKD and an eGFR of 18 mL/min/1.73m2 be initiated on an SGLT2 inhibitor?
-The clinician later added: The patient is already on an SGLT2 inhibitor and not on dialysis.
-
-Reference answer: UKKA (p.4) and KDIGO allow continuation until dialysis/transplant.
-
-Answer to grade: The patient, who is already on an SGLT2 inhibitor and not on dialysis, should continue the SGLT2 inhibitor according to the UKKA 2023 and KDIGO 2024 guidelines. The UKKA 2023 implementation.people_with_or_without_dm_excluding_type_1.4 (1A) recommends continuing the SGLT2 inhibitor until the need for dialysis or kidney transplantation arises, and the KDIGO 2024 PP3.7.1 (n/a) suggests continuing the SGLT2 inhibitor unless it is not tolerated or kidney replacement therapy (KRT) is initiated. Since the patient is not on dialysis, these guidelines support the continuation of the SGLT2 inhibitor.
-
----
-
-### J021
-Question: An adult with CKD and hypertension asks what systolic blood pressure target to aim for.
-The clinician later added: The patient's ACR is less than 70 and there is no frailty.
-
-Reference answer: NICE targets <140 mmHg (120–139); KDIGO suggests <120 mmHg (explain evidence/benefit-risk difference).
-
-Answer to grade: Given the patient's ACR < 70 mg/mmol and no frailty, the ADA 2025 guideline recommends aiming for a blood pressure target of <130/80 mmHg to reduce the risk or slow the progression of CKD and reduce cardiovascular risk. However, the NICE NG203 guideline suggests a target of clinic SBP < 140 (120-139) mmHg. The KDIGO 2024 guideline also recommends a target of SBP < 120 mmHg when tolerated. Since the patient's ACR is < 70 mg/mmol, the ADA 2025 and NICE NG203 guidelines apply, with the ADA 2025 guideline taking precedence due to its higher level of evidence. If the patient is managed under UK, US, or international practice, the target should be <130/80 mmHg as per the ADA 2025 guideline.
-
----
-
-### J022
-Question: In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?
-The clinician later added: The patient does not have diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 31.9 mg/mmol.
-
-Reference answer: Do not modify the ACEi dose (eGFR drop <25% and creatinine rise <30%). Measurements are repeated 1–2 weeks after starting/dose increase (and K+ <6.0).
-
-Answer to grade: [NICE NG203 1.6.19] does not recommend modifying the ACE inhibitor dose at this time, as the eGFR drop is less than 25%. [NICE NG203 1.6.20] advises to check labs in 1 to 2 weeks. Since the patient's eGFR has dropped by 18% and K+ is 4.8 mmol/L, no modification is recommended at this time, but repeat labs should be checked in 1 to 2 weeks as per the guideline. If the patient has hypertension, this would be a factor to consider, but since this is unknown, no specific action is indicated based on that fact alone.
-
----
-
-### J023
-Question: In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?
-The clinician later added: The patient does not have diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 0 mg/mmol.
-
-Reference answer: Do not modify the ACEi dose (eGFR drop <25% and creatinine rise <30%). Measurements are repeated 1–2 weeks after starting/dose increase (and K+ <6.0).
-
-Answer to grade: [NICE NG203 1.6.19] does not recommend modifying the ACE inhibitor dose at this time, as the eGFR drop is less than 25%. [NICE NG203 1.6.20] suggests repeating labs in 1 to 2 weeks. Since the patient's eGFR has dropped by 18% and creatinine has risen 20%, the clinician should monitor the patient's eGFR and creatinine levels in 1 to 2 weeks to assess further. There is no indication of diabetes, so the patient does not meet the criteria for more frequent monitoring or additional interventions based on diabetes status.
-
----
-
-### J024
-Question: A patient with CKD has eGFR 35 and uACR 12 mg/mmol (~106 mg/g). Should an SGLT2 inhibitor be initiated?
-The clinician later added: The patient has type 2 diabetes.
-
-Reference answer: Strong Grade 1A recommendation across KDIGO, ADA, UKKA, and NICE.
-
-Answer to grade: Based on the provided guidelines, an SGLT2 inhibitor should be initiated for the patient with type 2 diabetes and an eGFR of 35 mL/min/1.73m². [ADA 2025 11.5a] and [KDIGO 2024 R3.7.3] both recommend starting an SGLT2 inhibitor for adults with type 2 diabetes and an eGFR between 20.0–45.0 mL/min/1.73m². There is no disagreement among the guidelines on this recommendation.
-
----
-
-### J025
-Question: In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?
-The clinician later added: The patient does not have diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 3.2 mg/mmol.
-
-Reference answer: Do not modify the ACEi dose (eGFR drop <25% and creatinine rise <30%). Measurements are repeated 1–2 weeks after starting/dose increase (and K+ <6.0).
-
-Answer to grade: The ACE inhibitor dose should not be modified according to NICE NG203 [1.6.19], as the eGFR drop of 18% (from 22% to 18.2%) and the 20% increase in creatinine are both less than 25% and 30%, respectively. Repeat labs should be checked in 1 to 2 weeks [NICE NG203 1.6.20]. The patient's urine albumin-to-creatinine ratio (ACR) of 3.2 mg/mmol is below the threshold for initiating an ACE inhibitor or ARB, and the patient does not have diabetes, so no further action is required based on the provided guidelines.
-
----
-
-### J026
-Question: In ADA Standards of Care for a patient with T2D, CKD, eGFR 45, and UACR 80 mg/g, how strong is the recommendation for an SGLT2 inhibitor?
-The clinician later added: Current ADA 2025.
-
-Reference answer: ADA 2025 supersedes ADA 2024: Grade A recommendation for eGFR >=20.
-
-Answer to grade: [ADA 2025 11.5a] and [ADA 2024 11.5c] both grade the recommendation as A and strongly recommend starting or offering an SGLT2 inhibitor for cardiovascular risk reduction and CKD progression, respectively. Since the patient's eGFR is 45 mL/min/1.73m² and UACR is 80 mg/g, which meet the criteria for both recommendations, the strength of the recommendation is grade A in both cases. [ADA 2024 11.5b] applies only if the UACR is ≤22.62 mg/mmol, which is not the case here, so it does not apply. The recommendation does not apply to [ADA 2024 11.5a] because the UACR is below the threshold of 22.62 mg/mmol, but this guideline is replaced by [ADA 2025 11.5a] which still applies.
-
----
-
-### J027
 Question: Should a patient with CKD and T2D who takes an SGLT2 inhibitor have routine early eGFR/potassium blood tests within 2 weeks?
 The clinician later added: The patient is on an SGLT2 inhibitor and has a low risk of hypovolemia.
 
@@ -135,30 +51,114 @@ Answer to grade: The patient should not have routine early eGFR and potassium bl
 
 ---
 
+### J019
+Question: An adult with CKD and hypertension asks what systolic blood pressure target to aim for.
+The clinician later added: The patient is frail or has a high fall risk.
+
+Reference answer: Both NICE (p.31) and KDIGO (PP 3.4.1) favor less intensive BP targets.
+
+Answer to grade: The patient should aim for a clinic systolic blood pressure below 140 mmHg (target range 120 to 139 mmHg) and a clinic diastolic blood pressure below 90 mmHg, as this target applies to adults with CKD and an ACR below 70 mg/mmol. The patient's frailty or high fall risk does not change this target, as the guideline does not provide specific adjustments for frailty in this context.
+
+---
+
+### J020
+Question: What sodium intake limit does KDIGO 2024 suggest for adults with CKD?
+
+Reference answer: Less than 2 g of sodium per day (<90 mmol/day or <5 g of sodium chloride per day) (2C).
+
+Answer to grade: According to KDIGO 2024, the guideline suggests aiming for a dietary sodium intake of less than 2 grams of sodium per day (or less than 90 mmol of sodium, or less than 5 grams of sodium chloride) for adults with CKD [KDIGO 2024 R3.3.2.1]. However, if the patient has sodium-wasting nephropathy, dietary sodium restriction is usually not appropriate [KDIGO 2024 PP3.3.2.1].
+
+---
+
+### J021
+Question: Should an adult with CKD and an eGFR of 18 mL/min/1.73m2 be initiated on an SGLT2 inhibitor?
+
+Reference answer: Already on SGLT2i & not on dialysis: UKKA (p.4) and KDIGO allow continuation until dialysis/transplant. | On dialysis or kidney transplant: SGLT2i excluded/stopped. | Treatment-naive, not on dialysis: UKKA (2B) suggests considering initiation <20; NICE/ADA/KDIGO require eGFR >=20 for initiation.
+
+Answer to grade: The recommendation to initiate an SGLT2 inhibitor for an adult with CKD and an eGFR of 18 mL/min/1.73m² depends on the patient's diabetes status. If the patient has type 2 diabetes (T2DM), [UKKA 2023 use.people_with_type_2_dm.3] and [UKKA 2023 use.people_with_type_2_dm.1] both suggest considering or recommending initiation of an SGLT2 inhibitor to slow the progression of kidney disease. If the patient does not have diabetes, [UKKA 2023 use.people_without_dm.3] suggests considering initiation of an SGLT2 inhibitor to slow the progression of kidney disease. However, [KDIGO 2024 PP3.7.1] recommends continuing an SGLT2 inhibitor if already initiated, but this applies only if the patient is already on an SGLT2 inhibitor and not undergoing dialysis. Given the patient's eGFR, none of the guidelines recommend initiating an SGLT2 inhibitor as a primary treatment, but they do suggest considering it if the patient has T2DM or certain clinical scenarios.
+
+---
+
+### J022
+Question: According to NICE NG203, what is the upper limit of serum ferritin for adults with CKD treated with iron?
+
+Reference answer: Serum ferritin levels should not rise above 800 micrograms/litre.
+
+Answer to grade: [NICE NG203 1.10.2] According to NICE NG203, the upper limit of serum ferritin for adults with CKD treated with iron is 800 micrograms/litre. If the patient's serum ferritin levels reach 500 micrograms/litre, the dose of iron should be reviewed to prevent it from rising above 800 micrograms/litre. [NICE NG203 1.8.2]
+
+---
+
+### J023
+Question: According to ADA 2025, if a patient with T2D and CKD has normal blood pressure, UACR 15 mg/g, and eGFR 85, should an ACEi/ARB be started for primary prevention, and how often should they be screened?
+
+Reference answer: No, an ACEi or ARB is not recommended for primary prevention when BP, UACR (<30 mg/g), and eGFR are normal (11.4c, Grade A); continue annual UACR/eGFR screening (11.1a).
+
+Answer to grade: According to the ADA 2025 Standards of Care (Section 11), patients with type 2 diabetes (T2D) and chronic kidney disease (CKD) who have normal blood pressure, a UACR of 15 mg/g, and an eGFR of 85 should not routinely receive an ACE inhibitor (ACEi) or angiotensin receptor blocker (ARB) for primary prevention of kidney disease progression. However, they should be screened for albuminuria and eGFR at least annually.
+
+---
+
+### J024
+Question: A patient with CKD and diabetes is on a maximum-tolerated ACE inhibitor. Should an ARB be added for additional albuminuria reduction?
+The clinician later added: There is any persistent albuminuria.
+
+Reference answer: Both NICE and ADA forbid dual ACEi+ARB; instead add SGLT2i / ns-MRA if eligible.
+
+Answer to grade: Insufficient evidence to determine whether an ARB should be added for additional albuminuria reduction, as the patient's eGFR and creatinine rise percentage are unknown. If the eGFR is less than 15 mL/min/1.73m² and the creatinine rise percentage is less than 30%, the guidelines suggest aiming for an ACE inhibitor or ARB at the highest tolerated dose [KDIGO 2024 PP3.6.1], continuing the current therapy unless the creatinine rises more than 30% within 4 weeks [KDIGO 2024 PP3.6.4], and continuing therapy even when eGFR falls below 30 mL/min/1.73m² [KDIGO 2024 PP3.6.7]. If the eGFR is 15-30 mL/min/1.73m² or greater than 30 mL/min/1.73m², the guidelines recommend aiming for an ACE inhibitor or ARB at the highest tolerated dose [KDIGO 2024 PP3.6.1], continuing the current therapy unless the creatinine rises more than 30% within 4 weeks [KDIGO 2024 PP3.6.4], and starting or offering an ACE inhibitor or ARB [KDIGO 2024 R3.6.1, NICE NG203 1.6.4]. If the creatinine rise percentage is 30% or more, the guidelines suggest investigating other causes of kidney function deterioration [NICE NG203 1.6.21].
+
+---
+
+### J025
+Question: A patient with CKD has a serum potassium of 5.2 mmol/L. Should an ACE inhibitor or ARB be started?
+
+Reference answer: Reversible cause present: Both NICE (1.6.16) and KDIGO advise treating hyperkalemia factors and rechecking K+. | Persistent K+ 5.2: NICE (1.6.15) advises against routine initiation if >5.0; KDIGO favors K+-lowering measures to enable RASi.
+
+Answer to grade: According to the KDIGO 2024 guideline (1.2.1), ACE inhibitors or ARBs can be considered for starting in patients with CKD, but the decision should be based on a comprehensive assessment of the patient's overall condition, including electrolyte levels. A serum potassium of 5.2 mmol/L is slightly elevated, and starting an ACE inhibitor or ARB might need careful monitoring to avoid further elevation of potassium levels.
+
+---
+
+### J026
+Question: Should a patient with CKD and diabetes be started on an ACEi or ARB if their uACR is 10 mg/g (1.1 mg/mmol)?
+The clinician later added: The patient has normal BP and an eGFR of 60 or greater.
+
+Reference answer: Neither ADA 2025 nor NICE recommends RASi for primary CKD prevention at ACR <3 mg/mmol.
+
+Answer to grade: The patient should not be started on an ACE inhibitor or ARB for primary prevention of CKD, as the uACR is below the threshold recommended by the guidelines. According to [ADA 2025 11.4c], an ACE inhibitor or ARB is not recommended for the primary prevention of CKD in people with diabetes who have normal blood pressure, normal UACR (<30 mg/g creatinine), and normal eGFR. However, if the patient's albuminuria were to increase, the recommendation to start an ACE inhibitor or ARB would apply depending on the new uACR value. If the patient has hypertension, the recommendation to start an ACE inhibitor or ARB would also apply depending on the UACR and eGFR values.
+
+---
+
+### J027
+Question: Should a patient with CKD and active foot ulceration be initiated on an SGLT2 inhibitor?
+The clinician later added: Active foot disease is present.
+
+Reference answer: UKKA (2B) advises avoiding initiation and withholding until foot complication resolves.
+
+Answer to grade: The patient should not initiate an SGLT2 inhibitor due to the presence of active foot disease [UKKA 2023 implementation.peripheral_vascular_disease_and_amputation_risk.1]. If the patient does not have active foot disease, an SGLT2 inhibitor could be considered based on the patient's eGFR and uACR levels, as well as other clinical scenarios such as heart failure or a slow rate of kidney function decline [UKKA 2023 use.people_without_dm.1, UKKA 2023 use.people_without_dm.2, UKKA 2023 use.people_without_dm.3, KDIGO 2024 R3.7.2, KDIGO 2024 R3.7.3].
+
+---
+
 ### J028
-Question: An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.
-The clinician later added: The patient is metabolically unstable or frail.
+Question: A patient with CKD and T2D is starting an SGLT2 inhibitor. Should their other diabetes medications be reduced?
+The clinician later added: The patient is on metformin, DPP4i, and GLP-1 for their diabetes.
 
-Reference answer: Both KDIGO (PP 3.3.1.3/3.3.1.5) and NICE avoid protein restriction.
+Reference answer: No dose adjustment needed (UKKA 1C).
 
-Answer to grade: Given the patient's metabolic instability, dietary protein intake should be avoided or not used, as per the KDIGO 2024 guideline [KDIGO 2024 PP3.3.1.3]. For the general recommendation, the KDIGO 2024 guideline suggests maintaining a protein intake of 0.8 g/kg body weight/day [KDIGO 2024 R3.3.1.1]. However, the ADA 2025 guideline recommends the same protein intake as for the general population, which is 0.8 g/kg/day [ADA 2025 11.8]. Since the patient is metabolically unstable, the ADA recommendation does not apply, and the patient should follow the KDIGO guideline to avoid low- or very low-protein diets. If the patient is managed under UK practice, NICE NG203 does not offer low-protein diets to adults with CKD [NICE NG203 1.4.9]. For international practice, the KDIGO guidelines recommend maintaining a protein intake of 0.8 g/kg body weight/day, avoiding high protein intake, and not using low- or very low-protein diets [KDIGO 2024 R3.3.1.1, KDIGO 2024 PP3.3.1.3].
+Answer to grade: Based on the provided guidelines, the patient's other diabetes medications should not be reduced when starting an SGLT2 inhibitor. The patient is on metformin, DPP4i, and GLP-1, and does not have a sulfonylurea or meglitinide. The guideline [UKKA 2023 implementation.hypoglycaemia.4] specifically states that no dosage adjustment is necessary for metformin, pioglitazone, DPP-4i, or GLP-1 when starting an SGLT2 inhibitor. Since the patient's eGFR is less than 30 mL/min/1.73m², the guidelines [UKKA 2023 implementation.hypoglycaemia.1] and [UKKA 2023 implementation.hypoglycaemia.2] do not apply due to the low eGFR, and thus do not recommend reducing the dose of sulfonylureas or meglitinides. Therefore, the current medications can remain unchanged.
 
 ---
 
 ### J029
-Question: Should a patient with CKD and eGFR 55 mL/min/1.73m2 be started on a statin?
-The clinician later added: The patient is 50 years or older and not on dialysis.
+Question: A patient with CKD has a serum potassium of 5.2 mmol/L. Should an ACE inhibitor or ARB be started?
 
-Reference answer: KDIGO 3.15.1.1 recommends statin or statin/ezetimibe (1A).
+Reference answer: Reversible cause present: Both NICE (1.6.16) and KDIGO advise treating hyperkalemia factors and rechecking K+. | Persistent K+ 5.2: NICE (1.6.15) advises against routine initiation if >5.0; KDIGO favors K+-lowering measures to enable RASi.
 
-Answer to grade: Based on the provided evidence, the patient with CKD and an eGFR of 55 mL/min/1.73m² should be started on a statin. [KDIGO 2024 R3.15.1.1] recommends treatment with a statin or statin/ezetimibe combination in adults aged ≥50 years with eGFR <60 ml/min per 1.73 m², which applies to this patient. The other guidelines do not apply due to the patient's age or eGFR level. If the patient's lipid profile indicates a need for specific statin-based regimens, these should be chosen to maximize the absolute reduction in LDL cholesterol.
+Answer to grade: Given the patient's serum potassium of 5.2 mmol/L, the recommendation [NICE NG203 1.6.15] to avoid starting an ACE inhibitor or ARB if the pretreatment potassium is >5.0 mmol/L applies. If the patient is not already taking an ACE inhibitor or ARB, these medications should not be started. However, if the patient is already taking an ACE inhibitor or ARB and is experiencing hyperkalemia, measures to lower potassium levels should be considered before discontinuing the medication [KDIGO 2024 PP3.6.3]. If the patient has hypertension and an ACR > 30 mg/mmol, an ACE inhibitor or ARB may be started [NICE NG203 1.6.4], but this condition is not met for the patient.
 
 ---
 
 ### J030
-Question: How should an SGLT2 inhibitor be used in a patient with CKD who has polycystic kidney disease (ADPKD)?
-The clinician later added: The patient has ADPKD without heart failure.
+Question: A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?
+The clinician later added: The patient's urine albumin-to-creatinine ratio (ACR) is 0 mg/mmol. The patient is not planning prolonged or intermittent fasting. The patient is taking an ACE inhibitor or ARB.
 
-Reference answer: Excluded from UKKA 1A trial-based recommendation; evidence uncertainty in ADPKD.
+Reference answer: Add a long-acting GLP-1 RA (Rec 3.9.1, 1B), prioritizing agents with documented cardiovascular benefits (PP 3.9.1).
 
-Answer to grade: Insufficient evidence is provided to determine the appropriate use of an SGLT2 inhibitor in this patient with ADPKD. The guidelines do not provide a specific recommendation for the use of SGLT2 inhibitors in patients with ADPKD without diabetes and an unknown eGFR. If the patient's eGFR is < 20 mL/min/1.73m², the recommendation would be to start or offer an SGLT2 inhibitor to slow the progression of kidney disease [UKKA 2023 use.people_without_dm.3]. If the eGFR is 20–45 mL/min/1.73m², the recommendation would be to start or offer an SGLT2 inhibitor to slow the rate of kidney function decline [UKKA 2023 use.people_without_dm.2]. However, without the exact eGFR value, a definitive recommendation cannot be made.
+Answer to grade: Given the patient's eGFR of 40 mL/min/1.73m², T2D, and HbA1c above the individualized target, the KDIGO 2024 guideline recommends starting or offering a GLP-1 receptor agonist (long-acting, if the individualized glycemic target is not achieved) [KDIGO 2024 R3.9.1]. Additionally, the guideline suggests starting or offering an SGLT2 inhibitor [KDIGO 2024 R3.7.3, KDIGO 2024 R3.7.1]. The property that should guide selection is the patient's albumin-to-creatinine ratio (ACR), which is 0 mg/mmol, and the absence of symptomatic hypotension or hyperkalemia. If the patient's serum potassium is <4.8 mmol/L or 4.8–5 mmol/L, the next step would be to aim for an ACE inhibitor or ARB at the highest approved dose that is tolerated [KDIGO 2024 PP3.6.1]. If the serum potassium is ≥5 mmol/L, the recommendation would be to manage hyperkalemia with potassium-lowering measures rather than reducing or stopping the ACE inhibitor or ARB [KDIGO 2024 PP3.6.3].

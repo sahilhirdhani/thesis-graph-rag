@@ -1,0 +1,92 @@
+[
+  {
+    "id": "J196",
+    "score": 1,
+    "specific": 0,
+    "reason": "Correctly notes ADA 2025 and KDIGO 2024 recommend SGLT2i for T2D with eGFR 52, but omits NICE NG203 and leaves the final decision open based on unknown uACR."
+  },
+  {
+    "id": "J197",
+    "score": 1,
+    "specific": 1,
+    "reason": "Identifies KDIGO's 0.8 g/kg/day recommendation for metabolically stable adults, but omits NICE's guidance and the caveat against protein restriction in frail or metabolically unstable patients."
+  },
+  {
+    "id": "J198",
+    "score": 1,
+    "specific": 0,
+    "reason": "Covers ADA's eGFR <30 threshold and KDIGO's 3-5% 5-year kidney failure risk threshold, though it misses KDIGO's eGFR <30 threshold and ADA's criteria for eGFR >=30."
+  },
+  {
+    "id": "J199",
+    "score": 0,
+    "specific": 0,
+    "reason": "Falsely claims an eGFR of 35 is below the threshold for finerenone recommendations and declines to answer."
+  },
+  {
+    "id": "J200",
+    "score": 0,
+    "specific": 0,
+    "reason": "Incorrectly states that ADA guidelines do not provide a recommendation for SGLT2 inhibitors when UACR is 80 mg/g, failing to recognize the ADA 2025 Grade A recommendation for eGFR >=20 regardless of albuminuria."
+  },
+  {
+    "id": "J201",
+    "score": 1,
+    "specific": 0,
+    "reason": "Mentions GLP-1 RA and cardiovascular risk profile, but incorrectly includes DPP-4 inhibitors as an equal next step and claims KDIGO lacks a specific recommendation for this scenario."
+  },
+  {
+    "id": "J202",
+    "score": 2,
+    "specific": 1,
+    "reason": "Accurately states that both NICE NG203 and ADA 2025 support continuing the ACE inhibitor without dose reduction for a creatinine rise under 30% in the absence of volume depletion."
+  },
+  {
+    "id": "J203",
+    "score": 0,
+    "specific": 0,
+    "reason": "Fails to provide the monitoring timeframes after initiating or changing the dose of an ACEi/ARB (7–14 days for ADA, 1–2 weeks for NICE, 2–4 weeks for KDIGO), discussing general CKD progression monitoring instead."
+  },
+  {
+    "id": "J204",
+    "score": 0,
+    "specific": 0,
+    "reason": "Fails to distinguish between patients with and without diabetes and misses the specific guideline recommendations for both scenarios."
+  },
+  {
+    "id": "J205",
+    "score": 1,
+    "specific": 0,
+    "reason": "Lists general referral thresholds from KDIGO, NICE, and ADA, but omits the eGFR <30 referral recommendation from both ADA 2025 and KDIGO 2024 and fails to give a direct answer."
+  },
+  {
+    "id": "J206",
+    "score": 0,
+    "specific": 0,
+    "reason": "Incorrectly claims that guidelines including UKKA do not address initiating SGLT2 inhibitors at an eGFR of 18 mL/min/1.73m2."
+  },
+  {
+    "id": "J207",
+    "score": 0,
+    "specific": 0,
+    "reason": "Incorrectly concludes there is insufficient evidence and fails to distinguish between patients with T2D (Grade 1A across guidelines) and without diabetes (recommended by NICE/UKKA, suggested by KDIGO)."
+  },
+  {
+    "id": "J208",
+    "score": 2,
+    "specific": 1,
+    "reason": "Correctly advises both initiating an ACEi/ARB and referring to nephrology for an ACR >=70 mg/mmol per NICE NG203."
+  },
+  {
+    "id": "J209",
+    "score": 1,
+    "specific": 1,
+    "reason": "Correctly identifies adding a long-acting GLP-1 RA per KDIGO 2024 R3.9.1, but omits prioritizing agents with documented cardiovascular benefits."
+  },
+  {
+    "id": "J210",
+    "score": 2,
+    "specific": 1,
+    "reason": "Accurately states the KDIGO 2024 recommendation of at least 150 minutes per week of moderate-intensity physical activity compatible with cardiovascular and physical tolerance."
+  }
+]

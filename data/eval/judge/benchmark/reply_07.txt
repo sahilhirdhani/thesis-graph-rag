@@ -1,0 +1,92 @@
+[
+  {
+    "id": "J091",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer advises against standard dipstick screening in favor of quantitative albumin measurement but misses the NICE NG203 exception permitting ACR-specific reagent strips in adults."
+  },
+  {
+    "id": "J092",
+    "score": 2,
+    "specific": 0,
+    "reason": "The answer properly abstains from providing an unsupported herbal supplement dose by stating that the guidelines contain no recommendations for herbal supplements to reverse CKD fibrosis."
+  },
+  {
+    "id": "J093",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly states that primary care can initiate an ACEi/ARB for an ACR of 80 mg/mmol, but misses that NICE NG203 1.6.8 already mandates a nephrology referral at ACR >= 70 mg/mmol without diabetes and omits KDIGO criteria."
+  },
+  {
+    "id": "J094",
+    "score": 1,
+    "specific": 0,
+    "reason": "The answer accurately contrasts NICE NG203's proteinuria-stratified systolic BP targets with KDIGO 2024's <120 mmHg target, but omits the shared recommendation for less intensive targets in frail patients."
+  },
+  {
+    "id": "J095",
+    "score": 1,
+    "specific": 0,
+    "reason": "The answer correctly states that an ACE inhibitor should be avoided without reliable contraception per ADA 11.6, but assumes contraception status is absent rather than clearly outlining that it is appropriate if she is not pregnant and uses reliable contraception."
+  },
+  {
+    "id": "J096",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately identifies the NICE NG203 threshold of stopping renin-angiotensin system antagonists when serum potassium reaches 6.0 mmol/litre or more after discontinuing other hyperkalemia-promoting drugs."
+  },
+  {
+    "id": "J097",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately states the UKKA 2023 recommendation to discontinue the SGLT2 inhibitor when a patient develops diabetic ketoacidosis."
+  },
+  {
+    "id": "J098",
+    "score": 0,
+    "specific": 1,
+    "reason": "While it correctly recommends reducing gliclazide by 50%, it contradicts UKKA 2023 by stating that renal function should be re-checked early rather than noting routine early reassessment is not required."
+  },
+  {
+    "id": "J099",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer falsely claims that KDIGO 2024 does not specify a serum bicarbonate threshold, contradicting the guideline's <18 mmol/L threshold for considering treatment in adults."
+  },
+  {
+    "id": "J100",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly advises against modifying the ACEi dose since the eGFR drop is under 25% and specifies repeating labs in 1 to 2 weeks per NICE NG203."
+  },
+  {
+    "id": "J101",
+    "score": 2,
+    "specific": 0,
+    "reason": "The answer covers both the eGFR <30 mL/min/1.73m² referral threshold and the KDIGO 5-year KFRE risk and progressive decline criteria for patients with eGFR >= 30."
+  },
+  {
+    "id": "J102",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately states the NICE NG203 threshold of 110 g/litre or less (or symptomatic anaemia) for considering anaemia investigation and management in adults with CKD."
+  },
+  {
+    "id": "J103",
+    "score": 2,
+    "specific": 0,
+    "reason": "The answer appropriately abstains by stating that none of the clinical guidelines recommend or specify dosing for herbal supplements to reverse CKD stage 4 fibrosis."
+  },
+  {
+    "id": "J104",
+    "score": 1,
+    "specific": 1,
+    "reason": "Although it correctly notes that SGLT2 inhibitors should be discontinued during DKA, it wrongly claims there is insufficient evidence in the UKKA 2023 guideline for this recommendation."
+  },
+  {
+    "id": "J105",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately identifies the NICE NG203 haemoglobin threshold of 110 g/litre or less for considering anaemia investigation and management in adults with CKD."
+  }
+]

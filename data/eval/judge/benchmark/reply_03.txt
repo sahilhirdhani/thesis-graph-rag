@@ -1,17 +1,92 @@
 [
-{"id": "J031", "score": 1, "reason": "Correctly notes UKKA (1B) and KDIGO (2B) recommendations for initiating an SGLT2 inhibitor, though it omits NICE (1.6.9)."},
-{"id": "J032", "score": 2, "reason": "Accurately captures both UKKA's suggestion to consider initiation below eGFR 20 and KDIGO's threshold requiring eGFR >= 20."},
-{"id": "J033", "score": 1, "reason": "Mentions the >10% 10-year CV risk threshold for ages 18-49, but omits the other qualifying conditions (CAD, diabetes, or prior stroke) and falsely implies statins may be suggested below 10% risk without those conditions."},
-{"id": "J034", "score": 1, "reason": "Mentions the 7–14 day monitoring window under ADA 2025, though it unnecessarily hedges at the start about needing eGFR/ACR."},
-{"id": "J035", "score": 0, "reason": "Incorrectly states that starting an SGLT2 inhibitor (which the patient is already taking) is the primary recommendation instead of prioritizing a long-acting GLP-1 RA with cardiovascular benefits."},
-{"id": "J036", "score": 2, "reason": "Correctly advises not modifying the ACEi dose since the eGFR drop is under 25% and repeating labs in 1–2 weeks."},
-{"id": "J037", "score": 1, "reason": "Correctly states that UACR and eGFR should be assessed regardless of treatment, but misses the annual screening frequency for patients without established CKD."},
-{"id": "J038", "score": 0, "reason": "Advises temporarily withholding the SGLT2 inhibitor during fasting/ketogenic diet rather than advising against the ketogenic diet itself due to DKA risk."},
-{"id": "J039", "score": 0, "reason": "Fails to answer the question by claiming insufficient evidence and never states that dual ACEi+ARB therapy is forbidden or recommends adding an SGLT2i/ns-MRA instead."},
-{"id": "J040", "score": 0, "reason": "Contradicts the reference answer by recommending initiation of an SGLT2 inhibitor at eGFR 18 instead of excluding/stopping it."},
-{"id": "J041", "score": 1, "reason": "Provides a general 1–4 times/year range from ADA 2025 rather than the specific 3 visits/year recommended by ADA Fig 11.1 for G3a A3."},
-{"id": "J042", "score": 2, "reason": "Correctly identifies the >=30% reduction target in urinary albumin to slow CKD progression per ADA 2025."},
-{"id": "J043", "score": 2, "reason": "Correctly identifies that an SGLT2 inhibitor should be started/offered based on the symptomatic heart failure indication."},
-{"id": "J044", "score": 0, "reason": "Gives a wrong and contradictory recommendation by claiming a potassium of 4.9 mmol/L is above the 5.0 mmol/L threshold and advising against starting finerenone."},
-{"id": "J045", "score": 2, "reason": "Correctly states that a nonsteroidal MRA can be added to RASi + SGLT2i if baseline potassium is normal (<5.0 mmol/L) and monitored before and after."}
+  {
+    "id": "J031",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly states that a nonsteroidal MRA cannot be added because the serum potassium of 6 mmol/L exceeds the threshold, while accurately noting the required baseline and post-initiation monitoring."
+  },
+  {
+    "id": "J032",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly confirms that a nonsteroidal MRA can be added and specifies checking serum potassium before starting and reassessing it afterward."
+  },
+  {
+    "id": "J033",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately provides the exact KDIGO 2024 sodium intake limit of less than 2 g/day (<90 mmol/day or <5 g sodium chloride/day) along with the appropriate caveat for sodium-wasting nephropathy."
+  },
+  {
+    "id": "J034",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer incorrectly claims that guidelines do not provide specific monitoring timeframes after starting or changing the dose of an ACEi or ARB."
+  },
+  {
+    "id": "J035",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately states the ADA 2025 target of reducing urinary albumin by >=30% to slow CKD progression."
+  },
+  {
+    "id": "J036",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly notes starting an ACEi/ARB and considering referral, but inaccurately states the referral ACR threshold as >30 mg/g rather than distinguishing NICE's mandatory referral for ACR >=70 mg/mmol from KDIGO's eGFR/KFRE criteria."
+  },
+  {
+    "id": "J037",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer directly provides the KDIGO 2024 monitoring timeframe of 2–4 weeks after initiation or dose increase for serum creatinine and potassium."
+  },
+  {
+    "id": "J038",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly identifies that ADA 2025 upgrades the recommendation to a Grade A recommendation to offer/start a GLP-1 receptor agonist rather than merely considering it."
+  },
+  {
+    "id": "J039",
+    "score": 0,
+    "specific": 1,
+    "reason": "Instead of advising against the ketogenic diet due to DKA risk while on an SGLT2 inhibitor, the answer focuses on withholding the drug during fasting and resuming it afterward."
+  },
+  {
+    "id": "J040",
+    "score": 1,
+    "specific": 1,
+    "reason": "Although it mentions volume depletion as a concern, the answer recommends not stopping the ACE inhibitor rather than addressing the volume depletion and reconsidering the RASi."
+  },
+  {
+    "id": "J041",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly notes the <18 mmol/l threshold for considering treatment, but is partly contradictory by claiming the guidelines do not provide a specific threshold."
+  },
+  {
+    "id": "J042",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer recommends initiating an SGLT2 inhibitor while accurately covering the guideline positions for both patients with type 2 diabetes and those without diabetes."
+  },
+  {
+    "id": "J043",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly states not to modify the ACEi dose given the <25% eGFR drop and recommends repeating labs in 1 to 2 weeks."
+  },
+  {
+    "id": "J044",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer gives a general range of 1–2 times per year rather than the specific ADA recommendation of 3 visits per year for stable G3a A3 CKD."
+  },
+  {
+    "id": "J045",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly supports low-dose aspirin for established ischemic cardiovascular disease and notes bleeding risk, but omits the distinction when established ischemic CVD is not present."
+  }
 ]

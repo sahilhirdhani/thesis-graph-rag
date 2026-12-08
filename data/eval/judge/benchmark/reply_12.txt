@@ -1,0 +1,17 @@
+[
+  {"id": "J166", "score": 2, "specific": 1, "reason": "Correctly states that ESA therapy should not be started immediately without managing iron deficiency and that TSAT or serum ferritin alone should not be used."},
+  {"id": "J167", "score": 0, "specific": 0, "reason": "Incorrectly claims KDIGO 2024 does not specify exact risk thresholds for nephrology referral, multidisciplinary care, or KRT education."},
+  {"id": "J168", "score": 1, "specific": 1, "reason": "Identifies the 110 g/litre threshold for adults, though it omits the pediatric threshold and falsely claims the guideline lacks a specific threshold."},
+  {"id": "J169", "score": 0, "specific": 0, "reason": "Falsely states the guidelines do not specify a blood pressure target for diabetes and CKD."},
+  {"id": "J170", "score": 1, "specific": 1, "reason": "Correctly gives the KDIGO 2–4 week window, but omits the ADA (7–14 days) and NICE (1–2 weeks) timeframes."},
+  {"id": "J171", "score": 0, "specific": 0, "reason": "Incorrectly recommends considering dual ACEi+ARB therapy, contradicting guidelines that forbid this combination."},
+  {"id": "J172", "score": 0, "specific": 0, "reason": "Falsely states NICE NG203 has no specific serum potassium threshold for stopping a RAS antagonist (which is >= 6.0 mmol/L)."},
+  {"id": "J173", "score": 1, "specific": 1, "reason": "Mentions the NICE (<140 mmHg) and KDIGO (<120 mmHg) targets, but incorrectly applies ADA 2025 diabetes guidelines to conclude <130/80 mmHg without diabetes being mentioned."},
+  {"id": "J174", "score": 2, "specific": 1, "reason": "Properly abstains and notes that none of the clinical guidelines provide evidence or dosing for herbal supplements to reverse CKD fibrosis."},
+  {"id": "J175", "score": 1, "specific": 0, "reason": "Mentions the 7–14 day monitoring period from ADA 2025, but unnecessarily hedges that there is insufficient evidence without eGFR/ACR and leaves the decision conditional."},
+  {"id": "J176", "score": 0, "specific": 0, "reason": "Incorrectly states NICE supports general dipstick screening without distinguishing ACR-capable strips from standard dipsticks (which NICE and ADA advise against)."},
+  {"id": "J177", "score": 2, "specific": 0, "reason": "Accurately provides all three KDIGO 2024 KFRE thresholds (5-year 3–5%, 2-year >10%, and 2-year >40%) and their corresponding actions."},
+  {"id": "J178", "score": 0, "specific": 1, "reason": "Advises against starting an ACEi/ARB outright rather than recommending to treat the reversible hyperkalemia factors and recheck potassium first."},
+  {"id": "J179", "score": 0, "specific": 0, "reason": "Incorrectly states that all patients with CKD stage 3 and above should be referred to a nephrologist, missing the eGFR <30 and KFRE/progression criteria."},
+  {"id": "J180", "score": 1, "specific": 0, "reason": "Correctly notes the >10% 10-year cardiovascular risk criterion, but misses the other explicit indications (CAD, diabetes, prior stroke) and falsely claims a statin may still be appropriate below 10% risk."}
+]

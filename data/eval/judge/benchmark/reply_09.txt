@@ -1,0 +1,17 @@
+[
+{"id": "J121", "score": 2, "specific": 1, "reason": "Accurately states the KDIGO 2024 recommendation of at least 150 minutes per week of moderate-intensity physical activity as a single clear recommendation."},
+{"id": "J122", "score": 0, "specific": 0, "reason": "Fails to answer the question by claiming insufficient evidence and gives potentially unsafe advice to maintain medication adherence during ketogenic diets or fasting."},
+{"id": "J123", "score": 2, "specific": 1, "reason": "Correctly recommends continuing the SGLT2 inhibitor until dialysis or kidney transplantation according to both UKKA 2023 and KDIGO 2024 guidelines."},
+{"id": "J124", "score": 1, "specific": 1, "reason": "Correctly recommends adding a long-acting GLP-1 RA, but misses the key drug class property of prioritizing agents with documented cardiovascular benefits."},
+{"id": "J125", "score": 2, "specific": 1, "reason": "Correctly confirms a nonsteroidal MRA can be added given the normal baseline potassium of 3.8 mmol/L and notes the need for regular post-initiation potassium monitoring."},
+{"id": "J126", "score": 0, "specific": 0, "reason": "Misses the critical distinction that NICE NG203 requires adding an SGLT2 inhibitor before finerenone, and leaves the clinical decision open."},
+{"id": "J127", "score": 2, "specific": 1, "reason": "Accurately identifies the 800 micrograms/litre upper limit of serum ferritin from NICE NG203 with a clear directive."},
+{"id": "J128", "score": 0, "specific": 0, "reason": "Incorrectly recommends initiating an SGLT2 inhibitor at eGFR 18 mL/min/1.73m2 and leaves the decision conditional on other factors."},
+{"id": "J129", "score": 0, "specific": 0, "reason": "Declines to answer due to claimed insufficient evidence and fails to identify that TSAT or serum ferritin should not be requested alone."},
+{"id": "J130", "score": 0, "specific": 1, "reason": "States an incorrect haemoglobin threshold of below 115 g/m3 instead of 110 g/litre or less."},
+{"id": "J131", "score": 1, "specific": 0, "reason": "Mentions KDIGO guidance on muscle mass extremes and eGFRcr-cys, but omits NICE's caution/mGFR advice and leaves the decision conditional."},
+{"id": "J132", "score": 0, "specific": 0, "reason": "Incorrectly claims KDIGO 2024 has no specific recommendation based on eGFR and misses the key age >=50 versus 18-49 risk-stratified criteria."},
+{"id": "J133", "score": 1, "specific": 0, "reason": "Gives a vague range of 1–4 times per year rather than the specific ADA recommendation of 3 visits per year for stable G3a A3 CKD."},
+{"id": "J134", "score": 1, "specific": 1, "reason": "Correctly advises temporarily withholding the SGLT2 inhibitor during intermittent fasting, though it omits checking ketones if unwell."},
+{"id": "J135", "score": 1, "specific": 1, "reason": "Correctly recommends adding a long-acting GLP-1 RA, but omits prioritizing agents with documented cardiovascular benefits and adds irrelevant/inaccurate notes about SGLT2i and ACEi/ARB."}
+]

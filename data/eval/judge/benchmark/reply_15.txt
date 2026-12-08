@@ -1,0 +1,17 @@
+[
+{"id": "J211", "score": 1, "specific": 1, "reason": "Correctly identifies the 6.0 mmol/L threshold to stop RAS antagonists, though it misses the condition that other hyperkalemia-promoting medicines should be discontinued."},
+{"id": "J212", "score": 2, "specific": 1, "reason": "Correctly recommends initiating an SGLT2 inhibitor for a patient with T2D and eGFR 35, noting consensus across guidelines."},
+{"id": "J213", "score": 1, "specific": 0, "reason": "Correctly states the 20% insulin dose reduction rule for HbA1c <58 and eGFR >45, but fails to apply it to the patient's exact numbers and omits the advice against a ketogenic diet."},
+{"id": "J214", "score": 0, "specific": 0, "reason": "Incorrectly claims insufficient evidence and splits the recommendation by diabetes status, whereas NICE NG203 applies uniformly and advises not modifying the ACEi dose."},
+{"id": "J215", "score": 2, "specific": 1, "reason": "Covers both UKKA's suggestion to initiate SGLT2i below eGFR 20 and KDIGO's threshold of >=20, concluding that initiation may be considered."},
+{"id": "J216", "score": 1, "specific": 1, "reason": "Correctly notes ADA and KDIGO support starting finerenone directly, but misses the key guideline disagreement where NICE NG203 requires adding an SGLT2i first."},
+{"id": "J217", "score": 0, "specific": 1, "reason": "Wrongly generalizes that ACEi are not recommended in women of childbearing potential without distinguishing pregnancy/contraception status, and unsafely suggests an SGLT2i as an alternative."},
+{"id": "J218", "score": 0, "specific": 0, "reason": "Fails to answer the question by falsely claiming ADA 2024 and 2025 do not provide recommendations on GLP-1 RAs in T2D and CKD."},
+{"id": "J219", "score": 1, "specific": 0, "reason": "Covers the established CVD situation supporting low-dose aspirin, though it omits the non-CVD situation and antiplatelet bleeding risk caveats."},
+{"id": "J220", "score": 0, "specific": 1, "reason": "Incorrectly states that UACR >30 mg/g limits the recommendation when UACR >=30 mg/g is actually an inclusion criterion for finerenone."},
+{"id": "J221", "score": 1, "specific": 0, "reason": "Accurately identifies the >40% 2-year risk threshold for KRT modality education, but misses the 5-year 3-5% nephrology referral and 2-year >10% multidisciplinary care thresholds."},
+{"id": "J222", "score": 2, "specific": 1, "reason": "Accurately covers avoiding low-protein diets in metabolically unstable patients, higher targets in older adults with sarcopenia, and avoiding >1.3 g/kg/day."},
+{"id": "J223", "score": 2, "specific": 1, "reason": "Correctly recommends SGLT2i initiation and captures the distinction between UKKA's stronger Grade 1B recommendation and KDIGO's weaker Grade 2B suggestion."},
+{"id": "J224", "score": 0, "specific": 1, "reason": "Fabricates a rule about avoiding low-protein diets when eGFR >30 mL/min/1.73m² instead of metabolically unstable conditions, and omits the >1.3 g/kg/day threshold."},
+{"id": "J225", "score": 0, "specific": 0, "reason": "Hallucinates the three excluded populations and misstates the UKKA 2023 guidance regarding type 1 diabetes, polycystic kidney disease, and transplant recipients."}
+]

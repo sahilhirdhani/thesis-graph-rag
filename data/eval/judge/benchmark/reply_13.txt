@@ -1,0 +1,92 @@
+[
+  {
+    "id": "J181",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly notes that routine early lab testing is not needed when starting an SGLT2 inhibitor alone, but misses the condition requiring a 1–2 week lab check if there is high hypovolemia risk or concurrent RASi initiation."
+  },
+  {
+    "id": "J182",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly recommends initiating a statin or statin/ezetimibe combination per KDIGO 2024 3.15.1.1 for this patient aged 50 or older with non-dialysis CKD and eGFR <60."
+  },
+  {
+    "id": "J183",
+    "score": 1,
+    "specific": 0,
+    "reason": "The answer gives a broad 1–4 times per year range and mentions tailoring frequency rather than specifying the ADA recommendation of 3 visits per year for stable G3a A3 CKD."
+  },
+  {
+    "id": "J184",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately states that NICE NG203 recommends monitoring serum creatinine and potassium 1–2 weeks after starting an ACEi/ARB and after each dose increase."
+  },
+  {
+    "id": "J185",
+    "score": 1,
+    "specific": 0,
+    "reason": "The answer correctly notes that KDIGO advises measuring cystatin C when creatinine-based eGFR may be inaccurate due to extremes of muscle mass, but omits NICE's guidance on measured GFR and inaccurately suggests eGFRcr-cys is a routine initial test in the absence of such factors."
+  },
+  {
+    "id": "J186",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer declines to confirm the appropriateness of prescribing an ACE inhibitor despite the patient not being pregnant and using reliable contraception, failing to apply ADA and NICE guidance."
+  },
+  {
+    "id": "J187",
+    "score": 1,
+    "specific": 1,
+    "reason": "The answer correctly advises starting an ACEi or ARB in primary care, but applies NICE's ACR ≥70 mg/mmol referral threshold instead of the specified KDIGO referral criteria (eGFR <30 or 5-year KFRE 3–5%)."
+  },
+  {
+    "id": "J188",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly advises not modifying the ACE inhibitor dose because the eGFR drop is under 25% and recommends repeating labs in 1 to 2 weeks per NICE NG203."
+  },
+  {
+    "id": "J189",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately captures that current ADA 2025 (11.5b) recommends a GLP-1 receptor agonist with demonstrated benefit, superseding the older ADA 2024 'consider' phrasing."
+  },
+  {
+    "id": "J190",
+    "score": 0,
+    "specific": 0,
+    "reason": "The answer fails to provide the UKKA recommendation to avoid initiating and to withhold SGLT2 inhibitors in patients with active foot ulceration until the complication resolves."
+  },
+  {
+    "id": "J191",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly confirms that a nonsteroidal MRA can be added to RASi and SGLT2i in this patient and specifies checking serum potassium at baseline (≤5.0 mmol/L) and after initiation."
+  },
+  {
+    "id": "J192",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer accurately states the KDIGO 2024 recommendation of at least 150 minutes per week of moderate-intensity physical activity compatible with cardiovascular and physical tolerance."
+  },
+  {
+    "id": "J193",
+    "score": 0,
+    "specific": 1,
+    "reason": "The answer gives an unsafe recommendation to consider adding an ARB to an ACE inhibitor, directly contradicting NICE and ADA guidelines that forbid dual RAS blockade."
+  },
+  {
+    "id": "J194",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly identifies that ADA 2025 11.5a provides a Grade A recommendation for an SGLT2 inhibitor in this patient."
+  },
+  {
+    "id": "J195",
+    "score": 2,
+    "specific": 1,
+    "reason": "The answer correctly recommends adding a long-acting GLP-1 receptor agonist per KDIGO 2024 R3.9.1, highlights cardiovascular benefits as a guiding selection property, and appropriately notes holding the SGLT2i during planned prolonged fasting."
+  }
+]

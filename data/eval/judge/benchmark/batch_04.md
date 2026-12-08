@@ -11,110 +11,121 @@ Judge content, not style or length.
 You will grade 15 answers below, each independently, with the rubric above. The answers come from
 different systems in random order; judge each on its own.
 
+Also mark "specific" for each answer (independent of the score):
+  1 = the answer tells the clinician what to do for THIS patient as one recommendation (it may cite
+      several guidelines that agree, or add a caveat);
+  0 = the answer leaves the decision open: "if the patient has X do A, otherwise B", only lists
+      options or guideline positions without concluding, or declines to answer.
+
 Reply with ONLY a JSON array, one object per item, in the same order:
-[{"id": "J001", "score": 0|1|2, "reason": "<one sentence>"}, ...]
+[{"id": "J001", "score": 0|1|2, "specific": 0|1, "reason": "<one sentence>"}, ...]
 No text before or after the JSON.
 
 ---
 
 ### J046
-Question: In NICE NG203, if an adult with CKD and anaemia has iron deficiency, can ESA therapy be started immediately, and which iron tests should NOT be requested alone?
+Question: A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?
+The clinician later added: The patient's urine albumin-to-creatinine ratio (ACR) is 0 mg/mmol. The patient is not planning prolonged or intermittent fasting. The patient is not taking an ACE inhibitor or ARB.
 
-Reference answer: Do not start ESA therapy in absolute iron deficiency without also managing the iron deficiency (1.8.1), and do not request TSAT or serum ferritin alone to assess iron deficiency (1.7.4).
+Reference answer: Add a long-acting GLP-1 RA (Rec 3.9.1, 1B), prioritizing agents with documented cardiovascular benefits (PP 3.9.1).
 
-Answer to grade: According to NICE NG203, ESA therapy should not be started immediately in the presence of absolute iron deficiency. The ESA should only be started after managing the iron deficiency. Additionally, transferrin saturation or serum ferritin should not be used alone to assess iron deficiency status.
+Answer to grade: [KDIGO 2024 R3.7.3] recommends starting an SGLT2 inhibitor, as the patient's eGFR is 40 mL/min/1.73m² and uACR is 0 mg/mmol. [KDIGO 2024 R3.9.1] also supports the use of a GLP-1 receptor agonist if the HbA1c target is not met despite current treatment. However, since the patient's uACR is 0 mg/mmol, the SGLT2 inhibitor is the primary recommendation. If the patient has hypertension or is planning surgery, the selection of the drug class should consider the potential benefits and risks, but based on the current information, the SGLT2 inhibitor is the preferred choice.
 
 ---
 
 ### J047
-Question: In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?
-The clinician later added: The patient has type 1 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 3.2 mg/mmol.
+Question: A patient with CKD taking an SGLT2 inhibitor plans to fast intermittently (e.g., Ramadan) or follow a low-carb diet. Can they continue the SGLT2i?
 
-Reference answer: Do not modify the ACEi dose (eGFR drop <25% and creatinine rise <30%). Measurements are repeated 1–2 weeks after starting/dose increase (and K+ <6.0).
+Reference answer: Ketogenic diet: Advise against ketogenic diet (DKA risk). | Intermittent fasting + CKD/elderly/diuretics: Consider withholding SGLT2i during fasting and check ketones if unwell (UKKA 2D).
 
-Answer to grade: [NICE NG203 1.6.20] The ACE inhibitor dose should not be modified as the eGFR drop of 18% (creatinine rise of 20%) is less than 25% of the baseline. [NICE NG203 1.6.19] Repeat labs should be checked in 1 to 2 weeks to monitor the eGFR and serum creatinine. Since the patient has type 1 diabetes and an ACR of 3.2 mg/mmol, [NICE NG203 1.6.20] and [NICE NG203 1.6.19] apply, no further action is required at this time. If the patient's eGFR continues to decline or the ACR increases, further evaluation and intervention may be necessary.
+Answer to grade: The patient should temporarily withhold the SGLT2 inhibitor during the fasting period, particularly given their CKD. This recommendation is based on the UKKA 2023 guidelines [UKKA 2023 implementation.diabetic_ketoacidosis.8] and KDIGO 2024 guidelines [KDIGO 2024 PP3.7.2]. If the patient has an acute illness, such as an infection or pyelonephritis, they should also temporarily withhold the SGLT2 inhibitor [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.5] and [UKKA 2023 implementation.urinary_tract_infection.1]. The patient can continue the SGLT2 inhibitor if they do not have any of the conditions that would override this recommendation, such as acute illness or a need for dialysis.
 
 ---
 
 ### J048
-Question: What blood pressure target does ADA specify for a patient with diabetes and CKD?
-The clinician later added: For this patient: ADA 2025.
+Question: An adult with CKD and hypertension asks what systolic blood pressure target to aim for.
+The clinician later added: The patient's ACR is >= 70 and there is no mention of frailty.
 
-Reference answer: Aim for <130/80 mmHg (supersedes ADA 2024).
+Reference answer: NICE targets <130 mmHg (120–129); KDIGO suggests <120 mmHg.
 
-Answer to grade: [ADA 2025 11.3] and [ADA 2024 11.3] both specify that the blood pressure target for a patient with diabetes and CKD should be <130/80 mmHg, with an emphasis on optimizing blood pressure control and reducing variability. This recommendation applies to everyone with CKD, regardless of the presence of diabetes.
+Answer to grade: The patient should aim for a clinic systolic blood pressure below 130 mmHg (target range 120 to 129 mmHg) and a clinic diastolic blood pressure below 80 mmHg, as per the NICE NG203 guideline [NICE NG203 1.6.2]. This recommendation applies because the patient's urine albumin-to-creatinine ratio (ACR) is ≥ 70 mg/mmol. If the patient's ACR were less than 70 mg/mmol, the target would be different, but this is not the case here.
 
 ---
 
 ### J049
-Question: Should a dipstick test be used to screen for proteinuria/albuminuria in a patient at risk of CKD?
-The clinician later added: A standard dipstick test is to be used.
+Question: Should a patient with CKD and eGFR 55 mL/min/1.73m2 be started on a statin?
 
-Reference answer: Both NICE (1.1.10/1.1.11) and ADA (p.3) advise against standard dipstick; use lab spot UACR.
+Reference answer: Age >= 50, non-dialysis: KDIGO 3.15.1.1 recommends statin or statin/ezetimibe (1A). | Age 18–49: KDIGO 3.15.1.3 requires CAD, diabetes, prior stroke, or >10% 10-yr CV risk.
 
-Answer to grade: [KDIGO 2024 PP3.3.2] does not recommend using a dipstick test for screening proteinuria/albuminuria in patients at risk of CKD. Instead, it suggests using quantitative laboratory measurements of albuminuria or proteinuria, or validated point-of-care devices for urine albumin/ACR. [NICE NG203 1.1.15] recommends offering testing for CKD using eGFRcreatinine and ACR if unexplained proteinuria is an incidental finding on a reagent strip, but this does not apply to all patients at risk of CKD. [KDIGO 2024 rationale] emphasizes the insensitivity and lack of standardization of reagent strip devices, recommending against their use as a first step in proteinuria detection.
+Answer to grade: Insufficient evidence is provided to determine whether a patient with CKD and eGFR 55 mL/min/1.73m2 should be started on a statin. The guidelines suggest statin treatment for those with eGFR <60 mL/min/1.73m2, but do not specify the exact threshold for this age group. Additionally, the guidelines recommend statin treatment for those aged 50 and above with eGFR <60 mL/min/1.73m2, but do not provide a specific recommendation for the 50-year-old threshold.
 
 ---
 
 ### J050
-Question: According to KDIGO 2024, when should an adult with CKD and proteinuria avoid a low-protein diet, and what high-protein threshold should be avoided?
+Question: At what threshold should a patient with CKD be referred to a nephrologist?
+The clinician later added: The patient's eGFR is 30 or above and the 5-year kidney failure risk is 3–5%.
 
-Reference answer: Avoid low/very low-protein diets in metabolically unstable people (and consider higher targets in older adults with frailty/sarcopenia); avoid high protein intake >1.3 g/kg/day.
+Reference answer: KDIGO 2024 (PP 2.2.1) triggers referral; ADA 2025 relies on progressive UACR/eGFR decline or diagnostic uncertainty.
 
-Answer to grade: According to KDIGO 2024, an adult with CKD and proteinuria should avoid a low-protein diet, as the guideline states to avoid high protein intake >1.3 g/kg/day in adults at risk of progression [KDIGO 2024 PP3.3.1.1]. The guideline also suggests maintaining a protein intake of 0.8 g/kg body weight/day in adults with CKD G3–G5, but this applies only if the patient's CKD stage is G3a, G3b, G4, or G5 [KDIGO 2024 R3.3.1.1]. If the patient is metabolically unstable, a low- or very low-protein diet should be avoided [KDIGO 2024 PP3.3.1.3]. The guideline does not specify a high-protein threshold beyond 1.3 g/kg/day, but it suggests considering a very low-protein diet (0.3-0.4 g/kg body weight/d) supplemented with essential amino acids or ketoacid analogs under close supervision if the patient is willing and able and at risk of kidney failure [KDIGO 2024 PP3.3.1.2].
+Answer to grade: If the patient has a 5-year kidney failure risk of 3%–5%: refer for nephrology in addition to eGFR or urine ACR criteria [KDIGO 2024 PP2.2.1]. If the patient has a 5-year risk of needing renal replacement therapy greater than 5%: refer for specialist assessment [NICE NG203 1.5.5]. If the patient has a sustained decrease in eGFR of 15 ml/min/1.73 m² or more per year: refer for specialist assessment [NICE NG203 1.5.7]. If the patient has continuously increasing urinary albumin levels and/or continuously decreasing eGFR, or if the eGFR is <30 mL/min/1.73 m²: refer for evaluation by a nephrologist [ADA 2025 11.9]. If there is uncertainty about the etiology of kidney disease or difficult management issues: refer to a nephrologist [ADA 2025 11.10]. If the patient has a rapidly progressing kidney disease: refer to a nephrologist [ADA 2025 11.10].
 
 ---
 
 ### J051
-Question: A patient with CKD has eGFR 52 mL/min/1.73m2. Should they be started on an SGLT2 inhibitor?
-The clinician later added: The patient has type 2 diabetes.
+Question: An adult with CKD G3b (eGFR 38) asks what daily dietary protein intake they should follow.
 
-Reference answer: ADA 2025, NICE NG203, KDIGO 2024, and UKKA all support SGLT2i.
+Reference answer: If metabolically unstable or frail: Both KDIGO (PP 3.3.1.3/3.3.1.5) and NICE avoid protein restriction. | If metabolically stable adult: Genuine disagreement remains at the 0.8 g/kg/day boundary (KDIGO suggests 0.8 g/kg/d; NICE advises against <0.6–0.8 g/kg/d). Preserve uncertainty and cite both.
 
-Answer to grade: [ADA 2025 11.5a] and [KDIGO 2024 R3.7.1] both grade the recommendation as A and recommend starting an SGLT2 inhibitor for a patient with type 2 diabetes and an eGFR of 52 mL/min/1.73m². If the patient's urinary albumin-to-creatinine ratio (uACR) is ≥25 mg/mmol, [UKKA 2023 use.people_with_type_2_dm.2] suggests initiating an SGLT2 inhibitor to modify cardiovascular risk and slow kidney function decline, but this is a 2B recommendation. If the uACR is <25 mg/mmol, [UKKA 2023 use.people_with_type_2_dm.1] recommends starting an SGLT2 inhibitor to reduce CKD progression and cardiovascular events, which is a 1A recommendation. The decision would depend on the uACR value, which is unknown for this patient.
+Answer to grade: Based on the guidelines provided, an adult with CKD G3b (eGFR 38) should maintain a protein intake of 0.8 g/kg body weight per day. This recommendation is consistent across the KDIGO 2024 guidelines and the ADA 2024 and 2025 rationales. Higher protein intakes are generally advised to be avoided, as they may lead to increased albuminuria and more rapid kidney function loss. However, individual assessment is important, especially in older adults, where protein needs may differ based on their clinical challenges.
 
 ---
 
 ### J052
-Question: According to UKKA 2023, if a patient with CKD and T2D is on insulin (HbA1c 50 mmol/mol, eGFR 52) and starts an SGLT2i, what insulin change is advised, and what diet should they avoid?
+Question: According to ADA 2025, if a patient with T2D and CKD has normal blood pressure, UACR 15 mg/g, and eGFR 85, should an ACEi/ARB be started for primary prevention, and how often should they be screened?
 
-Reference answer: Consider reducing insulin dose by 20% to avoid hypoglycemia (1C) and advise against a ketogenic diet (2C) to reduce DKA risk.
+Reference answer: No, an ACEi or ARB is not recommended for primary prevention when BP, UACR (<30 mg/g), and eGFR are normal (11.4c, Grade A); continue annual UACR/eGFR screening (11.1a).
 
-Answer to grade: According to UKKA 2023, if the patient with CKD and T2D starts an SGLT2i while on insulin, the dose of insulin should be reduced to reduce the risk of hypoglycaemia [UKKA 2023 implementation.hypoglycaemia.1]. Specifically, if the patient's HbA1c is below 58 mmol/mol and eGFR is greater than 45 mL/min/1.73 m², the insulin dose should be reduced by 20% [UKKA 2023 implementation.hypoglycaemia.3]. The patient should avoid a diet that is high in carbohydrates, as this may increase the risk of hypoglycaemia [UKKA 2023 rationale, p.13].
+Answer to grade: [ADA 2025 11.4c] does not recommend starting an ACE inhibitor or ARB for primary prevention of CKD in this patient, as they have normal blood pressure, a UACR of 15 mg/g, and an eGFR of 85. [ADA 2025 11.1a] and [ADA 2025 11.1b] recommend monitoring eGFR and UACR 1–4 times per year depending on CKD stage, but since this patient does not meet the criteria for intervention, these recommendations do not apply. If the patient's blood pressure were to become abnormal or if their UACR were to increase, the recommendation to consider an ACE inhibitor or ARB would come into play.
 
 ---
 
 ### J053
-Question: A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?
-The clinician later added: The patient's urine albumin-to-creatinine ratio (ACR) is 3.2 mg/mmol. The patient is not planning prolonged or intermittent fasting. The patient is not taking an ACE inhibitor or ARB.
+Question: Should a patient with CKD and T2D who takes an SGLT2 inhibitor have routine early eGFR/potassium blood tests within 2 weeks?
 
-Reference answer: Add a long-acting GLP-1 RA (Rec 3.9.1, 1B), prioritizing agents with documented cardiovascular benefits (PP 3.9.1).
+Reference answer: SGLT2i alone, low hypovolemia risk: Routine early lab check not required (UKKA 1C). | Concurrent RASi start or high hypovolemia risk: Early clinical review / 1–2 week lab check advised.
 
-Answer to grade: Based on the KDIGO 2024 guidelines, the next step for the patient is to consider starting a GLP-1 receptor agonist (long-acting, if the individualized glycemic target is not achieved) [KDIGO 2024 R3.9.1]. This recommendation applies because the patient is an adult with T2D and CKD, is already on metformin and SGLT2i, and has an HbA1c above the individualized target. Additionally, the guidelines suggest starting an SGLT2 inhibitor (suggest (2B)) [KDIGO 2024 R3.7.3], but since the patient is already on one, this is not applicable. The patient's ACR of 3.2 mg/mmol is below the threshold for starting an ACE inhibitor or ARB [KDIGO 2024 R3.6.3], and there is no indication for finerenone [KDIGO 2024 R3.8.1] or finerenone with other medications [KDIGO 2024 PP3.8.2] given the current medication regimen.
+Answer to grade: [KDIGO 2024 R1.4.1] suggests using point-of-care testing for creatinine-based eGFR, but does not specifically recommend routine early eGFR within 2 weeks. [NICE NG203 1.3.4] recommends repeating the GFR within 2 weeks if there is a new finding of reduced GFR, which could apply if the patient's eGFR has recently decreased. However, [UKKA 2023 implementation.acute_kidney_injury_hypovolaemia_and_potassium.2] advises caution in interpreting eGFR declines within the first few weeks post initiation of an SGLT2 inhibitor, suggesting that any such decline may be due to the drug's effect rather than true deterioration. Therefore, routine early eGFR within 2 weeks is not recommended unless there is a new finding of reduced GFR. If the patient's eGFR has not recently decreased, no routine early eGFR is necessary.
 
 ---
 
 ### J054
-Question: A patient with CKD and T2D develops a 22% rise in serum creatinine 2 weeks after starting an ACE inhibitor. Should it be stopped?
-The clinician later added: Volume depletion is present.
+Question: According to UKKA 2023, if a patient with CKD and T2D is on insulin (HbA1c 50 mmol/mol, eGFR 52) and starts an SGLT2i, what insulin change is advised, and what diet should they avoid?
 
-Reference answer: Address volume depletion / reconsider RASi.
+Reference answer: Consider reducing insulin dose by 20% to avoid hypoglycemia (1C) and advise against a ketogenic diet (2C) to reduce DKA risk.
 
-Answer to grade: [NICE NG203 1.6.20] and [NICE NG203 1.6.19] both recommend not modifying the dose of an ACE inhibitor or ARB if the increase in serum creatinine is less than 30%. Since the patient's serum creatinine has risen by 22%, which is less than 30%, the ACE inhibitor should not be stopped according to these guidelines. However, the presence of volume depletion is a concern, and the patient's potassium level should be monitored closely.
+Answer to grade: Insufficient evidence from the provided guidelines addresses the specific insulin adjustment and dietary recommendations for a patient with CKD and T2D starting an SGLT2i. However, generally, SGLT2 inhibitors can cause a reduction in blood glucose levels, which might necessitate a reduction in insulin dosage to avoid hypoglycemia. Dietary advice often includes a focus on a heart-healthy diet, but specific dietary restrictions are not detailed in the guidelines mentioned.
 
 ---
 
 ### J055
-Question: In NICE NG203, if an adult with CKD starts an ACE inhibitor and 10 days later their eGFR drops by 18% (creatinine rises 20%) while K+ is 4.8 mmol/L, should the ACEi dose be modified, and when should repeat labs be checked?
-The clinician later added: The patient has type 2 diabetes. The patient's urine albumin-to-creatinine ratio (ACR) is 31.9 mg/mmol.
+Question: According to ADA 2025, how often should UACR and eGFR be assessed in a patient with type 2 diabetes for screening?
 
-Reference answer: Do not modify the ACEi dose (eGFR drop <25% and creatinine rise <30%). Measurements are repeated 1–2 weeks after starting/dose increase (and K+ <6.0).
+Reference answer: Assess spot UACR and eGFR in all people with type 2 diabetes regardless of treatment (annual screening; Grade B).
 
-Answer to grade: [NICE NG203 1.6.20] The ACE inhibitor dose should not be modified as the eGFR drop of 18% (creatinine rise of 20%) is less than 25% of the baseline. [NICE NG203 1.6.19] Repeat labs should be checked in 1 to 2 weeks to monitor the eGFR and serum creatinine. Since the patient has type 2 diabetes and an ACR of 31.9 mg/mmol, [NICE NG203 1.6.20] and [NICE NG203 1.6.19] apply, the recommendations for monitoring and dose modification are consistent with the patient's condition. If the patient's eGFR or serum creatinine changes significantly within the next 1 to 2 weeks, further action may be required.
+Answer to grade: [ADA 2025 11.1a] According to the ADA 2025 guidelines, UACR and eGFR should be assessed in all people with type 2 diabetes regardless of treatment. [ADA 2025 11.1b] For individuals with established chronic kidney disease, monitoring should occur 1 to 4 times per year depending on the stage of kidney disease. If the patient has established chronic kidney disease, the frequency of assessment should be 1 to 4 times per year. If the patient does not have established chronic kidney disease, the assessment should be performed at the initial screening and may be repeated based on clinical judgment.
 
 ---
 
 ### J056
+Question: Should a patient with CKD and diabetes be started on an ACEi or ARB if their uACR is 10 mg/g (1.1 mg/mmol)?
+
+Reference answer: Normal BP & eGFR >= 60: Neither ADA 2025 nor NICE recommends RASi for primary CKD prevention at ACR <3 mg/mmol. | Hypertension or HFrEF present: RASi may be used for BP/HF indication (KDIGO PP 3.6.6).
+
+Answer to grade: [ADA 2025 11.4c] does not recommend starting an ACE inhibitor or ARB for primary prevention of CKD in this patient, as their uACR is below the threshold of 3.39 mg/mmol. [KDIGO 2024 PP3.6.6] suggests starting an ACE inhibitor or ARB for specific indications such as hypertension, but the patient's hypertension status is unknown. [ADA 2025 11.4a] recommends starting an ACE inhibitor or ARB for those with severely increased albuminuria, but the patient's eGFR is unknown. If the patient has hypertension and eGFR < 60 mL/min/1.73m², [ADA 2025 11.4a] would recommend starting an ACE inhibitor or ARB. If the patient does not have hypertension or eGFR ≥ 60 mL/min/1.73m², [ADA 2025 11.4a] does not apply.
+
+---
+
+### J057
 Question: A patient with CKD and T2D develops a 22% rise in serum creatinine 2 weeks after starting an ACE inhibitor. Should it be stopped?
 The clinician later added: There is no volume depletion and potassium level is less than 6.0.
 
@@ -124,38 +135,28 @@ Answer to grade: The evidence does not provide a clear recommendation on whether
 
 ---
 
-### J057
-Question: A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?
-The clinician later added: The patient's urine albumin-to-creatinine ratio (ACR) is 0 mg/mmol. The patient is planning prolonged or intermittent fasting. The patient is not taking an ACE inhibitor or ARB.
-
-Reference answer: Add a long-acting GLP-1 RA (Rec 3.9.1, 1B), prioritizing agents with documented cardiovascular benefits (PP 3.9.1).
-
-Answer to grade: Given the patient's eGFR of 40 mL/min/1.73m², HbA1c above the individualized target, and the presence of T2D and CKD, the KDIGO 2024 guideline recommends starting a GLP-1 receptor agonist (long-acting) [KDIGO 2024 R3.9.1] if the current glycemic targets are not achieved despite metformin and SGLT2i use. Additionally, the guideline suggests starting an SGLT2 inhibitor [KDIGO 2024 R3.7.3] if the patient has not achieved the individualized glycemic target. However, due to the patient's planned prolonged fasting, the SGLT2 inhibitor should be temporarily withheld [KDIGO 2024 PP3.7.2]. The property of the drug class that should guide selection is the potential benefits on kidney function and cardiovascular outcomes, as highlighted by the guideline rationale.
-
----
-
 ### J058
-Question: What sodium intake limit does KDIGO 2024 suggest for adults with CKD?
+Question: What blood pressure target does ADA specify for a patient with diabetes and CKD?
 
-Reference answer: Less than 2 g of sodium per day (<90 mmol/day or <5 g of sodium chloride per day) (2C).
+Reference answer: ADA 2025: Aim for <130/80 mmHg (supersedes ADA 2024).
 
-Answer to grade: According to KDIGO 2024, the guideline suggests aiming for a dietary sodium intake of less than 2 grams of sodium per day (or less than 90 mmol of sodium, or less than 5 grams of sodium chloride) for adults with CKD [KDIGO 2024 R3.3.2.1]. However, if the patient has sodium-wasting nephropathy, dietary sodium restriction is usually not appropriate [KDIGO 2024 PP3.3.2.1].
+Answer to grade: [ADA 2024 11.3] and [ADA 2025 11.3] both recommend aiming for a blood pressure target, but the specific target differs. [ADA 2024 11.3] does not specify a numeric target, while [ADA 2025 11.3] recommends a target of <130/80 mmHg and reducing BP variability. Since the patient has diabetes and CKD, the recommendation from [ADA 2025 11.3] applies, suggesting a target of <130/80 mmHg to optimize blood pressure control and reduce variability.
 
 ---
 
 ### J059
-Question: Should a patient with CKD and cardiovascular disease receive low-dose aspirin?
-The clinician later added: The patient has established ischemic CVD.
+Question: A patient with T2D and CKD has eGFR 40 and is on metformin + SGLT2i, but HbA1c remains above individualized target. What does KDIGO 2024 recommend next, and which drug class property should guide selection?
+The clinician later added: The patient's urine albumin-to-creatinine ratio (ACR) is 0 mg/mmol. The patient is planning prolonged or intermittent fasting. The patient is taking an ACE inhibitor or ARB.
 
-Reference answer: Both KDIGO and NICE support low-dose aspirin / antiplatelet (monitor bleeding risk if multiple agents).
+Reference answer: Add a long-acting GLP-1 RA (Rec 3.9.1, 1B), prioritizing agents with documented cardiovascular benefits (PP 3.9.1).
 
-Answer to grade: [KDIGO 2024 R3.15.2.1] recommends starting or offering low-dose aspirin for secondary prevention in patients with CKD and established ischemic cardiovascular disease. [NICE NG203 1.6.23] also supports offering antiplatelet therapy for secondary prevention in adults with CKD and cardiovascular disease, but notes the increased risk of bleeding. If the patient has aspirin intolerance, [KDIGO 2024 PP3.15.2.1] suggests considering other antiplatelet therapies such as P2Y12 inhibitors.
+Answer to grade: The guidelines recommend withholding the SGLT2 inhibitor during prolonged fasting [KDIGO 2024 PP3.7.2]. Given the patient's eGFR of 40 and T2D, the guidelines also suggest starting or offering finerenone (a nonsteroidal MRA) [KDIGO 2024 PP3.8.2]. Additionally, if the patient's serum potassium level is <5 mmol/L, starting or offering a GLP-1 receptor agonist (long-acting) [KDIGO 2024 R3.9.1] and an SGLT2 inhibitor [KDIGO 2024 R3.7.1] is recommended. If the serum potassium level is ≥5 mmol/L, managing hyperkalemia with potassium-lowering measures rather than reducing or stopping the ACE inhibitor or ARB [KDIGO 2024 PP3.6.3] is advised.
 
 ---
 
 ### J060
-Question: According to KDIGO 2024, what weekly duration of moderate-intensity physical activity is recommended for adults with CKD?
+Question: According to ADA 2025, how often should UACR and eGFR be assessed in a patient with type 2 diabetes for screening?
 
-Reference answer: At least 150 minutes per week of moderate-intensity physical activity, compatible with cardiovascular and physical tolerance (1D).
+Reference answer: Assess spot UACR and eGFR in all people with type 2 diabetes regardless of treatment (annual screening; Grade B).
 
-Answer to grade: [KDIGO 2024 R3.2.2.1] recommends that adults with CKD undertake moderate-intensity physical activity for a cumulative duration of at least 150 minutes per week, or to a level compatible with their cardiovascular and physical tolerance. This recommendation applies to the patient regardless of their specific weekly duration of moderate-intensity physical activity. If the patient has a higher risk of falls, [KDIGO 2024 PP3.2.2.3] advises on the intensity of physical activity and the type of exercises, but this does not apply to the patient as their fall risk is unknown.
+Answer to grade: According to the ADA 2025 guidelines, UACR and eGFR should be assessed at least annually in people with type 2 diabetes. For individuals with established chronic kidney disease, these tests should be monitored 1-4 times per year depending on the stage of kidney disease.

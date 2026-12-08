@@ -1,0 +1,17 @@
+[
+  {"id": "J136", "score": 2, "specific": 1, "reason": "Accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day dietary protein intake for patients on dialysis."},
+  {"id": "J137", "score": 0, "specific": 0, "reason": "Incorrectly applies UKKA eGFR-based initiation rules to an ADPKD patient without heart failure, which is excluded from UKKA's trial-based recommendation, and leaves the decision open."},
+  {"id": "J138", "score": 0, "specific": 0, "reason": "Fails to answer the question and falsely claims the guidelines do not specify whether to add an ARB to an ACE inhibitor, whereas both NICE and ADA forbid dual blockade."},
+  {"id": "J139", "score": 2, "specific": 1, "reason": "Correctly identifies Grade A recommendation under ADA 2025 (and notes it replaces ADA 2024) for a patient with eGFR 45 and UACR 80 mg/g."},
+  {"id": "J140", "score": 0, "specific": 0, "reason": "Incorrectly states that UKKA 2023 provides no guidance on active foot ulcers, whereas UKKA (2B) advises avoiding initiation and withholding until resolved."},
+  {"id": "J141", "score": 2, "specific": 1, "reason": "Correctly identifies the ADA 2025 target of ≥30% reduction in urinary albumin for patients with CKD and albuminuria ≥300 mg/g."},
+  {"id": "J142", "score": 2, "specific": 1, "reason": "Accurately states the KDIGO 2024 threshold of serum bicarbonate <18 mmol/L for considering treatment of metabolic acidosis."},
+  {"id": "J143", "score": 0, "specific": 0, "reason": "Completely misses the teratogenicity contraindication in a woman pregnant or not on reliable contraception, instead giving irrelevant potassium-based branching rules."},
+  {"id": "J144", "score": 2, "specific": 1, "reason": "Accurately states the ADA 2025 recommendation of 1.0–1.2 g/kg/day dietary protein intake for patients on dialysis."},
+  {"id": "J145", "score": 1, "specific": 1, "reason": "Correctly concludes that low-protein diets should be avoided in metabolically unstable patients per KDIGO and NICE, though the opening sentence ambiguously says 'dietary protein intake should be avoided'."},
+  {"id": "J146", "score": 0, "specific": 0, "reason": "Fails to answer and inaccurately claims guidelines lack clear guidance for a uACR of 10 mg/g (1.1 mg/mmol, which is <3 mg/mmol), omitting both primary prevention and BP/HF exceptions."},
+  {"id": "J147", "score": 2, "specific": 1, "reason": "Correctly states that UKKA 2023 recommends stopping the SGLT2 inhibitor if the patient develops DKA."},
+  {"id": "J148", "score": 0, "specific": 0, "reason": "Fails to answer and falsely claims the guidelines do not address adjusting other diabetes medications when starting an SGLT2 inhibitor."},
+  {"id": "J149", "score": 0, "specific": 1, "reason": "Contradicts the guidelines by stating that all patients with CKD and diabetes should start an ACEi/ARB regardless of uACR (even at 10 mg/g without hypertension or HFrEF)."},
+  {"id": "J150", "score": 0, "specific": 0, "reason": "Fails to mention that ADPKD without heart failure is excluded from UKKA's trial-based recommendation and omits the separate symptomatic heart failure indication."}
+]
