@@ -17,6 +17,7 @@ RUN pip install torch --index-url https://download.pytorch.org/whl/cpu \
  && pip install -r docker/requirements-app.txt
 
 COPY src/ src/
+COPY .streamlit/ .streamlit/
 COPY data/processed/ data/processed/
 COPY data/index/ data/index/
 COPY docker/ docker/
