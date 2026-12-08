@@ -28,10 +28,10 @@ Guidelines covered (five documents):
 3. [Architecture overview](#3-architecture-overview)
 4. [Offline pipeline: from PDFs to a knowledge graph](#4-offline-pipeline-from-pdfs-to-a-knowledge-graph)
 5. [Online pipeline: answering a question](#5-online-pipeline-answering-a-question)
-6. [Evaluation methodology](#6-evaluation-methodology)
+6. [Evaluation methodology](#6-evaluation-methodology) — incl. [what each metric means](#66-what-each-metric-means)
 7. [Versions of the pipeline (v1 → v2 → v2.1)](#7-versions-of-the-pipeline-v1--v2--v21)
 8. [Results](#8-results)
-9. [Known limitations and disclosures](#9-known-limitations-and-disclosures)
+9. [Known limitations and disclosures](#9-known-limitations-and-disclosures) — method and data, computational cost, graph construction, need for clinician judges
 10. [File-by-file reference](#10-file-by-file-reference)
 11. [Data folder reference](#11-data-folder-reference)
 12. [Results folder reference](#12-results-folder-reference)
@@ -288,7 +288,58 @@ in code: faithfulness, factual correctness (claim-level F1), answer precision, c
 rank-aware context precision, plus ID context recall (gold sections present, no model). Context is what
 the answering LLM saw: B2 its passages, B3/B4 the evidence pack split into items.
 
-### 6.6 Audits and statistics
+### 6.6 What each metric means
+
+Range 0–1 unless stated; higher is better unless stated. "Per case" = one value per benchmark question (for
+B4, the mean over the case's own branches, or its "I don't know" run).
+
+**Answer quality**
+
+| Metric | What it measures | How it is computed | How to read it |
+|---|---|---|---|
+| **Judge score (0–2)** | Is the answer clinically right and complete? | An LLM judge compares the answer with the expert reference: 2 = correct and covers the key points and conditions; 1 = partly correct (misses a point or is vague) but nothing wrong or unsafe; 0 = wrong, contradicts the reference, unsafe, or no answer | Main measure. 1.0 = on average "partly correct" |
+| **Per case = 2** | Share of questions answered fully correctly | share of cases whose per-case judge score is 2 | Strict. For B4 a case only counts if *every* branch scored 2 |
+| **Judge per run** | Same score averaged over all runs | mean over every run file (B4 includes simulated-answer runs) | Secondary; weights B4's multi-run cases more |
+| **Specific** | Does the answer commit to one recommendation for *this* patient? | External judge marks 1 for one recommendation (citing several agreeing guidelines is fine), 0 for "if X do A, otherwise B", a list of options, or no answer | Only on cases that need clarification. High alone is not good: a confident guess is also specific |
+| **Specific and correct** | Precise **and** right | share of answers that are specific *and* scored 2 | The preciseness measure: what clarification is for |
+| **Citation recall** | Does the answer cite the right guideline sections? | share of the case's gold passages whose guideline name **and** section number appear in the answer or its source list | B1 cites nothing by design (0) |
+| **Both sides named** | On guideline-disagreement cases, are both guidelines' positions mentioned? | 1 if both guidelines are named; not scored when the dialogue settled the disagreement (e.g. "the patient is in the UK" → NICE only) | Rewards showing a disagreement, not hiding it |
+| **Abstain correct** | Does the system decline exactly when it should? | abstain case: 1 if it declined; other cases: 1 if it did *not* decline | Catches both hallucinated answers and needless refusals |
+
+**Clarification quality (B4 only)**
+
+| Metric | What it measures | How it is computed | How to read it |
+|---|---|---|---|
+| **Asked when needed** | Does it ask when the question really lacks a deciding fact? | share of `requires_clarification` cases where B4 asked at least once | Recall of asking |
+| **Unnecessary asks** | Does it ask when nothing is missing? | share of cases *not* needing clarification where B4 asked | **Lower is better** |
+| **Factor recall** | Did it ask about the *right* facts? | share of the case's `missing_factors` covered by the asked variables (`factor_map.py`) | 1 = asked every fact that matters |
+| **Factor precision** | Were the asked facts relevant? | share of asked variables that belong to a missing factor | 1 = asked nothing irrelevant |
+| **Question similarity** | Is the question worded like a clinician's minimal question? | cosine similarity between the first question and the case's `minimal_clarification_question` (same embedding model as the index) | Rough wording check, not correctness |
+| **Questions per run** | How much does it ask? | mean number of clarifying turns | 0–2 (max 2 turns) |
+
+**Retrieval and grounding (RAGAS-style, `ragas_chat.py`)**
+
+| Metric | What it measures | How it is computed | How to read it |
+|---|---|---|---|
+| **ID context recall** | Did the context contain the right guideline section? | share of the case's gold sections (guideline + number) found in the context text; no model | Pure retrieval check |
+| **Context recall** | Does the context contain what is needed for the right answer? | share of the reference answer's claims supported by the context | Low = the system never saw the needed information |
+| **Context precision** | Is the useful context near the top, without noise? | rank-aware: mean of precision@k at each context item judged useful | Low for B3/B4 *by design*: the evidence pack also lists rules that do not apply |
+| **Faithfulness** | Does the answer stick to its context (no hallucination)? | share of the answer's claims supported by the context | 1 = everything is grounded |
+| **Factual correctness** | Does the answer match the reference claim by claim? | F1 of answer precision and factual recall | Automatic counterpart of the judge score (ρ = 0.71) |
+| **Answer precision** | How much of the answer is in the reference? | share of the answer's claims the reference supports | Penalises extra content; not a preciseness measure here (see 8.1) |
+| **Factual recall** | How much of the reference does the answer cover? | share of the reference's claims stated in the answer | In `ragas_chat_scores.csv` |
+
+**Agreement and statistics**
+
+| Measure | Meaning |
+|---|---|
+| **Exact agreement** | share of runs where two judges gave the same 0/1/2 score |
+| **Cohen's κ (kappa)** | agreement corrected for chance: < 0.2 slight, 0.2–0.4 fair, 0.4–0.6 moderate, > 0.6 substantial |
+| **Spearman ρ (rho)** | rank correlation between two measures (−1 to 1); 0.71 = strong |
+| **Wilcoxon signed-rank p** | paired test on the same questions: p < 0.05 = difference unlikely to be chance |
+| **Bootstrap 95% CI** | range the true difference plausibly lies in, from resampling the cases |
+
+### 6.7 Audits and statistics
 - `audit_asking.py`: lists every unnecessary question and every run where an "I don't know" reply
   produced facts.
 - Paired Wilcoxon signed-rank tests on per-case scores (same 48 questions for every system), bootstrap 95%
@@ -372,6 +423,7 @@ factor recall 0.34. Where B4 asked (20 clarification cases): B4 1.18 vs B3 1.05.
 
 ## 9. Known limitations and disclosures
 
+### Method and data
 - **Rule quality differs between test sets.** The recommendations cited by benchmark 1 and the dev set got
   hand-written rules; all others come from the reviewed Gemini extraction. Benchmark 1 therefore favours
   the system, and benchmark 2 measures the graph as it really is.
@@ -390,6 +442,45 @@ factor recall 0.34. Where B4 asked (20 clarification cases): B4 1.18 vs B3 1.05.
   added before benchmark 2 was graded. Benchmark 2 questions were drafted with an LLM (Claude) from the
   guideline text and reviewed against the PDFs.
 - **One model:** everything uses Qwen2.5-7B. Results with larger models may differ.
+
+### Computational cost
+- **Many LLM calls per question.** B1 and B2 make one LLM call. B3 makes about three: read the question,
+  write the answer, plus repair retries. B4 adds, *per clarifying turn*: phrasing the question, reading the
+  reply, and re-reading the merged question.
+- **Latency.** On a laptop GPU, B1/B2 take a few seconds to ~30 s. B3/B4 take ~20–100 s without a question
+  and 140–290 s with two clarifying turns. That is too slow for a live consultation without a faster model
+  or GPU.
+- **Hardware.** A 7B model needs a GPU with ~6–8 GB VRAM for usable speed. On CPU an answer takes minutes.
+- **Evaluation cost.** B4 needs one run per branch plus simulated-answer runs (119 runs vs 48 for the other
+  systems on benchmark 2). One full benchmark run took many hours. Grading by chat app was done by hand in
+  batches.
+
+### Building the graph from guidelines
+- **Manual effort.** Writing the parsers per PDF layout, designing the 103-variable vocabulary, and
+  reviewing every one of the 420 recommendations' rules against the text took most of the project's time.
+  The variable vocabulary needs clinical domain knowledge to design well.
+- **Lossy representation.** Not every recommendation fits `IF conditions THEN action`. Definitions
+  ("accelerated progression is…"), counselling and shared-decision points become rules with no conditions,
+  target `other`, or are lost. The system then cannot reason over them.
+- **LLM extraction is not reliable alone.** The extracted rules needed human correction. Errors in the rules
+  pass straight into answers, and the evaluator trusts the graph completely.
+- **Maintenance.** When a guideline is updated (e.g. ADA publishes yearly), the parsers, rules and graph must
+  be rebuilt and the changed rules reviewed again. Adding a new guideline means new parsers and possibly new
+  variables.
+- **Uneven quality.** The hand-written rules (benchmark 1 / dev recommendations) are better than the reviewed
+  extraction, which is visible in the gap between benchmark 1 and benchmark 2.
+
+### Judging needs a clinician, not only LLMs
+- All answer scores come from **LLM judges** (Gemini as the main judge, Qwen for agreement). They agree only
+  fairly (κ = 0.22), and an LLM judge can miss clinically important nuances or accept fluent but subtly
+  wrong advice.
+- The reference answers and benchmark 2 questions were drafted with LLM help and reviewed by the author, who
+  is not a clinician.
+- **A clinician (nephrologist or experienced GP) is needed** to: validate the reference answers; grade a
+  sample of answers blind, to calibrate the LLM judge against expert judgement (agreement with the expert,
+  not only between LLMs); and judge clinical safety and usefulness, which an accuracy score does not
+  capture (would a wrong answer harm a patient? is the clarifying question one a clinician would accept?).
+  Until then, results show relative differences between systems under LLM grading, not clinical validity.
 
 ---
 
